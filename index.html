@@ -290,6 +290,15 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .thanks h2{font-style:italic;font-size:clamp(40px,9vw,54px);line-height:.95;margin:0 0 12px}
 .thanks p{margin:0 0 26px;color:var(--tx2);font-size:18px}
 .thanks .ty-actions{display:flex;flex-wrap:wrap;gap:10px}
+.thanks .ty-apps{display:flex;justify-content:space-between;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.thanks .ty-apps li{flex:1;min-width:0}
+.thanks .ty-apps a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--tx2);text-decoration:none;font-size:13px;font-weight:600;border-radius:14px;padding:4px 0}
+.thanks .ty-apps a:hover{color:var(--tx)}
+.thanks .ty-apps a:hover i{transform:translateY(-2px)}
+.thanks .ty-apps a:focus-visible{outline:3px solid var(--run);outline-offset:2px}
+.thanks .ty-apps i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}
+.thanks .ty-apps li[hidden]{display:none}
+@media (max-width:440px){.thanks .in{padding:32px 20px 24px}.thanks .ty-apps{gap:2px}.thanks .ty-apps a{font-size:11px;gap:6px}.thanks .ty-apps i{width:46px;height:46px}}
 .thanks .ty-actions button{flex:1 1 160px;height:52px;padding:0 20px;border-radius:14px;border:0;font:700 17px var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
 .thanks .ty-share{background:var(--run);color:var(--bg)}
 .thanks .ty-actions button[hidden]{display:none}
@@ -582,6 +591,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="ty-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" stroke="#0E0F11" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h2 id="ty-title" data-i18n="tyTitle">C'est noté !</h2>
     <p id="ty-body" data-i18n="tyBody">On t'écrit dès que l'app est prête. Tu connais des riders que ça intéresserait ? Envoie-leur le lien.</p>
+    <ul class="ty-apps">
+      <li><a data-app="whatsapp" target="_blank" rel="noopener"><i style="background:#25D366"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 7.9c.3 0 .5 0 .7.5l.7 1.6c.1.3 0 .5-.2.7l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.2-.2.5-.3.7-.2l1.6.7c.4.2.5.4.4.8-.2 1-1.1 1.6-2 1.5-3.2-.4-6-3.2-6.4-6.4-.1-.9.5-1.8 1.4-2z" fill="#fff"/></svg></i>WhatsApp</a></li>
+      <li><a data-app="telegram" target="_blank" rel="noopener"><i style="background:#2AABEE"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.2 2.9 11c-.7.3-.7 1.2 0 1.4l4.4 1.4 1.7 5.3c.2.6.9.7 1.3.3l2.5-2.3 4.6 3.4c.5.4 1.2.1 1.3-.5l2.9-14c.2-.6-.4-1.1-1.1-.8zM9.8 14.1l8-6.2-6.6 7.4-.3 2.6z" fill="#fff"/></svg></i>Telegram</a></li>
+      <li><a data-app="facebook" target="_blank" rel="noopener"><i style="background:#1877F2"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z" fill="#fff"/></svg></i>Facebook</a></li>
+      <li hidden><a data-app="sms"><i style="background:#3A3D44"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="#fff"/><circle cx="12" cy="11" r="1.2" fill="#fff"/><circle cx="15.5" cy="11" r="1.2" fill="#fff"/></svg></i>SMS</a></li>
+      <li><a data-app="email"><i style="background:#3A3D44"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></i><span data-i18n="tyEmail">E-mail</span></a></li>
+    </ul>
     <div class="ty-actions">
       <button class="ty-share" type="button" hidden>
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 11 V2 M5.5 5.5 L9 2 L12.5 5.5 M4 8.5 H3 V16 H15 V8.5 H14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -605,7 +621,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </footer>
 
-<script src="i18n.js"></script>
+<script src="i18n.js?v=a6c145d3"></script>
 <script>
 // Langue : ?lang=xx, sinon le dernier choix, sinon la langue du navigateur, sinon l'anglais.
 // Le français est déjà dans la page ; les autres langues remplacent les textes marqués data-i18n.
@@ -617,7 +633,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   try { saved = localStorage.getItem('ripida-lang'); } catch (e) {}
   const nav = (navigator.languages || [navigator.language || '']).map((l) => String(l).slice(0, 2).toLowerCase());
   const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(saved) || nav.map(pick).find(Boolean) || 'en';
-  const d = I.t[lang] || null;
+  // texte absent d'une langue (traduction en retard) : l'anglais plutôt que le français
+  const d = I.t[lang] ? { ...(I.t.en || {}), ...I.t[lang] } : null;
   window.RIPIDA_LANG = lang;
   window.RIPIDA_T = (key, fr) => (d && d[key] !== undefined ? d[key] : fr);
   document.documentElement.lang = lang;
@@ -710,6 +727,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const shareBtn = dlg.querySelector('.ty-share'), copyBtn = dlg.querySelector('.ty-copy'), copyL = dlg.querySelector('.ty-copy-l');
   const shareData = () => ({ title: 'Ripida', text: RIPIDA_T('shareText', 'Ripida compte tes runs en bike park et laisse les remontées de côté. Inscris-toi pour la tester :'), url: SHARE_URL });
   if (navigator.share && (!navigator.canShare || navigator.canShare({ url: SHARE_URL }))) shareBtn.hidden = false;
+  // raccourcis : liens de partage de chaque app (aucun script tiers), SMS seulement sur téléphone
+  {
+    const { text } = shareData(), msg = encodeURIComponent(`${text} ${SHARE_URL}`), u = encodeURIComponent(SHARE_URL);
+    const links = {
+      whatsapp: `https://wa.me/?text=${msg}`,
+      telegram: `https://t.me/share/url?url=${u}&text=${encodeURIComponent(text)}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+      sms: `sms:?&body=${msg}`,
+      email: `mailto:?subject=Ripida&body=${msg}`,
+    };
+    dlg.querySelectorAll('[data-app]').forEach((a) => { a.href = links[a.dataset.app]; });
+    if (matchMedia('(pointer: coarse)').matches) dlg.querySelector('[data-app="sms"]').parentElement.hidden = false;
+  }
   function openThanks() {
     copyBtn.classList.remove('done');
     copyL.textContent = RIPIDA_T('tyCopy', 'Copier le lien');
@@ -772,7 +802,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const heroPhone = document.querySelector('.hero-phone');
   const wCanvas = document.querySelector('.watch3d');
   let heroMode = 'fallback';
-  const heroReady = import('./phone3d.js').then((m) => new Promise((res) => {
+  const heroReady = import('./phone3d.js?v=7112b6f4').then((m) => new Promise((res) => {
     phone3d = m.mountHeroPhone(heroPhone.querySelector('.phone3d'), { screen: 'shots/en-direct.jpg', reduce,
       onReady: () => {
         heroMode = 'ready';
@@ -782,7 +812,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       } });
     phone3d.setProgress(heroP);
   })).catch(() => {});
-  const watchReady = import('./watch3d.js').then((m) => new Promise((res) => {
+  const watchReady = import('./watch3d.js?v=5f8fd0a7').then((m) => new Promise((res) => {
     watch3d = m.mountWatch(wCanvas, { screen: 'shots/montre.png', anchor: document.querySelector('.stage'), reduce: reduce || !window.gsap,
       onReady: () => { document.querySelector('.stage').classList.add('ready'); res(); } });
     watch3d.jump(watchP);

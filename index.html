@@ -637,7 +637,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   if (!coarse) document.documentElement.classList.add('no-pin');
   // ---- inscription « Préviens-moi » ----
   // Adresse du Worker Cloudflare (workers/waitlist) une fois déployé ; vide = pas encore en service.
-  const WAITLIST_URL = '';
+  const WAITLIST_URL = 'https://ripida-waitlist.ripida.workers.dev/subscribe';
   const cta = document.querySelector('.cta');
   const form = document.querySelector('[data-waitlist]');
   if (!WAITLIST_URL) cta.classList.add('no-waitlist');

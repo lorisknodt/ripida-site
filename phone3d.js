@@ -178,10 +178,15 @@ export function mountHeroPhone(canvas, { screen, reduce = false, onReady } = {})
     phone.position.y = reduce ? 0 : Math.sin(t * 0.9) * 1.2;
   }
   function draw() { pose(performance.now()); renderer.render(scene, camera); }
-  function frame() {
+  // Économie sans perte visible : pleine cadence quand le défilement fait tourner le téléphone ;
+  // sinon il ne reste que le flottement, très lent (cycle de 7 à 12 s) : 30 images/s suffisent,
+  // la différence ne se voit pas, et le travail du navigateur est divisé par deux.
+  let lastDraw = 0;
+  function frame(now) {
     if (!visible) { running = false; return; }
+    const moving = Math.abs(target - cur) > 0.0005;
     cur += (target - cur) * 0.12;
-    draw();
+    if (moving || now - lastDraw >= 33) { draw(); lastDraw = now; }
     if (!reduce) requestAnimationFrame(frame); else running = false;
   }
   function start() { if (!running && visible) { running = true; requestAnimationFrame(frame); } }

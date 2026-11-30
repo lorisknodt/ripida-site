@@ -215,12 +215,19 @@ export function mountWatch(canvas, { screen, anchor, reduce = false, onReady } =
     sweepTex.offset.set(-off, off);
   }
   function render() { renderer.render(scene, camera); }
+  // Rendu à la demande : la montre ne bouge que pendant son entrée (et le passage du reflet) ou
+  // quand on défile. Le reste du temps, l'image est déjà juste : on arrête de redessiner (aucune
+  // différence à l'écran), et setProgress relance au moindre défilement.
+  const SWEEP_END = ENTER_MS * 0.8 + 1100;
   function frame(now) {
     if (!visible) { running = false; return; }
+    const moving = Math.abs(target - cur) > 0.0005;
+    const animating = enterStart !== null && now - enterStart < SWEEP_END + 50;
     cur += (target - cur) * (reduce ? 1 : 0.12);
+    if (enterStart === null && !moving) { running = false; return; }   // pas encore entrée : invisible
     pose(now);
     render();
-    requestAnimationFrame(frame);
+    if (moving || animating) requestAnimationFrame(frame); else running = false;
   }
   function start() { if (!running && visible) { running = true; requestAnimationFrame(frame); } }
 

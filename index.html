@@ -99,6 +99,8 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
    la capture ne revient qu'en secours (.fallback : 3D en échec ou trop lente) */
 .js .hero-phone .float-loop{visibility:hidden}
 .js .hero-phone.fallback .float-loop{visibility:visible}
+/* capture de secours cachée derrière la 3D : pas d'animation qui tourne pour rien */
+.js .hero-phone:not(.fallback) .float-loop{animation:none}
 .gsap-on .hero-phone{transform:none}
 .dust i{position:absolute;width:4px;height:4px;border-radius:2px;background:#00E5FF;opacity:.5}
 
@@ -653,6 +655,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     loaded = true;
     heroPhone.classList.add(heroMode);
     document.documentElement.classList.add('loaded');
+    // une fois effacé, l'écran de chargement est retiré (son anneau tournait encore, invisible)
+    setTimeout(() => { const l = document.querySelector('.loader'); if (l) l.remove(); }, 700);
     if (window.ScrollTrigger) ScrollTrigger.refresh(); // la barre de défilement revient
     if (intro) intro();
   }

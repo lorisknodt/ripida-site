@@ -1,6 +1,6 @@
 // Téléphone générique en 3D (three.js) : un haut de gamme moderne, sans marque ni logo.
 // Codes communs à tous les téléphones actuels (tranche plate en métal, bords fins, coins
-// arrondis, encoche en pilule) ; au dos, une pilule verticale à deux objectifs (pas le bloc
+// arrondis, sans encoche) ; au dos, une pilule verticale à deux objectifs (pas le bloc
 // carré à trois objectifs d'un modèle connu). Construit en code, aucun fichier 3D externe.
 //  - mountHeroPhone : le téléphone 3D du haut de page, la capture de l'app à l'écran ;
 //  - frameOverlay   : le même téléphone vu de face, rendu une fois en image (écran
@@ -86,9 +86,7 @@ function buildPhone(screenTex, frameOnly = false) {
       new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
     // assez loin devant la face du boîtier : sinon les deux se mélangent à l'écran (z-fighting)
     scr.position.z = front + 0.5; g.add(scr);
-    // encoche en pilule (caméra avant)
-    const pill = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(20.5, 6.2, 3.1), 16), new THREE.MeshBasicMaterial({ color: 0x000000 }));
-    pill.position.set(0, SH / 2 - 5.6, front + 0.7); g.add(pill);
+    // pas d'encoche dessinée : elle faisait trop « iPhone » (2026-11-30)
   }
 
   if (!frameOnly) addBack(g, metal, backGlass, lensGlass, front);

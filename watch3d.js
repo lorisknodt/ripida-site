@@ -77,8 +77,7 @@ function subdivideAlongY(geo, maxLen) {
 
 export function mountWatch(canvas, { screen, anchor, reduce = false, onReady } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  // le canevas couvre toute la section : densité plafonnée (coût du rendu)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));   // écran net sur Retina
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -197,10 +196,11 @@ export function mountWatch(canvas, { screen, anchor, reduce = false, onReady } =
     const t = reduce ? 0 : cur - 0.5;
     let ry = rest.ry + t * 0.45, rx = rest.rx - t * 0.16, rz = rest.rz;
     let e = 1;                                    // avancement de l'entrée (1 = posée)
-    if (enterStart === null) { x = restX + offX; e = 0; }
+    // avant l'entrée : hors de l'écran ET invisible (aucune image ne peut apparaître avant l'animation)
+    if (enterStart === null) { x = restX + offX; e = 0; o = 0; }
     else if (now - enterStart < ENTER_MS) {
       e = outQuart((now - enterStart) / ENTER_MS);
-      x = restX + lerp(offX, 0, e); y = restY + lerp(-8, 0, e);
+      x = restX + lerp(offX, 0, e); y = restY + lerp(-8, 0, e); o = Math.min(1, e * 6);
       ry += lerp(2 * Math.PI, 0, e); rz += lerp(0.22, 0, e);
     }
     // départ : fondu et petite montée
@@ -244,6 +244,8 @@ export function mountWatch(canvas, { screen, anchor, reduce = false, onReady } =
       if (enterStart === null && cur > ENTER_AT) enterStart = -Infinity;
       pose(performance.now()); render(); start();
     },
+    /** état courant (vérifications dans la console) */
+    state() { return { x: +watch.position.x.toFixed(1), restX: +restX.toFixed(1), offX: +offX.toFixed(1), cur: +cur.toFixed(3), target, entered: enterStart, visible, opacity: canvas.style.opacity, w: canvas.clientWidth }; },
     /** rejoue l'entrée (vérifications) */
     replay() { enterStart = performance.now(); start(); },
   };

@@ -99,8 +99,6 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 /* cadre du téléphone générique : image fixe rendue une fois depuis le modèle 3D (phone3d.js,
    frameOverlay) ; écran transparent, posé autour de la capture. Pas de 3D au chargement. */
 .shot::before{content:"";position:absolute;left:-5.8824%;top:-2.774%;width:111.7647%;height:105.548%;background:url(shots/phone-frame.png) center/100% 100% no-repeat;pointer-events:none;z-index:2}
-/* encoche en pilule : les captures n'en ont pas, la vidéo l'a déjà à cet endroit exact */
-.shot::after{content:"";position:absolute;left:50%;top:1.6%;width:31.2%;height:4.35%;transform:translateX(-50%);background:#000;border-radius:999px}
 
 /* ---------- écran de chargement : le temps que la 3D (téléphone, montre) se prépare ----------
    L'anneau tourne en CSS (transform) : il continue même quand le navigateur compile la 3D. */
@@ -214,7 +212,9 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 /* la montre vit sur toute la section : elle peut entrer depuis le bord droit de l'écran */
 .watch3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;z-index:0}
 .watch-fallback{position:absolute;width:176px;height:auto;border-radius:44px;border:12px solid #2a2d33;box-shadow:0 30px 60px #000000aa}
-.stage.ready .watch-fallback{display:none}
+/* image de secours seulement si la 3D est impossible (sinon elle apparaissait un instant avant l'animation) */
+.js .watch-fallback{display:none}
+.js .stage.no3d .watch-fallback{display:block}
 @media (max-width:820px){
   .watch-sec .wrap{grid-template-columns:minmax(0,1fr)}
   .stage{min-height:600px}
@@ -461,7 +461,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </ul>
     </div>
     <div class="stage">
-      <img class="watch-fallback" src="shots/montre.jpg" width="416" height="496" loading="lazy" alt="">
+      <img class="watch-fallback" src="shots/montre.png" width="416" height="496" loading="lazy" alt="">
     </div>
   </div>
 </section>
@@ -581,11 +581,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     phone3d.setProgress(heroP);
   })).catch(() => {});
   const watchReady = import('./watch3d.js').then((m) => new Promise((res) => {
-    watch3d = m.mountWatch(wCanvas, { screen: 'shots/montre.jpg', anchor: document.querySelector('.stage'), reduce: reduce || !window.gsap,
+    watch3d = m.mountWatch(wCanvas, { screen: 'shots/montre.png', anchor: document.querySelector('.stage'), reduce: reduce || !window.gsap,
       onReady: () => { document.querySelector('.stage').classList.add('ready'); res(); } });
     watch3d.jump(watchP);
     window.__ripidaWatch = watch3d; // pour les vérifications dans la console
-  })).catch(() => { wCanvas.style.display = 'none'; });
+  })).catch(() => { wCanvas.style.display = 'none'; document.querySelector('.stage').classList.add('no3d'); });
   function finishLoading() {
     if (loaded) return;
     loaded = true;

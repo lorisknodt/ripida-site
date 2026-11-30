@@ -118,8 +118,10 @@ function addBack(g, metal, backGlass, lensGlass, front) {
 }
 
 /**
- * Cadre vu de face, rendu une fois : image PNG (écran transparent) et sa position par
- * rapport à l'écran, en % (à poser en absolu sur la boîte de la capture).
+ * Cadre vu de face : image PNG (écran transparent) et sa position par rapport à l'écran, en %.
+ * Plus appelé par la page (trop coûteux au chargement) : sert à régénérer
+ * site/shots/phone-frame.png si le modèle change (density 3) ; reporter alors les % dans le CSS
+ * de `.shot::before` (index.html).
  */
 export function frameOverlay({ screenPx = 260, density = 3 } = {}) {
   const margin = 2.2;                                   // place pour les boutons (mm)

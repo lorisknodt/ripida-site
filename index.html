@@ -94,14 +94,23 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 /* Une seule taille de téléphone partout, quelle que soit la fenêtre (comme un vrai téléphone posé
    sur la page) ; réduite seulement si l'écran est plus étroit que le téléphone. */
 :root{--phone:min(260px, 100vw - 64px)}
-.shot{position:relative;width:var(--phone);flex:none;aspect-ratio:600/1304;border-radius:14% / 6.45%;border:6px solid #1F2125;background:var(--bg);box-shadow:0 40px 80px #00000099, 0 0 0 1px #33363C;overflow:hidden}
-.shot img,.shot video{display:block;width:100%;height:100%;object-fit:cover}
-/* cadre du téléphone générique, rendu de face par phone3d.js (écran transparent) */
-.shot.framed{border:0;overflow:visible;background:transparent;box-shadow:none;border-radius:0;filter:drop-shadow(0 30px 40px #000000b0)}
-.shot.framed>img:not(.frame),.shot.framed>video{border-radius:15.3% / 7.04%}
-.shot .frame{position:absolute;max-width:none;pointer-events:none;z-index:2}
+.shot{position:relative;width:var(--phone);flex:none;aspect-ratio:600/1304;border-radius:15.3% / 7.04%;background:var(--bg);box-shadow:0 40px 80px #000000a0}
+.shot img,.shot video{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* cadre du téléphone générique : image fixe rendue une fois depuis le modèle 3D (phone3d.js,
+   frameOverlay) ; écran transparent, posé autour de la capture. Pas de 3D au chargement. */
+.shot::before{content:"";position:absolute;left:-5.8824%;top:-2.774%;width:111.7647%;height:105.548%;background:url(shots/phone-frame.png) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 /* encoche en pilule : les captures n'en ont pas, la vidéo l'a déjà à cet endroit exact */
 .shot::after{content:"";position:absolute;left:50%;top:1.6%;width:31.2%;height:4.35%;transform:translateX(-50%);background:#000;border-radius:999px}
+
+/* ---------- écran de chargement : le temps que la 3D (téléphone, montre) se prépare ----------
+   L'anneau tourne en CSS (transform) : il continue même quand le navigateur compile la 3D. */
+.loader{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:var(--bg);transition:opacity .5s ease, visibility .5s}
+.js .loader{display:grid}
+.loaded .loader{opacity:0;visibility:hidden}
+.loader-box{display:flex;flex-direction:column;align-items:center;gap:22px}
+.loader-ring{width:46px;height:46px;border-radius:50%;border:3px solid #26282d;border-top-color:var(--run);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.js:not(.loaded) body{overflow:hidden}
 
 /* ---------- le problème ---------- */
 .problem{padding:12vh 0 22vh}
@@ -240,6 +249,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="loader" role="status" aria-label="Chargement">
+  <div class="loader-box" aria-hidden="true">
+    <svg width="56" height="56" viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>
+    <div class="loader-ring"></div>
+  </div>
+</div>
 
 <header class="top">
   <a class="brand" href="#" aria-label="Ripida, accueil">
@@ -548,45 +563,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     paint();
   });
 
-  // ---- téléphone générique : 3D en haut de page, cadre rendu de face autour des autres captures ----
-  let phone3d = null, heroP = 0, heroShown = false;
+  // ---- chargement : téléphone du haut de page ET montre se préparent derrière l'écran de
+  // chargement (téléchargement de three.js, compilation des shaders : sinon la page se fige un
+  // instant, au chargement puis en arrivant sur la montre). 5 s au plus, puis la page s'affiche.
+  let phone3d = null, heroP = 0, watch3d = null, watchP = 0, loaded = false, intro = null;
   const heroPhone = document.querySelector('.hero-phone');
-  // une seule entrée, au moment où le téléphone est prêt (3D, ou capture en secours)
-  function showHeroPhone(mode) {
-    // 3D prête après le secours (connexion lente) : on passe à la 3D sans rejouer l'entrée
-    if (heroShown) { if (mode === 'ready') { heroPhone.classList.remove('fallback'); heroPhone.classList.add('ready'); } return; }
-    heroShown = true;
-    heroPhone.classList.add(mode);
-    if (!reduce && window.gsap) gsap.fromTo(heroPhone, { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out' });
-  }
-  setTimeout(() => showHeroPhone('fallback'), 4000);
-  import('./phone3d.js').then((m) => {
-    const f = m.frameOverlay({ screenPx: 260 });
-    document.querySelectorAll('.shot').forEach((el) => {
-      if (el.closest('.hero-phone')) return;
-      const img = document.createElement('img');
-      img.className = 'frame'; img.alt = ''; img.src = f.url;
-      Object.assign(img.style, { left: `${f.left}%`, top: `${f.top}%`, width: `${f.width}%`, height: `${f.height}%` });
-      el.appendChild(img); el.classList.add('framed');
-    });
-    phone3d = m.mountHeroPhone(heroPhone.querySelector('.phone3d'), { screen: 'shots/en-direct.jpg', reduce,
-      onReady: () => showHeroPhone('ready') });
-    phone3d.setProgress(heroP);
-  }).catch(() => showHeroPhone('fallback'));
-
-  // ---- montre 3D : module chargé à l'approche de la section ; sans WebGL, l'image reste ----
-  let watch3d = null, watchP = 0;
   const wCanvas = document.querySelector('.watch3d');
-  new IntersectionObserver(([e], obs) => {
-    if (!e.isIntersecting) return;
-    obs.disconnect();
-    import('./watch3d.js').then((m) => {
-      watch3d = m.mountWatch(wCanvas, { screen: 'shots/montre.jpg', anchor: document.querySelector('.stage'), reduce: reduce || !window.gsap,
-        onReady: () => document.querySelector('.stage').classList.add('ready') });
-      watch3d.jump(watchP);
-      window.__ripidaWatch = watch3d; // pour les vérifications dans la console
-    }).catch(() => { wCanvas.style.display = 'none'; });
-  }, { rootMargin: '1200px 0px' }).observe(wCanvas);
+  let heroMode = 'fallback';
+  const heroReady = import('./phone3d.js').then((m) => new Promise((res) => {
+    phone3d = m.mountHeroPhone(heroPhone.querySelector('.phone3d'), { screen: 'shots/en-direct.jpg', reduce,
+      onReady: () => {
+        heroMode = 'ready';
+        // 3D prête après l'affichage de la page (connexion lente) : on passe à la 3D
+        if (loaded) { heroPhone.classList.remove('fallback'); heroPhone.classList.add('ready'); }
+        res();
+      } });
+    phone3d.setProgress(heroP);
+  })).catch(() => {});
+  const watchReady = import('./watch3d.js').then((m) => new Promise((res) => {
+    watch3d = m.mountWatch(wCanvas, { screen: 'shots/montre.jpg', anchor: document.querySelector('.stage'), reduce: reduce || !window.gsap,
+      onReady: () => { document.querySelector('.stage').classList.add('ready'); res(); } });
+    watch3d.jump(watchP);
+    window.__ripidaWatch = watch3d; // pour les vérifications dans la console
+  })).catch(() => { wCanvas.style.display = 'none'; });
+  function finishLoading() {
+    if (loaded) return;
+    loaded = true;
+    heroPhone.classList.add(heroMode);
+    document.documentElement.classList.add('loaded');
+    if (window.ScrollTrigger) ScrollTrigger.refresh(); // la barre de défilement revient
+    if (intro) intro();
+  }
+  Promise.race([Promise.all([heroReady, watchReady]), new Promise((r) => setTimeout(r, 5000))]).then(finishLoading);
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return; // page statique complète
   gsap.registerPlugin(ScrollTrigger);
@@ -603,11 +611,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   // ---------- héros : lettres qui convergent, puis parallaxe 6 couches au défilement ----------
   // entrée sur les spans internes (.in), défilement sur les spans externes (.ch) : pas de conflit
   const chars = gsap.utils.toArray('.giant .ch');
-  gsap.from('.giant .in', { xPercent: (i) => (i - 2.5) * 60, y: (i) => (i % 2 ? 80 : -80), opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.05 });
   // la position CSS (translate en %) est remplacée par celle de GSAP, sinon elle serait comptée deux fois
   document.documentElement.classList.add('gsap-on');
   gsap.set('.hero-phone', { xPercent: -50, yPercent: -52, rotate: 0 });
-  gsap.from('.reveal-up', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
+  // entrée jouée quand l'écran de chargement s'efface : lettres, téléphone, phrase
+  gsap.set(['.giant .in', '.hero-phone', '.reveal-up'], { opacity: 0 });
+  intro = () => {
+    gsap.fromTo('.giant .in', { xPercent: (i) => (i - 2.5) * 60, y: (i) => (i % 2 ? 80 : -80), opacity: 0 },
+      { xPercent: 0, y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.05, delay: 0.15 });
+    gsap.fromTo('.hero-phone', { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', delay: 0.3 });
+    gsap.fromTo('.reveal-up', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.75 });
+  };
+  if (loaded) intro();
 
   const depthSpeed = { 0: 0.1, 1: 0.25, 2: 0.5, 3: 0.8, 4: 1, 5: 1.2 };
   ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: '+=120%', onUpdate: (st) => { heroP = st.progress; if (phone3d) phone3d.setProgress(heroP); } });

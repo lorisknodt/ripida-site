@@ -10,7 +10,12 @@
 <meta property="og:description" content="L'app qui découpe ta journée de bike park : descentes, remontées, navettes, pauses. Téléphone en poche, hors ligne.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+// au rechargement, toujours repartir du haut de la page (pas de position de défilement restaurée)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -505,6 +510,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
 <script>
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -600,12 +606,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   gsap.registerPlugin(ScrollTrigger);
   // les polices web changent les hauteurs après coup : on recalcule les positions une fois chargées
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
-  // ancre « Comment ça marche » : défilement doux en JS (le CSS smooth est désactivé)
+  // ancres (« Comment ça marche », logo = haut de page) : défilement piloté par GSAP, au même
+  // rythme que les animations liées au défilement (le défilement doux du navigateur saccadait en
+  // traversant la section épinglée du haut de page)
+  if (window.ScrollToPlugin) gsap.registerPlugin(ScrollToPlugin);
   document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (!t) return;
+    const id = a.getAttribute('href');
+    const t = id === '#' ? 0 : document.querySelector(id);
+    if (t === null) return;
     e.preventDefault();
-    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
+    const y = t === 0 ? 0 : t.getBoundingClientRect().top + window.scrollY;
+    if (!window.ScrollToPlugin) { window.scrollTo(0, y); return; }
+    gsap.to(window, { scrollTo: { y, autoKill: true }, duration: Math.min(1.6, 0.6 + Math.abs(y - window.scrollY) / 3000), ease: 'power2.inOut', overwrite: true });
   }));
 
   // ---------- héros : lettres qui convergent, puis parallaxe 6 couches au défilement ----------

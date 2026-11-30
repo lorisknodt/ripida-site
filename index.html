@@ -236,7 +236,9 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 
 /* ---------- vie privée ---------- */
 .privacy{padding:20vh 0;text-align:center}
-.privacy h2 .line{display:block;overflow:hidden}
+/* masque de l'apparition ligne par ligne : agrandi vers le bas (et à droite pour l'italique)
+   pour ne pas couper les jambages (y, p, g) ; marges négatives = même espacement */
+.privacy h2 .line{display:block;overflow:hidden;padding:0 .08em .16em;margin:0 -.08em -.16em}
 .privacy h2 .line>span{display:inline-block}
 .privacy p{color:var(--tx2);font-size:20px;max-width:640px;margin:28px auto 0}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}

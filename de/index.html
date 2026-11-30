@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="de" data-fixed-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripida · die App für deine Bikepark-Tage</title>
+<meta name="description" data-i18n-attr="content:metaDesc" content="Ripida zeichnet deinen Bikepark-Tag auf, während das Handy in der Tasche bleibt, und trennt Runs, Liftfahrten und Pausen von selbst. Du bekommst Stats für jeden Run und die offiziellen Trails des Bikeparks, auch ohne Netz und ohne Konto.">
+<meta name="theme-color" content="#0E0F11">
+<meta property="og:title" data-i18n-attr="content:ogTitle" content="Ripida · Jeder Run zählt. Die Liftfahrten nicht.">
+<meta property="og:description" data-i18n-attr="content:ogDesc" content="Die App, die deinen Bikepark-Tag in Runs, Lifte, Shuttles und Pausen aufteilt, mit dem Handy in der Tasche und auch ohne Netz.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/de/">
+<link rel="canonical" href="https://ripida.com/de/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:site_name" content="Ripida">
+<!-- image d'aperçu des liens partagés (WhatsApp, Instagram, Discord, Slack, X) : sans texte à traduire -->
+<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" data-i18n-attr="content:ogImgAlt" content="Ripida: das Logo und die App auf einem Handy, mitten in einem Run">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ripida.com/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+document.documentElement.classList.add('js');
+// au rechargement, toujours repartir du haut de la page (pas de position de défilement restaurée)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Ripida — site vitrine (statique, sans build).
+  Techniques (catalogue epic-design) :
+    · 6-layer parallax + pinned sticky hero, split-converge letters (hero)
+    · float-loop sur le téléphone (élément héros, profondeur 3)
+    · word-by-word scroll lighting (le problème)
+    · scrub timeline épinglée : profil d'altitude dessiné segment par segment + compteurs (comment ça marche)
+    · cascading card stack (fonctionnalités)
+    · écrans : 5 vraies captures + 1 vidéo de l'app (site/shots/, simulateur iPhone, démo inventée),
+      choisies pour donner un avant-goût ; le reste se découvre dans l'app
+    · masked line reveal + clip-path birth (vie privée, appel final)
+  Accessibilité : prefers-reduced-motion = page statique complète ; décor aria-hidden ;
+  mobile (pointer: coarse) : pas d'épinglage lourd, galerie en défilement natif.
+  Données de carte des écrans © OpenStreetMap contributors.
+-->
+<style>
+:root{
+  --bg:#0E0F11; --s1:#1A1C20; --s2:#26282D; --line:#2C2F35;
+  --tx:#F4F4F2; --tx2:#C9CDD3; --mut:#9EA3AB;
+  --run:#00E5FF; --lift:#A78BFA; --bike:#FFB020; --flat:#6B7079;
+  --cond:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body:Barlow, system-ui, -apple-system, sans-serif;
+}
+*{box-sizing:border-box}
+/* pas de scroll-behavior:smooth : il entre en conflit avec l'épinglage de ScrollTrigger */
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;left:-999px;top:12px;background:var(--run);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;z-index:100}
+.skip-link:focus{left:12px}
+.wrap{width:min(1200px, 100% - 48px);margin-inline:auto}
+.eyebrow{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);font-weight:600}
+.cond{font-family:var(--cond);font-weight:800}
+h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line-height:.95;margin:0}
+
+/* ---------- barre du haut ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:linear-gradient(#0E0F11ee, #0E0F1100)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx)}
+.brand span{font-family:var(--cond);font-style:italic;font-weight:800;font-size:28px;letter-spacing:.5px}
+.top-r{display:flex;align-items:center;gap:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.lang select{appearance:none;-webkit-appearance:none;height:44px;padding:0 34px 0 16px;border-radius:999px;border:1px solid var(--line);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%239EA3AB' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--tx);font:600 15px var(--body);cursor:pointer}
+.lang select:hover{border-color:var(--run)}
+.lang select option{background:var(--s1);color:var(--tx)}
+/* petit écran : la place va au logo et au choix de la langue */
+@media (max-width:520px){.top-r .how-link{display:none}}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--tx);text-decoration:none;font-weight:600;font-size:15px}
+.pill:hover{border-color:var(--run);color:var(--tx)}
+
+/* ---------- couches de profondeur ---------- */
+.scene{position:relative;overflow:hidden}
+.layer{position:absolute;inset:0;pointer-events:none}
+.layer.depth-4{pointer-events:auto}
+.depth-0{filter:blur(1.5px)}
+.depth-1{filter:blur(40px)}
+
+/* ---------- héros ---------- */
+.hero{height:max(100vh, 780px)}
+.hero .topo path{fill:none;stroke:#1C1F24;stroke-width:2}
+.glow{position:absolute;width:60vw;height:60vw;max-width:820px;max-height:820px;border-radius:50%;background:radial-gradient(circle, #00E5FF33, #00E5FF00 65%);left:50%;top:48%;transform:translate(-50%,-50%)}
+.slope{position:absolute;left:-10vw;top:58%;width:130vw;height:18vh;background:linear-gradient(90deg,#00E5FF00,#00E5FF22 40%,#00E5FF00);transform:rotate(-17deg);transform-origin:left center}
+.hero-inner{position:absolute;inset:0;display:grid;place-items:center}
+.giant{font-family:var(--cond);font-style:italic;font-weight:800;font-size:min(27vw, 44vh);line-height:.8;letter-spacing:-.01em;margin:0;display:flex;user-select:none;color:var(--tx)}
+/* italique + interligne serré : la lettre déborde de sa boîte, et le calque créé par l'animation
+   coupe ce qui dépasse ; boîte agrandie (marges négatives : même espacement) */
+.giant .ch,.giant .in{display:inline-block;padding:.16em .14em .04em;margin:-.16em -.14em -.04em}
+.giant .ch.accent{color:var(--run)}
+.hero-copy{position:absolute;left:0;right:0;bottom:7vh;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 24px}
+.hero-copy p{margin:0;font-size:clamp(20px, 2.4vw, 28px);font-weight:600;max-width:680px}
+.hero-copy .scroll-hint{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+/* position fixée sur .hero-phone (GSAP xPercent/yPercent), flottement sur .float-loop, entrée sur .shot */
+.hero-phone{position:absolute;left:50%;top:calc(50% - 24px);width:var(--phone);transform:translate(-50%,-52%)}
+/* téléphone 3D (phone3d.js) : remplace la capture de repli une fois prêt ; même échelle que le reste */
+.phone3d{position:absolute;left:50%;top:50%;width:560px;height:840px;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+.hero-phone.ready .phone3d{opacity:1}
+/* avec JavaScript, rien tant que la 3D n'est pas prête (pas de capture plate qui saute) ;
+   la capture ne revient qu'en secours (.fallback : 3D en échec ou trop lente) */
+.js .hero-phone .float-loop{visibility:hidden}
+.js .hero-phone.fallback .float-loop{visibility:visible}
+/* capture de secours cachée derrière la 3D : pas d'animation qui tourne pour rien */
+.js .hero-phone:not(.fallback) .float-loop{animation:none}
+.gsap-on .hero-phone{transform:none}
+.dust i{position:absolute;width:4px;height:4px;border-radius:2px;background:#00E5FF;opacity:.5}
+
+/* ---------- vraies captures de l'app (simulateur iPhone, données de démo inventées) ---------- */
+/* Une seule taille de téléphone partout, quelle que soit la fenêtre (comme un vrai téléphone posé
+   sur la page) ; réduite seulement si l'écran est plus étroit que le téléphone. */
+:root{--phone:min(260px, 100vw - 64px)}
+.shot{position:relative;width:var(--phone);flex:none;aspect-ratio:600/1304;border-radius:15.3% / 7.04%;background:var(--bg);box-shadow:0 40px 80px #000000a0}
+.shot img,.shot video{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+/* cadre du téléphone générique : image fixe rendue une fois depuis le modèle 3D (phone3d.js,
+   frameOverlay) ; écran transparent, posé autour de la capture. Pas de 3D au chargement. */
+.shot::before{content:"";position:absolute;left:-5.8824%;top:-2.774%;width:111.7647%;height:105.548%;background:url(/shots/phone-frame.png) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+
+/* ---------- écran de chargement : le temps que la 3D (téléphone, montre) se prépare ----------
+   L'anneau tourne en CSS (transform) : il continue même quand le navigateur compile la 3D. */
+.loader{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:var(--bg);transition:opacity .5s ease, visibility .5s}
+.js .loader{display:grid}
+.loaded .loader{opacity:0;visibility:hidden}
+.loader-box{display:flex;flex-direction:column;align-items:center;gap:22px}
+.loader-ring{width:46px;height:46px;border-radius:50%;border:3px solid #26282d;border-top-color:var(--run);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.js:not(.loaded) body{overflow:hidden}
+
+/* ---------- le problème ---------- */
+.problem{padding:12vh 0 22vh}
+.lit{font-family:var(--cond);font-weight:800;font-size:clamp(36px, 5.6vw, 80px);line-height:1.02;margin:0;max-width:1100px}
+.lit .w{color:#2E3137;transition:color .2s}
+.lit .w.on{color:var(--tx)}
+.lit .w.hl.on{color:var(--run)}
+
+/* ---------- comment ça marche ---------- */
+.how{min-height:100vh;display:flex;align-items:center;padding:8vh 0}
+.how .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.profile{width:100%;height:auto;max-height:38vh;overflow:visible}
+.profile .seg{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.profile .tag{font-family:var(--cond);font-weight:800;font-size:30px}
+.profile .tag-s{font-family:var(--body);font-size:17px;fill:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:18px 28px;color:var(--tx2);font-size:16px}
+.legend span{display:flex;align-items:center;gap:8px}.legend i{width:12px;height:12px;border-radius:6px}
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.counters div{background:var(--s1);border-radius:20px;padding:18px 20px}
+.counters b{display:block;font-family:var(--cond);font-weight:800;font-size:clamp(34px,4vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.counters span{color:var(--mut);font-size:15px}
+@media (max-width:720px){.counters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.how-note{margin:0;color:var(--mut);font-size:15px}
+/* fenêtre basse (ou titre long) : la section épinglée doit tenir dans l'écran */
+@media (max-height:960px){
+  .how{padding:76px 0 24px}
+  .how .grid{gap:14px}
+  .how h2{font-size:min(7vw, 8vh)}
+  .profile{max-height:36vh}
+  .legend{font-size:14px;gap:8px 20px}
+  .counters div{padding:10px 14px;border-radius:14px}
+  .counters b{font-size:min(4vw, 5.2vh)}
+  .counters span{font-size:13px}
+  .how-note{display:none}
+}
+
+/* ---------- fonctionnalités : pile de cartes ---------- */
+.features{padding:14vh 0 6vh}
+.stack{position:relative;margin-top:48px}
+/* la carte doit tenir sous la barre du haut : hauteur bornée par la fenêtre */
+.card{position:sticky;top:max(72px, 12vh);min-height:520px;margin-bottom:6vh;border-radius:32px;background:var(--s1);border:1px solid var(--line);padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;transform-origin:center top;overflow:hidden}
+.card h3{font-family:var(--cond);font-weight:800;font-size:clamp(34px,min(5vw,8vh),68px);line-height:.95;margin:0 0 14px}
+.card p{margin:0;color:var(--tx2);font-size:clamp(16px,min(1.6vw,2.6vh),19px);max-width:520px}
+.card .num{font-family:var(--cond);font-style:italic;font-weight:800;font-size:22px;color:var(--run);margin-bottom:8px;display:block}
+.vis{display:flex;align-items:center;justify-content:center;min-width:0}
+.vis svg{width:100%;height:auto;max-height:420px}
+/* carte 1 : statut qui change */
+.ticker{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
+.ticker .st{border-radius:24px;padding:clamp(16px,2.4vw,28px);color:var(--bg);display:flex;flex-direction:column;gap:2px;transition:background-color .5s}
+.ticker small{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.ticker strong{font-family:var(--cond);font-style:italic;font-weight:800;font-size:clamp(40px,min(6vw,9vh),84px);line-height:.95}
+.ticker em{font-style:normal;font-weight:600}
+.ticker .steps{display:flex;gap:8px}
+.ticker .steps i{flex:1;height:6px;border-radius:3px;background:var(--s2)}
+.ticker .steps i.on{background:var(--tx2)}
+/* fenêtre basse : une carte avec téléphone ne tiendrait pas collée en haut */
+@media (max-height:780px){.card{position:relative;top:auto}}
+@media (max-width:820px){
+  .card{grid-template-columns:minmax(0,1fr);position:relative;top:auto;height:auto}
+  .vis{height:auto;max-height:none}.vis svg{height:auto;max-height:300px}
+}
+
+/* ---------- écrans : défilement horizontal ---------- */
+.screens{padding:72px 0 10vh}
+/* ordinateur, fenêtre trop basse pour épingler : les téléphones passent à la ligne au lieu de défiler de côté */
+.no-pin .track{width:auto;flex-wrap:wrap;justify-content:center;row-gap:40px}
+.no-pin .scroller{overflow:visible}
+.screens .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+/* margin auto : centrée quand tout tient dans la largeur, sinon collée à gauche et défilée */
+.track{display:flex;gap:clamp(24px,4vw,48px);padding:clamp(24px,5vh,56px) 24px 8px;width:max-content;margin-inline:auto}
+/* largeur du téléphone tirée de la hauteur de fenêtre : il tient en entier quand la section est épinglée */
+.track figure{container-type:inline-size;margin:0;width:var(--phone);display:flex;flex-direction:column;gap:12px}
+.track figcaption{color:var(--tx2);font-size:clamp(13px,5.6cqw,16px)}
+.track figcaption b{display:block;color:var(--tx);font-family:var(--cond);font-weight:800;font-size:clamp(18px,9cqw,26px)}
+.scroller{overflow-x:auto;scrollbar-width:thin}
+.js-pin .scroller{overflow:visible}
+
+/* ---------- vidéo : barre de lecture (qu'on voie que c'est une vidéo, et où on en est) ---------- */
+.vid{display:flex;flex-direction:column;align-items:center;gap:16px}
+.vbar{width:var(--phone);display:flex;align-items:center;gap:12px}
+.vplay{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--tx);display:grid;place-items:center;cursor:pointer;padding:0}
+.vplay:hover{border-color:var(--run)}
+.vplay svg{width:14px;height:14px}
+.vplay .i-play{display:none}.vplay.paused .i-play{display:block}.vplay.paused .i-pause{display:none}
+.vprog{flex:1;height:6px;border-radius:3px;background:var(--s2);overflow:hidden;cursor:pointer;position:relative}
+.vprog::before{content:"";position:absolute;inset:-10px 0}
+.vprog i{display:block;height:100%;width:100%;background:var(--run);border-radius:3px;transform-origin:left center;transform:scaleX(0)}
+.vtime{flex:none;font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;min-width:30px;text-align:right}
+
+/* ---------- montre : rotation 3D au défilement ---------- */
+.watch-sec{padding:16vh 0}
+.watch-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.watch-sec p{color:var(--tx2);font-size:clamp(17px,1.6vw,20px);max-width:480px;margin:20px 0 0}
+.watch-sec ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:12px;color:var(--tx2);font-size:16px}
+.watch-sec li{display:flex;align-items:center;gap:12px}
+.watch-sec li i{width:10px;height:10px;border-radius:5px;flex:none}
+.stage{position:relative;display:grid;place-items:center;min-height:640px}
+/* taille fixe en pixels (la caméra garde le boîtier à ~180 px de haut, à l'échelle des téléphones) */
+.watch-sec{position:relative;overflow:hidden}
+.watch-sec .wrap{position:relative;z-index:1}
+/* la montre vit sur toute la section : elle peut entrer depuis le bord droit de l'écran */
+.watch3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;z-index:0}
+.watch-fallback{position:absolute;width:176px;height:auto;border-radius:44px;border:12px solid #2a2d33;box-shadow:0 30px 60px #000000aa}
+/* image de secours seulement si la 3D est impossible (sinon elle apparaissait un instant avant l'animation) */
+.js .watch-fallback{display:none}
+.js .stage.no3d .watch-fallback{display:block}
+@media (max-width:820px){
+  .watch-sec .wrap{grid-template-columns:minmax(0,1fr)}
+  .stage{min-height:600px}
+}
+
+/* ---------- vie privée ---------- */
+.privacy{padding:20vh 0;text-align:center}
+/* masque de l'apparition ligne par ligne : agrandi vers le bas (et à droite pour l'italique)
+   pour ne pas couper les jambages (y, p, g) ; marges négatives = même espacement */
+.privacy h2 .line{display:block;overflow:hidden;padding:0 .08em .16em;margin:0 -.08em -.16em}
+.privacy h2 .line>span{display:inline-block}
+.privacy p{color:var(--tx2);font-size:20px;max-width:640px;margin:28px auto 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--tx2);font-size:16px}
+
+/* ---------- appel final ---------- */
+.cta{padding:16vh 0 12vh}
+.cta .box{border-radius:40px;background:var(--run);color:var(--bg);padding:clamp(40px,8vw,110px);position:relative;overflow:hidden;clip-path:inset(0 round 40px)}
+.cta h2{color:var(--bg);font-style:italic}
+.cta p{font-size:21px;font-weight:600;max-width:560px;margin:20px 0 32px}
+/* formulaire « Préviens-moi » sur la carte cyan */
+.notify{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
+.notify input[type=email]{flex:1 1 240px;min-width:0;height:56px;padding:0 18px;border-radius:16px;border:2px solid var(--bg);background:#ffffff40;color:var(--bg);font:600 17px var(--body)}
+.notify input[type=email]::placeholder{color:#0E0F11a0}
+.notify input[type=email]:focus-visible{outline:3px solid var(--bg);outline-offset:2px}
+.notify button{height:56px;padding:0 24px;border-radius:16px;border:0;background:var(--bg);color:var(--tx);font:700 17px var(--body);cursor:pointer}
+.notify button:hover{color:var(--run)}
+.notify button[disabled]{opacity:.6;cursor:default}
+.notify .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cta .notify-msg{margin:12px 0 0;font-size:16px;font-weight:700;min-height:1.4em}
+.cta .notify-note,.cta .notify-contact{margin:6px 0 0;font-size:14px;font-weight:500;max-width:520px;color:#0E0F11c0}
+.cta .notify-note a,.cta .notify-contact a{color:var(--bg);font-weight:700}
+.cta:not(.no-waitlist) .soon,.cta:not(.no-waitlist) .notify-contact{display:none}
+/* pas encore de service d'inscription : on garde « Bientôt disponible » et l'adresse de contact */
+.cta.no-waitlist .notify,.cta.no-waitlist .notify-msg,.cta.no-waitlist .notify-note{display:none}
+.cta.no-waitlist .soon{display:inline-flex}
+.cta.no-waitlist .notify-contact{display:block;margin-top:14px}
+.cta .soon{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px;border-radius:16px;background:var(--bg);color:var(--tx);font-weight:700;font-size:17px}
+.cta .mark{position:absolute;right:-60px;bottom:-60px;width:360px;opacity:.12}
+/* fenêtre de remerciement après l'inscription, avec partage */
+.thanks{border:0;padding:0;margin:auto;width:min(440px,100vw - 32px);border-radius:28px;background:var(--s1);color:var(--tx);box-shadow:0 30px 80px #000a}
+.thanks::backdrop{background:#0E0F11b8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.thanks[open]{animation:ty-in .45s cubic-bezier(.2,.9,.3,1.2)}
+.thanks[open]::backdrop{animation:ty-fade .3s ease}
+@keyframes ty-in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes ty-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.thanks[open],.thanks[open]::backdrop{animation:none}}
+.thanks .in{position:relative;padding:36px 32px 30px;overflow:hidden;border-radius:28px}
+.thanks .ty-mark{width:56px;height:56px;border-radius:16px;background:var(--run);display:grid;place-items:center;margin-bottom:20px}
+.thanks h2{font-style:italic;font-size:clamp(40px,9vw,54px);line-height:.95;margin:0 0 12px}
+.thanks p{margin:0 0 26px;color:var(--tx2);font-size:18px}
+.thanks .ty-actions{display:flex;flex-wrap:wrap;gap:10px}
+.thanks .ty-apps{display:flex;justify-content:space-between;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.thanks .ty-apps li{flex:1;min-width:0}
+.thanks .ty-apps a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--tx2);text-decoration:none;font-size:13px;font-weight:600;border-radius:14px;padding:4px 0}
+.thanks .ty-apps a:hover{color:var(--tx)}
+.thanks .ty-apps a:hover i{transform:translateY(-2px)}
+.thanks .ty-apps a:focus-visible{outline:3px solid var(--run);outline-offset:2px}
+.thanks .ty-apps i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}
+.thanks .ty-apps li[hidden]{display:none}
+@media (max-width:440px){.thanks .in{padding:32px 20px 24px}.thanks .ty-apps{gap:2px}.thanks .ty-apps a{font-size:11px;gap:6px}.thanks .ty-apps i{width:46px;height:46px}}
+.thanks .ty-actions button{flex:1 1 160px;height:52px;padding:0 20px;border-radius:14px;border:0;font:700 17px var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.thanks .ty-share{background:var(--run);color:var(--bg)}
+.thanks .ty-actions button[hidden]{display:none}
+.thanks .ty-copy{background:var(--s2);color:var(--tx)}
+.thanks .ty-copy.done{color:var(--run)}
+.thanks .ty-actions button:focus-visible,.thanks .ty-close:focus-visible{outline:3px solid var(--run);outline-offset:2px}
+.thanks .ty-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--s2);color:var(--tx2);cursor:pointer;display:grid;place-items:center}
+.thanks .ty-close:hover{color:var(--tx)}
+.thanks .ty-trace{position:absolute;right:-30px;top:-30px;width:180px;opacity:.07;pointer-events:none}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- mouvement réduit : tout est visible, rien ne bouge ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .lit .w{color:var(--tx)} .lit .w.hl{color:var(--run)}
+}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+.float-loop{animation:floaty 9s ease-in-out infinite}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenu" data-i18n="skip">Zum Inhalt springen</a>
+<div class="loader" role="status" aria-label="Wird geladen" data-i18n-attr="aria-label:loading">
+  <div class="loader-box" aria-hidden="true">
+    <svg width="56" height="56" viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>
+    <div class="loader-ring"></div>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Ripida, Startseite" data-i18n-attr="aria-label:home">
+    <svg width="36" height="36" viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>
+    <span>RIPIDA</span>
+  </a>
+  <div class="top-r">
+    <label class="lang"><span class="sr-only" data-i18n="langLabel">Sprache</span><select id="lang" aria-label="Sprache" data-i18n-attr="aria-label:langLabel"></select></label>
+    <a class="pill how-link" href="#fonctionnement" data-i18n="how">So funktioniert’s</a>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- =================== HÉROS : parallaxe 6 couches, épinglé =================== -->
+<section class="scene hero" data-scene="hero" aria-labelledby="titre">
+  <div class="layer depth-0" data-depth="0" aria-hidden="true">
+    <svg class="topo" width="100%" height="100%" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <path d="M-50 160 C220 100 480 220 760 150 S1320 80 1650 140"/>
+      <path d="M-50 260 C240 200 500 320 780 250 S1320 180 1650 240"/>
+      <path d="M-50 360 C260 300 520 420 800 350 S1320 280 1650 340"/>
+      <path d="M-50 640 C260 590 540 700 820 640 S1320 570 1650 630"/>
+      <path d="M-50 740 C280 690 560 800 840 740 S1320 670 1650 730"/>
+      <path d="M-50 840 C300 790 580 900 860 840 S1320 770 1650 830"/>
+    </svg>
+  </div>
+  <div class="layer depth-1" data-depth="1" aria-hidden="true"><div class="glow"></div></div>
+  <div class="layer depth-2" data-depth="2" aria-hidden="true"><div class="slope"></div></div>
+  <div class="layer depth-4 hero-inner" data-depth="4">
+    <h1 class="giant" id="titre" aria-label="Ripida">
+      <span class="ch" aria-hidden="true"><span class="in">R</span></span><span class="ch" aria-hidden="true"><span class="in">I</span></span><span class="ch" aria-hidden="true"><span class="in">P</span></span><span class="ch accent" aria-hidden="true"><span class="in">I</span></span><span class="ch" aria-hidden="true"><span class="in">D</span></span><span class="ch" aria-hidden="true"><span class="in">A</span></span>
+    </h1>
+  </div>
+  <div class="layer depth-3" data-depth="3">
+    <div class="hero-phone">
+      <canvas class="phone3d" aria-hidden="true"></canvas>
+      <div class="float-loop">
+        <div class="shot"><img src="/shots/en-direct.jpg" width="600" height="1304" data-i18n-attr="alt:heroAlt" alt="Die Ripida-App während einer Abfahrt: Status „Run, seit 1 min, Run 4“, 3 Runs, 4 Lifte, 2.374 Tiefenmeter und der Tag in Farben"></div>
+      </div>
+    </div>
+  </div>
+  <div class="layer depth-4" data-depth="4">
+    <div class="hero-copy">
+      <p class="reveal-up" data-i18n="tagline">Jeder Run zählt. Die Liftfahrten nicht.</p>
+      <span class="scroll-hint" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2 V13 M3.5 8.5 L8 13 L12.5 8.5" stroke="#9EA3AB" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="scroll">Scrollen</span>
+      </span>
+    </div>
+  </div>
+  <div class="layer depth-5 dust" data-depth="5" aria-hidden="true"></div>
+</section>
+
+<!-- =================== LE PROBLÈME : mots qui s'allument =================== -->
+<section class="scene problem" data-scene="probleme" aria-labelledby="probleme-titre">
+  <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
+  <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative" data-depth="4">
+    <span class="eyebrow" id="probleme-titre" data-i18n="problemEyebrow">Das Problem</span>
+    <p class="lit" data-lit data-i18n="problem">Deine Uhr und Strava werfen alles in einen Topf: Der *Sessellift* zählt als *Höhenmeter,* die Warteschlange am Lift als Pause, und dein bester Run geht irgendwo unter. *Ripida* trennt endlich deine *Abfahrten* vom Rest.</p>
+  </div>
+</section>
+
+<!-- =================== COMMENT ÇA MARCHE : profil dessiné au défilement =================== -->
+<section class="scene how" id="fonctionnement" data-scene="fonctionnement" aria-labelledby="how-titre">
+  <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
+  <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
+  <div class="wrap grid" style="position:relative" data-depth="4">
+    <div>
+      <span class="eyebrow" data-i18n="how">So funktioniert’s</span>
+      <h2 id="how-titre" data-i18n="howTitle">Dein Tag, <span style="color:var(--run);font-style:italic">automatisch</span> aufgeteilt.</h2>
+    </div>
+    <svg class="profile" viewBox="0 0 1000 400" role="img" data-i18n-attr="aria-label:profileAria" aria-label="Höhenprofil eines Tages: eine Abfahrt, eine Pause, ein Lift, eine Abfahrt, ein kurzes Stück Schieben, ein Lift, dann eine letzte Abfahrt">
+      <path d="M0 360 H1000" stroke="#22252A" stroke-width="2"/>
+      <path class="seg" data-kind="run" d="M10 40 C60 70 90 150 140 190 S200 300 240 330" stroke="#00E5FF"/>
+      <path class="seg" data-kind="flat" d="M240 330 H320" stroke="#6B7079"/>
+      <path class="seg" data-kind="lift" d="M320 330 L410 90" stroke="#A78BFA"/>
+      <path class="seg" data-kind="run" d="M410 90 C450 120 470 190 510 230 S560 300 590 312" stroke="#00E5FF"/>
+      <path class="seg" data-kind="bike" d="M590 312 C605 300 620 292 640 286" stroke="#FFB020"/>
+      <path class="seg" data-kind="lift" d="M640 286 L730 50" stroke="#A78BFA"/>
+      <path class="seg" data-kind="run" d="M730 50 C780 90 820 170 870 220 S940 310 990 330" stroke="#00E5FF"/>
+      <g class="tags" font-family="Barlow Condensed">
+        <text class="tag" x="70" y="230" fill="#00E5FF" data-step="0">Run 1</text>
+        <text class="tag-s" x="70" y="256" data-step="0">−290 m · 4:12</text>
+        <text class="tag" x="246" y="318" fill="#9EA3AB" data-step="1" data-i18n="tagBreak">Pause</text>
+        <text class="tag" x="250" y="160" fill="#A78BFA" data-step="2" data-i18n="tagChair">Sessellift</text>
+        <text class="tag" x="516" y="160" fill="#00E5FF" data-step="3">Run 2</text>
+        <text class="tag-s" x="516" y="186" data-step="3">−222 m · 3:40</text>
+        <text class="tag" x="560" y="270" fill="#FFB020" data-step="4" data-i18n="tagPush">Schieben</text>
+        <text class="tag" x="692" y="236" fill="#A78BFA" data-step="5" data-i18n="tagGondola">Gondel</text>
+        <text class="tag" x="862" y="140" fill="#00E5FF" data-step="6">Run 3</text>
+        <text class="tag-s" x="862" y="166" data-step="6">−280 m · 4:55</text>
+      </g>
+    </svg>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:#00E5FF"></i><span data-i18n="legRun">Abfahrt</span></span><span><i style="background:#A78BFA"></i><span data-i18n="legLift">Lift</span></span><span><i style="background:#FFB020"></i><span data-i18n="legPush">Schieben / Treten</span></span><span><i style="background:#6B7079"></i><span data-i18n="legBreak">Pause</span></span>
+    </div>
+    <div class="counters">
+      <div><b data-count="3">3</b><span data-i18n="cntRuns">Runs</span></div>
+      <div><b data-count="2">2</b><span data-i18n="cntLifts">Lifte</span></div>
+      <div><b data-count="792" data-suffix=" m">792 m</b><span data-i18n="cntDrop">Tiefenmeter in Runs</span></div>
+      <div><b>0 m</b><span data-i18n="cntLift0">Liftmeter mitgezählt</span></div>
+    </div>
+    <p class="how-note" data-i18n="howNote">Beispiel zur Veranschaulichung. Ripida erkennt Sessellifte, Gondeln, Schlepplifte, Shuttles und Anstiege mit dem Bike, auch ohne Netz: dank der Lifte aus OpenStreetMap und der Form jedes Anstiegs.</p>
+  </div>
+</section>
+
+<!-- =================== FONCTIONNALITÉS : pile de cartes =================== -->
+<section class="scene features" aria-labelledby="feat-titre">
+  <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
+  <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative" data-depth="4">
+    <span class="eyebrow" data-i18n="featEyebrow">Was Ripida kann</span>
+    <h2 id="feat-titre" data-i18n="featTitle">Gemacht für den Bikepark.</h2>
+    <div class="stack">
+      <article class="card">
+        <div><span class="num">01</span><h3 data-i18n="c1t">Live, das Handy bleibt in der Tasche.</h3><p data-i18n="c1p">Starte den Tag unten im Bikepark und vergiss dein Handy. Ripida erfasst jede Abfahrt und jede Liftfahrt bei ausgeschaltetem Display und zeigt dir auf einen Blick, wo du gerade stehst.</p></div>
+        <div class="vis" aria-hidden="true">
+          <div class="ticker" data-ticker>
+            <div class="st" style="background:#00E5FF"><small data-i18n="tickerNow">Gerade</small><strong>ABFAHRT</strong><em>seit 2 min 14</em></div>
+            <div class="steps"><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div><span class="num">02</span><h3 data-i18n="c2t">Ripida kennt die offiziellen Trails.</h3><p data-i18n="c2p">Jeder Trail im Bikepark auf der Karte, farbig nach Schwierigkeit, mit eigener Infoseite: Länge, Typ, Untergrund. Deine Runs werden den Trails zugeordnet, mit deiner Zeit auf jedem einzelnen. Im Video siehst du die echte Karte von Sölden.</p></div>
+        <div class="vis">
+          <div class="vid">
+          <div class="shot"><video src="/shots/soelden.mp4" poster="/shots/soelden-poster.jpg" muted loop playsinline autoplay preload="metadata" data-i18n-attr="aria-label:videoAria" aria-label="Karte des Bikeparks Sölden in der App: 34 offizielle Trails nach Schwierigkeit eingefärbt, dann der Steckbrief der Teäre Line, schwarz, 5,1 km"></video></div>
+          <div class="vbar">
+            <button class="vplay" type="button" aria-label="Mettre la vidéo en pause">
+              <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+              <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z" fill="currentColor"/></svg>
+            </button>
+            <div class="vprog" role="slider" tabindex="0" aria-label="Position im Video" data-i18n-attr="aria-label:vSeek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <span class="vtime">0:00</span>
+          </div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div><span class="num">03</span><h3 data-i18n="c3t">Offline, ohne Konto.</h3><p data-i18n="c3p">Lade die Karte des Bikeparks vorher herunter: Oben am Berg läuft alles ohne Netz. Und ein Konto brauchst du nicht.</p></div>
+        <div class="vis" aria-hidden="true">
+          <svg viewBox="0 0 420 380" preserveAspectRatio="xMidYMid meet">
+            <path d="M0 340 L120 150 L170 210 L250 90 L420 340 Z" fill="#1F2227"/>
+            <path d="M250 90 L285 140 L262 132 L246 150 L232 128 Z" fill="#F4F4F2" opacity=".85"/>
+            <g transform="translate(300 40)">
+              <rect x="0" y="40" width="14" height="20" rx="3" fill="#3A3E46"/><rect x="22" y="28" width="14" height="32" rx="3" fill="#3A3E46"/>
+              <rect x="44" y="14" width="14" height="46" rx="3" fill="#3A3E46"/><rect x="66" y="0" width="14" height="60" rx="3" fill="#3A3E46"/>
+              <path d="M-6 66 L86 -6" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round"/>
+            </g>
+            <path class="draw" d="M120 150 C150 190 140 220 180 250 S230 300 270 340" stroke="#00E5FF" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g font-family="Barlow" font-weight="700" font-size="17">
+              <rect x="20" y="20" width="168" height="40" rx="20" fill="#0F3A40"/><text x="38" y="46" fill="#7DF2FF" data-pill data-i18n="c3a">Karte geladen</text>
+              <rect x="20" y="70" width="128" height="40" rx="20" fill="#26282D"/><text x="38" y="96" fill="#C9CDD3" data-pill data-i18n="c3b">Ohne Konto</text>
+            </g>
+          </svg>
+        </div>
+      </article>
+      <article class="card">
+        <div><span class="num">04</span><h3 data-i18n="c4t">Deine Saison, ohne Schummeln.</h3><p data-i18n="c4p">Tiefenmeter nur aus Runs, ohne Liftfahrten. Tage, Runs, Topspeed und Bestzeiten: echte Rider-Stats. Per GPX exportierst du alles zu Strava, wann immer du willst.</p></div>
+        <div class="vis">
+          <div class="shot"><img src="/shots/saison.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:saisonAlt" alt="Saison-Seite: 59.108 Tiefenmeter in Runs, 75 Runs, 12 Tage, Höhenmeter pro Woche und Bestzeiten pro Trail"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =================== ÉCRANS : défilement horizontal =================== -->
+<section class="scene screens" data-scene="ecrans" aria-labelledby="ecrans-titre">
+  <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
+  <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
+  <div class="wrap head" style="position:relative" data-depth="4">
+    <div><span class="eyebrow" data-i18n="appEyebrow">Die App</span><h2 id="ecrans-titre" data-i18n="screensTitle">Ein Blick genügt.</h2></div>
+  </div>
+  <div class="scroller" tabindex="0" data-i18n-attr="aria-label:screensAria" aria-label="Bildschirme der App, seitlich scrollen">
+    <div class="track">
+      <figure>
+        <div class="shot"><img src="/shots/pret.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:pretAlt" alt="Startbildschirm: „Ready to ride?“ und der Knopf, um den Tag zu starten"></div>
+        <figcaption><b data-i18n="g1b">Ein Knopf</b><span data-i18n="g1">Und das Handy kommt wieder in die Tasche.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="/shots/journee.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:journeeAlt" alt="Tagesbilanz: Karte der Runs, 8 Runs, 6.223 Tiefenmeter, Ablauf in Farben und Liste der Runs"></div>
+        <figcaption><b data-i18n="g2b">Dein Tag im Überblick</b><span data-i18n="g2">Die Karte, der Ablauf, jeder Run.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="/shots/run.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:runAlt" alt="Detail eines Runs auf dem Trail Ligne du Col: Spur auf der Karte, 12:46, 935 Tiefenmeter, max. 29 km/h und Höhenprofil"></div>
+        <figcaption><b data-i18n="g3b">Jeder Run</b><span data-i18n="g3">Line, Profil, Trail, Speed.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- =================== MONTRE : rotation 3D au défilement =================== -->
+<section class="scene watch-sec" aria-labelledby="montre-titre">
+  <canvas class="watch3d" role="img" data-i18n-attr="aria-label:watchAria" aria-label="Smartwatch in 3D mit der Ripida-App: RUN-Karte mit Stoppuhr, Run 4 und schon 63 m abgefahren, dann 3 Runs, 2.374 Tiefenmeter und letzter Run in 8:32"></canvas>
+  <div class="wrap" style="position:relative">
+    <div>
+      <span class="eyebrow" data-i18n="watchEyebrow">Smartwatch</span>
+      <h2 id="montre-titre" data-i18n="watchTitle">Am Handgelenk, <span style="color:var(--run);font-style:italic">auf einen Blick.</span></h2>
+      <p data-i18n="watchP">Auf der Uhr: dein aktueller Run mit Zeit und den schon geschafften Tiefenmetern, dazu dein bisheriger Tag (Runs, Tiefenmeter, letzte Zeit). Das Handy bleibt in der Tasche.</p>
+      <ul>
+        <li><i style="background:var(--run)"></i><span data-i18n="w1">Status in Farbe, wie auf dem Handy</span></li>
+        <li><i style="background:var(--lift)"></i><span data-i18n="w2">Tag direkt am Handgelenk starten und beenden</span></li>
+        <li><i style="background:var(--flat)"></i><span data-i18n="w3">Nichts einzurichten: Sie folgt einfach deinem Handy</span></li>
+      </ul>
+    </div>
+    <div class="stage">
+      <img class="watch-fallback" src="/shots/montre.png" width="416" height="496" loading="lazy" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- =================== VIE PRIVÉE : lignes masquées =================== -->
+<section class="scene privacy" aria-labelledby="prive-titre">
+  <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
+  <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative" data-depth="4">
+    <h2 id="prive-titre" data-i18n="privTitle"><span class="line"><span>Deine Tracks bleiben</span></span><span class="line"><span style="color:var(--run);font-style:italic">bei dir.</span></span></h2>
+    <p data-i18n="privP">Ripida hat kein Konto, keinen Server und keine Werbung. Alles wird auf deinem Handy berechnet, und nichts verlässt es, solange du es nicht selbst exportierst.</p>
+    <div class="chips" aria-label="Das Wichtigste" data-i18n-attr="aria-label:chipsAria"><span data-i18n="chip1">Ohne Anmeldung</span><span data-i18n="chip2">Offline</span><span data-i18n="chip3">GPX-Export</span><span data-i18n="chip4">Karten von OpenStreetMap</span></div>
+  </div>
+</section>
+
+<!-- =================== APPEL FINAL : naissance par clip-path =================== -->
+<section class="scene cta" aria-labelledby="cta-titre">
+  <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
+  <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative" data-depth="4">
+    <div class="box">
+      <svg class="mark" viewBox="0 0 72 72" aria-hidden="true"><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>
+      <h2 id="cta-titre">RIPIDA</h2>
+      <p data-i18n="ctaP">Die App für deine Bikepark-Tage kommt bald aufs Handy. Getestet wird ab der nächsten Saison.</p>
+      <!-- inscription « Préviens-moi » (Cloudflare Worker, workers/waitlist) ; sans service configuré :
+           « Bientôt disponible » et l'adresse de contact -->
+      <form class="notify" data-waitlist novalidate>
+        <label class="sr-only" for="notify-email" data-i18n="nLabel">Deine E-Mail-Adresse</label>
+        <input id="notify-email" type="email" name="email" required autocomplete="email" inputmode="email" maxlength="254" placeholder="Deine E-Mail" data-i18n-attr="placeholder:nPlaceholder">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" data-i18n="nButton">Sag mir Bescheid</button>
+      </form>
+      <p class="notify-msg" role="status" aria-live="polite"></p>
+      <p class="notify-note"><span data-i18n="nNote">Wir schreiben dir ein einziges Mal, wenn die App erscheint oder die Tests starten. Deine Adresse nutzen wir für nichts anderes.</span> <a href="/legal.html?lang=de#confidentialite" data-i18n="nPrivacy">Datenschutz</a></p>
+      <span class="soon">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2 V12 M4.5 8 L9 12.5 L13.5 8 M3 16 H15" stroke="#F4F4F2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="soon">Bald verfügbar</span>
+      </span>
+      <p class="notify-contact" data-i18n="nContact">Fragen? <a href="mailto:contact@ripida.com">contact@ripida.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- remerciement après l'inscription : invite à partager le lien (partage natif, sinon copie) -->
+<dialog class="thanks" aria-labelledby="ty-title" aria-describedby="ty-body">
+  <div class="in">
+    <svg class="ty-trace" viewBox="0 0 72 72" aria-hidden="true"><path d="M18 20 L54 52" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#00E5FF"/></svg>
+    <button class="ty-close" type="button" aria-label="Schließen" data-i18n-attr="aria-label:tyClose">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="ty-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" stroke="#0E0F11" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="ty-title" data-i18n="tyTitle">Du bist dabei!</h2>
+    <p id="ty-body" data-i18n="tyBody">Wir schreiben dir, sobald die App fertig ist. Kennst du Rider, die das auch wollen? Schick ihnen den Link.</p>
+    <ul class="ty-apps">
+      <li><a data-app="whatsapp" target="_blank" rel="noopener"><i style="background:#25D366"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 7.9c.3 0 .5 0 .7.5l.7 1.6c.1.3 0 .5-.2.7l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.6c.2-.2.5-.3.7-.2l1.6.7c.4.2.5.4.4.8-.2 1-1.1 1.6-2 1.5-3.2-.4-6-3.2-6.4-6.4-.1-.9.5-1.8 1.4-2z" fill="#fff"/></svg></i>WhatsApp</a></li>
+      <li><a data-app="telegram" target="_blank" rel="noopener"><i style="background:#2AABEE"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 4.2 2.9 11c-.7.3-.7 1.2 0 1.4l4.4 1.4 1.7 5.3c.2.6.9.7 1.3.3l2.5-2.3 4.6 3.4c.5.4 1.2.1 1.3-.5l2.9-14c.2-.6-.4-1.1-1.1-.8zM9.8 14.1l8-6.2-6.6 7.4-.3 2.6z" fill="#fff"/></svg></i>Telegram</a></li>
+      <li><a data-app="facebook" target="_blank" rel="noopener"><i style="background:#1877F2"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z" fill="#fff"/></svg></i>Facebook</a></li>
+      <li hidden><a data-app="sms"><i style="background:#3A3D44"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="#fff"/><circle cx="12" cy="11" r="1.2" fill="#fff"/><circle cx="15.5" cy="11" r="1.2" fill="#fff"/></svg></i>SMS</a></li>
+      <li><a data-app="email"><i style="background:#3A3D44"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></i><span data-i18n="tyEmail">E-Mail</span></a></li>
+    </ul>
+    <div class="ty-actions">
+      <button class="ty-share" type="button" hidden>
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 11 V2 M5.5 5.5 L9 2 L12.5 5.5 M4 8.5 H3 V16 H15 V8.5 H14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="tyShare">Teilen</span>
+      </button>
+      <button class="ty-copy" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7.5 10.5 L10.5 7.5 M8 5 L10 3 A3 3 0 0 1 15 7.5 L13 9.5 M10 13 L8 15 A3 3 0 0 1 3 10.5 L5 8.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span class="ty-copy-l" data-i18n="tyCopy">Link kopieren</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer1">© Ripida · von Ridern gemacht · echte App-Bildschirme, Beispieltage</span>
+    <span data-i18n="footer2">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+    <a href="/legal.html?lang=de" data-i18n="legalLink">Impressum und Datenschutz</a>
+  </div>
+</footer>
+
+<script src="/i18n.js?v=1916461e"></script>
+<script>
+// Langue : ?lang=xx, sinon le dernier choix, sinon la langue du navigateur, sinon l'anglais.
+// Le français est déjà dans la page ; les autres langues remplacent les textes marqués data-i18n.
+(() => {
+  const I = window.RIPIDA_I18N || { langs: { fr: 'Français' }, t: {} };
+  const codes = Object.keys(I.langs);
+  const pick = (l) => (l && codes.includes(l) ? l : null);
+  let saved = null;
+  try { saved = localStorage.getItem('ripida-lang'); } catch (e) {}
+  const nav = (navigator.languages || [navigator.language || '']).map((l) => String(l).slice(0, 2).toLowerCase());
+  // pages générées par langue (/de/…) : la langue de la page, sans discussion
+  const fixed = pick(document.documentElement.dataset.fixedLang);
+  const lang = fixed || pick(new URLSearchParams(location.search).get('lang')) || pick(saved) || nav.map(pick).find(Boolean) || 'en';
+  // texte absent d'une langue (traduction en retard) : l'anglais plutôt que le français
+  const d = I.t[lang] ? { ...(I.t.en || {}), ...I.t[lang] } : null;
+  window.RIPIDA_LANG = lang;
+  window.RIPIDA_T = (key, fr) => (d && d[key] !== undefined ? d[key] : fr);
+  document.documentElement.lang = lang;
+  if (d) {
+    if (d.title) document.title = d.title;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { const v = d[el.dataset.i18n]; if (typeof v === 'string') el.innerHTML = v; });
+    document.querySelectorAll('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(',').forEach((pair) => {
+      const [attr, key] = pair.split(':');
+      if (typeof d[key] === 'string') el.setAttribute(attr, d[key]);
+    }));
+    if (d.ticker) { const tk = document.querySelector('[data-ticker]'); tk.querySelector('strong').textContent = d.ticker[0][0]; tk.querySelector('em').textContent = d.ticker[0][1]; }
+  }
+  // pastilles de la carte 03 : largeur suivant le texte traduit
+  document.querySelectorAll('svg text[data-pill]').forEach((t) => {
+    const r = t.previousElementSibling;
+    if (r && r.tagName.toLowerCase() === 'rect') r.setAttribute('width', String(Math.ceil(t.getComputedTextLength() + 36)));
+  });
+  // sélecteur de langue : le choix est gardé et mis dans l'adresse (?lang=xx, lien partageable)
+  const sel = document.getElementById('lang');
+  if (sel) {
+    codes.forEach((c) => { const o = document.createElement('option'); o.value = c; o.textContent = I.langs[c]; sel.appendChild(o); });
+    sel.value = lang;
+    sel.addEventListener('change', () => {
+      try { localStorage.setItem('ripida-lang', sel.value); } catch (e) {}
+      if (fixed) { location.href = `/${sel.value}/`; return; }
+      const u = new URL(location.href);
+      u.searchParams.set('lang', sel.value);
+      u.hash = '';
+      location.href = u.toString();
+    });
+  }
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+
+  // ---- mots du « problème » : un span par mot (fait aussi sans animation) ----
+  const lit = document.querySelector('[data-lit]');
+  lit.innerHTML = lit.textContent.trim().split(/\s+/).map((w) => {
+    const hl = /^\*.+\*$/.test(w);
+    return `<span class="w${hl ? ' hl' : ''}">${hl ? w.slice(1, -1) : w}</span>`;
+  }).join(' ');
+
+  // ---- poussière du héros (profondeur 5) ----
+  const dust = document.querySelector('.dust');
+  for (let i = 0; i < (coarse ? 10 : 26); i++) {
+    const d = document.createElement('i');
+    d.style.left = `${Math.random() * 100}%`;
+    d.style.top = `${Math.random() * 100}%`;
+    d.style.opacity = (0.15 + Math.random() * 0.45).toFixed(2);
+    dust.appendChild(d);
+  }
+
+  const segs = [...document.querySelectorAll('.profile .seg')];
+  segs.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = reduce ? 0 : L; });
+
+  // sans animation (ou sans GSAP) sur ordinateur : galerie en rangées plutôt qu'en défilement de côté
+  if (!coarse) document.documentElement.classList.add('no-pin');
+  // ---- inscription « Préviens-moi » ----
+  // Adresse du Worker Cloudflare (workers/waitlist) une fois déployé ; vide = pas encore en service.
+  const WAITLIST_URL = 'https://ripida-waitlist.ripida.workers.dev/subscribe';
+  const cta = document.querySelector('.cta');
+  const form = document.querySelector('[data-waitlist]');
+  if (!WAITLIST_URL) cta.classList.add('no-waitlist');
+  else form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.querySelector('.notify-msg'), btn = form.querySelector('button');
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = RIPIDA_T('nInvalid', 'Cette adresse ne semble pas valide.'); form.email.focus(); return; }
+    btn.disabled = true; msg.textContent = '';
+    try {
+      const r = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, lang: window.RIPIDA_LANG || 'fr', website: form.website.value }) });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.ok) { msg.textContent = RIPIDA_T('nOk', 'C\'est noté. On te prévient dès que c\'est prêt.'); form.reset(); openThanks(); }
+      else if (data.error === 'invalid_email') msg.textContent = RIPIDA_T('nInvalid', 'Cette adresse ne semble pas valide.');
+      else throw new Error(String(r.status));
+    } catch (err) {
+      msg.textContent = RIPIDA_T('nError', 'Ça n\'a pas marché. Réessaie, ou écris à contact@ripida.com.');
+    } finally { btn.disabled = false; }
+  });
+
+  // ---- remerciement : partage natif (téléphone) ou copie du lien ----
+  // lien partagé : la page dans la langue affichée (aperçu WhatsApp & co. dans la bonne langue)
+  const SHARE_URL = `https://ripida.com/${window.RIPIDA_LANG || 'fr'}/`;
+  const dlg = document.querySelector('.thanks');
+  const shareBtn = dlg.querySelector('.ty-share'), copyBtn = dlg.querySelector('.ty-copy'), copyL = dlg.querySelector('.ty-copy-l');
+  const shareData = () => ({ title: 'Ripida', text: RIPIDA_T('shareText', 'Ripida compte tes runs en bike park et laisse les remontées de côté. Inscris-toi pour la tester :'), url: SHARE_URL });
+  if (navigator.share && (!navigator.canShare || navigator.canShare({ url: SHARE_URL }))) shareBtn.hidden = false;
+  // raccourcis : liens de partage de chaque app (aucun script tiers), SMS seulement sur téléphone
+  {
+    const { text } = shareData(), msg = encodeURIComponent(`${text} ${SHARE_URL}`), u = encodeURIComponent(SHARE_URL);
+    const links = {
+      whatsapp: `https://wa.me/?text=${msg}`,
+      telegram: `https://t.me/share/url?url=${u}&text=${encodeURIComponent(text)}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+      sms: `sms:?&body=${msg}`,
+      email: `mailto:?subject=Ripida&body=${msg}`,
+    };
+    dlg.querySelectorAll('[data-app]').forEach((a) => { a.href = links[a.dataset.app]; });
+    if (matchMedia('(pointer: coarse)').matches) dlg.querySelector('[data-app="sms"]').parentElement.hidden = false;
+  }
+  function openThanks() {
+    copyBtn.classList.remove('done');
+    copyL.textContent = RIPIDA_T('tyCopy', 'Copier le lien');
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    (shareBtn.hidden ? copyBtn : shareBtn).focus();
+  }
+  const closeThanks = () => { if (dlg.open) dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
+  dlg.querySelector('.ty-close').addEventListener('click', closeThanks);
+  // clic sur le fond (hors de la fenêtre) : ferme
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeThanks(); });
+  shareBtn.addEventListener('click', () => { navigator.share(shareData()).catch(() => undefined); });
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(SHARE_URL); }
+    catch {
+      const t = document.createElement('textarea'); t.value = SHARE_URL; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;opacity:0'; dlg.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch { /* rien */ } t.remove();
+    }
+    copyBtn.classList.add('done');
+    copyL.textContent = RIPIDA_T('tyCopied', 'Lien copié');
+  });
+  window.__ripidaThanks = openThanks; // aperçu local : __ripidaThanks()
+
+  // ---- vidéo : bouton lecture/pause, barre de progression (cliquable), temps restant ----
+  document.querySelectorAll('.vid').forEach((box) => {
+    const v = box.querySelector('video'), btn = box.querySelector('.vplay'), prog = box.querySelector('.vprog'),
+      fill = prog.querySelector('i'), time = box.querySelector('.vtime');
+    let userPaused = reduce; // mouvement réduit : rien ne part tout seul
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); }
+    const fmt = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+    const paint = () => {
+      const d = v.duration || 0, p = d ? v.currentTime / d : 0;
+      fill.style.transform = `scaleX(${p})`;
+      prog.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+      time.textContent = d ? fmt(Math.max(0, d - v.currentTime)) : '';
+      btn.classList.toggle('paused', v.paused);
+      btn.setAttribute('aria-label', v.paused ? RIPIDA_T('vPlay', 'Lire la vidéo') : RIPIDA_T('vPause', 'Mettre la vidéo en pause'));
+    };
+    const loop = () => { paint(); if (!v.paused) requestAnimationFrame(loop); };
+    v.addEventListener('play', () => requestAnimationFrame(loop));
+    ['pause', 'loadedmetadata', 'seeked'].forEach((e) => v.addEventListener(e, paint));
+    btn.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); } });
+    const seek = (x) => { const r = prog.getBoundingClientRect(); if (v.duration) v.currentTime = Math.min(1, Math.max(0, (x - r.left) / r.width)) * v.duration; };
+    prog.addEventListener('click', (e) => seek(e.clientX));
+    prog.addEventListener('keydown', (e) => {
+      if (!v.duration) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); v.currentTime = Math.min(v.duration, Math.max(0, v.currentTime + (e.key === 'ArrowRight' ? 2 : -2))); }
+    });
+    // lecture seulement à l'écran (batterie, et la vidéo repart quand on revient dessus)
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) { if (!userPaused) { v.currentTime = 0; v.play().catch(() => {}); } } else v.pause();
+    }, { threshold: 0.4 }).observe(v);
+    paint();
+  });
+
+  // ---- chargement : téléphone du haut de page ET montre se préparent derrière l'écran de
+  // chargement (téléchargement de three.js, compilation des shaders : sinon la page se fige un
+  // instant, au chargement puis en arrivant sur la montre). 5 s au plus, puis la page s'affiche.
+  let phone3d = null, heroP = 0, watch3d = null, watchP = 0, loaded = false, intro = null;
+  const heroPhone = document.querySelector('.hero-phone');
+  const wCanvas = document.querySelector('.watch3d');
+  let heroMode = 'fallback';
+  const heroReady = import('/phone3d.js?v=7112b6f4').then((m) => new Promise((res) => {
+    phone3d = m.mountHeroPhone(heroPhone.querySelector('.phone3d'), { screen: '/shots/en-direct.jpg', reduce,
+      onReady: () => {
+        heroMode = 'ready';
+        // 3D prête après l'affichage de la page (connexion lente) : on passe à la 3D
+        if (loaded) { heroPhone.classList.remove('fallback'); heroPhone.classList.add('ready'); }
+        res();
+      } });
+    phone3d.setProgress(heroP);
+  })).catch(() => {});
+  const watchReady = import('/watch3d.js?v=5f8fd0a7').then((m) => new Promise((res) => {
+    watch3d = m.mountWatch(wCanvas, { screen: '/shots/montre.png', anchor: document.querySelector('.stage'), reduce: reduce || !window.gsap,
+      onReady: () => { document.querySelector('.stage').classList.add('ready'); res(); } });
+    watch3d.jump(watchP);
+    window.__ripidaWatch = watch3d; // pour les vérifications dans la console
+  })).catch(() => { wCanvas.style.display = 'none'; document.querySelector('.stage').classList.add('no3d'); });
+  function finishLoading() {
+    if (loaded) return;
+    loaded = true;
+    heroPhone.classList.add(heroMode);
+    document.documentElement.classList.add('loaded');
+    // une fois effacé, l'écran de chargement est retiré (son anneau tournait encore, invisible)
+    setTimeout(() => { const l = document.querySelector('.loader'); if (l) l.remove(); }, 700);
+    if (window.ScrollTrigger) ScrollTrigger.refresh(); // la barre de défilement revient
+    if (intro) intro();
+  }
+  Promise.race([Promise.all([heroReady, watchReady]), new Promise((r) => setTimeout(r, 5000))]).then(finishLoading);
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) return; // page statique complète
+  gsap.registerPlugin(ScrollTrigger);
+  // les polices web changent les hauteurs après coup : on recalcule les positions une fois chargées
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  // ancres (« Comment ça marche », logo = haut de page) : défilement piloté par GSAP, au même
+  // rythme que les animations liées au défilement (le défilement doux du navigateur saccadait en
+  // traversant la section épinglée du haut de page)
+  if (window.ScrollToPlugin) gsap.registerPlugin(ScrollToPlugin);
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    const t = id === '#' ? 0 : document.querySelector(id);
+    if (t === null) return;
+    e.preventDefault();
+    const y = t === 0 ? 0 : t.getBoundingClientRect().top + window.scrollY;
+    if (!window.ScrollToPlugin) { window.scrollTo(0, y); return; }
+    gsap.to(window, { scrollTo: { y, autoKill: true }, duration: Math.min(1.6, 0.6 + Math.abs(y - window.scrollY) / 3000), ease: 'power2.inOut', overwrite: true });
+  }));
+
+  // ---------- héros : lettres qui convergent, puis parallaxe 6 couches au défilement ----------
+  // entrée sur les spans internes (.in), défilement sur les spans externes (.ch) : pas de conflit
+  const chars = gsap.utils.toArray('.giant .ch');
+  // la position CSS (translate en %) est remplacée par celle de GSAP, sinon elle serait comptée deux fois
+  document.documentElement.classList.add('gsap-on');
+  gsap.set('.hero-phone', { xPercent: -50, yPercent: -52, rotate: 0 });
+  // entrée jouée quand l'écran de chargement s'efface : lettres, téléphone, phrase
+  gsap.set(['.giant .in', '.hero-phone', '.reveal-up'], { opacity: 0 });
+  intro = () => {
+    gsap.fromTo('.giant .in', { xPercent: (i) => (i - 2.5) * 60, y: (i) => (i % 2 ? 80 : -80), opacity: 0 },
+      { xPercent: 0, y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.05, delay: 0.15 });
+    gsap.fromTo('.hero-phone', { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', delay: 0.3 });
+    gsap.fromTo('.reveal-up', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.75 });
+  };
+  if (loaded) intro();
+
+  const depthSpeed = { 0: 0.1, 1: 0.25, 2: 0.5, 3: 0.8, 4: 1, 5: 1.2 };
+  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: '+=120%', onUpdate: (st) => { heroP = st.progress; if (phone3d) phone3d.setProgress(heroP); } });
+  const heroTl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: coarse ? 'bottom top' : '+=120%', scrub: 0.6, pin: !coarse, pinType: 'fixed', anticipatePin: 1 } });
+  document.querySelectorAll('.hero [data-depth]').forEach((el) => {
+    const d = +el.dataset.depth;
+    if (d === 4) return;
+    // parallaxe douce : de petits déplacements, sinon les couches laissent des trous noirs
+    heroTl.to(el, { yPercent: -depthSpeed[d] * 8, ease: 'none', duration: 1 }, 0);
+  });
+  // sortie propre : lettres qui s'écartent, téléphone qui se redresse sans sortir du cadre ;
+  // l'état final reste une composition complète, qui défile ensuite normalement vers le haut
+  // (pas de fondu au noir : la scène occupe encore un écran après l'épinglage)
+  heroTl.to(chars, { xPercent: (i) => (i - 2.5) * 40, opacity: 0.25, ease: 'none', duration: 1 }, 0)
+        .to('.hero-phone', { yPercent: -58, ease: 'none', duration: 1 }, 0)
+        .to('.hero-copy', { opacity: 0, y: -40, ease: 'none', duration: 0.4 }, 0);
+
+  // ---------- problème : mots qui s'allument un par un ----------
+  const words = gsap.utils.toArray('.lit .w');
+  ScrollTrigger.create({
+    trigger: '.problem', start: 'top 70%', end: 'bottom 60%', scrub: true,
+    onUpdate: (st) => { const n = Math.round(st.progress * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); },
+  });
+
+  // ---------- comment ça marche : profil dessiné segment par segment + compteurs ----------
+  const howTl = gsap.timeline({ scrollTrigger: { trigger: '.how', start: coarse ? 'top 60%' : 'top top', end: coarse ? 'bottom 80%' : '+=160%', scrub: 0.5, pin: !coarse, pinType: 'fixed', anticipatePin: 1 } });
+  gsap.set('.profile .tags text', { opacity: 0, y: 10 });
+  gsap.set(segs, { opacity: 0 }); // le bout arrondi d'un trait vide ferait un point
+  segs.forEach((p, i) => {
+    howTl.set(p, { opacity: 1 })
+         .to(p, { strokeDashoffset: 0, duration: 1, ease: 'none' })
+         .to(`.profile [data-step="${i}"]`, { opacity: 1, y: 0, duration: 0.4 }, '<0.5');
+  });
+  const counters = gsap.utils.toArray('.counters [data-count]');
+  counters.forEach((el) => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '', o = { v: 0 };
+    el.textContent = `0${suf}`;
+    howTl.to(o, { v: end, duration: segs.length - 0.6, ease: 'none',
+      onUpdate: () => { el.textContent = `${Math.round(o.v).toLocaleString('fr-FR')}${suf}`; } }, 0);
+  });
+
+  // ---------- fonctionnalités : la carte du dessous recule quand la suivante arrive ----------
+  const cards = gsap.utils.toArray('.card');
+  if (!coarse) {
+    cards.forEach((c, i) => {
+      if (i === cards.length - 1) return;
+      gsap.to(c, { scale: 0.92, opacity: 0.45, ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 14%', scrub: true } });
+    });
+  }
+  cards.forEach((c) => gsap.from(c.querySelector('.vis > *'), { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 75%' } }));
+
+  // carte 1 : le statut défile (descente → remontée → pause) tant que la carte est visible
+  const tk = document.querySelector('[data-ticker]');
+  const tkText = RIPIDA_T('ticker', [['DESCENTE', 'depuis 2 min 14'], ['REMONTÉE', 'Giggijochbahn · télécabine'], ['PAUSE', 'en haut, depuis 1 min']]);
+  const STATES = ['#00E5FF', '#A78BFA', '#6B7079'].map((bg, i) => ({ bg, label: tkText[i][0], sub: tkText[i][1] }));
+  let tkI = 0, tkTimer = null;
+  const tkShow = () => {
+    const s = STATES[tkI];
+    tk.querySelector('.st').style.backgroundColor = s.bg;
+    gsap.fromTo(tk.querySelector('strong'), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
+    tk.querySelector('strong').textContent = s.label;
+    tk.querySelector('em').textContent = s.sub;
+    tk.querySelectorAll('.steps i').forEach((d, i) => d.classList.toggle('on', i === tkI));
+  };
+  ScrollTrigger.create({ trigger: tk, start: 'top bottom', end: 'bottom top',
+    onToggle: (st) => {
+      clearInterval(tkTimer);
+      if (st.isActive) tkTimer = setInterval(() => { tkI = (tkI + 1) % STATES.length; tkShow(); }, 2200);
+    } });
+
+  // carte 3 : la trace se dessine
+  document.querySelectorAll('.card .draw').forEach((p) => {
+    const L = p.getTotalLength();
+    gsap.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut',
+      scrollTrigger: { trigger: p.closest('.card'), start: 'top 65%' } });
+  });
+
+  // ---------- écrans : défilement horizontal épinglé (natif sur mobile) ----------
+  // épinglé seulement si titre + téléphones tiennent dans la fenêtre ; sinon défilement natif
+  const track = document.querySelector('.track');
+  const galleryFits = () => {
+    const sec = document.querySelector('.screens');
+    return sec.offsetHeight - parseFloat(getComputedStyle(sec).paddingBottom) <= window.innerHeight;
+  };
+  document.documentElement.classList.remove('no-pin'); // mesure sur une seule rangée
+  if (!coarse && !galleryFits()) document.documentElement.classList.add('no-pin');
+  // tous les écrans tiennent déjà en largeur : rangée centrée, rien à faire défiler
+  const fitsWidth = track.scrollWidth <= document.documentElement.clientWidth;
+  if (!coarse && galleryFits() && !fitsWidth) {
+    document.documentElement.classList.add('js-pin');
+    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth + 48);
+    gsap.to(track, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '.screens', start: 'top top', end: () => `+=${dist()}`, scrub: 0.6, pin: true, pinType: 'fixed', anticipatePin: 1, invalidateOnRefresh: true } });
+  }
+
+  // ---------- montre : arrive en pivotant, se pose, repart en pivotant quand on descend ----------
+  ScrollTrigger.create({ trigger: '.watch-sec', start: 'top 75%', end: 'bottom 25%',
+    onUpdate: (st) => { watchP = st.progress; if (watch3d) watch3d.setProgress(watchP); } });
+  gsap.from('.watch-sec li', { x: -20, opacity: 0, duration: 0.6, stagger: 0.08, scrollTrigger: { trigger: '.watch-sec ul', start: 'top 85%' } });
+
+  // ---------- vie privée : lignes masquées ----------
+  gsap.from('.privacy .line > span', { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.privacy', start: 'top 70%' } });
+  gsap.from('.chips span', { y: 20, opacity: 0, duration: 0.6, stagger: 0.06, scrollTrigger: { trigger: '.chips', start: 'top 85%' } });
+
+  // ---------- appel final : naissance par clip-path ----------
+  gsap.fromTo('.cta .box', { clipPath: 'inset(45% 45% 45% 45% round 40px)' },
+    { clipPath: 'inset(0% 0% 0% 0% round 40px)', ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 85%', end: 'top 30%', scrub: true } });
+})();
+</script>
+</body>
+</html>

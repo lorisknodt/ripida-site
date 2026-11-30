@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ripida.com/sitemap.xml

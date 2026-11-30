@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ripida · l'app des journées de bike park</title>
-<meta name="description" content="Ripida enregistre ta journée de bike park téléphone en poche et sépare tout seul descentes, remontées et pauses. Stats par run, trails officiels, hors ligne, sans compte.">
+<meta name="description" data-i18n-attr="content:metaDesc" content="Ripida enregistre ta journée de bike park téléphone en poche et sépare tout seul descentes, remontées et pauses. Stats par run, trails officiels, hors ligne, sans compte.">
 <meta name="theme-color" content="#0E0F11">
-<meta property="og:title" content="Ripida · chaque run compte, les remontées non">
-<meta property="og:description" content="L'app qui découpe ta journée de bike park : descentes, remontées, navettes, pauses. Téléphone en poche, hors ligne.">
+<meta property="og:title" data-i18n-attr="content:ogTitle" content="Ripida · chaque run compte, les remontées non">
+<meta property="og:description" data-i18n-attr="content:ogDesc" content="L'app qui découpe ta journée de bike park : descentes, remontées, navettes, pauses. Téléphone en poche, hors ligne.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
@@ -59,6 +59,13 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:linear-gradient(#0E0F11ee, #0E0F1100)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx)}
 .brand span{font-family:var(--cond);font-style:italic;font-weight:800;font-size:28px;letter-spacing:.5px}
+.top-r{display:flex;align-items:center;gap:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.lang select{appearance:none;-webkit-appearance:none;height:44px;padding:0 34px 0 16px;border-radius:999px;border:1px solid var(--line);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%239EA3AB' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--tx);font:600 15px var(--body);cursor:pointer}
+.lang select:hover{border-color:var(--run)}
+.lang select option{background:var(--s1);color:var(--tx)}
+/* petit écran : la place va au logo et au choix de la langue */
+@media (max-width:520px){.top-r .how-link{display:none}}
 .pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--tx);text-decoration:none;font-weight:600;font-size:15px}
 .pill:hover{border-color:var(--run);color:var(--tx)}
 
@@ -123,9 +130,9 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .lit .w.hl.on{color:var(--run)}
 
 /* ---------- comment ça marche ---------- */
-.how{min-height:100vh;display:flex;align-items:center;padding:12vh 0}
+.how{min-height:100vh;display:flex;align-items:center;padding:8vh 0}
 .how .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-.profile{width:100%;height:auto;max-height:46vh;overflow:visible}
+.profile{width:100%;height:auto;max-height:38vh;overflow:visible}
 .profile .seg{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .profile .tag{font-family:var(--cond);font-weight:800;font-size:30px}
 .profile .tag-s{font-family:var(--body);font-size:17px;fill:var(--mut)}
@@ -137,8 +144,8 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .counters span{color:var(--mut);font-size:15px}
 @media (max-width:720px){.counters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .how-note{margin:0;color:var(--mut);font-size:15px}
-/* fenêtre basse : la section épinglée doit tenir dans l'écran */
-@media (max-height:820px){
+/* fenêtre basse (ou titre long) : la section épinglée doit tenir dans l'écran */
+@media (max-height:960px){
   .how{padding:76px 0 24px}
   .how .grid{gap:14px}
   .how h2{font-size:min(7vw, 8vh)}
@@ -253,8 +260,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#contenu">Aller au contenu</a>
-<div class="loader" role="status" aria-label="Chargement">
+<a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+<div class="loader" role="status" aria-label="Chargement" data-i18n-attr="aria-label:loading">
   <div class="loader-box" aria-hidden="true">
     <svg width="56" height="56" viewBox="0 0 72 72"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>
     <div class="loader-ring"></div>
@@ -262,11 +269,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div>
 
 <header class="top">
-  <a class="brand" href="#" aria-label="Ripida, accueil">
+  <a class="brand" href="#" aria-label="Ripida, accueil" data-i18n-attr="aria-label:home">
     <svg width="36" height="36" viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>
     <span>RIPIDA</span>
   </a>
-  <a class="pill" href="#fonctionnement">Comment ça marche</a>
+  <div class="top-r">
+    <label class="lang"><span class="sr-only" data-i18n="langLabel">Langue</span><select id="lang" aria-label="Langue" data-i18n-attr="aria-label:langLabel"></select></label>
+    <a class="pill how-link" href="#fonctionnement" data-i18n="how">Comment ça marche</a>
+  </div>
 </header>
 
 <main id="contenu">
@@ -294,16 +304,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="hero-phone">
       <canvas class="phone3d" aria-hidden="true"></canvas>
       <div class="float-loop">
-        <div class="shot"><img src="shots/en-direct.jpg" width="600" height="1304" alt="L'app Ripida pendant une descente : statut « Run, depuis 1 min, run 4 », 3 runs, 4 remontées, 2 374 m de dénivelé, et la journée en couleurs"></div>
+        <div class="shot"><img src="shots/en-direct.jpg" width="600" height="1304" data-i18n-attr="alt:heroAlt" alt="L'app Ripida pendant une descente : statut « Run, depuis 1 min, run 4 », 3 runs, 4 remontées, 2 374 m de dénivelé, et la journée en couleurs"></div>
       </div>
     </div>
   </div>
   <div class="layer depth-4" data-depth="4">
     <div class="hero-copy">
-      <p class="reveal-up">Chaque run compte. Les remontées, non.</p>
+      <p class="reveal-up" data-i18n="tagline">Chaque run compte. Les remontées, non.</p>
       <span class="scroll-hint" aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2 V13 M3.5 8.5 L8 13 L12.5 8.5" stroke="#9EA3AB" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Descends
+        <span data-i18n="scroll">Descends</span>
       </span>
     </div>
   </div>
@@ -315,8 +325,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
   <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
   <div class="wrap" style="position:relative" data-depth="4">
-    <span class="eyebrow" id="probleme-titre">Le problème</span>
-    <p class="lit" data-lit>Ta montre et Strava mélangent tout : le télésiège devient du dénivelé, la file d'attente une pause, et ton meilleur run se perd au milieu. Ripida sépare enfin la descente du reste.</p>
+    <span class="eyebrow" id="probleme-titre" data-i18n="problemEyebrow">Le problème</span>
+    <p class="lit" data-lit data-i18n="problem">Ta montre et Strava mélangent tout : le *télésiège* devient du *dénivelé,* la file d'attente une pause, et ton meilleur run se perd au milieu. *Ripida* sépare enfin la *descente* du reste.</p>
   </div>
 </section>
 
@@ -326,10 +336,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
   <div class="wrap grid" style="position:relative" data-depth="4">
     <div>
-      <span class="eyebrow">Comment ça marche</span>
-      <h2 id="how-titre">Ta journée, <span style="color:var(--run);font-style:italic">découpée</span> toute seule.</h2>
+      <span class="eyebrow" data-i18n="how">Comment ça marche</span>
+      <h2 id="how-titre" data-i18n="howTitle">Ta journée, <span style="color:var(--run);font-style:italic">découpée</span> toute seule.</h2>
     </div>
-    <svg class="profile" viewBox="0 0 1000 400" role="img" aria-label="Profil d'altitude d'une journée : une descente, une pause, une remontée, une descente, un petit poussage à vélo, une remontée, puis une dernière descente">
+    <svg class="profile" viewBox="0 0 1000 400" role="img" data-i18n-attr="aria-label:profileAria" aria-label="Profil d'altitude d'une journée : une descente, une pause, une remontée, une descente, un petit poussage à vélo, une remontée, puis une dernière descente">
       <path d="M0 360 H1000" stroke="#22252A" stroke-width="2"/>
       <path class="seg" data-kind="run" d="M10 40 C60 70 90 150 140 190 S200 300 240 330" stroke="#00E5FF"/>
       <path class="seg" data-kind="flat" d="M240 330 H320" stroke="#6B7079"/>
@@ -341,26 +351,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <g class="tags" font-family="Barlow Condensed">
         <text class="tag" x="70" y="230" fill="#00E5FF" data-step="0">Run 1</text>
         <text class="tag-s" x="70" y="256" data-step="0">−290 m · 4:12</text>
-        <text class="tag" x="246" y="318" fill="#9EA3AB" data-step="1">Pause</text>
-        <text class="tag" x="250" y="160" fill="#A78BFA" data-step="2">Télésiège</text>
+        <text class="tag" x="246" y="318" fill="#9EA3AB" data-step="1" data-i18n="tagBreak">Pause</text>
+        <text class="tag" x="250" y="160" fill="#A78BFA" data-step="2" data-i18n="tagChair">Télésiège</text>
         <text class="tag" x="516" y="160" fill="#00E5FF" data-step="3">Run 2</text>
         <text class="tag-s" x="516" y="186" data-step="3">−222 m · 3:40</text>
-        <text class="tag" x="560" y="270" fill="#FFB020" data-step="4">Poussage</text>
-        <text class="tag" x="692" y="236" fill="#A78BFA" data-step="5">Télécabine</text>
+        <text class="tag" x="560" y="270" fill="#FFB020" data-step="4" data-i18n="tagPush">Poussage</text>
+        <text class="tag" x="692" y="236" fill="#A78BFA" data-step="5" data-i18n="tagGondola">Télécabine</text>
         <text class="tag" x="862" y="140" fill="#00E5FF" data-step="6">Run 3</text>
         <text class="tag-s" x="862" y="166" data-step="6">−280 m · 4:55</text>
       </g>
     </svg>
     <div class="legend" aria-hidden="true">
-      <span><i style="background:#00E5FF"></i>Descente</span><span><i style="background:#A78BFA"></i>Remontée</span><span><i style="background:#FFB020"></i>Vélo / poussage</span><span><i style="background:#6B7079"></i>Pause</span>
+      <span><i style="background:#00E5FF"></i><span data-i18n="legRun">Descente</span></span><span><i style="background:#A78BFA"></i><span data-i18n="legLift">Remontée</span></span><span><i style="background:#FFB020"></i><span data-i18n="legPush">Vélo / poussage</span></span><span><i style="background:#6B7079"></i><span data-i18n="legBreak">Pause</span></span>
     </div>
     <div class="counters">
-      <div><b data-count="3">3</b><span>runs</span></div>
-      <div><b data-count="2">2</b><span>remontées</span></div>
-      <div><b data-count="792" data-suffix=" m">792 m</b><span>de D− en run</span></div>
-      <div><b>0 m</b><span>de remontée comptée</span></div>
+      <div><b data-count="3">3</b><span data-i18n="cntRuns">runs</span></div>
+      <div><b data-count="2">2</b><span data-i18n="cntLifts">remontées</span></div>
+      <div><b data-count="792" data-suffix=" m">792 m</b><span data-i18n="cntDrop">de D− en run</span></div>
+      <div><b>0 m</b><span data-i18n="cntLift0">de remontée comptée</span></div>
     </div>
-    <p class="how-note">Exemple illustratif. Le moteur reconnaît télésièges, télécabines, téléskis, navettes et montées à vélo, même sans réseau, grâce aux remontées d'OpenStreetMap et à la forme de chaque montée.</p>
+    <p class="how-note" data-i18n="howNote">Exemple illustratif. Le moteur reconnaît télésièges, télécabines, téléskis, navettes et montées à vélo, même sans réseau, grâce aux remontées d'OpenStreetMap et à la forme de chaque montée.</p>
   </div>
 </section>
 
@@ -369,36 +379,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
   <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
   <div class="wrap" style="position:relative" data-depth="4">
-    <span class="eyebrow">Ce que fait Ripida</span>
-    <h2 id="feat-titre">Pensé pour le park.</h2>
+    <span class="eyebrow" data-i18n="featEyebrow">Ce que fait Ripida</span>
+    <h2 id="feat-titre" data-i18n="featTitle">Pensé pour le park.</h2>
     <div class="stack">
       <article class="card">
-        <div><span class="num">01</span><h3>En direct, téléphone en poche.</h3><p>Lance la journée au pied du park et oublie le téléphone. Ripida suit chaque descente et chaque remontée, écran éteint, et te dit où tu en es au moindre coup d'œil.</p></div>
+        <div><span class="num">01</span><h3 data-i18n="c1t">En direct, téléphone en poche.</h3><p data-i18n="c1p">Lance la journée au pied du park et oublie le téléphone. Ripida suit chaque descente et chaque remontée, écran éteint, et te dit où tu en es au moindre coup d'œil.</p></div>
         <div class="vis" aria-hidden="true">
           <div class="ticker" data-ticker>
-            <div class="st" style="background:#00E5FF"><small>En cours</small><strong>DESCENTE</strong><em>depuis 2 min 14</em></div>
+            <div class="st" style="background:#00E5FF"><small data-i18n="tickerNow">En cours</small><strong>DESCENTE</strong><em>depuis 2 min 14</em></div>
             <div class="steps"><i class="on"></i><i></i><i></i></div>
           </div>
         </div>
       </article>
       <article class="card">
-        <div><span class="num">02</span><h3>Les trails officiels, reconnus.</h3><p>Chaque trail du park sur la carte, coloré par difficulté, avec sa fiche : longueur, type, sol. Tes runs y sont reliés, avec ton temps sur chaque trail. Ici, la vraie carte de Sölden.</p></div>
+        <div><span class="num">02</span><h3 data-i18n="c2t">Les trails officiels, reconnus.</h3><p data-i18n="c2p">Chaque trail du park sur la carte, coloré par difficulté, avec sa fiche : longueur, type, sol. Tes runs y sont reliés, avec ton temps sur chaque trail. Ici, la vraie carte de Sölden.</p></div>
         <div class="vis">
           <div class="vid">
-          <div class="shot"><video src="shots/soelden.mp4" poster="shots/soelden-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Carte du bike park de Sölden dans l'app : 34 trails officiels colorés par difficulté, puis la fiche de la Teäre Line, noire, 5,1 km"></video></div>
+          <div class="shot"><video src="shots/soelden.mp4" poster="shots/soelden-poster.jpg" muted loop playsinline autoplay preload="metadata" data-i18n-attr="aria-label:videoAria" aria-label="Carte du bike park de Sölden dans l'app : 34 trails officiels colorés par difficulté, puis la fiche de la Teäre Line, noire, 5,1 km"></video></div>
           <div class="vbar">
             <button class="vplay" type="button" aria-label="Mettre la vidéo en pause">
               <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
               <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z" fill="currentColor"/></svg>
             </button>
-            <div class="vprog" role="slider" tabindex="0" aria-label="Position dans la vidéo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <div class="vprog" role="slider" tabindex="0" aria-label="Position dans la vidéo" data-i18n-attr="aria-label:vSeek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
             <span class="vtime">0:00</span>
           </div>
           </div>
         </div>
       </article>
       <article class="card">
-        <div><span class="num">03</span><h3>Hors ligne, sans compte.</h3><p>Télécharge la carte du park avant de partir : tout fonctionne sans réseau en haut des pistes. Pas d'inscription, pas de serveur, tes traces restent sur ton téléphone.</p></div>
+        <div><span class="num">03</span><h3 data-i18n="c3t">Hors ligne, sans compte.</h3><p data-i18n="c3p">Télécharge la carte du park avant de partir : tout fonctionne sans réseau en haut des pistes. Pas d'inscription, pas de serveur, tes traces restent sur ton téléphone.</p></div>
         <div class="vis" aria-hidden="true">
           <svg viewBox="0 0 420 380" preserveAspectRatio="xMidYMid meet">
             <path d="M0 340 L120 150 L170 210 L250 90 L420 340 Z" fill="#1F2227"/>
@@ -410,16 +420,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             </g>
             <path class="draw" d="M120 150 C150 190 140 220 180 250 S230 300 270 340" stroke="#00E5FF" stroke-width="6" fill="none" stroke-linecap="round"/>
             <g font-family="Barlow" font-weight="700" font-size="17">
-              <rect x="20" y="20" width="168" height="40" rx="20" fill="#0F3A40"/><text x="38" y="46" fill="#7DF2FF">Carte téléchargée</text>
-              <rect x="20" y="70" width="128" height="40" rx="20" fill="#26282D"/><text x="38" y="96" fill="#C9CDD3">Sans compte</text>
+              <rect x="20" y="20" width="168" height="40" rx="20" fill="#0F3A40"/><text x="38" y="46" fill="#7DF2FF" data-pill data-i18n="c3a">Carte téléchargée</text>
+              <rect x="20" y="70" width="128" height="40" rx="20" fill="#26282D"/><text x="38" y="96" fill="#C9CDD3" data-pill data-i18n="c3b">Sans compte</text>
             </g>
           </svg>
         </div>
       </article>
       <article class="card">
-        <div><span class="num">04</span><h3>Ta saison, sans tricher.</h3><p>Dénivelé descendu en run, remontées exclues. Journées, runs, vitesses max et meilleurs temps : de vraies stats de rider. Export GPX vers Strava quand tu veux.</p></div>
+        <div><span class="num">04</span><h3 data-i18n="c4t">Ta saison, sans tricher.</h3><p data-i18n="c4p">Dénivelé descendu en run, remontées exclues. Journées, runs, vitesses max et meilleurs temps : de vraies stats de rider. Export GPX vers Strava quand tu veux.</p></div>
         <div class="vis">
-          <div class="shot"><img src="shots/saison.jpg" width="600" height="1304" loading="lazy" alt="Page Saison : 59 108 m descendus en run, 75 runs, 12 journées, dénivelé par semaine et meilleurs temps par trail"></div>
+          <div class="shot"><img src="shots/saison.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:saisonAlt" alt="Page Saison : 59 108 m descendus en run, 75 runs, 12 journées, dénivelé par semaine et meilleurs temps par trail"></div>
         </div>
       </article>
     </div>
@@ -431,21 +441,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
   <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
   <div class="wrap head" style="position:relative" data-depth="4">
-    <div><span class="eyebrow">L'app</span><h2 id="ecrans-titre">Un coup d'œil suffit.</h2></div>
+    <div><span class="eyebrow" data-i18n="appEyebrow">L'app</span><h2 id="ecrans-titre" data-i18n="screensTitle">Un coup d'œil suffit.</h2></div>
   </div>
-  <div class="scroller" tabindex="0" aria-label="Écrans de l'app, défilement horizontal">
+  <div class="scroller" tabindex="0" data-i18n-attr="aria-label:screensAria" aria-label="Écrans de l'app, défilement horizontal">
     <div class="track">
       <figure>
-        <div class="shot"><img src="shots/pret.jpg" width="600" height="1304" loading="lazy" alt="Écran d'accueil : « Ready to ride? » et le bouton pour démarrer la journée"></div>
-        <figcaption><b>Un bouton</b>Et le téléphone retourne dans la poche.</figcaption>
+        <div class="shot"><img src="shots/pret.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:pretAlt" alt="Écran d'accueil : « Ready to ride? » et le bouton pour démarrer la journée"></div>
+        <figcaption><b data-i18n="g1b">Un bouton</b><span data-i18n="g1">Et le téléphone retourne dans la poche.</span></figcaption>
       </figure>
       <figure>
-        <div class="shot"><img src="shots/journee.jpg" width="600" height="1304" loading="lazy" alt="Bilan d'une journée : carte des runs, 8 runs, 6 223 m de dénivelé, déroulé en couleurs et liste des runs"></div>
-        <figcaption><b>Bilan de la journée</b>La carte, le déroulé, chaque run.</figcaption>
+        <div class="shot"><img src="shots/journee.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:journeeAlt" alt="Bilan d'une journée : carte des runs, 8 runs, 6 223 m de dénivelé, déroulé en couleurs et liste des runs"></div>
+        <figcaption><b data-i18n="g2b">Bilan de la journée</b><span data-i18n="g2">La carte, le déroulé, chaque run.</span></figcaption>
       </figure>
       <figure>
-        <div class="shot"><img src="shots/run.jpg" width="600" height="1304" loading="lazy" alt="Détail d'un run sur le trail Ligne du Col : trace sur la carte, 12:46, 935 m de dénivelé, 29 km/h max et profil d'altitude"></div>
-        <figcaption><b>Chaque run</b>Trace, profil, trail, vitesses.</figcaption>
+        <div class="shot"><img src="shots/run.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:runAlt" alt="Détail d'un run sur le trail Ligne du Col : trace sur la carte, 12:46, 935 m de dénivelé, 29 km/h max et profil d'altitude"></div>
+        <figcaption><b data-i18n="g3b">Chaque run</b><span data-i18n="g3">Trace, profil, trail, vitesses.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -453,16 +463,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <!-- =================== MONTRE : rotation 3D au défilement =================== -->
 <section class="scene watch-sec" aria-labelledby="montre-titre">
-  <canvas class="watch3d" role="img" aria-label="Montre connectée en 3D avec l'app Ripida à l'écran : carte RUN avec le chrono, run 4 et 63 m déjà descendus, puis 3 runs, 2 374 m de dénivelé et dernier run en 8:32"></canvas>
+  <canvas class="watch3d" role="img" data-i18n-attr="aria-label:watchAria" aria-label="Montre connectée en 3D avec l'app Ripida à l'écran : carte RUN avec le chrono, run 4 et 63 m déjà descendus, puis 3 runs, 2 374 m de dénivelé et dernier run en 8:32"></canvas>
   <div class="wrap" style="position:relative">
     <div>
-      <span class="eyebrow">Montre connectée</span>
-      <h2 id="montre-titre">Au poignet, <span style="color:var(--run);font-style:italic">en un regard.</span></h2>
-      <p>Le run en cours, son chrono et le dénivelé déjà descendu, puis ta journée : runs, dénivelé, dernier temps. Le téléphone reste dans la poche, la montre affiche l'essentiel.</p>
+      <span class="eyebrow" data-i18n="watchEyebrow">Montre connectée</span>
+      <h2 id="montre-titre" data-i18n="watchTitle">Au poignet, <span style="color:var(--run);font-style:italic">en un regard.</span></h2>
+      <p data-i18n="watchP">Le run en cours, son chrono et le dénivelé déjà descendu, puis ta journée : runs, dénivelé, dernier temps. Le téléphone reste dans la poche, la montre affiche l'essentiel.</p>
       <ul>
-        <li><i style="background:var(--run)"></i>Statut en couleur, comme sur le téléphone</li>
-        <li><i style="background:var(--lift)"></i>Démarrer et terminer la journée depuis la montre</li>
-        <li><i style="background:var(--flat)"></i>Rien à configurer : elle suit le téléphone</li>
+        <li><i style="background:var(--run)"></i><span data-i18n="w1">Statut en couleur, comme sur le téléphone</span></li>
+        <li><i style="background:var(--lift)"></i><span data-i18n="w2">Démarrer et terminer la journée depuis la montre</span></li>
+        <li><i style="background:var(--flat)"></i><span data-i18n="w3">Rien à configurer : elle suit le téléphone</span></li>
       </ul>
     </div>
     <div class="stage">
@@ -476,9 +486,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
   <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
   <div class="wrap" style="position:relative" data-depth="4">
-    <h2 id="prive-titre"><span class="line"><span>Tes traces restent</span></span><span class="line"><span style="color:var(--run);font-style:italic">chez toi.</span></span></h2>
-    <p>Pas de compte, pas de serveur, pas de pub. Tout est calculé sur ton téléphone, et rien ne part sans que tu l'exportes.</p>
-    <div class="chips" aria-label="Points clés"><span>Sans inscription</span><span>Hors ligne</span><span>Export GPX</span><span>Cartes OpenStreetMap</span></div>
+    <h2 id="prive-titre" data-i18n="privTitle"><span class="line"><span>Tes traces restent</span></span><span class="line"><span style="color:var(--run);font-style:italic">chez toi.</span></span></h2>
+    <p data-i18n="privP">Pas de compte, pas de serveur, pas de pub. Tout est calculé sur ton téléphone, et rien ne part sans que tu l'exportes.</p>
+    <div class="chips" aria-label="Points clés" data-i18n-attr="aria-label:chipsAria"><span data-i18n="chip1">Sans inscription</span><span data-i18n="chip2">Hors ligne</span><span data-i18n="chip3">Export GPX</span><span data-i18n="chip4">Cartes OpenStreetMap</span></div>
   </div>
 </section>
 
@@ -490,10 +500,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="box">
       <svg class="mark" viewBox="0 0 72 72" aria-hidden="true"><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>
       <h2 id="cta-titre">RIPIDA</h2>
-      <p>L'app des journées de bike park arrive sur ton téléphone. On la teste dès la prochaine saison.</p>
+      <p data-i18n="ctaP">L'app des journées de bike park arrive sur ton téléphone. On la teste dès la prochaine saison.</p>
       <span class="soon">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2 V12 M4.5 8 L9 12.5 L13.5 8 M3 16 H15" stroke="#F4F4F2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Bientôt disponible
+        <span data-i18n="soon">Bientôt disponible</span>
       </span>
     </div>
   </div>
@@ -503,11 +513,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© Ripida · fait par des riders · écrans réels de l'app, journées d'exemple</span>
-    <span>Données de carte © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
+    <span data-i18n="footer1">© Ripida · fait par des riders · écrans réels de l'app, journées d'exemple</span>
+    <span data-i18n="footer2">Données de carte © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
   </div>
 </footer>
 
+<script src="i18n.js"></script>
+<script>
+// Langue : ?lang=xx, sinon le dernier choix, sinon la langue du navigateur, sinon l'anglais.
+// Le français est déjà dans la page ; les autres langues remplacent les textes marqués data-i18n.
+(() => {
+  const I = window.RIPIDA_I18N || { langs: { fr: 'Français' }, t: {} };
+  const codes = Object.keys(I.langs);
+  const pick = (l) => (l && codes.includes(l) ? l : null);
+  let saved = null;
+  try { saved = localStorage.getItem('ripida-lang'); } catch (e) {}
+  const nav = (navigator.languages || [navigator.language || '']).map((l) => String(l).slice(0, 2).toLowerCase());
+  const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(saved) || nav.map(pick).find(Boolean) || 'en';
+  const d = I.t[lang] || null;
+  window.RIPIDA_LANG = lang;
+  window.RIPIDA_T = (key, fr) => (d && d[key] !== undefined ? d[key] : fr);
+  document.documentElement.lang = lang;
+  if (d) {
+    if (d.title) document.title = d.title;
+    document.querySelectorAll('[data-i18n]').forEach((el) => { const v = d[el.dataset.i18n]; if (typeof v === 'string') el.innerHTML = v; });
+    document.querySelectorAll('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(',').forEach((pair) => {
+      const [attr, key] = pair.split(':');
+      if (typeof d[key] === 'string') el.setAttribute(attr, d[key]);
+    }));
+    if (d.ticker) { const tk = document.querySelector('[data-ticker]'); tk.querySelector('strong').textContent = d.ticker[0][0]; tk.querySelector('em').textContent = d.ticker[0][1]; }
+  }
+  // pastilles de la carte 03 : largeur suivant le texte traduit
+  document.querySelectorAll('svg text[data-pill]').forEach((t) => {
+    const r = t.previousElementSibling;
+    if (r && r.tagName.toLowerCase() === 'rect') r.setAttribute('width', String(Math.ceil(t.getComputedTextLength() + 36)));
+  });
+  // sélecteur de langue : le choix est gardé et mis dans l'adresse (?lang=xx, lien partageable)
+  const sel = document.getElementById('lang');
+  if (sel) {
+    codes.forEach((c) => { const o = document.createElement('option'); o.value = c; o.textContent = I.langs[c]; sel.appendChild(o); });
+    sel.value = lang;
+    sel.addEventListener('change', () => {
+      try { localStorage.setItem('ripida-lang', sel.value); } catch (e) {}
+      const u = new URL(location.href);
+      u.searchParams.set('lang', sel.value);
+      u.hash = '';
+      location.href = u.toString();
+    });
+  }
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
@@ -518,9 +573,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   // ---- mots du « problème » : un span par mot (fait aussi sans animation) ----
   const lit = document.querySelector('[data-lit]');
-  const HL = ['télésiège', 'dénivelé,', 'Ripida', 'descente'];
-  lit.innerHTML = lit.textContent.trim().split(/\s+/)
-    .map((w) => `<span class="w${HL.includes(w) ? ' hl' : ''}">${w}</span>`).join(' ');
+  lit.innerHTML = lit.textContent.trim().split(/\s+/).map((w) => {
+    const hl = /^\*.+\*$/.test(w);
+    return `<span class="w${hl ? ' hl' : ''}">${hl ? w.slice(1, -1) : w}</span>`;
+  }).join(' ');
 
   // ---- poussière du héros (profondeur 5) ----
   const dust = document.querySelector('.dust');
@@ -550,7 +606,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       prog.setAttribute('aria-valuenow', String(Math.round(p * 100)));
       time.textContent = d ? fmt(Math.max(0, d - v.currentTime)) : '';
       btn.classList.toggle('paused', v.paused);
-      btn.setAttribute('aria-label', v.paused ? 'Lire la vidéo' : 'Mettre la vidéo en pause');
+      btn.setAttribute('aria-label', v.paused ? RIPIDA_T('vPlay', 'Lire la vidéo') : RIPIDA_T('vPause', 'Mettre la vidéo en pause'));
     };
     const loop = () => { paint(); if (!v.paused) requestAnimationFrame(loop); };
     v.addEventListener('play', () => requestAnimationFrame(loop));
@@ -689,11 +745,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   // carte 1 : le statut défile (descente → remontée → pause) tant que la carte est visible
   const tk = document.querySelector('[data-ticker]');
-  const STATES = [
-    { bg: '#00E5FF', label: 'DESCENTE', sub: 'depuis 2 min 14' },
-    { bg: '#A78BFA', label: 'REMONTÉE', sub: 'Giggijochbahn · télécabine' },
-    { bg: '#6B7079', label: 'PAUSE', sub: 'en haut, depuis 1 min' },
-  ];
+  const tkText = RIPIDA_T('ticker', [['DESCENTE', 'depuis 2 min 14'], ['REMONTÉE', 'Giggijochbahn · télécabine'], ['PAUSE', 'en haut, depuis 1 min']]);
+  const STATES = ['#00E5FF', '#A78BFA', '#6B7079'].map((bg, i) => ({ bg, label: tkText[i][0], sub: tkText[i][1] }));
   let tkI = 0, tkTimer = null;
   const tkShow = () => {
     const s = STATES[tkI];

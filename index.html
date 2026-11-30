@@ -277,6 +277,28 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .cta.no-waitlist .notify-contact{display:block;margin-top:14px}
 .cta .soon{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px;border-radius:16px;background:var(--bg);color:var(--tx);font-weight:700;font-size:17px}
 .cta .mark{position:absolute;right:-60px;bottom:-60px;width:360px;opacity:.12}
+/* fenêtre de remerciement après l'inscription, avec partage */
+.thanks{border:0;padding:0;margin:auto;width:min(440px,100vw - 32px);border-radius:28px;background:var(--s1);color:var(--tx);box-shadow:0 30px 80px #000a}
+.thanks::backdrop{background:#0E0F11b8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.thanks[open]{animation:ty-in .45s cubic-bezier(.2,.9,.3,1.2)}
+.thanks[open]::backdrop{animation:ty-fade .3s ease}
+@keyframes ty-in{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes ty-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.thanks[open],.thanks[open]::backdrop{animation:none}}
+.thanks .in{position:relative;padding:36px 32px 30px;overflow:hidden;border-radius:28px}
+.thanks .ty-mark{width:56px;height:56px;border-radius:16px;background:var(--run);display:grid;place-items:center;margin-bottom:20px}
+.thanks h2{font-style:italic;font-size:clamp(40px,9vw,54px);line-height:.95;margin:0 0 12px}
+.thanks p{margin:0 0 26px;color:var(--tx2);font-size:18px}
+.thanks .ty-actions{display:flex;flex-wrap:wrap;gap:10px}
+.thanks .ty-actions button{flex:1 1 160px;height:52px;padding:0 20px;border-radius:14px;border:0;font:700 17px var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.thanks .ty-share{background:var(--run);color:var(--bg)}
+.thanks .ty-actions button[hidden]{display:none}
+.thanks .ty-copy{background:var(--s2);color:var(--tx)}
+.thanks .ty-copy.done{color:var(--run)}
+.thanks .ty-actions button:focus-visible,.thanks .ty-close:focus-visible{outline:3px solid var(--run);outline-offset:2px}
+.thanks .ty-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--s2);color:var(--tx2);cursor:pointer;display:grid;place-items:center}
+.thanks .ty-close:hover{color:var(--tx)}
+.thanks .ty-trace{position:absolute;right:-30px;top:-30px;width:180px;opacity:.07;pointer-events:none}
 footer{padding:40px 0 60px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
@@ -550,6 +572,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- remerciement après l'inscription : invite à partager le lien (partage natif, sinon copie) -->
+<dialog class="thanks" aria-labelledby="ty-title" aria-describedby="ty-body">
+  <div class="in">
+    <svg class="ty-trace" viewBox="0 0 72 72" aria-hidden="true"><path d="M18 20 L54 52" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#00E5FF"/></svg>
+    <button class="ty-close" type="button" aria-label="Fermer" data-i18n-attr="aria-label:tyClose">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="ty-mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7" stroke="#0E0F11" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="ty-title" data-i18n="tyTitle">C'est noté !</h2>
+    <p id="ty-body" data-i18n="tyBody">On t'écrit dès que l'app est prête. Tu connais des riders que ça intéresserait ? Envoie-leur le lien.</p>
+    <div class="ty-actions">
+      <button class="ty-share" type="button" hidden>
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 11 V2 M5.5 5.5 L9 2 L12.5 5.5 M4 8.5 H3 V16 H15 V8.5 H14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="tyShare">Partager</span>
+      </button>
+      <button class="ty-copy" type="button">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7.5 10.5 L10.5 7.5 M8 5 L10 3 A3 3 0 0 1 15 7.5 L13 9.5 M10 13 L8 15 A3 3 0 0 1 3 10.5 L5 8.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <span class="ty-copy-l" data-i18n="tyCopy">Copier le lien</span>
+      </button>
+    </div>
+  </div>
+</dialog>
+
 </main>
 
 <footer>
@@ -651,13 +696,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       const r = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, lang: window.RIPIDA_LANG || 'fr', website: form.website.value }) });
       const data = await r.json().catch(() => ({}));
-      if (r.ok && data.ok) { msg.textContent = RIPIDA_T('nOk', 'C\'est noté. On te prévient dès que c\'est prêt.'); form.reset(); }
+      if (r.ok && data.ok) { msg.textContent = RIPIDA_T('nOk', 'C\'est noté. On te prévient dès que c\'est prêt.'); form.reset(); openThanks(); }
       else if (data.error === 'invalid_email') msg.textContent = RIPIDA_T('nInvalid', 'Cette adresse ne semble pas valide.');
       else throw new Error(String(r.status));
     } catch (err) {
       msg.textContent = RIPIDA_T('nError', 'Ça n\'a pas marché. Réessaie, ou écris à contact@ripida.com.');
     } finally { btn.disabled = false; }
   });
+
+  // ---- remerciement : partage natif (téléphone) ou copie du lien ----
+  const SHARE_URL = 'https://ripida.com/';
+  const dlg = document.querySelector('.thanks');
+  const shareBtn = dlg.querySelector('.ty-share'), copyBtn = dlg.querySelector('.ty-copy'), copyL = dlg.querySelector('.ty-copy-l');
+  const shareData = () => ({ title: 'Ripida', text: RIPIDA_T('shareText', 'Ripida compte tes runs en bike park et laisse les remontées de côté. Inscris-toi pour la tester :'), url: SHARE_URL });
+  if (navigator.share && (!navigator.canShare || navigator.canShare({ url: SHARE_URL }))) shareBtn.hidden = false;
+  function openThanks() {
+    copyBtn.classList.remove('done');
+    copyL.textContent = RIPIDA_T('tyCopy', 'Copier le lien');
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    (shareBtn.hidden ? copyBtn : shareBtn).focus();
+  }
+  const closeThanks = () => { if (dlg.open) dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
+  dlg.querySelector('.ty-close').addEventListener('click', closeThanks);
+  // clic sur le fond (hors de la fenêtre) : ferme
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeThanks(); });
+  shareBtn.addEventListener('click', () => { navigator.share(shareData()).catch(() => undefined); });
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(SHARE_URL); }
+    catch {
+      const t = document.createElement('textarea'); t.value = SHARE_URL; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;opacity:0'; dlg.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch { /* rien */ } t.remove();
+    }
+    copyBtn.classList.add('done');
+    copyL.textContent = RIPIDA_T('tyCopied', 'Lien copié');
+  });
+  window.__ripidaThanks = openThanks; // aperçu local : __ripidaThanks()
 
   // ---- vidéo : bouton lecture/pause, barre de progression (cliquable), temps restant ----
   document.querySelectorAll('.vid').forEach((box) => {

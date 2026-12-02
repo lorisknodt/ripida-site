@@ -206,6 +206,57 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
   .vis{height:auto;max-height:none}.vis svg{height:auto;max-height:300px}
 }
 
+/* ---------- journée rejouée (replay.js) : carte + écran « Aujourd'hui » de l'app ---------- */
+.replay{padding:12vh 0 10vh}
+.rp-lead{color:var(--tx2);max-width:640px;margin:18px 0 0}
+.rp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-top:40px;align-items:center}
+.rp-map{margin:0;position:relative;border-radius:28px;overflow:hidden;background:#14161A;border:1px solid var(--line)}
+.rp-map svg{display:block;width:100%;height:auto}
+.rp-relief path{fill:none;stroke:#1E2126;stroke-width:1.5}
+.rp-base{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+.rp-lift{stroke:#A78BFA;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round;opacity:.7}
+.rp-t{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.rp-t-lift{stroke-width:4.5}
+.rp-lbl{font-family:var(--body);font-size:15px;font-weight:600}
+.rp-halo{opacity:.25;animation:rpPulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rpPulse{from{transform:scale(.6);opacity:.45}to{transform:scale(1.8);opacity:0}}
+.rp-ctrl{position:absolute;left:14px;top:14px;display:flex;gap:8px}
+.rp-ctrl button{display:flex;align-items:center;gap:8px;height:40px;min-width:40px;padding:0 14px;border-radius:20px;border:1px solid #33363D;background:rgba(14,15,17,.78);color:var(--tx);font:600 15px var(--body);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rp-ctrl button:hover{border-color:var(--run)}
+.rp-play{justify-content:center;padding:0 !important;width:40px}
+.rp-play svg{width:14px;height:14px}.rp-play .i-play,.rp-play.paused .i-pause{display:none}.rp-play.paused .i-play{display:block}
+.rp-app{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rp-st{border-radius:24px;padding:20px 24px;color:#0E0F11;background:var(--lift);transition:background-color .4s}
+.rp-st small,.rp-h{display:block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.rp-st strong{display:block;font-family:var(--cond);font-style:italic;font-weight:800;font-size:clamp(44px,min(5vw,8vh),64px);line-height:1;white-space:nowrap}
+.rp-st strong.flip{animation:rpFlip .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rpFlip{from{opacity:0;transform:translateY(35%)}}
+.rp-st em{font-style:normal;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.rp-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:20px;overflow:hidden}
+.rp-stats div{background:var(--s1);padding:12px 18px}
+.rp-stats b{font-family:var(--cond);font-weight:800;font-size:clamp(30px,3vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}
+.rp-stats i{font-style:normal;color:var(--mut);font-size:16px;margin-left:3px}
+.rp-stats span{display:block;color:var(--mut);font-size:14px}
+.rp-h{color:var(--mut);font-size:12px;margin:0 0 8px 4px}
+.rp-bar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--s2)}
+.rp-bar i{display:block;min-width:2px}
+.rp-times{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums}
+.rp-runs ol{list-style:none;margin:0;padding:0;background:var(--s1);border-radius:20px;overflow:hidden;min-height:190px}
+.rp-runs li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
+.rp-runs li:first-child{border-top:0}
+.rp-runs li.new{animation:rpIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rpIn{from{opacity:0;transform:translateY(-12px)}}
+.rp-n{width:38px;height:38px;border-radius:10px;background:#0F3A40;color:var(--run);font-family:var(--cond);font-weight:800;font-size:21px;display:grid;place-items:center}
+.rp-runs b{display:block;font-weight:600;font-size:17px;line-height:1.25}
+.rp-runs li > span:nth-child(2) > span{display:block;color:var(--mut);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.rp-v{font-family:var(--cond);font-weight:800;color:var(--run);font-size:24px;white-space:nowrap}
+.rp-v small{font-size:13px;color:var(--run)}
+.rp-runs li.rp-empty{display:block;color:var(--mut);font-size:15px;padding:18px}
+.rp-runs li.rp-empty[hidden]{display:none}
+.rp-note{margin:18px 0 0;color:var(--mut);font-size:14px}
+@media (max-width:900px){.rp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:440px){.rp-st{padding:16px 18px}.rp-runs li{padding:10px 12px;gap:10px}.rp-lbl{font-size:20px}.rp-ctrl{position:static;padding:0 12px 12px}.rp-ctrl button{height:34px;min-width:34px;font-size:14px;padding:0 12px}.rp-play{width:34px}}
+
 /* ---------- écrans : défilement horizontal ---------- */
 .screens{padding:72px 0 10vh}
 /* ordinateur, fenêtre trop basse pour épingler : les téléphones passent à la ligne au lieu de défiler de côté */
@@ -509,6 +560,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- =================== JOURNÉE REJOUÉE : carte + écran en direct (replay.js) =================== -->
+<section class="scene replay" aria-labelledby="replay-titre">
+  <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
+  <div class="layer depth-1" data-depth="1" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative" data-depth="4">
+    <span class="eyebrow" data-i18n="rpEyebrow">La giornata in replay</span>
+    <h2 id="replay-titre" data-i18n="rpTitle">Una mattinata al bike park, <span style="color:var(--run);font-style:italic">in 30 secondi.</span></h2>
+    <p class="rp-lead" data-i18n="rpLead">Il telefono resta in tasca e Ripida segue la mattinata in diretta: riconosce ogni risalita e ogni run e mette tutto in ordine nella tua giornata.</p>
+    <div class="rp" data-replay>
+      <figure class="rp-map">
+        <svg viewBox="0 0 640 480" role="img" data-i18n-attr="aria-label:rpMapAria" aria-label="Mappa di un bike park di esempio con due impianti e tre trail, dove scorre la mattinata: quattro run e quattro risalite">
+          <g class="rp-relief"></g>
+          <path class="rp-base" d="M440 440 C360 462 250 452 165 405" stroke="#3A3E46" stroke-dasharray="1 9"/>
+          <path class="rp-base" d="M255 85 C295 125 340 140 330 190 S270 255 300 300 S385 335 375 380 S420 430 440 440" stroke="#C9CDD3" stroke-width="7" opacity=".22"/>
+          <path class="rp-base" d="M255 85 C295 125 340 140 330 190 S270 255 300 300 S385 335 375 380 S420 430 440 440" stroke="#0B0B0C" opacity="1"/>
+          <path class="rp-base" d="M255 85 C215 105 140 115 120 160 S165 230 135 265 S70 320 95 360 S150 395 165 405" stroke="#0A84FF"/>
+          <path class="rp-base" d="M505 60 C555 95 600 150 575 200 S505 250 555 300 S610 370 530 405 S460 432 440 440" stroke="#FF453A"/>
+          <path class="rp-lift" d="M165 405 L255 85"/>
+          <path class="rp-lift" d="M440 440 L505 60"/>
+          <g class="rp-lbl" aria-hidden="true">
+            <text x="14" y="214" fill="#5EA8FF">Flow Express</text>
+            <text x="345" y="262" fill="#C9CDD3">Black Rock</text>
+            <text x="472" y="335" fill="#FF7A72">La Directe</text>
+            <text x="150" y="442" fill="#A78BFA" text-anchor="end">Col Express</text>
+            <text x="456" y="470" fill="#A78BFA">Pradel</text>
+          </g>
+          <g class="rp-trace"></g>
+          <circle class="rp-halo" r="16" cx="165" cy="405"/>
+          <circle class="rp-dot" r="7" cx="165" cy="405" fill="#F4F4F2" stroke-width="4"/>
+        </svg>
+        <div class="rp-ctrl">
+          <button class="rp-play" type="button" aria-label="Mettre la journée en pause">
+            <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+            <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z" fill="currentColor"/></svg>
+          </button>
+          <button class="rp-again" type="button" data-i18n="rpAgain">Rivedi</button>
+        </div>
+      </figure>
+      <div class="rp-app" aria-hidden="true">
+        <div class="rp-st"><small data-i18n="rpNow">In corso</small><strong>REMONTÉE</strong><em>Col Express · télésiège</em></div>
+        <div class="rp-stats">
+          <div><b data-k="runs">0</b><span data-i18n="cntRuns">run</span></div>
+          <div><b data-k="drop">0</b><i>m</i><span data-i18n="cntDrop">di dislivello in discesa</span></div>
+          <div><b data-k="lifts">0</b><span data-i18n="cntLifts">risalite</span></div>
+          <div><b data-k="day">0 min</b><span data-i18n="rpDay">giornata</span></div>
+        </div>
+        <div class="rp-day"><span class="rp-h" data-i18n="rpYourDay">La tua giornata</span><div class="rp-bar"></div><div class="rp-times"><span class="rp-start">09:40</span><span class="rp-now">09:40</span></div></div>
+        <div class="rp-runs"><span class="rp-h" data-i18n="rpLastRuns">Ultimi run</span><ol><li class="rp-empty" data-i18n="rpFirst">Il tuo primo run comparirà qui.</li></ol></div>
+      </div>
+    </div>
+    <p class="rp-note" data-i18n="rpNote">Park, trail e giornata sono inventati per l’esempio.</p>
+  </div>
+</section>
+
 <!-- =================== ÉCRANS : défilement horizontal =================== -->
 <section class="scene screens" data-scene="ecrans" aria-labelledby="ecrans-titre">
   <div class="layer depth-0" data-depth="0" aria-hidden="true"></div>
@@ -633,7 +738,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </footer>
 
-<script src="/i18n.js?v=1916461e"></script>
+<script src="/i18n.js?v=b8f19d7f"></script>
 <script>
 // Langue : ?lang=xx, sinon le dernier choix, sinon la langue du navigateur, sinon l'anglais.
 // Le français est déjà dans la page ; les autres langues remplacent les textes marqués data-i18n.
@@ -682,6 +787,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   }
 })();
 </script>
+<script src="/replay.js?v=9323793c"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>

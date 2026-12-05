@@ -432,8 +432,12 @@ footer a{display:inline-block;padding:12px 0}
 </header>
 <script>
   (() => {
+    // fond plein dès qu'on défile ; avec l'animation du héros (plus bas), seulement une fois le
+    // téléphone 3D arrivé au bout de son animation : sinon la barre le coupe pendant qu'il tourne
     const top = document.querySelector('.top');
-    const set = () => top.classList.toggle('solid', window.scrollY > 10);
+    let solid = () => window.scrollY > 10;
+    const set = () => top.classList.toggle('solid', solid());
+    window.topSolidWhen = (fn) => { solid = fn; set(); };
     set();
     window.addEventListener('scroll', set, { passive: true });
   })();
@@ -1063,7 +1067,11 @@ footer a{display:inline-block;padding:12px 0}
   if (loaded) intro();
 
   const depthSpeed = { 0: 0.1, 1: 0.25, 2: 0.5, 3: 0.8, 4: 1, 5: 1.2 };
-  ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: '+=120%', onUpdate: (st) => { heroP = st.progress; if (phone3d) phone3d.setProgress(heroP); } });
+  const heroST = ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: '+=120%', onUpdate: (st) => { heroP = st.progress; if (phone3d) phone3d.setProgress(heroP); } });
+  // barre du haut pleine seulement après l'animation du téléphone (fin de ce déclencheur), ou dès
+  // que le héros est passé sous la barre (téléphone et tablette : héros pas épinglé, il sort avant)
+  const heroEl = document.querySelector('.hero'), topBar = document.querySelector('.top');
+  window.topSolidWhen(() => window.scrollY >= heroST.end - 1 || heroEl.getBoundingClientRect().bottom <= topBar.offsetHeight);
   const heroTl = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: coarse ? 'bottom top' : '+=120%', scrub: 0.6, pin: !coarse, pinType: 'fixed', anticipatePin: 1 } });
   document.querySelectorAll('.hero [data-depth]').forEach((el) => {
     const d = +el.dataset.depth;

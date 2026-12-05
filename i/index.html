@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ripida · Invitation</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!--
+  Lien d'invitation de Crew : https://ripida.com/i/#CODE (mobile/src/crew/friends.ts, inviteUrl).
+  Le code reste après le « # » : il n'est jamais envoyé au serveur. Le bouton ouvre l'app
+  (ripida://crew/invite?code=CODE) ; sinon, le code est à taper dans Crew. Aucun script tiers.
+-->
+<style>
+:root{--bg:#0E0F11;--surface:#1A1C20;--tx:#F4F4F2;--tx2:#C9CDD3;--dim:#9EA3AB;--accent:#00E5FF}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--tx2);font:17px/1.5 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding:24px}
+main{width:100%;max-width:420px;text-align:center}
+.logo{width:64px;height:64px}
+.brand{font:italic 800 30px system-ui,sans-serif;letter-spacing:.5px;color:var(--tx);margin:12px 0 28px}
+h1{font-size:24px;line-height:1.25;color:var(--tx);margin:0 0 12px}
+.code{font:700 34px ui-monospace,Menlo,monospace;letter-spacing:6px;color:var(--tx);background:var(--surface);border-radius:16px;padding:18px 12px;margin:24px 0}
+a.btn{display:block;min-height:52px;line-height:52px;border-radius:999px;background:var(--accent);color:#0E0F11;font-weight:700;text-decoration:none;margin:0 0 16px}
+a.btn:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+p{margin:0 0 12px}
+.small{font-size:15px;color:var(--dim)}
+.small a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>
+  <div class="brand">RIPIDA</div>
+  <h1 data-t="title">Un ami t’invite dans son Crew</h1>
+  <p data-t="body">Ouvre le lien dans Ripida : vous serez amis et vous pourrez comparer vos runs.</p>
+  <div class="code" id="code" aria-label="code">--------</div>
+  <a class="btn" id="open" href="ripida://crew/invite" data-t="open">Ouvrir dans Ripida</a>
+  <p class="small" data-t="manual">Rien ne s’ouvre ? Dans l’app : Crew › J’ai un code d’invitation, puis tape ce code. Il vaut 7 jours.</p>
+  <p class="small"><span data-t="noapp">Pas encore l’app ? Ripida arrive bientôt :</span> <a href="/">ripida.com</a></p>
+</main>
+<script>
+(function () {
+  var T = {
+    en: { title: 'A friend invites you to their Crew', body: 'Open the link in Ripida: you’ll be friends and can compare your runs.', open: 'Open in Ripida', manual: 'Nothing opens? In the app: Crew › I have an invite code, then enter this code. It’s valid for 7 days.', noapp: 'Don’t have the app yet? Ripida is coming soon:' },
+    de: { title: 'Du bist in eine Ripida-Crew eingeladen', body: 'Öffne den Link in Ripida: Ihr seid dann Freunde und könnt eure Runs vergleichen.', open: 'In Ripida öffnen', manual: 'Nichts passiert? In der App: Crew › Ich habe einen Einladungscode, dann diesen Code eingeben. Er gilt 7 Tage.', noapp: 'Noch keine App? Ripida kommt bald:' },
+    it: { title: 'Un amico ti invita nella sua Crew', body: 'Apri il link in Ripida: diventerete amici e potrete confrontare i vostri run.', open: 'Apri in Ripida', manual: 'Non si apre niente? Nell’app: Crew › Ho un codice d’invito, poi inserisci questo codice. Vale 7 giorni.', noapp: 'Non hai ancora l’app? Ripida arriva presto:' },
+    nl: { title: 'Je bent uitgenodigd in een Ripida-Crew', body: 'Open de link in Ripida: jullie worden vrienden en kunnen jullie runs vergelijken.', open: 'Openen in Ripida', manual: 'Gebeurt er niets? In de app: Crew › Ik heb een uitnodigingscode, typ dan deze code. Hij is 7 dagen geldig.', noapp: 'Nog geen app? Ripida komt binnenkort:' }
+  };
+  var lang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+  if (lang !== 'fr') {
+    var d = T[lang] || T.en;
+    document.documentElement.lang = T[lang] ? lang : 'en';
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = d[el.getAttribute('data-t')]; });
+  }
+  var code = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, '').slice(0, 8);
+  if (code.length === 8) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('open').href = 'ripida://crew/invite?code=' + code;
+  }
+})();
+</script>
+</body>
+</html>

@@ -91,6 +91,8 @@ window.RIPIDA_I18N = {
       faq5q: 'Can I import my Strava or Garmin rides?',
       faq5a: 'Yes. Export the ride as a GPX file from Strava or Garmin Connect, then import it into Ripida. The app splits it into runs and lifts, like a day recorded with the app itself.',
       faqParks: 'See the bike parks',
+      // lien vers l'article (site-articles/strava-lifts) : présent seulement sur les pages des langues où l'article existe
+      faqStrava: 'Why Strava counts the chairlift',
       ctaP: 'The bike park app is coming to your phone. Testing starts next season.',
       soon: 'Coming soon',
       footer1: '© Ripida · made by riders · real app screens, sample days',

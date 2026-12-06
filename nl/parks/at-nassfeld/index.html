@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nassfeld: bikepark, trails, liften en kaart · Ripida</title>
+<meta name="description" content="Nassfeld (Oostenrijk): 6 officiële trails (groen 1, rood 1, zwart 2) en 5 liften voor fietsen. Trailkaart en tijden van je runs met Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/nl/parks/at-nassfeld/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/at-nassfeld/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/at-nassfeld/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/at-nassfeld/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/at-nassfeld/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/at-nassfeld/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/at-nassfeld/">
+<meta property="og:title" content="Nassfeld: bikepark, trails, liften en kaart · Ripida">
+<meta property="og:description" content="Nassfeld (Oostenrijk): 6 officiële trails (groen 1, rood 1, zwart 2) en 5 liften voor fietsen. Trailkaart en tijden van je runs met Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/nl/parks/at-nassfeld/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Nassfeld","item":"https://ripida.com/nl/parks/at-nassfeld/"}]}</script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/nl/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
+  <ul class="langs"><li><a href="/fr/parks/at-nassfeld/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/at-nassfeld/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/at-nassfeld/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/at-nassfeld/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/at-nassfeld/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li>Nassfeld</li></ol>
+  <p class="kicker">Bikepark</p>
+  <h1>Nassfeld</h1>
+  <p class="where">Bezirk Hermagor, Oostenrijk</p>
+  <ul class="facts">
+    <li><b>6</b><span>officiële trails</span></li>
+    <li><b>4,9</b><span>km trails</span></li>
+    <li><b>5</b><span>liften voor fietsen</span></li>
+  </ul>
+  <p class="intro">Nassfeld heeft 6 officiële trails, samen 4,9 km. De langste is Flow Trail MEX Line (3,9 km). 5 liften nemen fietsen mee: Millennium-Express Sektion II, Gartnerkofelbahn, Madritschen, Millennium-Express Sektion I…</p>
+
+  <h2>Trailkaart</h2>
+  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in Nassfeld" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M538.9 282.4L537.2 287.3L523.2 327.0L511.2 360.9L502.7 385.2L491.2 417.8L486.3 431.6L473.5 468.1L463.9 495.2L453.0 526.2L441.3 559.4L427.3 599.2L419.7 620.7L417.1 628.2L408.3 653.1L397.4 684.2L394.1 693.5M590.9 827.1L597.2 827.0L615.4 826.9L634.2 826.7L657.5 826.5L679.7 826.3L689.3 826.2L707.9 826.1L727.3 825.9L755.4 825.7L763.7 825.6L772.4 825.5L786.9 825.4L816.7 825.1L827.6 825.0L841.3 824.9L850.2 824.8M552.8 896.7L550.1 897.1L545.7 897.7L531.4 899.8L507.8 903.2L489.4 905.9L457.8 910.5L436.6 913.6L413.8 916.9L390.5 920.3L361.5 924.5L339.7 927.7L315.5 931.2L302.9 933.1L296.4 934.0M612.3 36.0L611.0 40.4L606.5 55.3L594.4 96.1L587.8 118.2L579.8 145.1L570.4 176.5L561.2 207.5L554.1 231.4L552.6 236.5L546.1 258.1L543.5 266.8L541.4 274.1L538.9 282.4M394.1 693.5L390.6 701.6L383.9 717.3L369.2 751.5L355.2 784.3L352.1 791.6L340.0 819.6L337.7 825.1L323.5 858.5L312.0 885.3L297.6 918.5L294.5 925.9" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M478.2 931.9L478.7 929.4M499.5 969.4L500.0 964.9" stroke="#00E5FF" stroke-width="3.5"/><path d="M369.2 930.0L370.4 931.4L372.1 932.6L374.1 933.4L375.5 934.4L377.5 934.9L380.8 934.4L383.0 933.2L384.6 932.3L386.5 932.0L388.5 931.5L390.9 932.0L393.1 933.9L395.2 935.2L397.2 935.8L398.7 934.8L399.9 932.7L401.6 929.1L404.0 925.6L405.5 923.4L406.8 922.3L409.1 924.0L411.6 923.8L414.5 923.0L419.0 922.3L421.2 922.3L422.7 923.7L422.1 925.3L420.5 925.9L419.4 924.5L421.2 924.3M423.4 925.3L425.3 925.2L427.8 922.4L429.1 921.0L431.3 921.1L432.7 922.2L433.9 923.4L436.8 925.1" stroke="#00E5FF" stroke-width="3.5"/><path d="M473.5 1013.1L474.6 1011.7L475.0 1010.2L476.8 1010.3L479.0 1010.8L480.0 1010.2M471.3 1011.9L473.5 1013.1" stroke="#FF453A" stroke-width="3.5"/><path d="M544.2 274.7L546.4 274.8L547.9 273.7L548.8 271.4L549.0 269.8L550.4 268.4L551.6 270.5L552.7 272.0L555.2 271.7L556.6 268.9L557.7 266.6L559.7 267.2L561.6 266.9L563.0 265.5L564.6 265.7L566.3 264.8L567.5 263.1L569.4 262.1L571.5 263.3L573.0 265.0L573.6 266.9L573.1 269.1L572.9 270.8L575.0 269.0L575.6 271.1L577.4 271.0L579.6 271.4L582.0 270.7L583.8 270.8L585.5 272.1L586.5 273.2L588.0 274.4L590.9 274.2L592.9 272.8L594.6 272.1L597.4 272.7L599.8 272.4L601.1 270.4L602.2 271.8L603.3 269.6L604.3 271.8L605.9 271.7L609.5 268.3L613.7 265.4L614.3 263.5L612.8 257.8L611.8 256.1L612.1 254.5L614.6 256.0L614.4 252.8L617.5 253.5L617.9 252.0L616.7 250.8L619.2 251.0L619.5 248.8L622.4 249.1L622.0 246.6L626.0 247.4L626.0 245.7L627.5 246.2L627.5 244.4L631.2 245.3L631.1 242.9L633.5 243.7L633.4 241.7L636.5 242.9L637.5 241.5L638.9 242.2L639.0 240.0L643.1 241.9L642.3 238.2L644.9 237.7L647.2 237.9L648.5 238.9L648.8 242.7L650.8 242.9L652.4 242.7L655.0 243.0L656.5 242.2L658.7 241.2L662.9 239.7L664.7 239.0L666.9 238.3L668.7 238.0L669.6 236.9L667.7 236.1L666.1 235.2L666.6 233.3L668.1 232.7L670.5 233.5L671.3 231.2L670.7 228.7L669.3 226.9L671.6 225.8L673.4 225.4L671.7 224.6L669.9 224.4L670.7 222.6L672.1 221.8L673.8 221.4L675.5 221.6L675.4 220.0L673.4 219.1L672.6 217.8L674.8 217.4L674.2 211.9L674.1 210.1L676.0 208.7L678.0 207.9L680.8 207.2L682.2 206.2L684.1 204.3L685.4 202.1L686.0 200.3L684.5 198.5L683.0 198.0L683.1 195.9L682.3 194.1L681.0 192.8L679.4 191.5L678.1 190.6L676.7 189.0L679.3 187.2L677.5 185.6L678.7 183.6L677.9 182.0L675.2 180.6L673.6 180.0L672.1 179.4L670.9 177.4L669.8 174.6L671.0 172.3L670.4 170.5L669.0 169.3L665.3 164.8L662.3 162.5L657.6 159.9L655.4 158.6L653.5 157.8L651.0 156.9L648.6 156.0L647.1 154.6L646.2 153.3L644.0 150.2L642.6 148.3L640.3 146.7L638.0 145.8L636.5 144.8L631.4 142.5L630.3 140.9L631.3 139.5L631.9 137.7L629.9 136.5L625.5 134.9L621.3 133.6L618.9 133.0L616.9 132.2L614.4 131.2L611.5 130.8L609.1 129.7L607.8 128.9L602.4 128.9L600.7 128.7L599.2 129.1L596.8 129.1L594.6 129.6L592.4 130.6L590.4 131.8L590.1 129.7L588.5 127.5L586.1 126.1L586.2 125.4M592.5 124.0L592.0 120.3L592.9 118.2L593.4 116.0L594.3 114.6L595.0 112.9L597.0 111.5L598.8 111.9L600.4 111.0L602.0 111.4L600.4 110.3L598.1 110.4L599.7 108.6L602.3 109.0L599.6 106.5L597.9 106.0L599.7 105.2L601.8 105.2L600.6 103.6L598.7 102.8L600.1 101.5L599.3 99.8L601.7 97.9L603.5 98.7L606.0 98.9L608.3 99.1L609.8 98.6L611.8 98.5L613.6 98.8L615.7 98.3L617.3 98.6L619.5 98.4L621.7 99.0L621.1 97.3L622.9 96.6L625.3 95.9L625.6 94.2L623.3 93.0L621.7 93.1L623.1 92.0L621.6 90.7L619.6 89.5L617.5 87.9L616.6 86.6L615.0 86.3L618.0 86.6L616.1 83.9L614.5 82.6L612.9 82.2L611.5 81.4L607.0 82.5L609.8 80.2L611.6 79.8L610.1 78.9L608.6 78.3L606.3 78.0L604.1 78.6L605.0 76.9L607.3 75.9L608.8 74.4L611.7 72.9L613.5 72.6L614.8 71.1L616.2 68.7L617.9 67.4L619.1 67.0" stroke="#30D158" stroke-width="3.5"/><path d="M401.1 1023.0L402.6 1022.9L404.3 1022.6L406.1 1022.6L408.7 1022.0L411.1 1021.4L413.0 1021.3L414.8 1021.7L416.4 1021.7L417.9 1022.4L419.2 1023.6L420.9 1024.1L422.8 1024.5L425.3 1024.8L427.6 1025.3L429.7 1026.7L431.2 1027.9L433.0 1028.7L433.8 1029.2M310.5 944.5L312.2 943.9L314.0 944.0L316.1 944.5L319.9 944.5L322.7 942.6L324.6 941.2" stroke="#C9CDD3" stroke-width="6"/><path d="M401.1 1023.0L402.6 1022.9L404.3 1022.6L406.1 1022.6L408.7 1022.0L411.1 1021.4L413.0 1021.3L414.8 1021.7L416.4 1021.7L417.9 1022.4L419.2 1023.6L420.9 1024.1L422.8 1024.5L425.3 1024.8L427.6 1025.3L429.7 1026.7L431.2 1027.9L433.0 1028.7L433.8 1029.2M310.5 944.5L312.2 943.9L314.0 944.0L316.1 944.5L319.9 944.5L322.7 942.6L324.6 941.2" stroke="#0B0B0C" stroke-width="3.5"/></svg></div>
+  <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.</p>
+
+  <h2>Officiële trails</h2>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 1</p>
+  <ul class="rows"><li><span>Flow Trail MEX Line</span><span class="v">3,9 km</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rood · 1</p>
+  <ul class="rows"><li><span>Livio</span><span class="v">70 m</span></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 2</p>
+  <ul class="rows"><li><span>Yannick</span><span class="v">220 m</span></li><li><span>Singletrail Livio</span><span class="v">100 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 2</p>
+  <ul class="rows"><li><span>Easy Way</span><span class="v">570 m</span></li><li><span>Single Trail EASY WAY</span><span class="v">40 m</span></li></ul>
+  <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
+
+  <h2>Liften die fietsen meenemen</h2>
+  <ul class="rows"><li><span>Millennium-Express Sektion II</span><span class="v">Gondel</span></li><li><span>Gartnerkofelbahn</span><span class="v">Gondel</span></li><li><span>Madritschen</span><span class="v">Stoeltjeslift</span></li><li><span>Millennium-Express Sektion I</span><span class="v">Gondel</span></li><li><span>Millennium-Express Sektion III</span><span class="v">Gondel</span></li></ul>
+
+  <section class="help">
+    <h2>Ontbreekt er een trail?</h2>
+    <p>Deze kaart komt van OpenStreetMap, een open kaart die vrijwilligers met de hand bijhouden. De kaart kan dus onvolledig zijn: een trail die dit seizoen is geopend, of een naam of kleur die is veranderd, staat er misschien nog niet op.</p>
+    <p>Met Ripida kun je de kaart aanvullen. Rijd je een trail die niet op de kaart staat, dan stelt de app voor om hem een naam te geven en ons de track te sturen. Wij zetten hem dan in OpenStreetMap, voor alle riders. Dat werkt in elk park. Je kunt de kaart ook zelf verbeteren op <a href="https://www.openstreetmap.org/#map=14/46.5831/13.2728">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Nassfeld rijden met Ripida</h2>
+    <p>Start de dag op de parkeerplaats en laat je telefoon in je zak. Ripida verdeelt de dag zelf in runs en liften, laat zien op welke trail elke run lag en klokt hem. De kaart van Nassfeld werkt zonder bereik.</p>
+    <a class="btn" href="/nl/?ref=parks#inscription">Mail me als hij uit is</a>
+  </section>
+
+  <h2>Bikeparks in de buurt</h2>
+  <ul class="rows"><li><a href="/nl/parks/at-weiensee/">Weißensee</a><span class="v">14 km</span></li></ul>
+
+  <footer>
+    <span>Ripida is een onafhankelijke app en heeft geen band met Nassfeld. Kaartgegevens © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, stand 30 november 2026.</span>
+    <span><a href="/nl/parks/">Alle bikeparks</a> · <a href="/legal.html?lang=nl">Juridische info en privacy</a></span>
+  </footer>
+</main>
+</body>
+</html>

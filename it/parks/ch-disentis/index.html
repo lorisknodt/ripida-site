@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disentis: bike park, trail, impianti e mappa · Ripida</title>
+<meta name="description" content="Disentis (Svizzera): 6 trail ufficiali (verde 3, blu 1, rosso 1, nero 1) e 2 impianti aperti alle bici. Mappa dei trail e tempi dei tuoi run con Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/it/parks/ch-disentis/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/ch-disentis/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/ch-disentis/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/ch-disentis/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/ch-disentis/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/ch-disentis/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/ch-disentis/">
+<meta property="og:title" content="Disentis: bike park, trail, impianti e mappa · Ripida">
+<meta property="og:description" content="Disentis (Svizzera): 6 trail ufficiali (verde 3, blu 1, rosso 1, nero 1) e 2 impianti aperti alle bici. Mappa dei trail e tempi dei tuoi run con Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/it/parks/ch-disentis/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/it/"},{"@type":"ListItem","position":2,"name":"Bike park","item":"https://ripida.com/it/parks/"},{"@type":"ListItem","position":3,"name":"Disentis","item":"https://ripida.com/it/parks/ch-disentis/"}]}</script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/it/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
+  <ul class="langs"><li><a href="/fr/parks/ch-disentis/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/ch-disentis/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/ch-disentis/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/ch-disentis/" hreflang="it" lang="it" aria-current="page">it</a></li><li><a href="/nl/parks/ch-disentis/" hreflang="nl" lang="nl">nl</a></li></ul>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/it/">Home</a></li><li><a href="/it/parks/">Bike park</a></li><li>Disentis</li></ol>
+  <p class="kicker">Bike park</p>
+  <h1>Disentis</h1>
+  <p class="where">Bergbahnen Disentis, Surselva, Svizzera</p>
+  <ul class="facts">
+    <li><b>6</b><span>trail ufficiali</span></li>
+    <li><b>5,3</b><span>km di trail</span></li>
+    <li><b>2</b><span>impianti aperti alle bici</span></li>
+  </ul>
+  <p class="intro">Disentis ha 6 trail ufficiali, 5,3 km in tutto. Il più lungo è Flowtrail (2,8 km). 2 impianti portano le bici: Disentis-Caischavedra, Caischavedra-Gendusas.</p>
+
+  <h2>Mappa dei trail</h2>
+  <div class="map"><svg viewBox="0 0 1000 677" role="img" aria-label="Mappa dei trail ufficiali e degli impianti aperti alle bici di Disentis" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M935.1 557.6L749.8 519.5L676.8 504.4L430.1 453.7M371.4 482.6L366.9 481.4L357.6 478.9L326.0 470.4L308.0 465.5L292.1 461.2L242.0 447.8L206.4 438.2L169.7 428.3L130.8 417.8L86.2 405.8L65.5 400.2L55.7 397.6" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M920.4 610.1L922.5 610.4L924.3 609.8L924.1 608.1L926.4 607.2L927.2 605.2L926.6 603.2L927.9 604.2L928.8 602.7L928.2 600.5L929.9 601.3L931.5 600.6L935.4 596.7" stroke="#FF453A" stroke-width="3.5"/><path d="M919.9 608.7L921.7 609.3L922.0 607.1L920.6 605.8L919.6 604.5L921.1 603.7L923.2 605.2L924.5 604.0L922.2 601.2L920.8 599.7L921.6 598.1L924.4 599.8L926.0 600.7L926.8 599.1L925.5 597.4L927.0 596.8L926.7 595.2L928.3 595.2L929.2 595.7M930.4 596.4L931.2 595.1L933.0 596.6L935.3 596.0M929.2 595.7L930.4 596.4" stroke="#0A84FF" stroke-width="3.5"/><path d="M919.9 608.7L918.8 605.6L917.9 604.1L916.5 602.8L915.5 601.6L918.5 602.1L917.9 600.0L915.9 597.8L917.6 596.5L920.0 596.9L918.9 595.3L917.8 594.1L919.2 593.5" stroke="#30D158" stroke-width="3.5"/><path d="M935.3 596.0L927.9 592.8L926.1 593.1L925.0 594.3L923.5 594.9L919.2 593.5L917.6 592.9L914.5 592.0L912.0 591.4L908.8 590.0L907.3 588.5L906.3 586.4L906.2 584.7L905.4 587.9L906.8 591.2L908.0 594.0L909.4 596.2L912.8 599.8L914.0 601.4L916.3 603.5L917.8 604.9L918.9 606.7L919.9 608.7L920.4 610.1" stroke="#30D158" stroke-width="3.5"/><path d="M54.6 392.8L51.7 396.7L51.4 398.9L52.2 400.3L54.6 401.9L57.2 401.9L60.8 401.5L65.3 401.3L67.6 399.9L68.9 398.3L71.0 397.6L72.6 396.3L72.0 398.5L70.3 399.7L68.5 402.2L67.0 403.4L69.2 403.3L71.0 401.3L73.1 401.2L75.1 400.5L77.1 400.7L78.7 401.7L80.3 402.7L81.8 403.5L83.3 403.7L84.5 406.5L85.9 408.4L86.7 410.2L88.4 409.4L89.3 407.9L91.6 406.7L93.1 405.3L92.6 407.9L91.1 408.8L93.0 408.9L95.7 407.7L96.8 406.6L98.3 407.1L97.2 410.1L95.9 411.8L96.8 413.1L100.9 412.1L102.9 410.9L104.5 411.9L103.5 413.3L103.1 414.9L105.5 414.3L107.7 413.5L109.3 412.8L111.8 411.9L115.4 411.4L117.7 411.0L119.9 410.3L121.9 410.9L122.4 412.3L121.2 414.5L119.0 416.0L116.3 417.2L116.4 419.1L120.1 419.6L123.0 419.2L123.5 420.7L122.0 421.9L119.6 422.8L116.7 425.9L116.8 427.9L118.5 429.2L121.2 429.6L122.7 430.2L124.5 430.3L126.9 430.6L128.6 429.7L131.2 429.2L132.4 427.7L134.2 425.9L135.1 423.8L135.2 426.1L134.4 427.9L134.0 429.4L133.2 431.0L131.3 433.1L129.6 434.5L128.7 437.0L126.6 438.2L125.0 438.2L125.5 439.6L130.2 438.4L133.2 437.0L135.5 435.7L137.0 434.9L138.9 432.9L140.5 431.0L142.1 431.3L142.6 433.2L143.9 434.0L146.1 433.3L148.9 431.1L150.0 432.7L151.1 433.8L152.7 431.2L156.8 429.2L158.2 428.5L158.5 430.1L155.2 433.9L155.3 435.6L159.0 433.7L160.7 432.7L165.0 431.7L167.7 431.2L169.2 430.4L170.4 431.9L168.6 433.2L166.3 434.9L164.9 435.9L163.5 437.3L160.4 439.2L158.4 440.2L157.5 441.7L156.3 442.8L157.8 444.1L159.5 444.1L164.1 442.7L167.9 440.2L169.6 438.8L170.8 439.7L169.8 441.0L168.9 442.3L168.3 443.8L168.6 445.6L170.0 444.4L171.8 442.5L173.2 440.4L174.8 439.5L176.1 438.0L176.0 440.7L174.8 441.9L173.7 443.4L173.3 445.5L171.9 448.7L173.5 449.4L175.4 448.0L177.8 446.8L179.3 446.1L180.4 444.8L183.1 444.5L184.8 444.0L186.8 442.4L188.6 440.3L189.6 442.2L192.5 441.4L196.6 440.4L200.6 438.7L202.0 437.5L205.5 435.0L209.9 430.5L211.9 428.3L212.3 426.9L213.6 425.9L214.2 423.5L215.8 424.0L216.0 426.7L216.7 428.1L218.6 426.9L219.9 425.7L219.7 428.0L221.9 428.0L222.5 426.4L223.9 425.8L224.6 424.2L226.4 425.3L228.3 425.6L229.9 423.2L231.5 422.0L232.1 420.5L233.4 421.4L233.2 423.5L232.5 425.2L231.4 426.3L229.3 427.2L228.3 428.8L227.8 430.7L227.9 432.3L228.4 433.9L230.4 435.7L232.7 436.5L234.6 437.1L237.9 436.8L240.1 435.6L243.8 434.2L246.0 432.5L250.2 434.0L252.5 435.2L254.4 436.4L254.9 434.1L253.6 431.6L254.8 430.0L256.6 430.5L260.2 432.0L262.2 431.9L264.1 432.6L265.7 430.5L267.2 429.4L269.1 430.8L272.2 432.5L274.4 431.7L276.5 430.6L277.6 429.3L277.6 426.8L279.1 425.2L282.3 425.2L284.0 425.4L285.6 424.2L285.8 422.5L284.4 421.1L285.8 420.0L287.3 419.5L290.1 420.6L291.6 420.1L290.1 418.1L289.3 416.6L290.9 416.4L292.6 416.1L296.2 416.8L299.4 417.6L300.8 416.7L301.7 411.6L305.5 411.2L307.3 411.7L308.9 413.2L312.1 414.3L315.1 413.5L316.0 415.1L313.6 416.8L312.2 417.8L310.9 419.8L312.4 420.0L314.2 419.4L313.7 421.3L315.9 421.0L319.2 420.0L323.5 419.6L329.6 419.6L337.8 418.9L342.2 417.7L345.4 418.2L347.3 419.4L348.7 421.3L351.8 421.5L353.8 421.4L357.9 422.2L359.1 423.5L359.8 425.9L361.3 425.5L360.8 423.6L360.2 422.2L361.9 423.0L363.3 424.5L365.0 429.5L364.8 431.5L366.9 434.3L368.4 435.7L369.7 434.2L369.6 432.5L370.4 431.0L371.8 429.4L372.4 427.8L372.4 426.2L372.7 424.5L374.1 426.0L375.2 427.7L375.8 429.6L377.1 431.3L377.4 426.3L379.1 426.7L379.9 429.5L379.3 432.4L379.5 434.3L381.7 435.0L384.0 434.4L386.2 434.1L388.0 435.1L390.5 435.1L392.8 435.9L394.3 438.5L394.9 440.1L395.9 441.6L398.1 442.2L399.1 445.0L399.7 447.8L400.3 454.2" stroke="#30D158" stroke-width="3.5"/><path d="M735.5 29.7L735.4 31.8L735.1 34.5L734.1 35.7L732.3 36.7L731.1 38.1L729.0 40.4M729.0 40.4L727.8 41.9L726.1 43.3L725.3 47.5L718.9 51.1L711.5 58.3L711.0 61.3L714.1 68.5L718.3 72.7L719.6 74.1L720.1 69.6L722.5 72.3L722.6 74.0L723.6 75.3L725.0 75.9L724.9 78.3L726.3 77.3L727.0 78.6L728.5 77.5L730.2 78.4L731.1 80.3L733.0 81.3L733.7 82.6L733.6 84.4L735.1 84.0L736.0 85.5L737.3 87.3L739.3 89.7L742.9 92.6L744.8 95.7L746.3 95.9L747.6 97.4L746.0 98.5L743.8 99.1L745.1 101.0L744.2 102.7L743.3 104.0L741.9 105.6L742.2 107.6L742.4 109.9L741.2 112.0L739.9 113.2L738.2 113.4L737.9 115.0L738.7 117.2L740.8 119.7L742.9 120.6L744.5 120.5L745.8 121.5L746.6 125.8L748.8 129.9L754.6 136.5L756.1 136.3L755.9 138.8L758.5 140.8L761.1 139.8L764.5 139.2L764.5 141.9L766.7 144.0L770.2 145.3L772.6 146.5L774.0 145.4L774.7 144.0L774.3 142.3L776.0 140.2L776.9 138.5L778.7 139.1L778.7 141.0L782.1 141.0L782.4 143.6L783.6 144.6L783.0 146.8L785.3 147.9L786.7 149.3L787.2 150.8L789.5 152.3L789.2 154.2L788.4 157.0L787.8 158.5L787.6 160.4L788.2 162.1L792.5 161.1L793.6 159.8L795.8 160.8L797.0 162.0L799.4 162.6L800.6 164.5L802.3 164.1L804.2 162.9L805.6 162.1L806.4 158.0L813.1 148.8L811.8 147.1L811.3 143.0L812.8 142.3L814.2 143.6L816.9 141.4L818.7 140.7L823.2 143.3L828.0 147.1L829.8 146.2L828.7 149.0L829.0 152.0L828.3 154.9L829.8 154.4L825.5 160.4L833.3 165.8L833.9 173.1L839.7 178.4L839.7 185.4L844.6 188.7L844.3 193.2L852.1 206.9L852.6 216.4L856.0 219.8L856.3 223.2L859.9 224.0L863.1 230.1L861.7 233.3L864.5 237.8L868.4 245.6L869.9 248.8L869.4 254.4L872.7 254.9L873.5 257.6L875.5 260.2L877.5 262.9" stroke="#C9CDD3" stroke-width="6"/><path d="M735.5 29.7L735.4 31.8L735.1 34.5L734.1 35.7L732.3 36.7L731.1 38.1L729.0 40.4M729.0 40.4L727.8 41.9L726.1 43.3L725.3 47.5L718.9 51.1L711.5 58.3L711.0 61.3L714.1 68.5L718.3 72.7L719.6 74.1L720.1 69.6L722.5 72.3L722.6 74.0L723.6 75.3L725.0 75.9L724.9 78.3L726.3 77.3L727.0 78.6L728.5 77.5L730.2 78.4L731.1 80.3L733.0 81.3L733.7 82.6L733.6 84.4L735.1 84.0L736.0 85.5L737.3 87.3L739.3 89.7L742.9 92.6L744.8 95.7L746.3 95.9L747.6 97.4L746.0 98.5L743.8 99.1L745.1 101.0L744.2 102.7L743.3 104.0L741.9 105.6L742.2 107.6L742.4 109.9L741.2 112.0L739.9 113.2L738.2 113.4L737.9 115.0L738.7 117.2L740.8 119.7L742.9 120.6L744.5 120.5L745.8 121.5L746.6 125.8L748.8 129.9L754.6 136.5L756.1 136.3L755.9 138.8L758.5 140.8L761.1 139.8L764.5 139.2L764.5 141.9L766.7 144.0L770.2 145.3L772.6 146.5L774.0 145.4L774.7 144.0L774.3 142.3L776.0 140.2L776.9 138.5L778.7 139.1L778.7 141.0L782.1 141.0L782.4 143.6L783.6 144.6L783.0 146.8L785.3 147.9L786.7 149.3L787.2 150.8L789.5 152.3L789.2 154.2L788.4 157.0L787.8 158.5L787.6 160.4L788.2 162.1L792.5 161.1L793.6 159.8L795.8 160.8L797.0 162.0L799.4 162.6L800.6 164.5L802.3 164.1L804.2 162.9L805.6 162.1L806.4 158.0L813.1 148.8L811.8 147.1L811.3 143.0L812.8 142.3L814.2 143.6L816.9 141.4L818.7 140.7L823.2 143.3L828.0 147.1L829.8 146.2L828.7 149.0L829.0 152.0L828.3 154.9L829.8 154.4L825.5 160.4L833.3 165.8L833.9 173.1L839.7 178.4L839.7 185.4L844.6 188.7L844.3 193.2L852.1 206.9L852.6 216.4L856.0 219.8L856.3 223.2L859.9 224.0L863.1 230.1L861.7 233.3L864.5 237.8L868.4 245.6L869.9 248.8L869.4 254.4L872.7 254.9L873.5 257.6L875.5 260.2L877.5 262.9" stroke="#0B0B0C" stroke-width="3.5"/></svg></div>
+  <p class="note">I trail sono colorati per difficoltà. Gli impianti aperti alle bici sono in viola.</p>
+
+  <h2>Trail ufficiali</h2>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Verde · 3</p>
+  <ul class="rows"><li><span>Flowtrail</span><span class="v">2,8 km</span></li><li><span>Uphilltrail</span><span class="v">250 m</span></li><li><span>Flow Line Easy</span><span class="v">130 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blu · 1</p>
+  <ul class="rows"><li><span>Flow Line Advanced</span><span class="v">200 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rosso · 1</p>
+  <ul class="rows"><li><span>Flow Line Expert</span><span class="v">120 m</span></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 1</p>
+  <ul class="rows"><li><span>Via Fözli (extreme)</span><span class="v">1,8 km</span></li></ul>
+  <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
+
+  <h2>Impianti aperti alle bici</h2>
+  <ul class="rows"><li><span>Disentis-Caischavedra</span><span class="v">Funivia</span></li><li><span>Caischavedra-Gendusas</span><span class="v">Seggiovia</span></li></ul>
+
+  <section class="help">
+    <h2>Manca un trail?</h2>
+    <p>Questa mappa viene da OpenStreetMap, una mappa libera che dei volontari tengono aggiornata a mano. Per questo può essere incompleta: un trail aperto in questa stagione, un nome o un colore cambiati possono non esserci ancora.</p>
+    <p>Puoi completarla con Ripida. Quando fai un trail che non è sulla mappa, l’app ti propone di dargli un nome e di mandarci il tracciato, e noi lo aggiungiamo a OpenStreetMap per tutti i rider. Funziona in qualsiasi park. Puoi anche correggere la mappa da solo su <a href="https://www.openstreetmap.org/#map=14/46.7038/8.8168">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>A Disentis con Ripida</h2>
+    <p>Avvia la giornata al parcheggio e tieni il telefono in tasca. Ripida divide da sola la giornata in run e risalite, ti dice su quale trail era ogni run e lo cronometra. La mappa di Disentis funziona senza rete.</p>
+    <a class="btn" href="/it/?ref=parks#inscription">Avvisami quando esce</a>
+  </section>
+
+
+  <footer>
+    <span>Ripida è un’app indipendente e non ha legami con Disentis. Dati della mappa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, aggiornati al 1 dicembre 2026.</span>
+    <span><a href="/it/parks/">Tutti i bike park</a> · <a href="/legal.html?lang=it">Note legali e privacy</a></span>
+  </footer>
+</main>
+</body>
+</html>

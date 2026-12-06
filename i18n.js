@@ -101,6 +101,7 @@ window.RIPIDA_I18N = {
       tyEmail: 'Email',
       nContact: 'Any questions? <a href="mailto:contact@ripida.com">contact@ripida.com</a>',
       legalLink: 'Legal notice and privacy',
+      parksLink: 'Bike parks',
     },
     de: {
       title: 'Ripida · die App für deine Bikepark-Tage',
@@ -198,6 +199,7 @@ window.RIPIDA_I18N = {
       tyEmail: 'E-Mail',
       nContact: 'Fragen? <a href="mailto:contact@ripida.com">contact@ripida.com</a>',
       legalLink: 'Impressum und Datenschutz',
+      parksLink: 'Bikeparks',
     },
     it: {
       title: 'Ripida · l’app delle tue giornate al bike park',
@@ -295,6 +297,7 @@ window.RIPIDA_I18N = {
       tyEmail: 'E-mail',
       nContact: 'Domande? <a href="mailto:contact@ripida.com">contact@ripida.com</a>',
       legalLink: 'Note legali e privacy',
+      parksLink: 'Bike park',
     },
     nl: {
       title: 'Ripida · de app voor je bikeparkdagen',
@@ -392,6 +395,7 @@ window.RIPIDA_I18N = {
       tyEmail: 'E-mail',
       nContact: 'Vragen? <a href="mailto:contact@ripida.com">contact@ripida.com</a>',
       legalLink: 'Colofon en privacy',
+      parksLink: 'Bikeparks',
     },
   },
 };

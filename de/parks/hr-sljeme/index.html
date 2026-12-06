@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sljeme: Bikepark, Trails, Lifte und Karte · Ripida</title>
+<meta name="description" content="Sljeme (Kroatien): 10 offizielle Trails (grün 1, blau 2, rot 3, schwarz 4). Trail-Karte und Zeiten deiner Runs mit Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/de/parks/hr-sljeme/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/hr-sljeme/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/hr-sljeme/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/hr-sljeme/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/hr-sljeme/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/hr-sljeme/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/hr-sljeme/">
+<meta property="og:title" content="Sljeme: Bikepark, Trails, Lifte und Karte · Ripida">
+<meta property="og:description" content="Sljeme (Kroatien): 10 offizielle Trails (grün 1, blau 2, rot 3, schwarz 4). Trail-Karte und Zeiten deiner Runs mit Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/de/parks/hr-sljeme/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://ripida.com/de/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/de/parks/"},{"@type":"ListItem","position":3,"name":"Sljeme","item":"https://ripida.com/de/parks/hr-sljeme/"}]}</script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/de/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
+  <ul class="langs"><li><a href="/fr/parks/hr-sljeme/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/hr-sljeme/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/hr-sljeme/" hreflang="de" lang="de" aria-current="page">de</a></li><li><a href="/it/parks/hr-sljeme/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/hr-sljeme/" hreflang="nl" lang="nl">nl</a></li></ul>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/de/">Start</a></li><li><a href="/de/parks/">Bikeparks</a></li><li>Sljeme</li></ol>
+  <p class="kicker">Bikepark</p>
+  <h1>Sljeme</h1>
+  <p class="where">Zagreb, Grad Zagreb, Kroatien</p>
+  <ul class="facts two">
+    <li><b>10</b><span>offizielle Trails</span></li>
+    <li><b>16,6</b><span>km Trails</span></li>
+  </ul>
+  <p class="intro">Sljeme hat 10 offizielle Trails mit zusammen 16,6 km. Der längste ist MTB staza 18-20 (4,3 km).</p>
+
+  <h2>Trail-Karte</h2>
+  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Sljeme" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M395.2 1022.1L395.9 1020.8L399.4 1019.1L404.4 1018.5L408.2 1020.1L417.6 1023.5L419.2 1024.6L424.8 1025.8L429.3 1029.5L434.8 1030.8L437.2 1030.5L440.2 1030.9L444.1 1029.2L449.4 1028.3L452.2 1027.8L455.5 1027.2L459.3 1028.0L462.6 1027.0L465.5 1026.5L469.9 1025.4L468.4 1024.2L466.7 1024.0L465.1 1024.0L462.0 1023.2L464.3 1022.9L466.2 1022.3" stroke="#FF453A" stroke-width="3.5"/><path d="M212.8 891.8L213.6 887.7L214.7 885.2L215.2 882.8L215.6 878.1L216.1 876.0L215.8 874.1L215.2 872.3L214.5 868.2L213.5 866.8L210.5 864.3L209.9 862.6L207.3 858.1L205.7 856.6L203.9 854.0L201.2 852.0L199.3 848.8L198.6 846.6L197.8 844.4M197.8 844.4L197.1 839.0M218.3 935.9L214.0 933.3L210.9 933.4L209.1 930.3L207.6 924.1L205.6 923.2L205.8 920.4L206.2 918.3L206.9 915.3L207.0 911.2L208.1 909.6L208.6 907.2L206.2 904.4L207.0 902.7L205.5 900.2L206.9 898.9L207.8 895.9L210.1 894.3L211.1 893.0L212.8 891.8M287.7 982.1L286.3 981.3L285.0 980.5L283.3 979.7L281.5 982.0L280.8 983.4L278.9 982.0L277.4 980.9L275.6 978.1L274.3 977.2L270.6 976.2L268.9 973.5L267.0 971.9L265.1 971.7L262.9 972.0L260.0 968.2L258.4 965.9L255.8 964.4L253.1 964.1L249.7 962.8L248.1 962.7L245.5 961.1L243.3 960.9L241.7 961.2L239.0 958.5L237.4 957.7L235.8 957.9L232.9 957.5L230.7 954.5M174.0 299.5L172.7 302.1L169.4 302.6L167.7 303.0L167.9 304.7L168.6 306.1L169.8 310.4L170.6 315.1L170.8 318.6L170.1 320.6L167.4 324.8L167.4 326.6L167.8 328.6L167.1 334.5L166.7 336.7L167.8 340.7L168.3 342.7L168.7 344.4L168.4 346.0L168.6 349.6L170.3 353.2L172.2 355.1L172.8 356.7M172.8 356.7L172.9 358.8L174.3 364.5M172.8 356.7L174.3 356.6L174.4 358.9L175.6 361.6L174.3 364.5M174.3 364.5L174.0 367.9L172.1 370.7L171.0 374.4L169.6 377.3L168.6 382.4L167.7 384.0L167.5 386.1L166.4 387.0M171.9 272.7L166.6 276.7L166.4 278.5L167.3 280.0L167.4 282.4L167.3 285.0L169.9 289.3L175.3 294.5L175.8 297.3L174.0 299.5" stroke="#FF453A" stroke-width="3.5"/><path d="M197.1 839.0L196.9 836.4L194.2 834.2L192.2 832.4L190.4 831.2L189.6 828.8L188.9 826.9L188.9 825.1L188.2 823.2L188.9 820.5L189.5 819.0L188.9 816.3L188.2 814.5L186.5 812.5L185.1 807.8L184.9 805.5L184.9 802.8L184.3 798.3L183.6 795.4L184.0 793.2L184.1 788.6L183.2 783.8L184.1 782.0L185.8 780.2L186.5 777.8L186.5 774.6L190.4 771.4L192.6 769.4L194.9 765.6L196.3 764.0L195.4 759.5L196.1 757.2L198.6 756.3L199.6 755.2L201.1 752.8L203.8 750.4L206.2 748.7L206.8 747.3L206.7 745.0L207.1 741.5L207.3 739.9L207.4 736.4L206.9 734.4L209.1 729.7L210.3 728.1L208.0 727.1L205.7 725.2L206.2 723.0L204.8 720.4L202.7 719.0L198.0 716.7L201.8 716.5L201.1 711.9L200.4 709.6L199.7 707.0L199.0 703.9L199.5 701.0L197.7 700.1L195.1 697.8L194.2 694.9L194.9 692.9L195.5 690.6L194.5 687.2L192.4 685.4L190.4 684.2L189.7 682.7L188.3 681.3L188.1 679.7L189.0 678.1L188.7 676.1L190.4 674.2L190.4 672.6L188.1 669.7L186.0 668.7L182.9 667.0L181.1 665.1L180.6 662.4L179.0 660.3L178.2 658.2L174.9 655.4L173.1 655.6L169.2 654.4L166.8 652.7L164.1 652.3L161.7 652.5L159.7 651.6L157.9 650.5L155.4 647.9L151.4 646.5L148.5 645.1L144.1 644.2L140.0 642.7L137.7 642.2L135.6 640.7L137.5 638.6L137.1 636.5L137.6 633.7L135.6 633.6L132.9 633.3L131.1 633.5L129.7 632.4L130.5 630.9L129.4 627.9L128.5 622.9L129.8 620.6L130.9 618.9L133.2 617.7L134.1 615.9L132.3 612.6L131.2 608.6L128.5 605.5L129.0 603.0L129.1 599.6L130.2 597.4L129.7 594.6L130.1 591.0L131.9 590.3L133.3 589.3" stroke="#FF453A" stroke-width="3.5"/><path d="M175.1 716.6L152.5 698.3M171.1 415.6L171.5 412.1L171.3 408.8L170.2 402.1L169.1 397.4L167.9 393.9L167.4 391.7M307.1 455.0L302.5 454.3L290.5 448.3L276.3 436.8L269.8 427.6L262.5 421.9L260.6 418.9L252.8 413.5L251.3 411.2L249.8 407.1L240.9 397.6L237.9 390.4L237.9 387.0L236.1 378.6L235.2 371.8L233.6 369.6L230.0 373.1L227.3 376.7M178.8 449.1L178.2 439.3L177.1 431.8L173.5 424.4L171.1 415.6M133.3 589.3L133.7 587.3L134.9 585.3L134.6 583.4L135.2 579.6L134.9 577.4L135.7 573.1L135.5 568.3L137.7 562.9L140.6 557.4L142.1 554.4L143.2 551.3L145.0 546.6L146.2 540.8L146.8 538.1L147.1 535.5L147.5 530.0L146.9 525.3L146.5 521.0L143.6 514.3L143.7 509.3L149.6 499.1M162.6 640.3L159.7 651.6L159.3 653.4L150.4 661.0L141.2 667.6L136.2 679.2L136.6 686.2M133.3 589.3L131.9 598.3L130.8 602.4L134.1 611.7L138.5 621.2L147.8 630.9L157.5 638.9L162.6 640.3M227.3 376.7L224.9 375.4L223.3 375.0L218.7 374.1L217.7 372.3L217.1 370.1L214.8 367.9L213.0 370.2M149.6 499.1L155.4 478.5L167.1 466.7L170.6 458.8L178.8 449.1M197.7 965.3L194.0 959.3L184.8 947.7L181.1 931.9L170.0 913.3L164.9 897.4L165.9 886.3L179.9 859.9M203.9 992.7L200.9 970.4L197.7 965.3M201.3 1027.0L198.8 1025.9L194.6 1022.6L181.1 1016.9L180.4 1013.8L180.3 1011.2L183.5 1008.8L184.4 1001.8L188.1 1002.8L193.7 1005.5L196.2 1003.3L203.9 992.7M152.5 698.3L139.5 690.2L136.6 686.2" stroke="#0A84FF" stroke-width="3.5"/><path d="M616.9 381.9L618.2 379.1L620.2 374.3L620.1 371.8L617.7 366.8L615.9 361.6L615.1 356.7L615.0 353.0L612.6 347.5L609.1 340.8L607.3 336.0L607.3 330.8L607.2 325.7L607.9 322.8L608.4 321.0L607.8 315.6L606.6 310.5L605.7 303.6L602.6 296.1L597.9 286.3L594.1 281.9L590.4 274.5L588.6 270.5L585.6 259.5L583.5 255.7L581.1 250.0L579.7 246.2L580.0 244.1L581.5 241.6L584.1 238.6L586.1 235.2L586.7 232.0L587.0 227.9L586.7 225.2L585.6 223.5L582.8 220.6L580.3 217.5L577.4 212.6L575.1 209.5L575.4 206.4L575.3 199.7L574.6 195.1L574.5 193.0M454.1 77.0L456.5 76.4L459.9 75.4L463.8 76.0L468.5 75.3L470.8 74.1L473.1 72.2L474.2 70.4L479.6 65.7L483.8 65.3L485.5 58.7L489.0 56.6L493.3 54.5L495.4 54.2L499.0 54.4L500.0 52.2L501.5 47.8L502.8 44.6L504.8 42.0L507.9 43.2L514.4 44.1L518.0 43.1L526.3 45.4M575.0 174.8L574.5 178.1L574.6 180.5L575.4 187.3L574.5 193.0M616.9 381.9L618.2 385.8L618.4 388.5L619.3 392.8L620.7 396.4L622.2 399.6L624.9 403.0L627.1 406.1L630.1 408.8L631.4 409.7M508.3 91.2L511.0 94.0L515.1 96.3L517.2 98.3L516.3 102.8L515.4 104.7L515.5 106.6L515.9 109.0L515.4 112.1L513.7 115.8L512.5 120.4L510.9 121.8L509.0 123.6M509.0 123.6L512.4 125.0L515.1 126.4L517.5 126.9L520.0 126.0L521.8 124.6L523.5 124.0L525.6 123.2L528.9 122.2L530.4 120.4L533.5 118.6L536.3 117.1L541.1 112.8L543.5 109.2L546.2 106.7L548.0 106.4L549.8 106.8L550.4 108.6L550.2 110.3L548.2 113.6L546.4 116.8L547.1 118.4L548.5 119.0L550.3 119.1L552.7 117.9L555.4 116.8L556.8 118.6L554.8 122.7L553.4 125.2L552.2 126.9L552.5 128.5L554.0 129.3L555.3 128.2L556.8 127.7L558.3 126.7L559.8 125.7L561.7 124.6L565.1 123.3L564.5 125.0L563.9 126.8L563.8 128.9L562.1 131.5L561.0 132.7L559.4 133.8L557.2 134.8L555.0 135.6L553.5 136.6L554.4 139.2L556.0 141.2L557.7 142.5L558.6 144.1L560.7 146.6L562.2 149.1L563.2 150.7L564.2 152.5L565.2 154.4L567.5 157.3M567.5 157.3L571.0 162.4L572.6 168.0L573.2 170.7L575.4 172.2L575.0 174.8M947.3 733.3L943.1 730.7L933.0 716.1L916.8 709.2L910.6 709.6L905.4 706.6L897.3 702.1L886.5 699.5L885.1 692.3L884.6 689.7L884.0 686.0L883.4 679.5L883.8 677.0L882.6 671.9L880.8 666.6L878.2 663.8L875.7 658.3L875.9 656.4L874.3 652.4L871.9 647.7L870.6 643.4L868.5 640.1L863.7 631.7L860.2 624.9L857.5 621.3L856.2 618.5L852.3 612.9L851.2 611.8L847.8 608.4L843.5 603.7L842.0 602.9L841.0 601.7L837.4 598.0L832.5 590.4L828.7 590.4L824.9 588.1L821.9 583.4L821.4 580.5L821.1 578.8L820.5 574.0L821.6 568.3L821.4 565.9L821.3 563.7L821.8 558.9L821.1 555.6L820.0 551.4L816.7 545.4L809.5 540.4L806.4 538.4L804.1 538.7L801.3 539.1L797.8 537.7L792.7 535.8L787.6 533.1L786.1 531.4L785.0 529.6L784.5 527.6L783.7 525.7" stroke="#0A84FF" stroke-width="3.5"/><path d="M335.7 211.8L332.9 208.1L332.7 204.1L331.9 198.9L330.7 192.5L329.9 195.3L329.4 197.4L327.7 200.1L325.1 202.7L322.5 202.9L318.3 202.6L314.4 201.6L307.3 200.1" stroke="#30D158" stroke-width="3.5"/><path d="M497.4 427.3L499.2 430.6L499.1 432.3L501.0 432.7L502.8 432.3L504.7 432.7L504.5 434.9L505.6 437.4L506.7 439.0L506.7 440.7L509.1 445.1L510.9 451.2L512.6 456.8L514.4 462.4L517.7 466.2L520.7 468.2L521.9 469.9L523.3 471.0L526.1 473.2L527.2 472.2L529.5 471.9L532.3 473.3L535.1 476.5L536.6 478.8L537.3 481.5L539.1 482.2L540.8 483.5L541.8 485.1L544.0 486.4L545.9 486.2L547.8 485.7L548.6 489.6L550.4 490.5L551.8 489.4L553.0 492.1L555.7 491.2L558.3 495.0L558.5 497.8L558.7 501.3L558.7 509.0L560.1 510.8L563.1 515.2L563.2 517.1L565.7 521.1L567.0 525.0L569.3 531.1L569.6 533.9L572.7 543.5L572.3 547.9L572.4 549.9L573.4 552.6L572.8 562.6L571.0 567.5L570.8 569.1L569.2 572.1L568.9 574.3L568.4 576.8L569.6 577.9L570.5 580.0L571.8 579.0L573.2 580.3L574.0 583.5L573.7 585.8L575.2 591.1L574.2 595.6L575.9 601.2L574.1 606.1L569.6 610.3L565.3 611.3L561.8 611.7L560.3 611.5L559.0 612.3L559.4 614.4L560.6 616.7L560.5 618.1M396.9 442.0L403.6 442.0L413.2 443.0L417.2 442.5L416.3 441.2L412.3 439.3L408.0 436.1L406.7 433.9L402.7 431.2L400.5 429.8L404.1 427.3L406.5 424.4L404.3 420.1L404.4 417.1L405.1 413.4L408.2 413.5L410.4 411.1L415.7 410.0L421.4 407.6L423.4 406.2M423.4 406.2L425.0 406.2L428.6 406.7L434.9 410.3L437.9 410.8L440.4 410.2L441.3 406.7L447.1 406.1L451.0 405.7L454.5 401.6L462.2 406.5L464.2 412.2L464.4 418.4L466.0 422.1L469.7 424.5L474.5 422.0L475.9 420.9L480.7 421.6L485.0 420.9L492.2 422.5L496.7 425.6L497.4 427.3M559.1 621.1L559.2 623.4L560.4 626.0L560.3 627.8L560.3 631.5L560.3 635.5L559.2 638.8L557.0 641.8L555.8 645.1L553.7 647.5L552.0 650.4L551.4 652.1L551.4 653.9L551.8 655.6M129.7 632.4L127.9 637.5L126.4 643.7L123.3 647.6L118.9 648.2L119.6 652.5L122.5 654.6L123.1 656.3L117.2 659.0L117.4 661.2L122.6 661.9L125.2 663.3L126.7 666.4L128.7 666.8L126.3 671.0L127.2 673.5L130.8 677.1L136.2 679.2L144.0 682.7L149.1 684.5L152.5 687.2L155.1 691.6L159.6 693.9L161.4 695.3L164.0 698.2L167.6 700.8L171.5 702.9L175.5 708.5L179.1 713.2L179.9 716.8L186.3 719.8L188.3 722.7L193.1 727.8L195.3 730.5L195.3 732.8L196.2 734.6L199.1 734.2L201.4 738.0L201.5 740.7L198.1 744.5L196.8 748.5L193.4 753.8L193.5 756.0L195.3 758.3M177.9 273.3L179.1 274.9L178.3 277.1L177.1 278.0L176.7 279.9L178.7 279.9L180.3 279.7L178.3 283.0L180.5 284.9L181.9 285.6L185.2 288.2L188.7 290.1L186.7 291.3L187.7 293.0L185.5 293.9L185.2 295.5L186.4 296.6L185.8 299.0L186.1 301.6L185.9 303.1L185.0 304.4L182.3 305.3L179.5 305.8L176.8 306.7L174.8 306.9L173.0 307.9L172.6 310.7L172.4 312.2L174.0 313.8L175.4 315.7L176.6 316.7L178.4 317.7L181.0 318.3L180.6 319.8L179.3 320.9L177.6 321.8L179.6 321.8L181.2 323.1L180.5 325.5L179.3 326.7L180.9 330.0L181.3 332.3L181.1 334.2L181.0 336.2L183.0 336.8L184.9 336.0L188.9 334.9L189.3 335.1M217.3 292.3L218.8 293.5L223.8 295.3L229.5 295.5L233.2 297.3L234.9 298.6L235.7 300.2L239.2 300.7L241.6 301.1L242.1 302.8L245.4 305.1L246.8 306.9L247.4 310.6L247.9 312.8L249.2 314.9L245.4 316.6L244.1 318.6M198.6 273.6L200.2 275.0L201.8 277.9L202.1 280.3L203.7 281.1L205.3 282.6L207.4 285.7L208.8 287.3L213.1 289.7L217.3 292.3" stroke="#C9CDD3" stroke-width="6"/><path d="M497.4 427.3L499.2 430.6L499.1 432.3L501.0 432.7L502.8 432.3L504.7 432.7L504.5 434.9L505.6 437.4L506.7 439.0L506.7 440.7L509.1 445.1L510.9 451.2L512.6 456.8L514.4 462.4L517.7 466.2L520.7 468.2L521.9 469.9L523.3 471.0L526.1 473.2L527.2 472.2L529.5 471.9L532.3 473.3L535.1 476.5L536.6 478.8L537.3 481.5L539.1 482.2L540.8 483.5L541.8 485.1L544.0 486.4L545.9 486.2L547.8 485.7L548.6 489.6L550.4 490.5L551.8 489.4L553.0 492.1L555.7 491.2L558.3 495.0L558.5 497.8L558.7 501.3L558.7 509.0L560.1 510.8L563.1 515.2L563.2 517.1L565.7 521.1L567.0 525.0L569.3 531.1L569.6 533.9L572.7 543.5L572.3 547.9L572.4 549.9L573.4 552.6L572.8 562.6L571.0 567.5L570.8 569.1L569.2 572.1L568.9 574.3L568.4 576.8L569.6 577.9L570.5 580.0L571.8 579.0L573.2 580.3L574.0 583.5L573.7 585.8L575.2 591.1L574.2 595.6L575.9 601.2L574.1 606.1L569.6 610.3L565.3 611.3L561.8 611.7L560.3 611.5L559.0 612.3L559.4 614.4L560.6 616.7L560.5 618.1M396.9 442.0L403.6 442.0L413.2 443.0L417.2 442.5L416.3 441.2L412.3 439.3L408.0 436.1L406.7 433.9L402.7 431.2L400.5 429.8L404.1 427.3L406.5 424.4L404.3 420.1L404.4 417.1L405.1 413.4L408.2 413.5L410.4 411.1L415.7 410.0L421.4 407.6L423.4 406.2M423.4 406.2L425.0 406.2L428.6 406.7L434.9 410.3L437.9 410.8L440.4 410.2L441.3 406.7L447.1 406.1L451.0 405.7L454.5 401.6L462.2 406.5L464.2 412.2L464.4 418.4L466.0 422.1L469.7 424.5L474.5 422.0L475.9 420.9L480.7 421.6L485.0 420.9L492.2 422.5L496.7 425.6L497.4 427.3M559.1 621.1L559.2 623.4L560.4 626.0L560.3 627.8L560.3 631.5L560.3 635.5L559.2 638.8L557.0 641.8L555.8 645.1L553.7 647.5L552.0 650.4L551.4 652.1L551.4 653.9L551.8 655.6M129.7 632.4L127.9 637.5L126.4 643.7L123.3 647.6L118.9 648.2L119.6 652.5L122.5 654.6L123.1 656.3L117.2 659.0L117.4 661.2L122.6 661.9L125.2 663.3L126.7 666.4L128.7 666.8L126.3 671.0L127.2 673.5L130.8 677.1L136.2 679.2L144.0 682.7L149.1 684.5L152.5 687.2L155.1 691.6L159.6 693.9L161.4 695.3L164.0 698.2L167.6 700.8L171.5 702.9L175.5 708.5L179.1 713.2L179.9 716.8L186.3 719.8L188.3 722.7L193.1 727.8L195.3 730.5L195.3 732.8L196.2 734.6L199.1 734.2L201.4 738.0L201.5 740.7L198.1 744.5L196.8 748.5L193.4 753.8L193.5 756.0L195.3 758.3M177.9 273.3L179.1 274.9L178.3 277.1L177.1 278.0L176.7 279.9L178.7 279.9L180.3 279.7L178.3 283.0L180.5 284.9L181.9 285.6L185.2 288.2L188.7 290.1L186.7 291.3L187.7 293.0L185.5 293.9L185.2 295.5L186.4 296.6L185.8 299.0L186.1 301.6L185.9 303.1L185.0 304.4L182.3 305.3L179.5 305.8L176.8 306.7L174.8 306.9L173.0 307.9L172.6 310.7L172.4 312.2L174.0 313.8L175.4 315.7L176.6 316.7L178.4 317.7L181.0 318.3L180.6 319.8L179.3 320.9L177.6 321.8L179.6 321.8L181.2 323.1L180.5 325.5L179.3 326.7L180.9 330.0L181.3 332.3L181.1 334.2L181.0 336.2L183.0 336.8L184.9 336.0L188.9 334.9L189.3 335.1M217.3 292.3L218.8 293.5L223.8 295.3L229.5 295.5L233.2 297.3L234.9 298.6L235.7 300.2L239.2 300.7L241.6 301.1L242.1 302.8L245.4 305.1L246.8 306.9L247.4 310.6L247.9 312.8L249.2 314.9L245.4 316.6L244.1 318.6M198.6 273.6L200.2 275.0L201.8 277.9L202.1 280.3L203.7 281.1L205.3 282.6L207.4 285.7L208.8 287.3L213.1 289.7L217.3 292.3" stroke="#0B0B0C" stroke-width="3.5"/></svg></div>
+  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt.</p>
+
+  <h2>Offizielle Trails</h2>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Grün · 1</p>
+  <ul class="rows"><li><span>Staza 107</span><span class="v">270 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blau · 2</p>
+  <ul class="rows"><li><span>MTB staza 18-20</span><span class="v">4,3 km</span></li><li><span>Staza bez daha</span><span class="v">3,8 km</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rot · 3</p>
+  <ul class="rows"><li><span>Enduro biciklistička staza &quot;Opušteno&quot;</span><span class="v">1,7 km</span></li><li><span>MTB Enduro &quot;Opusteno&quot;</span><span class="v">1,7 km</span></li><li><span>singletrack</span><span class="v">480 m</span></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Schwarz · 4</p>
+  <ul class="rows"><li><span>Rodeo</span><span class="v">2,4 km</span></li><li><span>MTB Enduro &quot;Opusteno&quot; tehnički dio</span><span class="v">1,0 km</span></li><li><span>Singletrack uz Enduro</span><span class="v">570 m</span></li><li><span>Osinjak</span><span class="v">400 m</span></li></ul>
+  <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
+
+
+  <section class="help">
+    <h2>Fehlt ein Trail?</h2>
+    <p>Diese Karte stammt aus OpenStreetMap, einer freien Karte, die Freiwillige von Hand pflegen. Sie kann deshalb unvollständig sein: Ein Trail, der diese Saison eröffnet wurde, oder ein geänderter Name oder eine geänderte Farbe fehlen vielleicht noch.</p>
+    <p>Mit Ripida kannst du sie ergänzen. Fährst du einen Trail, der nicht auf der Karte ist, schlägt dir die App vor, ihn zu benennen und uns seinen Track zu schicken. Wir tragen ihn dann in OpenStreetMap ein, für alle Rider. Das geht in jedem Park. Du kannst die Karte auch selbst auf <a href="https://www.openstreetmap.org/#map=14/45.8990/15.9470">openstreetmap.org</a> korrigieren.</p>
+  </section>
+
+  <section class="app">
+    <h2>Sljeme mit Ripida fahren</h2>
+    <p>Starte den Tag am Parkplatz und lass das Handy in der Tasche. Ripida teilt den Tag selbst in Runs und Liftfahrten auf, zeigt dir, auf welchem Trail jeder Run lag, und stoppt die Zeit. Die Karte von Sljeme läuft ohne Netz.</p>
+    <a class="btn" href="/de/?ref=parks#inscription">Sag mir Bescheid, wenn sie da ist</a>
+  </section>
+
+
+  <footer>
+    <span>Ripida ist eine unabhängige App und steht in keiner Verbindung zu Sljeme. Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Stand 4. Dezember 2026.</span>
+    <span><a href="/de/parks/">Alle Bikeparks</a> · <a href="/legal.html?lang=de">Impressum und Datenschutz</a></span>
+  </footer>
+</main>
+</body>
+</html>

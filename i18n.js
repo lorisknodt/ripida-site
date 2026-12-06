@@ -6,8 +6,8 @@ window.RIPIDA_I18N = {
   langs: { fr: 'Français', en: 'English', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands' },
   t: {
     en: {
-      title: 'Ripida · your bike park days, sorted',
-      metaDesc: 'Ripida tracks your bike park day from your pocket and splits your runs from lifts and breaks on its own. You get stats for every run and the park’s official trails, with no signal or account needed.',
+      title: 'Ripida · the bike park app that splits runs from lifts',
+      metaDesc: 'Ripida tracks your bike park day from your pocket and splits your runs from the lifts. Time, vertical and trail for every run, no signal needed.',
       ogTitle: 'Ripida · every run counts. The lifts don’t.',
       ogDesc: 'The app that splits your bike park day into runs, lifts, shuttles and breaks, with your phone in your pocket and no signal needed.',
       ogImgAlt: 'Ripida: the logo and the app on a phone, with a run in progress',
@@ -104,8 +104,8 @@ window.RIPIDA_I18N = {
       parksLink: 'Bike parks',
     },
     de: {
-      title: 'Ripida · die App für deine Bikepark-Tage',
-      metaDesc: 'Ripida zeichnet deinen Bikepark-Tag auf, während das Handy in der Tasche bleibt, und trennt Runs, Liftfahrten und Pausen von selbst. Du bekommst Stats für jeden Run und die offiziellen Trails des Bikeparks, auch ohne Netz und ohne Konto.',
+      title: 'Ripida · die Bikepark-App, die Runs und Lifte trennt',
+      metaDesc: 'Ripida zeichnet deinen Bikepark-Tag auf, Handy in der Tasche, und trennt Runs von Liftfahrten. Zeit, Tiefenmeter und Trail für jeden Run, auch ohne Netz.',
       ogTitle: 'Ripida · Jeder Run zählt. Die Liftfahrten nicht.',
       ogDesc: 'Die App, die deinen Bikepark-Tag in Runs, Lifte, Shuttles und Pausen aufteilt, mit dem Handy in der Tasche und auch ohne Netz.',
       ogImgAlt: 'Ripida: das Logo und die App auf einem Handy, mitten in einem Run',
@@ -202,8 +202,8 @@ window.RIPIDA_I18N = {
       parksLink: 'Bikeparks',
     },
     it: {
-      title: 'Ripida · l’app delle tue giornate al bike park',
-      metaDesc: 'Ripida registra la tua giornata al bike park con il telefono in tasca e separa da sola discese, risalite e pause. Hai le statistiche di ogni run e i trail ufficiali del bike park, anche senza campo e senza account.',
+      title: 'Ripida · l’app da bike park che separa run e risalite',
+      metaDesc: 'Ripida registra la tua giornata al bike park, telefono in tasca, e separa i run dalle risalite. Tempo, dislivello e trail di ogni run, anche senza campo.',
       ogTitle: 'Ripida · ogni run conta, le risalite no',
       ogDesc: 'L’app che divide la tua giornata al bike park in discese, risalite, shuttle e pause, con il telefono in tasca e anche senza campo.',
       ogImgAlt: 'Ripida: il logo e l’app su un telefono, con un run in corso',
@@ -300,8 +300,8 @@ window.RIPIDA_I18N = {
       parksLink: 'Bike park',
     },
     nl: {
-      title: 'Ripida · de app voor je bikeparkdagen',
-      metaDesc: 'Ripida legt je bikeparkdag vast met je telefoon in je zak en haalt afdalingen, liftritten en pauzes vanzelf uit elkaar. Je krijgt stats voor elke run en de officiële trails van het bikepark, ook zonder bereik en zonder account.',
+      title: 'Ripida · de bikepark-app die runs en liften scheidt',
+      metaDesc: 'Ripida legt je bikeparkdag vast met je telefoon in je zak en scheidt je runs van de liften. Tijd, hoogtemeters en trail per run, ook zonder bereik.',
       ogTitle: 'Ripida · elke run telt, de liftritten niet',
       ogDesc: 'De app die je bikeparkdag opdeelt in afdalingen, liften, shuttles en pauzes, met je telefoon in je zak en ook zonder bereik.',
       ogImgAlt: 'Ripida: het logo en de app op een telefoon, midden in een run',

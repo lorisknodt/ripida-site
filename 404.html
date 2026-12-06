@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ripida · Page not found</title>
+<meta name="theme-color" content="#0E0F11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!--
+  Page d'erreur 404 : GitHub Pages la sert pour toute adresse inconnue de ripida.com, dans n'importe
+  quel dossier (d'où les chemins absolus). Sans JavaScript : anglais. Sinon la langue de l'adresse
+  demandée (/de/…), puis le dernier choix fait sur le site, puis celle du navigateur.
+  Aucun script tiers. Le lien vers les parks est retiré par scripts/build_site.py quand les pages
+  des parks ne sont pas publiées (PARK_PAGES).
+-->
+<style>
+:root{--bg:#0E0F11;--tx:#F4F4F2;--tx2:#C9CDD3;--dim:#9EA3AB;--accent:#00E5FF}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--tx2);font:17px/1.5 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding:24px}
+main{width:100%;max-width:420px;text-align:center}
+.brand{display:inline-flex;flex-direction:column;align-items:center;gap:12px;font:italic 800 30px system-ui,sans-serif;letter-spacing:.5px;color:var(--tx);text-decoration:none;border-radius:16px;padding:4px 12px;margin:0 0 28px}
+.brand svg{width:64px;height:64px}
+.num{font:700 14px ui-monospace,Menlo,monospace;letter-spacing:3px;color:var(--dim);margin:0 0 8px}
+h1{font-size:24px;line-height:1.25;color:var(--tx);margin:0 0 12px}
+p{margin:0 0 28px}
+a.btn{display:block;min-height:52px;line-height:52px;border-radius:999px;background:var(--accent);color:#0E0F11;font-weight:700;text-decoration:none;margin:0 0 8px}
+a.more{display:inline-block;min-height:44px;line-height:44px;padding:0 16px;border-radius:999px;color:var(--accent);font-weight:600;text-decoration:none}
+a.more:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" id="brand" href="/"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
+  <div class="num">404</div>
+  <h1 data-t="title">This page doesn’t exist</h1>
+  <p data-t="body">The link may be old, or the address mistyped.</p>
+  <a class="btn" id="home" href="/" data-t="home">Back to the home page</a>
+  <a class="more" id="parks" data-parks href="/en/parks/" data-t="parks">See the bike parks</a>
+</main>
+<script>
+(function () {
+  var T = {
+    fr: { tab: 'Ripida · Page introuvable', title: 'Cette page n’existe pas', body: 'Le lien est peut-être ancien, ou l’adresse mal recopiée.', home: 'Retour à l’accueil', parks: 'Voir les bike parks' },
+    de: { tab: 'Ripida · Seite nicht gefunden', title: 'Diese Seite gibt es nicht', body: 'Vielleicht ist der Link veraltet oder die Adresse falsch abgetippt.', home: 'Zur Startseite', parks: 'Zu den Bikeparks' },
+    it: { tab: 'Ripida · Pagina non trovata', title: 'Questa pagina non esiste', body: 'Forse il link è vecchio o l’indirizzo è scritto male.', home: 'Torna alla home', parks: 'Vedi i bike park' },
+    nl: { tab: 'Ripida · Pagina niet gevonden', title: 'Deze pagina bestaat niet', body: 'Misschien is de link oud of is het adres verkeerd overgetypt.', home: 'Terug naar de homepage', parks: 'Bekijk de bikeparks' }
+  };
+  var codes = ['fr', 'en', 'de', 'it', 'nl'];
+  var pick = function (l) { l = String(l || '').slice(0, 2).toLowerCase(); return codes.indexOf(l) >= 0 ? l : null; };
+  var saved = null;
+  try { saved = localStorage.getItem('ripida-lang'); } catch (e) {}
+  var inPath = location.pathname.match(/^\/([a-z]{2})\//);
+  var nav = navigator.languages || [navigator.language || ''];
+  var lang = pick(inPath && inPath[1]) || pick(saved);
+  for (var i = 0; !lang && i < nav.length; i++) lang = pick(nav[i]);
+  lang = lang || 'en';
+  document.getElementById('brand').href = document.getElementById('home').href = '/' + lang + '/';
+  var parks = document.getElementById('parks');
+  if (parks) parks.href = '/' + lang + '/parks/';
+  if (lang !== 'en') {
+    document.documentElement.lang = lang;
+    document.title = T[lang].tab;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-t')]; });
+  }
+})();
+</script>
+</body>
+</html>

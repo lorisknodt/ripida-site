@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="de" href="https://ripida.com/de/">
 <link rel="alternate" hreflang="it" href="https://ripida.com/it/">
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/">
-<link rel="alternate" hreflang="x-default" href="https://ripida.com/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
@@ -31,6 +31,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ripida.com/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- données structurées (schema.org) : le nom du site et son logo, pour Google ; rien d'affiché.
+     Le même bloc est recopié sur la racine par scripts/build_site.py -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ripida.com/#org","name":"Ripida","url":"https://ripida.com/","logo":{"@type":"ImageObject","url":"https://ripida.com/logo-512.png","width":512,"height":512},"email":"contact@ripida.com"},{"@type":"WebSite","@id":"https://ripida.com/#site","url":"https://ripida.com/","name":"Ripida","inLanguage":["fr","en","de","it","nl"],"publisher":{"@id":"https://ripida.com/#org"}}]}</script>
 <script>
 document.documentElement.classList.add('js');
 // au rechargement, toujours repartir du haut de la page (pas de position de défilement restaurée)
@@ -111,7 +114,7 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .giant .ch,.giant .in{display:inline-block;padding:.16em .14em .04em;margin:-.16em -.14em -.04em}
 .giant .ch.accent{color:var(--run)}
 .hero-copy{position:absolute;left:0;right:0;bottom:4vh;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 24px}
-.hero-copy p{margin:0;font-size:clamp(20px, 2.4vw, 28px);font-weight:600;max-width:680px}
+.hero-copy p,.hero-copy h1{margin:0;font-size:clamp(20px, 2.4vw, 28px);font-weight:600;max-width:680px}
 .hero-copy .hero-sub{font-size:clamp(15px,1.5vw,18px);font-weight:500;color:var(--tx2);max-width:520px}
 .hero-copy .hero-cta{margin-top:10px}
 /* écrans étroits ou bas : le texte passe sur le bas du téléphone (taille fixe) : fondu sombre derrière */
@@ -460,9 +463,9 @@ footer a{display:inline-block;padding:12px 0}
   <div class="layer depth-1" data-depth="1" aria-hidden="true"><div class="glow"></div></div>
   <div class="layer depth-2" data-depth="2" aria-hidden="true"><div class="slope"></div></div>
   <div class="layer depth-4 hero-inner" data-depth="4">
-    <h1 class="giant" id="titre" aria-label="Ripida">
+    <div class="giant" role="img" aria-label="Ripida">
       <span class="ch" aria-hidden="true"><span class="in">R</span></span><span class="ch" aria-hidden="true"><span class="in">I</span></span><span class="ch" aria-hidden="true"><span class="in">P</span></span><span class="ch accent" aria-hidden="true"><span class="in">I</span></span><span class="ch" aria-hidden="true"><span class="in">D</span></span><span class="ch" aria-hidden="true"><span class="in">A</span></span>
-    </h1>
+    </div>
   </div>
   <div class="layer depth-3" data-depth="3">
     <div class="hero-phone">
@@ -475,7 +478,7 @@ footer a{display:inline-block;padding:12px 0}
   <div class="layer depth-4" data-depth="4">
     <div class="hero-copy">
       <p class="reveal-up" data-i18n="tagline">Elke run telt. De liftritten niet.</p>
-      <p class="hero-sub reveal-up" data-i18n="heroSub">De bikepark-app die je runs vanzelf scheidt van je liftritten.</p>
+      <h1 class="hero-sub reveal-up" id="titre" data-i18n="heroSub">De bikepark-app die je runs vanzelf scheidt van je liftritten.</h1>
       <a class="share-btn hero-cta reveal-up" href="#inscription" data-i18n="heroCta">Laat het me weten bij de lancering</a>
     </div>
   </div>

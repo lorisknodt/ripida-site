@@ -827,6 +827,10 @@ footer a{display:inline-block;padding:12px 0}
   // texte absent d'une langue (traduction en retard) : l'anglais plutôt que le français
   const d = I.t[lang] ? { ...(I.t.en || {}), ...I.t[lang] } : null;
   window.RIPIDA_LANG = lang;
+  // provenance (ripida.com/?ref=reddit) : seulement lue dans l'adresse, jamais gardée dans le navigateur ;
+  // elle part avec une inscription, où elle est comptée à part de l'adresse e-mail (workers/waitlist)
+  const ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase();
+  window.RIPIDA_REF = /^[a-z0-9]{2,16}$/.test(ref) ? ref : '';
   window.RIPIDA_T = (key, fr) => (d && d[key] !== undefined ? d[key] : fr);
   document.documentElement.lang = lang;
   if (d) {
@@ -850,7 +854,7 @@ footer a{display:inline-block;padding:12px 0}
     sel.value = lang;
     sel.addEventListener('change', () => {
       try { localStorage.setItem('ripida-lang', sel.value); } catch (e) {}
-      if (fixed) { location.href = `/${sel.value}/`; return; }
+      if (fixed) { location.href = `/${sel.value}/${window.RIPIDA_REF ? '?ref=' + window.RIPIDA_REF : ''}`; return; }
       const u = new URL(location.href);
       u.searchParams.set('lang', sel.value);
       u.hash = '';
@@ -904,7 +908,7 @@ footer a{display:inline-block;padding:12px 0}
     btn.disabled = true; msg.textContent = '';
     try {
       const r = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, lang: window.RIPIDA_LANG || 'fr', website: form.website.value }) });
+        body: JSON.stringify({ email, lang: window.RIPIDA_LANG || 'fr', website: form.website.value, ref: window.RIPIDA_REF || '' }) });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.ok) { msg.textContent = RIPIDA_T('nOk', 'C\'est noté. On te prévient dès que c\'est prêt.'); form.reset(); openThanks(); }
       else if (data.error === 'invalid_email') msg.textContent = RIPIDA_T('nInvalid', 'Cette adresse ne semble pas valide.');

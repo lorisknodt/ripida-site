@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strava al bike park: come non contare più le risalite</title>
+<meta name="description" content="Al bike park Strava aggiunge ogni risalita in seggiovia alla tua distanza e al tuo dislivello positivo. Le soluzioni che esistono oggi, e cosa fa l’app Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/it/strava-bike-park-risalite/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/strava-bike-park-remontees/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/strava-bike-park-lifts/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/strava-bikepark-lift/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/strava-bike-park-risalite/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/strava-bikepark-lift/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/strava-bike-park-lifts/">
+<meta property="og:title" content="Perché Strava conta la seggiovia al bike park">
+<meta property="og:description" content="Al bike park Strava aggiunge ogni risalita in seggiovia alla tua distanza e al tuo dislivello positivo. Le soluzioni che esistono oggi, e cosa fa l’app Ripida.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ripida.com/it/strava-bike-park-risalite/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-06">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ripida.com/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Perché Strava conta la seggiovia al bike park", "description": "Al bike park Strava aggiunge ogni risalita in seggiovia alla tua distanza e al tuo dislivello positivo. Le soluzioni che esistono oggi, e cosa fa l’app Ripida.", "inLanguage": "it", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "mainEntityOfPage": "https://ripida.com/it/strava-bike-park-risalite/", "image": "https://ripida.com/og.jpg", "author": {"@type": "Organization", "name": "Ripida", "url": "https://ripida.com/", "logo": {"@type": "ImageObject", "url": "https://ripida.com/logo-512.png", "width": 512, "height": 512}}, "publisher": {"@type": "Organization", "name": "Ripida", "url": "https://ripida.com/", "logo": {"@type": "ImageObject", "url": "https://ripida.com/logo-512.png", "width": 512, "height": 512}}}</script>
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif;--phone:min(260px, 100vw - 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(760px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;min-height:44px;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:8px 0 0;font:italic 800 clamp(40px,8.5vw,72px)/.95 var(--cond);text-transform:uppercase;letter-spacing:.005em;text-wrap:balance;overflow-wrap:anywhere}
+.lede{margin:18px 0 0;color:var(--tx2);font-size:clamp(20px,2.6vw,23px);line-height:1.45}
+.meta{margin:14px 0 0;color:var(--mut);font-size:15px}
+article h2{margin:56px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+article h3{margin:34px 0 6px;font-size:21px;line-height:1.3;font-weight:700}
+article p{margin:0 0 16px;color:var(--tx2)}
+article p a{font-weight:600}
+figure{margin:30px 0}
+figcaption{margin-top:12px;color:var(--mut);font-size:15px;line-height:1.5}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.versus div{background:var(--s1);border-radius:18px;padding:18px 20px}
+.versus span{display:block;color:var(--mut);font-size:15px;font-weight:600}
+.versus b{display:block;margin-top:8px;font:800 clamp(40px,9vw,60px)/1 var(--cond)}
+.versus em{display:block;margin-top:6px;font-style:normal;color:var(--tx2);font-size:16px;line-height:1.4}
+.versus .mine{box-shadow:inset 0 0 0 2px var(--run)}
+.versus .mine b{color:var(--run)}
+.phone{display:flex;flex-direction:column;align-items:center;margin:52px 0 40px}
+.phone figcaption{margin-top:34px;max-width:46ch;text-align:center}
+.shot{position:relative;width:var(--phone);flex:none;aspect-ratio:600/1304;border-radius:15.3% / 7.04%;background:var(--bg);box-shadow:0 40px 80px #000000a0}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.shot::before{content:"";position:absolute;left:-5.8824%;top:-2.774%;width:111.7647%;height:105.548%;background:url(/shots/phone-frame.png) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.app{margin-top:56px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+article .sources{margin:40px 0 0;color:var(--mut);font-size:15px;line-height:1.5}
+article .sources a{font-weight:400}
+footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+@media (max-width:480px){.versus{grid-template-columns:1fr}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/it/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
+  <ul class="langs"><li><a href="/fr/strava-bike-park-remontees/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/strava-bike-park-lifts/" hreflang="en" lang="en">en</a></li><li><a href="/de/strava-bikepark-lift/" hreflang="de" lang="de">de</a></li><li><a href="/it/strava-bike-park-risalite/" hreflang="it" lang="it" aria-current="page">it</a></li><li><a href="/nl/strava-bikepark-lift/" hreflang="nl" lang="nl">nl</a></li></ul>
+</header>
+<main class="wrap">
+<article>
+<p class="kicker">Guida</p>
+<h1>Perché Strava conta la seggiovia al bike park</h1>
+<p class="lede">Strava aggiunge ogni risalita alla tua distanza e al tuo dislivello positivo. Quattro modi per cavarsela oggi, e cosa fa Ripida.</p>
+<p class="meta">Fatti verificati il 6 dicembre 2026</p>
+<h2>Il problema</h2>
+<p>Fai dieci giri al park, su un impianto che sale di 400&nbsp;m. La sera Strava segna 50&nbsp;km e 4.000&nbsp;m di dislivello positivo. Non ne hai pedalato nemmeno uno, e 20 di quei chilometri li hai passati seduto in cabinovia.</p>
+<figure>
+  <div class="versus">
+    <div><span>Cosa mostra Strava</span><b>50&nbsp;km</b><em>e 4.000&nbsp;m di dislivello positivo</em></div>
+    <div class="mine"><span>Cosa hai fatto tu</span><b>30&nbsp;km</b><em>e 4.000&nbsp;m di discesa, in 10 run</em></div>
+  </div>
+  <figcaption>Una giornata inventata: dieci giri, ognuno con 3&nbsp;km di discesa e 2&nbsp;km di risalita.</figcaption>
+</figure>
+<p>Strava registra un’uscita come un unico sforzo continuo. Non può sapere che i sette minuti a 18&nbsp;km/h in linea retta verso l’alto li hai passati seduto. Per lo sci e lo snowboard lo sa: dall’<a href="https://www.t3.com/active/strava-winter-sport-updates-nov-2025">aggiornamento di novembre 2025</a> Strava toglie dai tuoi totali il tempo e la distanza passati sugli impianti e conta le tue discese. Per le uscite in bici non succede.</p>
+<p>I rider lo chiedono da anni sul forum della community di Strava. C’è chi vuole che risalite e shuttle restino fuori dai totali, e chi un tipo di attività per il downhill. Oggi non esiste nessuna delle due cose.</p>
+
+<h2>Cosa funziona oggi</h2>
+<h3>Mettere in pausa a ogni risalita</h3>
+<p>È quello che consiglia Strava. Funziona se te ne ricordi ogni volta, con i guanti, in basso e poi in cima. Basta una pausa dimenticata e la giornata è di nuovo sbagliata. Alcuni rider segnalano anche che la risalita resta comunque nel loro dislivello positivo dopo una pausa.</p>
+<h3>Correggere dopo</h3>
+<p>Lo strumento <a href="https://support.strava.com/en-us/articles/15401992-how-do-i-use-the-crop-tool-on-my-activities">Crop</a> di Strava taglia solo l’inizio o la fine di un’attività. Per togliere una risalita a metà attività, Strava consiglia di <a href="https://support.strava.com/en-us/articles/15401842-activity-split-tool">dividere l’attività</a> sul sito (Split), in due o tre parti alla volta, e poi di ritagliare i pezzi. Per una giornata con dieci risalite ci vuole una serata, e alla fine la giornata è un mucchio di piccole attività. Altri rider tolgono le risalite dal file GPX con un editor prima di caricarlo.</p>
+<h3>Registrare ogni run come un’attività a sé</h3>
+<p>I numeri tornano. Ti ritrovi però con dieci attività nel feed, e devi avviare e fermare la registrazione dieci volte.</p>
+<h3>Usare un’app fatta apposta</h3>
+<p>MTB Hangtime riconosce le risalite e toglie la loro distanza e il loro dislivello dall’uscita. Su un orologio Garmin, l’app BikePark del Connect IQ Store tiene le risalite separate dal resto dell’uscita. Alcuni rider registrano con Slopes, un’app da sci che a sua volta lascia fuori gli impianti. Ripida, l’app di cui parla questo sito, non è ancora uscita.</p>
+
+<h2>Cosa fa Ripida</h2>
+<p>Avvii la registrazione al parcheggio e metti il telefono in tasca. Ripida divide da sola la giornata in run, risalite, shuttle, tratti a spinta e pause. Ogni run ha il suo tempo, il suo dislivello, la sua velocità massima e il nome del trail, preso dalla mappa del bike park. Nel totale della tua stagione entra solo quello che hai fatto in discesa.</p>
+<figure class="phone">
+  <div class="shot"><img src="/shots/journee.jpg" width="600" height="1304" loading="lazy" alt="Bilancio di una giornata: mappa dei run, 8 run, 6.223 m di dislivello, cronologia a colori ed elenco dei run"></div>
+  <figcaption>Una giornata di esempio in Ripida: 8 run e 6.223&nbsp;m di discesa. Le risalite, in viola nella cronologia, restano fuori dai totali.</figcaption>
+</figure>
+<p>Ripida legge anche un file GPX esportato da Strava o da Garmin Connect: le tue vecchie giornate al park si dividono allo stesso modo.</p>
+<p>L’app funziona senza campo, e per registrare non serve un account.</p>
+
+<section class="app">
+  <h2>Ripida non è ancora uscita</h2>
+  <p>Lascia il tuo indirizzo email e ricevi un solo messaggio, il giorno dell’uscita.</p>
+  <a class="btn" href="/it/?ref=article#inscription">Avvisami all’uscita</a>
+</section>
+
+<p class="sources">Fonti: le pagine di aiuto di Strava per gli strumenti <a href="https://support.strava.com/en-us/articles/15401992-how-do-i-use-the-crop-tool-on-my-activities">Crop</a> e <a href="https://support.strava.com/en-us/articles/15401842-activity-split-tool">Split</a>, e la stampa sull’aggiornamento di Strava di novembre 2025 (<a href="https://www.t3.com/active/strava-winter-sport-updates-nov-2025">T3</a>, <a href="https://snowbrains.com/strava-rolls-out-new-features-and-functionality-for-winter-sports/">SnowBrains</a>), tutte in inglese.</p>
+</article>
+<footer>
+  <span>Strava, Garmin, Slopes e MTB Hangtime appartengono ai rispettivi proprietari. Ripida non ha alcun legame con loro.</span>
+  <span><a href="/it/">Ripida</a> · <a href="/it/parks/">Bike park</a> · <a href="/legal.html?lang=it">Note legali e privacy</a></span>
+</footer>
+</main>
+</body>
+</html>

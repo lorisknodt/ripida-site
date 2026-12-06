@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strava in het bikepark: zo tellen de liften niet mee</title>
+<meta name="description" content="In het bikepark telt Strava elke liftrit mee in je afstand en je geklommen hoogtemeters. De oplossingen die er vandaag zijn, en hoe Ripida het aanpakt.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/nl/strava-bikepark-lift/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/strava-bike-park-remontees/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/strava-bike-park-lifts/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/strava-bikepark-lift/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/strava-bike-park-risalite/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/strava-bikepark-lift/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/strava-bike-park-lifts/">
+<meta property="og:title" content="Waarom Strava de stoeltjeslift meetelt in het bikepark">
+<meta property="og:description" content="In het bikepark telt Strava elke liftrit mee in je afstand en je geklommen hoogtemeters. De oplossingen die er vandaag zijn, en hoe Ripida het aanpakt.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ripida.com/nl/strava-bikepark-lift/">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-06">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ripida.com/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Waarom Strava de stoeltjeslift meetelt in het bikepark", "description": "In het bikepark telt Strava elke liftrit mee in je afstand en je geklommen hoogtemeters. De oplossingen die er vandaag zijn, en hoe Ripida het aanpakt.", "inLanguage": "nl", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "mainEntityOfPage": "https://ripida.com/nl/strava-bikepark-lift/", "image": "https://ripida.com/og.jpg", "author": {"@type": "Organization", "name": "Ripida", "url": "https://ripida.com/", "logo": {"@type": "ImageObject", "url": "https://ripida.com/logo-512.png", "width": 512, "height": 512}}, "publisher": {"@type": "Organization", "name": "Ripida", "url": "https://ripida.com/", "logo": {"@type": "ImageObject", "url": "https://ripida.com/logo-512.png", "width": 512, "height": 512}}}</script>
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif;--phone:min(260px, 100vw - 64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:19px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(760px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;min-height:44px;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:8px 0 0;font:italic 800 clamp(40px,8.5vw,72px)/.95 var(--cond);text-transform:uppercase;letter-spacing:.005em;text-wrap:balance;overflow-wrap:anywhere}
+.lede{margin:18px 0 0;color:var(--tx2);font-size:clamp(20px,2.6vw,23px);line-height:1.45}
+.meta{margin:14px 0 0;color:var(--mut);font-size:15px}
+article h2{margin:56px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+article h3{margin:34px 0 6px;font-size:21px;line-height:1.3;font-weight:700}
+article p{margin:0 0 16px;color:var(--tx2)}
+article p a{font-weight:600}
+figure{margin:30px 0}
+figcaption{margin-top:12px;color:var(--mut);font-size:15px;line-height:1.5}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.versus div{background:var(--s1);border-radius:18px;padding:18px 20px}
+.versus span{display:block;color:var(--mut);font-size:15px;font-weight:600}
+.versus b{display:block;margin-top:8px;font:800 clamp(40px,9vw,60px)/1 var(--cond)}
+.versus em{display:block;margin-top:6px;font-style:normal;color:var(--tx2);font-size:16px;line-height:1.4}
+.versus .mine{box-shadow:inset 0 0 0 2px var(--run)}
+.versus .mine b{color:var(--run)}
+.phone{display:flex;flex-direction:column;align-items:center;margin:52px 0 40px}
+.phone figcaption{margin-top:34px;max-width:46ch;text-align:center}
+.shot{position:relative;width:var(--phone);flex:none;aspect-ratio:600/1304;border-radius:15.3% / 7.04%;background:var(--bg);box-shadow:0 40px 80px #000000a0}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.shot::before{content:"";position:absolute;left:-5.8824%;top:-2.774%;width:111.7647%;height:105.548%;background:url(/shots/phone-frame.png) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.app{margin-top:56px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+article .sources{margin:40px 0 0;color:var(--mut);font-size:15px;line-height:1.5}
+article .sources a{font-weight:400}
+footer{margin:56px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+@media (max-width:480px){.versus{grid-template-columns:1fr}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/nl/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
+  <ul class="langs"><li><a href="/fr/strava-bike-park-remontees/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/strava-bike-park-lifts/" hreflang="en" lang="en">en</a></li><li><a href="/de/strava-bikepark-lift/" hreflang="de" lang="de">de</a></li><li><a href="/it/strava-bike-park-risalite/" hreflang="it" lang="it">it</a></li><li><a href="/nl/strava-bikepark-lift/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+</header>
+<main class="wrap">
+<article>
+<p class="kicker">Gids</p>
+<h1>Waarom Strava de stoeltjeslift meetelt in het bikepark</h1>
+<p class="lede">Strava telt elke liftrit mee in je afstand en je geklommen hoogtemeters. Vier manieren waarop riders dat vandaag oplossen, en wat Ripida doet.</p>
+<p class="meta">Feiten gecontroleerd op 6 december 2026</p>
+<h2>Het probleem</h2>
+<p>Je rijdt tien rondes in het park, met een lift die 400&nbsp;m stijgt. 's Avonds toont Strava 50&nbsp;km en 4.000&nbsp;geklommen hoogtemeters. Geen enkele daarvan heb je zelf omhoog getrapt, en 20 van die kilometers zat je in de gondel.</p>
+<figure>
+  <div class="versus">
+    <div><span>Wat Strava toont</span><b>50&nbsp;km</b><em>en 4.000&nbsp;geklommen hoogtemeters</em></div>
+    <div class="mine"><span>Wat je hebt gereden</span><b>30&nbsp;km</b><em>en 4.000&nbsp;hoogtemeters afdaling, in 10 runs</em></div>
+  </div>
+  <figcaption>Een verzonnen dag: tien rondes, elk met 3&nbsp;km afdaling en 2&nbsp;km lift.</figcaption>
+</figure>
+<p>Strava legt een rit vast als één doorlopende inspanning. Het kan niet weten dat je de zeven minuten met 18&nbsp;km/u in een rechte lijn bergop gewoon zat. Bij skiën en snowboarden weet het dat wel: sinds de <a href="https://www.t3.com/active/strava-winter-sport-updates-nov-2025">update van november 2025</a> haalt Strava de tijd en de afstand in de lift uit je totalen en telt het je afdalingen. Voor fietsritten gebeurt dat niet.</p>
+<p>Riders vragen er al jaren om op het communityforum van Strava. De een wil dat liften en shuttles niet meetellen, de ander een activiteitstype voor downhill. Geen van beide bestaat vandaag.</p>
+
+<h2>Wat vandaag werkt</h2>
+<h3>Pauzeren bij elke lift</h3>
+<p>Dat raadt Strava zelf aan. Het werkt als je er elke keer aan denkt, met handschoenen aan, beneden en boven nog eens. Eén vergeten pauze en de dag klopt weer niet. Sommige riders melden ook dat de lift na een pauze toch in hun hoogtemeters belandt.</p>
+<h3>Achteraf corrigeren</h3>
+<p>De <a href="https://support.strava.com/en-us/articles/15401992-how-do-i-use-the-crop-tool-on-my-activities">Crop-tool</a> van Strava knipt alleen het begin of het einde van een activiteit weg. Om een lift uit het midden te halen, raadt Strava aan om de <a href="https://support.strava.com/en-us/articles/15401842-activity-split-tool">activiteit te splitsen</a> op de website (Split), in twee of drie delen per keer, en de stukken daarna bij te knippen. Met een dag van tien liften ben je daar een avond mee bezig, en de dag eindigt als een stapel kleine activiteiten. Andere riders knippen de liften met een editor uit het GPX-bestand voor ze het uploaden.</p>
+<h3>Elke run als aparte activiteit vastleggen</h3>
+<p>De cijfers kloppen dan. Je krijgt wel tien activiteiten in je feed, en je moet tien keer starten en stoppen.</p>
+<h3>Een app gebruiken die ervoor gemaakt is</h3>
+<p>MTB Hangtime herkent liftritten en haalt hun afstand en hoogtemeters uit de rit. Op een Garmin-horloge houdt de app BikePark uit de Connect IQ Store de liftritten apart van het rijden. Sommige riders leggen hun dag vast met Slopes, een ski-app die liften ook weglaat. Ripida, de app waar deze site over gaat, is nog niet uit.</p>
+
+<h2>Wat Ripida doet</h2>
+<p>Je start de opname op de parkeerplaats en steekt je telefoon in je zak. Ripida deelt de dag vanzelf op in runs, liftritten, shuttles, stukken duwen en pauzes. Elke run krijgt zijn tijd, zijn hoogtemeters, zijn topsnelheid en de naam van de trail, die van de kaart van het bikepark komt. In je seizoenstotaal telt alleen wat je naar beneden hebt gereden.</p>
+<figure class="phone">
+  <div class="shot"><img src="/shots/journee.jpg" width="600" height="1304" loading="lazy" alt="Dagoverzicht: kaart van de runs, 8 runs, 6.223 hoogtemeters, verloop in kleuren en lijst van de runs"></div>
+  <figcaption>Een voorbeelddag in Ripida: 8 runs en 6.223&nbsp;hoogtemeters afdaling. De liften, paars in het verloop, blijven buiten de totalen.</figcaption>
+</figure>
+<p>Ripida leest ook een GPX-bestand dat je uit Strava of Garmin Connect hebt geëxporteerd. Zo deel je je oude bikeparkdagen op dezelfde manier op.</p>
+<p>De app werkt zonder bereik, en om je dag vast te leggen heb je geen account nodig.</p>
+
+<section class="app">
+  <h2>Ripida is nog niet uit</h2>
+  <p>Laat je e-mailadres achter en je krijgt één bericht, op de dag dat de app uitkomt.</p>
+  <a class="btn" href="/nl/?ref=article#inscription">Houd me op de hoogte</a>
+</section>
+
+<p class="sources">Bronnen: de hulppagina's van Strava over de tools <a href="https://support.strava.com/en-us/articles/15401992-how-do-i-use-the-crop-tool-on-my-activities">Crop</a> en <a href="https://support.strava.com/en-us/articles/15401842-activity-split-tool">Split</a>, en persberichten over de Strava-update van november 2025 (<a href="https://www.t3.com/active/strava-winter-sport-updates-nov-2025">T3</a>, <a href="https://snowbrains.com/strava-rolls-out-new-features-and-functionality-for-winter-sports/">SnowBrains</a>), allemaal in het Engels.</p>
+</article>
+<footer>
+  <span>Strava, Garmin, Slopes en MTB Hangtime zijn van hun eigenaren. Ripida heeft geen band met hen.</span>
+  <span><a href="/nl/">Ripida</a> · <a href="/nl/parks/">Bikeparks</a> · <a href="/legal.html?lang=nl">Colofon en privacy</a></span>
+</footer>
+</main>
+</body>
+</html>

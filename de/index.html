@@ -1110,6 +1110,18 @@ footer a{display:inline-block;padding:12px 0}
     watch3d.jump(watchP);
     window.__ripidaWatch = watch3d; // pour les vérifications dans la console
   })).catch(() => { wCanvas.style.display = 'none'; document.querySelector('.stage').classList.add('no3d'); });
+  // arrivée avec une ancre depuis une autre page (« Préviens-moi », « Comment ça marche » de la barre) :
+  // la page s'ouvre toujours en haut (pageshow, en tête de fichier) et les sections épinglées changent
+  // les hauteurs ; on va donc à l'ancre nous-mêmes, une fois le chargement fini
+  function goToHash() {
+    let t = null;
+    try { t = location.hash.length > 1 && location.hash !== '#haut' ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; } catch (e) { /* ancre illisible */ }
+    if (!t) return;
+    const go = () => requestAnimationFrame(() => window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY));
+    // toujours après le retour en haut de page fait à l'événement pageshow
+    if (document.readyState === 'complete') setTimeout(go, 60);
+    else window.addEventListener('pageshow', () => setTimeout(go, 60), { once: true });
+  }
   function finishLoading() {
     if (loaded) return;
     loaded = true;
@@ -1119,6 +1131,7 @@ footer a{display:inline-block;padding:12px 0}
     setTimeout(() => { const l = document.querySelector('.loader'); if (l) l.remove(); }, 700);
     if (window.ScrollTrigger) ScrollTrigger.refresh(); // la barre de défilement revient
     if (intro) intro();
+    goToHash();
   }
   Promise.race([Promise.all([heroReady, watchReady]), new Promise((r) => setTimeout(r, 5000))]).then(finishLoading);
 

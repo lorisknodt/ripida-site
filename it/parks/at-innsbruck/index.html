@@ -79,13 +79,54 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/it/"},{"@type":"ListItem","position":2,"name":"Bike park","item":"https://ripida.com/it/parks/"},{"@type":"ListItem","position":3,"name":"Innsbruck","item":"https://ripida.com/it/parks/at-innsbruck/"}]}</script>
 </head>
 <body>
-<header class="wrap top">
+<header class="top">
   <a class="brand" href="/it/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
-  <ul class="langs"><li><a href="/fr/parks/at-innsbruck/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/at-innsbruck/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/at-innsbruck/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/at-innsbruck/" hreflang="it" lang="it" aria-current="page">it</a></li><li><a href="/nl/parks/at-innsbruck/" hreflang="nl" lang="nl">nl</a></li></ul>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu">
+      <a href="/it/#fonctionnement">Come funziona</a>
+      <a href="/it/app/">L’app</a>
+      <a href="/it/crew/">Crew</a>
+      <a href="/it/parks/" aria-current="page">Bike park</a>
+      <a class="nav-cta" href="/it/#inscription">Avvisami</a>
+      <ul class="langs"><li><a href="/fr/parks/at-innsbruck/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/at-innsbruck/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/at-innsbruck/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/at-innsbruck/" hreflang="it" lang="it" aria-current="page">it</a></li><li><a href="/nl/parks/at-innsbruck/" hreflang="nl" lang="nl">nl</a></li></ul>
+    </nav>
+  </div>
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/it/">Home</a></li><li><a href="/it/parks/">Bike park</a></li><li>Innsbruck</li></ol>
@@ -137,5 +178,19 @@ footer a{display:inline-block;padding:10px 0}
     <span><a href="/it/parks/">Tutti i bike park</a> · <a href="/legal.html?lang=it">Note legali e privacy</a></span>
   </footer>
 </main>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
 </body>
 </html>

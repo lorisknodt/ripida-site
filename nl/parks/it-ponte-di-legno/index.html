@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ponte di Legno: bikepark, trails, liften en kaart · Ripida</title>
-<meta name="description" content="Ponte di Legno (Italië): 4 officiële trails en 5 liften voor fietsen. Trailkaart en tijden van je runs met Ripida.">
+<meta name="description" content="Ponte di Legno (Italië): 5 officiële trails en 6 liften voor fietsen. Trailkaart en tijden van je runs met Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/nl/parks/it-ponte-di-legno/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/it-ponte-di-legno/">
@@ -14,7 +14,7 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/it-ponte-di-legno/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/it-ponte-di-legno/">
 <meta property="og:title" content="Ponte di Legno: bikepark, trails, liften en kaart · Ripida">
-<meta property="og:description" content="Ponte di Legno (Italië): 4 officiële trails en 5 liften voor fietsen. Trailkaart en tijden van je runs met Ripida.">
+<meta property="og:description" content="Ponte di Legno (Italië): 5 officiële trails en 6 liften voor fietsen. Trailkaart en tijden van je runs met Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/nl/parks/it-ponte-di-legno/">
 <meta property="og:site_name" content="Ripida">
@@ -79,13 +79,54 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Ponte di Legno","item":"https://ripida.com/nl/parks/it-ponte-di-legno/"}]}</script>
 </head>
 <body>
-<header class="wrap top">
+<header class="top">
   <a class="brand" href="/nl/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
-  <ul class="langs"><li><a href="/fr/parks/it-ponte-di-legno/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/it-ponte-di-legno/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/it-ponte-di-legno/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/it-ponte-di-legno/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/it-ponte-di-legno/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu">
+      <a href="/nl/#fonctionnement">Hoe het werkt</a>
+      <a href="/nl/app/">De app</a>
+      <a href="/nl/crew/">Crew</a>
+      <a href="/nl/parks/" aria-current="page">Bikeparks</a>
+      <a class="nav-cta" href="/nl/#inscription">Hou me op de hoogte</a>
+      <ul class="langs"><li><a href="/fr/parks/it-ponte-di-legno/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/it-ponte-di-legno/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/it-ponte-di-legno/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/it-ponte-di-legno/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/it-ponte-di-legno/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+    </nav>
+  </div>
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li>Ponte di Legno</li></ol>
@@ -93,23 +134,23 @@ footer a{display:inline-block;padding:10px 0}
   <h1>Ponte di Legno</h1>
   <p class="where">Ponte di Legno - Passo Tonale, Brescia, Italië</p>
   <ul class="facts">
-    <li><b>4</b><span>officiële trails</span></li>
-    <li><b>4,1</b><span>km trails</span></li>
-    <li><b>5</b><span>liften voor fietsen</span></li>
+    <li><b>5</b><span>officiële trails</span></li>
+    <li><b>5,4</b><span>km trails</span></li>
+    <li><b>6</b><span>liften voor fietsen</span></li>
   </ul>
-  <p class="intro">Ponte di Legno heeft 4 officiële trails, samen 4,1 km. De langste is Pegrà easy rider - Pista blu Bike Park (2,0 km). 5 liften nemen fietsen mee: Ponte di Legno - Colonia Vigili, Colonia Vigili - Tonale, Sozzine, Valbione…</p>
+  <p class="intro">Ponte di Legno heeft 5 officiële trails, samen 5,4 km. De langste is Pegrà easy rider - Pista blu Bike Park (2,0 km). 6 liften nemen fietsen mee: Ponte di Legno - Colonia Vigili, Colonia Vigili - Tonale, Roccolo Ventura, Sozzine…</p>
 
   <h2>Trailkaart</h2>
-  <div class="map"><svg viewBox="0 0 1000 416" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in Ponte di Legno" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-58.5 439.7L-58.4 434.8L-56.1 431.7L-52.6 425.5L-48.4 422.6L-41.8 418.9L-39.7 417.0L-38.2 411.2L-38.0 406.2L-34.5 398.3L-32.5 391.0L-33.8 379.5L-32.9 368.9L-37.3 367.6L-34.6 362.2L-34.2 358.2L-34.4 353.7L-31.7 346.7L-35.2 335.7L-33.1 329.4L-36.7 328.4L-34.0 320.7L-35.2 319.1L-32.5 315.9L-26.1 311.0L-23.6 305.1L-21.5 303.3L-19.0 298.7L-14.0 296.0L-18.0 292.5L-14.0 290.6L-14.7 286.9L-7.6 281.1L-1.2 279.0L5.7 275.0L15.1 269.6M1030.8 -342.1L1034.0 -342.6L1036.3 -341.0L1037.8 -340.8L1039.7 -340.1L1039.5 -338.6L1038.2 -336.0L1038.4 -334.4L1039.3 -332.6L1041.2 -330.2L1041.8 -327.2L1041.6 -325.7L1038.4 -320.1L1038.8 -318.1L1041.4 -316.2L1042.6 -314.8L1042.8 -313.3L1038.6 -306.5L1036.2 -302.7L1034.1 -298.5L1033.3 -296.5L1033.4 -294.9L1033.8 -292.9L1034.6 -291.4L1035.1 -289.6L1032.9 -285.7L1032.2 -284.4L1033.0 -281.0L1033.4 -278.4L1033.8 -276.9L1034.9 -275.4L1037.5 -273.6L1039.0 -272.0L1040.1 -270.7L1042.6 -269.5L1045.9 -268.7L1048.4 -268.2L1050.8 -267.6L1053.3 -267.8L1055.4 -268.3L1057.8 -268.2L1060.5 -267.1L1062.2 -265.4L1063.4 -262.3L1064.7 -259.6L1064.8 -257.9L1065.2 -255.4L1065.3 -253.6L1064.2 -250.9L1063.7 -249.1L1063.2 -245.9L1063.1 -243.1L1063.1 -241.2L1063.0 -239.5L1063.0 -237.7L1062.9 -235.8L1062.7 -233.8L1063.1 -232.2L1064.8 -230.1L1066.9 -229.3L1067.9 -227.8L1068.0 -225.8L1069.2 -224.7L1071.5 -224.1L1073.3 -221.7L1075.5 -220.6L1077.0 -218.8L1077.5 -217.0L1079.5 -214.7L1081.4 -213.2L1083.3 -212.5L1084.1 -210.6L1085.0 -208.7L1086.1 -207.3L1086.9 -204.9L1087.8 -203.2L1090.1 -201.6L1091.8 -199.0L1091.8 -197.4L1091.7 -195.7L1092.0 -192.5L1093.3 -191.2L1094.9 -190.6L1096.5 -190.3L1099.8 -189.4L1102.0 -188.6L1104.1 -187.6L1106.0 -186.1L1107.5 -184.1L1107.8 -181.9L1107.5 -179.7L1108.7 -177.9L1110.6 -177.1L1113.3 -174.1L1114.1 -171.5L1114.6 -170.1L1115.8 -167.5M1041.4 -316.2L1043.3 -315.9L1044.2 -313.4L1043.3 -311.6L1041.5 -309.8L1041.3 -308.1L1044.4 -306.7L1045.2 -304.9L1042.3 -302.0L1040.2 -299.6L1038.3 -297.9L1038.4 -294.9L1038.7 -292.5L1037.8 -291.2L1037.7 -289.7L1038.9 -288.8L1041.1 -288.5L1040.2 -286.8L1038.6 -286.8L1036.3 -287.0L1037.0 -285.5L1038.9 -285.1L1040.8 -284.5L1042.9 -283.5L1044.5 -284.1L1044.9 -281.7L1046.7 -281.5L1048.0 -280.3L1048.0 -278.8L1048.3 -276.3L1046.9 -275.0L1045.3 -273.9L1045.8 -270.1M1027.7 -288.3L1026.8 -285.8L1025.7 -283.2L1025.3 -281.5L1025.6 -279.6L1026.2 -278.0L1027.1 -276.9L1027.9 -274.7L1028.5 -272.4L1030.2 -270.6L1032.0 -269.9L1033.9 -268.9L1035.0 -266.0L1036.7 -264.8L1037.6 -262.7L1039.6 -261.1L1040.5 -259.8L1041.2 -258.2L1041.9 -256.7L1043.6 -257.1L1043.0 -258.7L1044.2 -259.8L1044.9 -258.3L1045.0 -255.8L1046.4 -254.1L1046.7 -251.8L1047.4 -250.5L1048.6 -248.4L1051.2 -246.8L1050.4 -242.1L1049.7 -239.8L1048.5 -238.2L1048.1 -236.1L1050.0 -234.8L1051.3 -232.6L1051.5 -230.3L1053.0 -227.9L1053.3 -225.9L1054.0 -224.4L1054.2 -222.3L1056.1 -222.9L1057.9 -222.8L1061.3 -219.4L1062.0 -217.7L1063.1 -215.2L1064.5 -214.0L1066.0 -214.7L1066.7 -216.6L1068.2 -217.0L1069.0 -214.3L1068.9 -212.8L1070.2 -212.0L1072.3 -209.2L1072.9 -207.8L1074.9 -207.5L1076.5 -206.4L1076.0 -204.7L1076.2 -201.0L1076.1 -196.3L1075.4 -194.2L1074.8 -192.4L1075.5 -190.7L1076.7 -184.0L1076.7 -179.1L1076.6 -174.5L1076.2 -170.3L1075.4 -165.7L1074.7 -161.9L1074.7 -159.4L1074.7 -157.5L1074.3 -155.7L1074.4 -153.9L1075.1 -150.9L1075.7 -141.3L1075.8 -138.7L1075.1 -136.6L1075.9 -135.1L1075.7 -130.0L1075.0 -127.8L1074.7 -125.5L1072.7 -123.2L1070.6 -121.6L1072.0 -120.1L1073.5 -121.3L1075.1 -121.1L1074.8 -119.5L1073.9 -117.5L1075.0 -116.0L1077.8 -116.5L1079.9 -117.3L1079.5 -115.3L1080.2 -113.1L1078.3 -110.8L1077.1 -109.6L1075.4 -108.7L1076.1 -107.3L1076.7 -105.3L1074.8 -103.8L1074.7 -101.3L1075.0 -99.7L1074.2 -98.4L1074.9 -96.7L1073.3 -94.6L1073.3 -92.3L1074.9 -90.9L1074.6 -88.7L1075.4 -87.0L1077.7 -86.6L1079.8 -87.8L1080.7 -89.6L1081.1 -92.5L1084.2 -92.9" stroke="#3A3D44" stroke-width="2.5"/><path d="M112.4 150.2L120.9 151.1L135.4 152.6L162.1 155.5L188.8 158.4L218.6 161.6L242.0 164.1L266.4 166.7L275.9 167.8L291.8 169.5L323.4 172.9L338.5 174.5L363.7 177.2L391.1 180.2L437.0 185.1L456.5 187.2L487.9 190.6L516.1 193.6L540.6 196.3L549.5 197.2M549.5 197.2L565.6 191.4L575.8 187.6L606.6 176.2L638.0 164.8L662.1 156.0L684.3 147.9L717.9 135.5L752.4 122.9L776.6 114.0L802.2 104.6L822.4 97.2L852.6 86.2L873.3 78.6L896.6 70.1L924.3 59.9L930.9 57.1M323.9 259.6L296.8 266.0L271.7 270.8L223.8 280.1L192.3 286.2L162.0 292.1L158.1 292.9M84.7 151.8L84.2 153.6L82.1 160.2L77.1 175.7L72.2 191.0L69.1 200.6L62.7 220.6L58.0 235.2L55.4 243.4L52.1 253.9L49.9 260.7M121.7 144.4L135.9 157.3" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M580.9 179.3L576.4 184.0L573.5 189.2L568.1 192.0L564.1 196.5L559.5 197.0L555.5 203.8L553.6 211.8L548.9 214.0L547.1 218.8L544.9 225.9L542.6 233.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M490.0 309.7L492.1 309.8L493.0 312.5L492.3 314.7L491.1 316.6L489.3 317.7L488.1 320.3L484.1 322.6L483.0 324.0L480.2 325.2L479.4 327.6L479.1 330.2L479.0 331.9L473.8 336.2L469.8 340.3L467.7 344.0L465.9 345.8L462.0 347.2L458.6 347.7L456.1 347.2L453.5 347.9L450.7 346.7L448.2 347.0L446.7 346.8L445.2 344.6L442.2 345.1L440.7 344.1L440.8 341.5L438.2 340.9L437.0 337.1L435.1 336.7L434.5 333.8L431.6 328.6L429.4 323.2L428.6 320.3L427.9 317.1L427.0 315.2L425.0 313.4" stroke="#00E5FF" stroke-width="3.5"/><path d="M542.6 233.3L538.3 242.3L533.6 246.5L532.4 256.4L530.3 261.2L528.0 263.7L524.1 264.6L520.2 264.4L513.9 263.2L506.0 259.4L501.5 257.2L499.8 259.0L504.9 271.1L506.8 273.7L507.5 278.8L506.0 279.7L503.7 277.2L499.3 273.9L500.8 278.3L497.8 279.4L496.5 281.4L496.1 281.4M587.9 222.6L580.7 224.3L573.8 233.6L565.5 237.0L552.1 233.9L547.2 231.2L545.4 231.4L542.6 233.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M758.1 113.9L757.0 115.2L757.1 117.3L755.6 118.1L752.8 116.3L750.4 116.1L749.9 119.4L750.2 121.5L749.9 123.5L749.6 126.0L747.6 127.5L748.0 131.4L743.7 132.4L740.6 134.3L738.7 138.9L735.0 139.9L734.7 142.0L732.2 143.2L730.2 142.9L729.5 145.5L727.6 146.6L724.4 146.1L722.8 146.4L721.8 148.1L721.8 150.4L720.6 152.3L718.0 152.0L715.7 155.3L713.9 155.5L710.6 156.8L708.1 157.3L706.2 160.2L704.2 162.2L699.0 163.7L697.3 165.0L696.1 172.1L693.8 174.1L687.1 176.6L682.8 181.8L677.8 183.6L673.2 183.9M941.3 61.9L938.2 66.2L935.8 66.2L935.8 70.2L931.6 69.2L929.9 70.9L927.0 70.9L928.4 74.8L924.0 73.8L919.4 74.6L921.8 78.0L919.9 88.3L915.2 89.8L913.0 94.2L907.8 95.4L895.3 96.6L884.6 98.5L880.1 98.8L875.2 95.7L872.0 100.3L869.1 101.0L865.9 103.4L862.5 105.9L846.0 109.4L842.6 111.6L838.0 111.6L834.5 113.3L826.9 111.8L820.5 112.1L816.4 110.9L812.5 111.6L806.3 110.2L798.9 106.5L796.1 106.3L792.1 108.6L784.0 112.8L777.9 116.2L772.3 113.2L770.0 112.7" stroke="#00E5FF" stroke-width="3.5"/></svg></div>
+  <div class="map"><svg viewBox="0 0 1000 389" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in Ponte di Legno" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1000.9 -216.4L1003.0 -216.8L1004.6 -215.6L1006.6 -215.4L1006.3 -213.2L1006.1 -211.0L1008.0 -208.1L1008.5 -206.1L1008.0 -204.1L1006.1 -201.2L1008.2 -198.5L1009.1 -196.4L1006.3 -191.7L1004.6 -189.1L1003.1 -186.2L1002.6 -184.8L1002.9 -182.3L1003.8 -180.0L1002.3 -177.3L1001.8 -175.5L1002.4 -174.0L1002.7 -172.2L1003.6 -170.2L1005.4 -168.9L1006.5 -167.8L1009.0 -166.1L1011.3 -165.6L1013.1 -165.2L1014.7 -164.8L1016.4 -164.9L1019.5 -165.2L1021.4 -164.4L1022.6 -163.3L1023.4 -161.1L1024.3 -159.2L1024.4 -157.1L1024.7 -155.1L1024.0 -153.2L1023.3 -149.8L1023.2 -147.8L1023.2 -145.3L1023.1 -142.7L1023.2 -140.2L1024.4 -138.8L1025.8 -138.2L1026.5 -136.4L1027.5 -135.0L1029.0 -134.6L1030.3 -132.9L1031.8 -132.2L1032.8 -131.0L1034.6 -128.1L1035.9 -127.1L1037.5 -126.3L1037.9 -124.5L1039.2 -123.0L1039.7 -121.3L1041.1 -119.6L1042.6 -118.4L1043.1 -116.1L1042.9 -114.1L1044.1 -111.8L1046.3 -111.2L1048.7 -110.6L1050.2 -110.0L1051.6 -109.4L1052.9 -108.3L1054.0 -106.9L1054.2 -105.4L1054.0 -103.9L1056.2 -102.0L1058.0 -100.0L1058.6 -98.2L1059.7 -95.4M1008.2 -198.5L1010.0 -197.6L1009.5 -195.3L1008.2 -194.0L1008.9 -192.3L1010.8 -191.3L1008.8 -188.6L1007.4 -187.0L1006.0 -185.8L1006.1 -183.7L1006.3 -182.0L1005.5 -180.7L1006.4 -179.4L1008.0 -179.2L1006.3 -178.0L1004.7 -178.2L1006.1 -177.1L1007.8 -176.5L1009.2 -175.8L1010.8 -175.3L1012.3 -174.2L1012.7 -172.5L1012.9 -170.8L1011.4 -169.4L1011.2 -166.5M998.7 -179.1L998.1 -177.4L997.3 -175.6L997.2 -173.1L998.3 -171.2L998.8 -169.7L999.2 -168.1L1000.4 -166.9L1002.3 -166.1L1003.3 -164.9L1004.9 -162.8L1005.5 -161.4L1007.0 -160.2L1007.8 -158.7L1008.5 -157.2L1009.3 -158.6L1010.7 -156.6L1011.6 -155.4L1011.9 -153.8L1012.6 -152.0L1014.9 -150.3L1014.4 -147.1L1013.9 -145.5L1012.8 -143.7L1014.1 -142.0L1015.0 -140.5L1015.2 -138.9L1016.2 -137.3L1016.7 -135.3L1017.1 -133.4L1019.0 -133.9L1021.9 -131.4L1022.9 -129.6L1023.7 -127.8L1025.2 -128.1L1026.0 -130.0L1027.1 -128.8L1027.2 -126.8L1029.6 -124.3L1030.6 -123.1L1032.1 -122.8L1032.1 -121.1L1032.3 -118.6L1032.2 -115.3L1031.7 -113.9L1031.5 -112.2L1032.6 -106.8L1032.6 -103.4L1032.6 -100.2L1032.3 -97.3L1031.7 -94.1L1031.3 -91.5L1031.2 -89.8L1031.1 -87.9L1031.1 -86.0L1031.5 -83.9L1032.0 -77.3L1032.0 -75.4L1031.5 -74.0L1032.3 -72.3L1031.9 -69.4L1031.5 -67.9L1031.2 -66.3L1029.8 -64.7L1028.4 -63.6L1030.1 -62.6L1031.3 -63.7L1031.3 -62.1L1030.7 -60.7L1032.2 -59.7L1034.2 -60.5L1034.5 -58.9L1034.8 -57.0L1033.1 -55.5L1031.7 -54.7L1032.7 -53.5L1031.9 -51.7L1031.3 -49.5L1030.9 -47.5L1031.3 -45.9L1030.0 -43.9L1031.4 -42.3L1031.2 -40.8L1032.6 -39.6L1034.1 -39.4L1035.4 -41.4L1035.7 -43.4L1037.8 -43.7" stroke="#3A3D44" stroke-width="2.5"/><path d="M364.4 124.7L370.4 125.3L380.4 126.4L398.9 128.4L417.4 130.4L438.0 132.6L454.2 134.4L471.1 136.2L477.7 136.9L488.8 138.1L510.6 140.5L521.1 141.6L538.5 143.5L557.5 145.5L589.3 148.9L602.9 150.4L624.6 152.7L644.2 154.8L661.2 156.7L667.3 157.3M667.3 157.3L678.5 153.3L685.5 150.7L706.9 142.7L728.7 134.9L745.4 128.7L760.7 123.1L784.0 114.6L807.9 105.8L824.7 99.7L842.5 93.2L856.4 88.0L877.3 80.4L891.7 75.1L907.8 69.2L927.0 62.2L931.6 60.2M16.3 230.8L18.6 232.4L21.8 234.8L27.8 238.8L37.1 245.2L58.4 259.6L69.1 266.8L80.3 274.4L91.4 281.9L102.3 289.3L112.3 296.1L123.7 303.8L136.0 312.2L147.3 319.8L157.0 326.4L165.8 332.3L168.4 334.1M511.0 200.6L492.2 205.0L474.8 208.3L441.6 214.8L419.8 219.0L398.8 223.1L396.1 223.6M345.3 125.8L343.4 131.6L340.0 142.4L336.6 153.0L334.4 159.7L330.0 173.5L326.8 183.6L325.0 189.3L322.6 196.6L321.1 201.3M370.9 120.7L380.7 129.6" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M689.1 144.9L686.0 148.2L684.0 151.7L680.2 153.7L677.4 156.8L674.3 157.2L671.5 161.9L670.2 167.4L666.9 169.0L665.7 172.3L664.1 177.2L662.5 182.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M626.1 235.3L628.2 235.9L627.7 238.7L626.9 240.0L625.6 240.8L624.8 242.6L622.0 244.2L620.4 245.7L618.7 247.6L618.6 249.5L618.0 251.1L614.8 253.6L612.1 256.5L610.6 259.0L609.4 260.3L606.7 261.3L604.3 261.6L602.6 261.3L600.8 261.7L598.9 260.9L597.1 261.1L595.1 259.4L593.0 259.8L592.0 257.3L590.2 256.9L589.3 254.3L587.5 253.4L587.9 251.1L585.6 248.4L584.1 244.6L583.5 242.6L583.1 240.4L581.1 237.8" stroke="#00E5FF" stroke-width="3.5"/><path d="M662.5 182.3L659.6 188.6L656.3 191.5L655.5 198.3L654.0 201.6L652.4 203.4L649.7 204.0L647.0 203.9L642.6 203.0L637.2 200.4L634.1 198.9L632.9 200.1L636.4 208.5L637.8 210.3L638.2 213.9L636.7 213.6L632.5 210.4L633.6 213.5L631.5 214.2L630.6 215.6L630.3 215.7M694.0 174.9L689.0 176.1L684.1 182.5L678.4 184.9L669.1 182.7L665.8 180.9L662.5 182.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M246.0 325.3L246.1 322.0L247.7 319.8L250.1 315.5L253.0 313.5L257.6 310.9L259.0 309.6L260.1 305.6L260.2 302.1L262.6 296.6L264.1 291.6L263.2 283.6L263.7 276.3L260.7 275.4L262.6 271.7L262.8 268.9L262.7 265.8L264.6 260.9L262.1 253.3L263.6 248.9L261.1 248.2L263.0 242.9L264.0 239.6L268.5 236.1L270.2 232.1L271.6 230.8L273.4 227.6L276.8 225.8L274.1 223.3L276.8 222.0L276.4 219.4L281.3 215.4L285.7 214.0L290.5 211.2L297.0 207.5" stroke="#00E5FF" stroke-width="3.5"/><path d="M811.9 99.6L811.1 101.9L808.2 101.3L806.5 101.1L806.2 103.4L806.2 106.3L806.0 108.0L804.6 109.0L804.9 111.7L801.9 112.4L799.7 113.7L798.4 116.9L795.8 117.6L793.9 119.9L792.1 120.1L790.7 122.3L788.5 121.9L786.7 123.3L786.7 124.9L785.8 126.2L784.1 126.0L782.5 128.3L778.9 129.3L777.2 129.7L775.9 131.7L774.5 133.1L770.9 134.1L768.9 139.9L767.3 141.3L762.7 143.0L759.7 146.6L756.2 147.9L753.0 148.1M938.8 63.5L936.7 66.6L935.0 66.6L935.0 69.3L932.1 68.6L930.9 69.8L928.9 69.8L929.9 72.5L926.8 71.8L923.6 72.3L925.3 74.7L924.0 81.8L920.7 82.9L919.2 85.9L915.6 86.8L907.0 87.6L899.5 88.9L896.4 89.1L893.0 86.9L890.8 90.2L888.8 90.7L886.6 92.3L884.2 94.1L872.8 96.5L870.4 98.0L867.2 98.0L864.8 99.2L859.6 98.2L855.1 98.3L852.2 97.5L849.5 98.0L845.2 97.1L840.2 94.5L838.2 94.3L835.4 95.9L829.8 98.8L825.6 101.2L821.7 99.1L820.1 98.8" stroke="#00E5FF" stroke-width="3.5"/></svg></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars. Grijze lijnen horen bij parken in de buurt.</p>
 
   <h2>Officiële trails</h2>
-  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 4</p>
-  <ul class="rows"><li><span>Pegrà easy rider - Pista blu Bike Park</span><span class="v">2,0 km</span></li><li><span>Pegrà flow trail - Pista rossa Bike Park</span><span class="v">940 m</span></li><li><span>Official MTB Downhill</span><span class="v">680 m</span></li><li><span>Bike Park Ponte di Legno</span><span class="v">420 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 5</p>
+  <ul class="rows"><li><span>Pegrà easy rider - Pista blu Bike Park</span><span class="v">2,0 km</span></li><li><span>Casola trees paradise - Pista rossa Bike Park</span><span class="v">1,3 km</span></li><li><span>Pegrà flow trail - Pista rossa Bike Park</span><span class="v">940 m</span></li><li><span>Official MTB Downhill</span><span class="v">680 m</span></li><li><span>Bike Park Ponte di Legno</span><span class="v">420 m</span></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows"><li><span>Ponte di Legno - Colonia Vigili</span><span class="v">Gondel</span></li><li><span>Colonia Vigili - Tonale</span><span class="v">Gondel · 276 hoogtemeters</span></li><li><span>Sozzine</span><span class="v">Stoeltjeslift · 416 hoogtemeters</span></li><li><span>Valbione</span><span class="v">Stoeltjeslift</span></li><li><span>Campo Scuola Cida</span><span class="v">Lopende band</span></li></ul>
+  <ul class="rows"><li><span>Ponte di Legno - Colonia Vigili</span><span class="v">Gondel</span></li><li><span>Colonia Vigili - Tonale</span><span class="v">Gondel · 276 hoogtemeters</span></li><li><span>Roccolo Ventura</span><span class="v">Stoeltjeslift</span></li><li><span>Sozzine</span><span class="v">Stoeltjeslift · 416 hoogtemeters</span></li><li><span>Valbione</span><span class="v">Stoeltjeslift</span></li><li><span>Campo Scuola Cida</span><span class="v">Lopende band</span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>
@@ -131,5 +172,19 @@ footer a{display:inline-block;padding:10px 0}
     <span><a href="/nl/parks/">Alle bikeparks</a> · <a href="/legal.html?lang=nl">Juridische info en privacy</a></span>
   </footer>
 </main>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
 </body>
 </html>

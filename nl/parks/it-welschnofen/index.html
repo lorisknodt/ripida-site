@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,16 +189,16 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Welschnofen heeft 4 officiële trails, samen 4,3 km. De langste is Carezza Biketrail (2,8 km). 3 liften nemen fietsen mee: Tiers am Rosengarten - Frommeralm, Welschnofen Laurin 1 - Nova Levante Laurino 1, König Laurin I - Re Laurino I.</p>
 
   <h2>Trailkaart</h2>
-  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in Welschnofen" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M818.4 757.6L739.1 652.7L570.5 438.8L473.8 317.3L361.8 174.7L181.6 -51.2M805.7 795.2L792.0 801.2L765.8 811.8L706.9 834.9L677.3 847.4L623.5 869.9L560.3 893.9L497.0 919.3L460.7 933.9L399.7 958.4L369.4 970.6L319.8 990.6L317.5 991.5L253.7 1017.1L236.9 1023.9L180.3 1046.6L109.2 1075.2L52.4 1098.1L-0.4 1119.3L-51.6 1139.8L-94.3 1157.0L-118.5 1166.8L-137.5 1174.4M817.3 800.6L828.2 804.9L837.5 808.3L883.5 825.5L918.0 837.9L959.0 852.7L1003.9 869.0L1040.6 882.2L1052.4 886.5" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M805.9 816.4L800.9 818.9L797.3 819.2L795.5 818.4L791.7 816.0L790.1 815.7L788.5 817.8L785.5 818.0L782.8 817.2L780.5 817.3L778.5 816.6L777.5 814.5L774.1 812.8L772.1 812.7" stroke="#00E5FF" stroke-width="3.5"/><path d="M352.4 57.5L353.1 59.3L358.7 62.1L362.7 67.6L365.3 71.7L369.3 74.6L370.3 76.1L382.7 82.5L384.8 84.6L389.7 86.6L395.9 94.3L398.9 95.8L402.3 101.7L403.0 106.2L405.7 108.5L406.7 113.2L408.4 115.2L410.8 116.7L413.2 115.1L415.1 112.5L419.5 108.7L421.8 108.8L424.8 109.2L427.7 111.7L429.2 113.7L431.4 115.4L434.5 116.1" stroke="#00E5FF" stroke-width="3.5"/><path d="M757.7 725.9L756.1 725.2L753.4 725.5L748.7 727.5L744.0 727.1L741.1 727.4L736.4 726.2L731.3 726.6L728.4 726.4L724.0 729.1L719.7 730.2L716.6 730.0L712.2 731.7L705.9 732.0L702.8 731.7L701.5 732.9L700.3 733.8L697.7 736.6L696.5 738.7L694.9 739.3L693.0 738.2L694.0 741.7L699.1 740.8L698.8 742.8L696.9 743.1L701.5 744.0L703.9 743.2L707.1 743.2L709.5 744.3L711.7 744.3L715.3 744.7L715.2 747.0L712.7 750.1L707.9 755.1L706.0 755.9L703.4 759.1L701.7 759.6L700.5 761.4L698.9 762.9L696.6 762.6L695.2 761.8L691.3 763.5L687.7 765.4M685.4 766.4L681.5 768.1L678.7 767.9L674.0 769.5M758.7 726.3L757.7 725.9M788.3 740.9L785.0 740.9L783.4 743.5L781.0 742.4L775.4 743.8L771.6 745.6L767.8 747.6L762.7 749.8L759.6 750.9L757.8 753.1L755.4 757.6L752.7 757.6L751.1 758.9L749.4 762.9L747.3 763.6L748.0 756.7L749.1 754.7L750.2 748.3L751.9 746.7L751.8 744.7L750.2 746.0L748.5 747.0L748.7 744.9L749.5 743.4L750.0 741.3L752.2 738.7L753.9 736.8L757.6 736.2L762.7 731.3L763.8 728.0L760.7 726.8L758.7 726.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M674.0 769.5L666.9 768.3L661.7 765.1L658.7 763.2L653.7 759.5L647.5 757.5L640.3 756.2L630.6 755.1L628.5 754.3L619.2 753.8L616.4 756.0L610.4 755.0L606.5 757.8L601.9 760.0L595.8 757.3L590.2 757.5L582.9 760.9L575.7 762.4L573.9 761.4L572.2 762.3L569.9 761.5L561.1 761.9L555.6 763.3L551.9 762.7L540.9 766.5L526.1 768.0L519.0 767.1L514.8 767.5L508.3 773.9L503.1 778.0L498.9 781.6L494.2 784.5L486.8 786.2L478.8 788.2L466.6 791.3L457.9 794.9L456.3 797.3L454.6 798.5L450.2 799.1L441.6 807.1L438.9 809.0L437.5 811.2L434.5 814.6L430.3 817.4L429.1 827.8L428.3 829.9L424.6 832.4L419.4 833.8L417.8 835.3L414.7 840.1L410.5 844.1L399.0 848.9L384.4 848.0L381.2 850.8L376.1 852.4L366.5 855.4L363.5 855.5L361.6 854.6L358.2 853.8L354.8 851.6L350.9 850.6L342.2 849.3L332.9 854.3L328.6 854.6L325.6 856.7L322.8 859.9L318.5 863.3L314.2 866.8L311.0 868.6L309.4 870.0M303.0 916.6L301.5 919.7L300.6 922.4L300.3 924.2L300.0 927.1L299.6 928.7L298.7 930.3L297.9 931.6L296.4 933.5L295.1 935.6L293.6 939.1L292.4 942.1L291.5 943.4L290.0 944.6L288.1 945.5L284.9 946.8L281.7 948.7L279.8 950.2L276.7 953.3L274.5 955.5L272.7 957.2L269.9 959.1L266.9 961.7L263.9 964.1L261.2 966.2L258.0 968.8L255.9 970.0L253.6 970.8L250.6 971.4L246.6 971.8L244.5 972.2L242.4 973.0L240.8 973.7L238.7 974.5L236.8 974.9L234.8 975.6L232.9 975.9L230.1 976.4L228.5 976.8L225.3 978.0L222.8 980.6L217.3 984.0L212.2 987.1L208.2 989.3L204.1 991.1L201.4 991.4L197.0 992.1L192.9 993.7L189.4 994.8L187.4 995.3L186.1 996.3L185.3 997.6M295.6 877.6L296.1 884.2L297.8 889.7L299.3 892.9L300.9 896.5L302.1 900.2L303.8 904.5L305.0 907.5L305.5 909.0L305.6 911.1L305.1 913.3L304.2 914.8M304.2 914.8L303.0 916.6M295.7 875.2L295.6 877.6M307.9 868.1L304.5 869.0L302.0 869.8L299.3 871.0L297.5 872.0L295.7 875.2M309.4 870.0L307.9 868.1M726.0 798.3L723.5 797.9L717.7 796.0L715.5 794.4L709.8 792.5L706.7 792.5L703.1 791.8L701.1 790.0L700.6 789.1M700.6 789.1L697.6 785.6L695.5 784.2L693.4 784.1L693.7 781.9L697.2 782.4L700.0 782.3L701.4 780.5L698.7 779.2L695.5 778.3L692.5 777.2L690.1 776.6L686.7 775.3L684.9 775.8L685.7 773.2L685.0 771.8L680.9 771.7L679.3 771.0L675.8 769.7L674.0 769.5M772.1 812.7L766.4 810.7L762.5 807.6L759.4 804.6L757.5 803.1L756.0 804.1L756.1 806.2L756.6 810.1L756.6 812.2L754.7 815.5L746.5 818.6L741.6 820.0L737.7 819.5L736.0 818.3L735.3 815.7L735.1 813.6L734.0 812.5L732.7 811.6L731.7 809.9L732.3 807.7L733.5 805.3L734.0 802.6L733.7 799.7L732.4 797.3L730.9 795.8L728.2 796.2L727.3 797.6L726.0 798.3" stroke="#00E5FF" stroke-width="3.5"/></svg></div>
-  <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.</p>
+  <div class="map" id="map" data-src="/park-data/it-welschnofen.json?v=7c06e15b" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;&quot;:&quot;Geen moeilijkheid bekend&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-welschnofen.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.43065,11.50871,46.47314,11.6411],&quot;lang&quot;:&quot;nl&quot;}"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in Welschnofen" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M818.4 757.6L739.1 652.7L570.5 438.8L473.8 317.3L361.8 174.7L181.6 -51.2M805.7 795.2L792.0 801.2L765.8 811.8L706.9 834.9L677.3 847.4L623.5 869.9L560.3 893.9L497.0 919.3L460.7 933.9L399.7 958.4L369.4 970.6L319.8 990.6L317.5 991.5L253.7 1017.1L236.9 1023.9L180.3 1046.6L109.2 1075.2L52.4 1098.1L-0.4 1119.3L-51.6 1139.8L-94.3 1157.0L-118.5 1166.8L-137.5 1174.4M817.3 800.6L828.2 804.9L837.5 808.3L883.5 825.5L918.0 837.9L959.0 852.7L1003.9 869.0L1040.6 882.2L1052.4 886.5" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M805.9 816.4L800.9 818.9L797.3 819.2L795.5 818.4L791.7 816.0L790.1 815.7L788.5 817.8L785.5 818.0L782.8 817.2L780.5 817.3L778.5 816.6L777.5 814.5L774.1 812.8L772.1 812.7" stroke="#00E5FF" stroke-width="3.5"/><path d="M352.4 57.5L353.1 59.3L358.7 62.1L362.7 67.6L365.3 71.7L369.3 74.6L370.3 76.1L382.7 82.5L384.8 84.6L389.7 86.6L395.9 94.3L398.9 95.8L402.3 101.7L403.0 106.2L405.7 108.5L406.7 113.2L408.4 115.2L410.8 116.7L413.2 115.1L415.1 112.5L419.5 108.7L421.8 108.8L424.8 109.2L427.7 111.7L429.2 113.7L431.4 115.4L434.5 116.1" stroke="#00E5FF" stroke-width="3.5"/><path d="M757.7 725.9L756.1 725.2L753.4 725.5L748.7 727.5L744.0 727.1L741.1 727.4L736.4 726.2L731.3 726.6L728.4 726.4L724.0 729.1L719.7 730.2L716.6 730.0L712.2 731.7L705.9 732.0L702.8 731.7L701.5 732.9L700.3 733.8L697.7 736.6L696.5 738.7L694.9 739.3L693.0 738.2L694.0 741.7L699.1 740.8L698.8 742.8L696.9 743.1L701.5 744.0L703.9 743.2L707.1 743.2L709.5 744.3L711.7 744.3L715.3 744.7L715.2 747.0L712.7 750.1L707.9 755.1L706.0 755.9L703.4 759.1L701.7 759.6L700.5 761.4L698.9 762.9L696.6 762.6L695.2 761.8L691.3 763.5L687.7 765.4M685.4 766.4L681.5 768.1L678.7 767.9L674.0 769.5M758.7 726.3L757.7 725.9M788.3 740.9L785.0 740.9L783.4 743.5L781.0 742.4L775.4 743.8L771.6 745.6L767.8 747.6L762.7 749.8L759.6 750.9L757.8 753.1L755.4 757.6L752.7 757.6L751.1 758.9L749.4 762.9L747.3 763.6L748.0 756.7L749.1 754.7L750.2 748.3L751.9 746.7L751.8 744.7L750.2 746.0L748.5 747.0L748.7 744.9L749.5 743.4L750.0 741.3L752.2 738.7L753.9 736.8L757.6 736.2L762.7 731.3L763.8 728.0L760.7 726.8L758.7 726.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M674.0 769.5L666.9 768.3L661.7 765.1L658.7 763.2L653.7 759.5L647.5 757.5L640.3 756.2L630.6 755.1L628.5 754.3L619.2 753.8L616.4 756.0L610.4 755.0L606.5 757.8L601.9 760.0L595.8 757.3L590.2 757.5L582.9 760.9L575.7 762.4L573.9 761.4L572.2 762.3L569.9 761.5L561.1 761.9L555.6 763.3L551.9 762.7L540.9 766.5L526.1 768.0L519.0 767.1L514.8 767.5L508.3 773.9L503.1 778.0L498.9 781.6L494.2 784.5L486.8 786.2L478.8 788.2L466.6 791.3L457.9 794.9L456.3 797.3L454.6 798.5L450.2 799.1L441.6 807.1L438.9 809.0L437.5 811.2L434.5 814.6L430.3 817.4L429.1 827.8L428.3 829.9L424.6 832.4L419.4 833.8L417.8 835.3L414.7 840.1L410.5 844.1L399.0 848.9L384.4 848.0L381.2 850.8L376.1 852.4L366.5 855.4L363.5 855.5L361.6 854.6L358.2 853.8L354.8 851.6L350.9 850.6L342.2 849.3L332.9 854.3L328.6 854.6L325.6 856.7L322.8 859.9L318.5 863.3L314.2 866.8L311.0 868.6L309.4 870.0M303.0 916.6L301.5 919.7L300.6 922.4L300.3 924.2L300.0 927.1L299.6 928.7L298.7 930.3L297.9 931.6L296.4 933.5L295.1 935.6L293.6 939.1L292.4 942.1L291.5 943.4L290.0 944.6L288.1 945.5L284.9 946.8L281.7 948.7L279.8 950.2L276.7 953.3L274.5 955.5L272.7 957.2L269.9 959.1L266.9 961.7L263.9 964.1L261.2 966.2L258.0 968.8L255.9 970.0L253.6 970.8L250.6 971.4L246.6 971.8L244.5 972.2L242.4 973.0L240.8 973.7L238.7 974.5L236.8 974.9L234.8 975.6L232.9 975.9L230.1 976.4L228.5 976.8L225.3 978.0L222.8 980.6L217.3 984.0L212.2 987.1L208.2 989.3L204.1 991.1L201.4 991.4L197.0 992.1L192.9 993.7L189.4 994.8L187.4 995.3L186.1 996.3L185.3 997.6M295.6 877.6L296.1 884.2L297.8 889.7L299.3 892.9L300.9 896.5L302.1 900.2L303.8 904.5L305.0 907.5L305.5 909.0L305.6 911.1L305.1 913.3L304.2 914.8M304.2 914.8L303.0 916.6M295.7 875.2L295.6 877.6M307.9 868.1L304.5 869.0L302.0 869.8L299.3 871.0L297.5 872.0L295.7 875.2M309.4 870.0L307.9 868.1M726.0 798.3L723.5 797.9L717.7 796.0L715.5 794.4L709.8 792.5L706.7 792.5L703.1 791.8L701.1 790.0L700.6 789.1M700.6 789.1L697.6 785.6L695.5 784.2L693.4 784.1L693.7 781.9L697.2 782.4L700.0 782.3L701.4 780.5L698.7 779.2L695.5 778.3L692.5 777.2L690.1 776.6L686.7 775.3L684.9 775.8L685.7 773.2L685.0 771.8L680.9 771.7L679.3 771.0L675.8 769.7L674.0 769.5M772.1 812.7L766.4 810.7L762.5 807.6L759.4 804.6L757.5 803.1L756.0 804.1L756.1 806.2L756.6 810.1L756.6 812.2L754.7 815.5L746.5 818.6L741.6 820.0L737.7 819.5L736.0 818.3L735.3 815.7L735.1 813.6L734.0 812.5L732.7 811.6L731.7 809.9L732.3 807.7L733.5 805.3L734.0 802.6L733.7 799.7L732.4 797.3L730.9 795.8L728.2 796.2L727.3 797.6L726.0 798.3" stroke="#00E5FF" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 4</p>
-  <ul class="rows"><li><span>Carezza Biketrail</span><span class="v">2,8 km</span></li><li><span>Pumpline</span><span class="v">920 m</span></li><li><span>Verbindung Nigerpass</span><span class="v">410 m</span></li><li><span>Carezza Pumpline</span><span class="v">130 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Carezza Biketrail</span><span class="v">2,8 km</span></li><li data-k="t1"><span>Pumpline</span><span class="v">920 m</span></li><li data-k="t2"><span>Verbindung Nigerpass</span><span class="v">410 m</span></li><li data-k="t3"><span>Carezza Pumpline</span><span class="v">130 m</span></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows"><li><span>Tiers am Rosengarten - Frommeralm</span><span class="v">Kabelbaan</span></li><li><span>Welschnofen Laurin 1 - Nova Levante Laurino 1</span><span class="v">Gondel</span></li><li><span>König Laurin I - Re Laurino I</span><span class="v">Gondel</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Tiers am Rosengarten - Frommeralm</span><span class="v">Kabelbaan</span></li><li data-k="l1"><span>Welschnofen Laurin 1 - Nova Levante Laurino 1</span><span class="v">Gondel</span></li><li data-k="l2"><span>König Laurin I - Re Laurino I</span><span class="v">Gondel</span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>
@@ -168,6 +218,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/nl/parks/">Alle bikeparks</a> · <a href="/legal.html?lang=nl">Juridische info en privacy</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -138,16 +188,16 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Ounasvaara Bikepark compte 4 trails officiels, soit 3,6 km. Le plus long est Loimu MTB trail (1,4 km).</p>
 
   <h2>Carte des trails</h2>
-  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Carte des trails officiels et des remontées vélo de Ounasvaara Bikepark" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M218.3 789.1L220.7 788.5L219.7 786.7L216.9 786.2L212.2 783.7L214.8 782.3L217.4 782.5L219.8 782.1L222.4 782.1L224.1 781.9L225.6 781.8L225.6 780.3L223.8 779.3L220.9 778.5L218.7 777.1L216.1 776.5L217.2 775.3L219.5 774.3L221.0 774.4L224.0 774.7L225.5 775.5L226.8 776.4L228.4 776.2L227.5 774.6L225.8 772.8L223.5 771.5L216.8 769.8L214.7 769.9L210.3 769.1L209.9 767.6L211.5 766.7" stroke="#00E5FF" stroke-width="3.5"/><path d="M224.8 847.1L223.7 845.6L223.1 842.9L223.0 840.5L222.9 838.0L224.4 836.1L225.8 833.2L226.4 831.6M226.4 831.6L225.0 828.3L223.9 826.3L223.3 825.2M223.3 825.2L221.6 822.4L216.7 820.3L214.2 819.6L214.0 818.1L216.6 817.0L218.5 816.7L222.4 816.3L221.1 814.7L219.7 813.8L217.6 812.6L216.2 812.1L213.8 811.3L211.5 811.0L209.5 809.8L207.4 809.0L204.3 808.9L202.6 807.8L200.9 806.6L197.2 805.3L195.5 804.6L190.7 803.4L188.7 803.2L186.7 802.2L184.7 802.7L183.1 802.1L181.4 800.8L178.0 799.1L176.4 798.4L173.7 796.5L172.0 796.1L170.5 795.3M181.0 784.4L184.7 784.4L187.3 784.2L190.2 783.5L192.1 783.7L196.0 783.3L199.1 782.2L202.8 781.5M207.8 780.9L210.0 781.0L214.8 780.6L219.0 781.3L216.0 777.6L211.8 776.7L209.0 775.2L207.1 774.6L208.8 774.2L211.0 774.2L213.2 773.8L215.2 774.3L216.7 773.7L214.0 772.7L211.8 771.7L210.1 771.2L207.7 770.8L205.7 770.6L204.1 769.6L202.0 769.4L203.2 768.1L205.8 767.6L207.7 766.6L210.0 766.4L211.5 766.7L214.5 767.2L217.7 767.3L219.4 768.1L221.9 768.8L224.1 769.4L226.6 769.5L228.5 769.8L229.5 768.3L229.3 765.9L229.4 763.7L229.9 762.0L231.0 760.4L231.2 760.1M170.5 795.3L168.3 793.6L166.2 793.0L164.2 793.4L161.9 792.5L160.0 792.3L157.8 791.4L155.7 790.0L154.0 788.7L151.6 787.8L149.5 786.9L149.4 785.4L151.5 785.4L154.6 784.9L156.6 784.8L158.3 784.9L162.9 784.8L164.4 784.7L166.4 784.7L168.0 784.3L172.6 784.8L175.6 784.5L176.7 783.7" stroke="#0A84FF" stroke-width="3.5"/><path d="M736.6 117.7L738.0 117.2L739.5 117.2L741.5 117.6L743.3 118.0L745.0 118.6L746.8 119.8L748.2 120.5L748.6 117.8L751.5 114.9L752.7 113.1L753.7 111.9L755.0 110.4L758.4 110.0L760.2 110.1L761.6 109.3L764.1 108.0L767.8 107.1L770.5 107.6L772.4 107.8L774.2 107.2L775.7 106.5L777.9 107.5L780.3 106.9L782.1 105.8L784.2 102.9L787.7 100.4L789.1 99.3L792.7 99.0L794.7 98.8L796.2 98.3L799.1 96.2L800.7 94.7L803.0 93.5L804.9 92.1L808.4 92.2L811.9 90.4L813.2 89.4L814.9 88.0L816.3 86.5L817.6 85.7L820.4 84.8L822.9 83.2L829.5 82.3L831.1 82.4L838.2 81.1L839.8 80.4L841.3 79.6L843.1 77.6L846.4 76.3L848.4 76.0L847.9 74.1L848.7 72.5L850.2 71.1L850.5 70.1" stroke="#30D158" stroke-width="3.5"/><path d="M404.5 989.2L409.6 992.2L415.4 994.6L419.2 995.3L421.6 996.2L423.4 996.9L426.7 997.9L429.7 998.7L433.6 1000.9L436.2 1002.0L439.0 1002.8L441.7 1004.3L443.1 1005.3L445.5 1006.1L450.5 1007.3L452.7 1008.3L454.4 1009.4L457.6 1011.8L459.4 1013.7L461.0 1015.5L462.9 1018.6L465.1 1020.7L468.8 1022.8L472.4 1023.6L476.0 1024.2L479.5 1024.2L483.0 1023.7L485.8 1023.4L488.5 1022.8L491.5 1021.6L493.2 1021.2L498.0 1021.4L501.6 1020.9L504.5 1020.8L507.8 1020.4L513.0 1019.2L516.6 1019.0L519.8 1019.4L521.6 1019.8L524.2 1020.8L527.4 1021.8L528.1 1022.0M345.0 957.0L398.1 985.8L404.5 989.2M528.1 1022.0L530.2 1024.0L532.7 1025.1L534.6 1028.2L535.8 1030.1L537.7 1030.7L539.1 1031.8L540.6 1032.2" stroke="#30D158" stroke-width="3.5"/></svg></div>
-  <p class="note">Les trails sont colorés par difficulté.</p>
+  <div class="map" id="map" data-src="/park-data/fi-ounasvaara-bikepark.json?v=d42599a7" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Vert&quot;,&quot;blue&quot;:&quot;Bleu&quot;,&quot;&quot;:&quot;Sans difficulté connue&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fi-ounasvaara-bikepark.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[66.48337,25.6439,66.5502,25.97946],&quot;lang&quot;:&quot;fr&quot;}"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 4</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Vert · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Sans difficulté connue · 1</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Carte des trails officiels et des remontées vélo de Ounasvaara Bikepark" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M218.3 789.1L220.7 788.5L219.7 786.7L216.9 786.2L212.2 783.7L214.8 782.3L217.4 782.5L219.8 782.1L222.4 782.1L224.1 781.9L225.6 781.8L225.6 780.3L223.8 779.3L220.9 778.5L218.7 777.1L216.1 776.5L217.2 775.3L219.5 774.3L221.0 774.4L224.0 774.7L225.5 775.5L226.8 776.4L228.4 776.2L227.5 774.6L225.8 772.8L223.5 771.5L216.8 769.8L214.7 769.9L210.3 769.1L209.9 767.6L211.5 766.7" stroke="#00E5FF" stroke-width="3.5"/><path d="M224.8 847.1L223.7 845.6L223.1 842.9L223.0 840.5L222.9 838.0L224.4 836.1L225.8 833.2L226.4 831.6M226.4 831.6L225.0 828.3L223.9 826.3L223.3 825.2M223.3 825.2L221.6 822.4L216.7 820.3L214.2 819.6L214.0 818.1L216.6 817.0L218.5 816.7L222.4 816.3L221.1 814.7L219.7 813.8L217.6 812.6L216.2 812.1L213.8 811.3L211.5 811.0L209.5 809.8L207.4 809.0L204.3 808.9L202.6 807.8L200.9 806.6L197.2 805.3L195.5 804.6L190.7 803.4L188.7 803.2L186.7 802.2L184.7 802.7L183.1 802.1L181.4 800.8L178.0 799.1L176.4 798.4L173.7 796.5L172.0 796.1L170.5 795.3M181.0 784.4L184.7 784.4L187.3 784.2L190.2 783.5L192.1 783.7L196.0 783.3L199.1 782.2L202.8 781.5M207.8 780.9L210.0 781.0L214.8 780.6L219.0 781.3L216.0 777.6L211.8 776.7L209.0 775.2L207.1 774.6L208.8 774.2L211.0 774.2L213.2 773.8L215.2 774.3L216.7 773.7L214.0 772.7L211.8 771.7L210.1 771.2L207.7 770.8L205.7 770.6L204.1 769.6L202.0 769.4L203.2 768.1L205.8 767.6L207.7 766.6L210.0 766.4L211.5 766.7L214.5 767.2L217.7 767.3L219.4 768.1L221.9 768.8L224.1 769.4L226.6 769.5L228.5 769.8L229.5 768.3L229.3 765.9L229.4 763.7L229.9 762.0L231.0 760.4L231.2 760.1M170.5 795.3L168.3 793.6L166.2 793.0L164.2 793.4L161.9 792.5L160.0 792.3L157.8 791.4L155.7 790.0L154.0 788.7L151.6 787.8L149.5 786.9L149.4 785.4L151.5 785.4L154.6 784.9L156.6 784.8L158.3 784.9L162.9 784.8L164.4 784.7L166.4 784.7L168.0 784.3L172.6 784.8L175.6 784.5L176.7 783.7" stroke="#0A84FF" stroke-width="3.5"/><path d="M736.6 117.7L738.0 117.2L739.5 117.2L741.5 117.6L743.3 118.0L745.0 118.6L746.8 119.8L748.2 120.5L748.6 117.8L751.5 114.9L752.7 113.1L753.7 111.9L755.0 110.4L758.4 110.0L760.2 110.1L761.6 109.3L764.1 108.0L767.8 107.1L770.5 107.6L772.4 107.8L774.2 107.2L775.7 106.5L777.9 107.5L780.3 106.9L782.1 105.8L784.2 102.9L787.7 100.4L789.1 99.3L792.7 99.0L794.7 98.8L796.2 98.3L799.1 96.2L800.7 94.7L803.0 93.5L804.9 92.1L808.4 92.2L811.9 90.4L813.2 89.4L814.9 88.0L816.3 86.5L817.6 85.7L820.4 84.8L822.9 83.2L829.5 82.3L831.1 82.4L838.2 81.1L839.8 80.4L841.3 79.6L843.1 77.6L846.4 76.3L848.4 76.0L847.9 74.1L848.7 72.5L850.2 71.1L850.5 70.1" stroke="#30D158" stroke-width="3.5"/><path d="M404.5 989.2L409.6 992.2L415.4 994.6L419.2 995.3L421.6 996.2L423.4 996.9L426.7 997.9L429.7 998.7L433.6 1000.9L436.2 1002.0L439.0 1002.8L441.7 1004.3L443.1 1005.3L445.5 1006.1L450.5 1007.3L452.7 1008.3L454.4 1009.4L457.6 1011.8L459.4 1013.7L461.0 1015.5L462.9 1018.6L465.1 1020.7L468.8 1022.8L472.4 1023.6L476.0 1024.2L479.5 1024.2L483.0 1023.7L485.8 1023.4L488.5 1022.8L491.5 1021.6L493.2 1021.2L498.0 1021.4L501.6 1020.9L504.5 1020.8L507.8 1020.4L513.0 1019.2L516.6 1019.0L519.8 1019.4L521.6 1019.8L524.2 1020.8L527.4 1021.8L528.1 1022.0M345.0 957.0L398.1 985.8L404.5 989.2M528.1 1022.0L530.2 1024.0L532.7 1025.1L534.6 1028.2L535.8 1030.1L537.7 1030.7L539.1 1031.8L540.6 1032.2" stroke="#30D158" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Les trails sont colorés par difficulté.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
   <h2>Trails officiels</h2>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Vert · 2</p>
-  <ul class="rows"><li><span>Ounasvaaran talvipyöräilyreitti</span><span class="v">1,1 km</span></li><li><span>Pajakylän Tonttumetsä</span><span class="v">700 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Ounasvaaran talvipyöräilyreitti</span><span class="v">1,1 km</span></li><li data-k="t1"><span>Pajakylän Tonttumetsä</span><span class="v">700 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</p>
-  <ul class="rows"><li><span>Loimu MTB trail</span><span class="v">1,4 km</span></li></ul>
+  <ul class="rows"><li data-k="t2"><span>Loimu MTB trail</span><span class="v">1,4 km</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Sans difficulté connue · 1</p>
-  <ul class="rows"><li><span>MTB trail</span><span class="v">420 m</span></li></ul>
+  <ul class="rows"><li data-k="t3"><span>MTB trail</span><span class="v">420 m</span></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
 
@@ -169,6 +219,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/fr/parks/">Tous les bike parks</a> · <a href="/legal.html?lang=fr">Mentions légales et confidentialité</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

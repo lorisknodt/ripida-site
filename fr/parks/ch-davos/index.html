@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,18 +189,18 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Davos compte 3 trails officiels, soit 3,0 km. Le plus long est Bolgen-Trail (2,5 km). 2 remontées prennent les vélos : Jakobshornbahn Sektion 2, Jakobshornbahn Sektion 1.</p>
 
   <h2>Carte des trails</h2>
-  <div class="map"><svg viewBox="0 0 1000 1033" role="img" aria-label="Carte des trails officiels et des remontées vélo de Davos" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M346.0 234.8L405.0 310.0L495.3 425.1L653.1 626.4L803.3 817.9L851.5 879.5M27.4 -5.7L321.5 192.6L357.5 217.0" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M940.7 961.3L937.3 959.7L935.9 957.9L933.8 956.0L934.0 958.7L934.6 960.3L934.9 962.4L935.4 964.2L932.8 961.9L931.5 960.5L928.0 958.0L927.4 960.1L928.4 961.5L928.8 963.6L929.5 968.1L927.2 965.8L926.3 971.4L926.6 975.2L922.6 973.0L918.4 970.2L913.9 979.0" stroke="#FF453A" stroke-width="3.5"/><path d="M356.6 197.5L358.6 195.8L360.0 194.7L360.5 193.2L359.3 192.3L357.7 191.8L356.1 191.3L354.5 191.4L352.7 191.7L351.1 191.8L349.6 191.2L349.2 189.7L350.2 188.4L352.1 187.8L353.7 187.1L352.4 185.3L350.8 185.0L349.0 185.3L348.0 186.8L346.7 187.8L345.1 187.7L344.5 185.9L344.8 184.2L345.5 182.4L346.6 181.0L348.6 179.8L350.7 179.7L352.4 179.3L352.3 177.6L350.8 176.7L348.6 176.5L346.7 176.9L345.0 178.0L343.2 179.1L341.2 179.7L339.5 179.3L340.5 177.3L342.1 175.9L343.5 175.0L345.1 174.8L346.2 173.8L345.0 172.6L343.2 173.0L341.0 173.8L339.1 174.3L337.4 174.1L336.5 172.4L336.9 170.8L339.0 169.7L340.5 169.1L342.3 168.6L343.9 168.6L343.6 167.1L342.0 166.3L339.8 165.8L337.4 165.2L335.4 164.7L333.9 164.7L332.3 164.5L333.1 163.2L334.8 162.6L336.1 161.7L337.4 160.8L338.9 160.5L340.7 160.3L341.1 158.7L339.4 158.1L337.2 157.9L335.4 158.5L333.6 158.7L332.3 157.8L332.0 156.8" stroke="#FF453A" stroke-width="3.5"/><path d="M276.9 159.9L270.7 162.4L264.5 164.4L265.7 159.2L268.5 154.4L278.2 147.4L276.5 146.0L270.6 147.9L263.8 148.6L252.1 154.7L248.5 156.6L247.6 161.3L243.4 170.9L235.4 178.8L229.9 186.8L224.0 192.9L216.9 203.8L214.0 209.9L213.0 215.8L212.5 221.4L212.6 225.9L214.2 230.4L215.3 233.8L216.2 235.9L216.2 237.5L214.7 238.5L212.5 236.4L210.9 235.2L209.6 233.1L208.4 229.7L205.3 224.1L205.0 220.5L203.3 212.5L204.1 207.0L204.5 205.3L205.1 203.5L205.7 201.9L206.1 199.9L204.9 198.8L203.8 199.9L203.0 201.2L202.2 203.3L199.9 208.9L198.5 214.5L198.1 218.6L194.5 221.0L191.7 216.6L190.0 210.0L191.2 198.4L191.5 190.6L193.4 185.9L194.1 179.9L197.0 174.3L197.3 171.9L196.1 169.2L195.9 165.9L198.7 161.4L200.9 156.0L200.1 151.4L201.7 146.0L204.2 143.8L205.7 140.6L206.0 136.3L207.6 132.1L209.5 126.4L211.7 122.2L217.7 117.0L221.8 111.5L226.8 106.8L227.7 101.5L228.5 91.7L231.0 84.3L236.2 76.7L240.9 67.4L241.9 63.8L245.0 59.7L243.2 59.1L241.8 60.6L230.2 71.4L223.8 74.9L220.6 78.3L217.0 82.5L209.0 94.6L203.8 97.7L199.7 102.4L194.5 106.2L191.1 109.8L188.5 113.5L186.1 116.6L184.4 118.6L182.9 119.1L182.3 117.3L183.4 115.7L184.8 113.2L186.8 109.3L190.8 100.1L193.9 90.0L197.8 80.4L197.8 75.3L198.3 69.3L201.1 59.9L201.6 58.2L198.6 59.2L195.7 62.5L190.2 67.6L187.8 71.8L187.1 78.4L183.1 83.9L182.0 86.2L179.8 89.4L176.4 93.1L173.9 97.3L170.0 100.9L168.4 99.8L169.1 97.7L168.5 95.3L165.1 95.1M165.1 95.1L162.6 93.2L162.0 91.6L161.6 89.4L161.7 87.5L162.7 85.2L163.4 83.5L162.6 81.9L160.6 82.3L159.0 83.9L158.0 85.2L156.8 86.6L154.9 86.8L154.0 85.3L154.3 83.6L155.0 81.3L155.4 79.6L154.0 78.3L152.4 79.5L151.5 80.7L149.4 81.5L147.4 81.9L146.1 83.1L145.1 84.6L143.6 85.8L142.6 84.6L143.3 82.5L144.1 81.1L145.0 79.0L145.8 77.2L146.8 75.8L147.8 74.3L146.4 73.7L144.9 74.2L143.6 74.9L141.8 75.4L140.0 75.3L138.6 76.5L137.0 77.5L134.3 79.7L133.1 80.7L131.9 82.2L131.4 84.1L130.8 85.6L130.0 83.9L130.7 81.7L131.7 80.3L130.4 79.6L129.4 81.1L128.2 82.6L126.8 83.9L125.1 85.2L123.3 86.2L121.6 87.1L120.0 88.4L118.6 89.6L117.2 90.7L115.8 91.4L114.4 92.2L113.0 93.0L111.8 94.0L110.7 95.3L109.7 96.4L108.5 97.7L107.0 97.6L106.8 95.7L107.4 93.3L108.1 91.4L107.8 89.8L106.2 90.0L104.9 91.0L103.5 91.7L102.1 92.3L100.7 93.3L99.2 93.6L98.4 92.0L99.1 90.2L100.0 88.4L100.3 86.8L98.6 86.6L96.8 87.4L95.3 88.2L93.8 89.1L92.4 89.8L90.8 89.4L91.0 87.5L92.0 85.6L93.1 84.2L94.1 83.0L94.7 81.3L93.7 80.1L92.1 80.3L90.7 81.2L88.7 82.1L87.0 83.0L85.3 84.1L84.0 85.2L82.6 84.3L83.1 82.7L84.3 81.4L85.4 80.1L86.0 78.7L84.7 78.0L82.9 78.6L81.3 79.1L79.6 79.5L77.7 79.9L76.2 80.0L73.5 79.5L71.6 78.7L70.1 77.7L68.3 76.5L66.1 75.3L63.0 73.3L61.5 72.4L58.7 71.7L54.6 72.3L53.1 72.5L51.0 72.3L49.2 71.7L47.7 71.0L46.0 69.4L45.1 67.9L44.1 66.2M332.0 156.8L332.1 154.8L333.2 153.5L334.4 152.4L333.5 151.1L332.1 150.4L332.9 149.1L334.6 148.4L337.5 148.4L339.2 148.8L340.9 149.5L342.7 149.5L342.2 148.0L340.0 146.5L338.1 145.6L336.1 144.7L335.4 143.3L337.1 142.5L338.6 143.6L340.4 144.3L341.9 145.2L343.4 146.1L345.4 146.3L345.5 144.5L344.1 143.4L342.6 141.9L341.6 140.5L340.9 138.7L339.7 137.5L337.5 136.9L335.9 136.6L334.5 135.9L333.0 135.1L331.0 134.7L329.6 134.0L327.3 133.9L325.4 134.4L323.8 134.8L321.6 135.3L319.8 136.2L318.3 137.4L316.2 138.0L312.9 138.8L311.1 139.4L309.1 140.0L306.9 140.7L305.2 141.7L304.6 143.3L305.1 145.1L305.8 146.8L305.7 148.4L304.6 150.9L303.4 152.2L301.2 153.5L299.8 153.9L298.1 154.0L297.4 152.5L298.7 150.8L299.0 149.1L297.4 148.8L296.0 150.4L294.7 152.2L293.7 153.6L292.1 154.7L290.1 155.5L288.5 156.2L287.1 157.4L285.3 158.8L283.1 159.1L281.2 159.2L279.7 160.2L278.2 160.4L276.9 159.9" stroke="#0A84FF" stroke-width="3.5"/></svg></div>
-  <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.</p>
+  <div class="map" id="map" data-src="/park-data/ch-davos.json?v=50bcb607" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Bleu&quot;,&quot;red&quot;:&quot;Rouge&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/ch-davos.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.76163,9.79377,46.79898,9.88055],&quot;lang&quot;:&quot;fr&quot;}"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rouge · 2</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1033" role="img" aria-label="Carte des trails officiels et des remontées vélo de Davos" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M346.0 234.8L405.0 310.0L495.3 425.1L653.1 626.4L803.3 817.9L851.5 879.5M27.4 -5.7L321.5 192.6L357.5 217.0" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M940.7 961.3L937.3 959.7L935.9 957.9L933.8 956.0L934.0 958.7L934.6 960.3L934.9 962.4L935.4 964.2L932.8 961.9L931.5 960.5L928.0 958.0L927.4 960.1L928.4 961.5L928.8 963.6L929.5 968.1L927.2 965.8L926.3 971.4L926.6 975.2L922.6 973.0L918.4 970.2L913.9 979.0" stroke="#FF453A" stroke-width="3.5"/><path d="M356.6 197.5L358.6 195.8L360.0 194.7L360.5 193.2L359.3 192.3L357.7 191.8L356.1 191.3L354.5 191.4L352.7 191.7L351.1 191.8L349.6 191.2L349.2 189.7L350.2 188.4L352.1 187.8L353.7 187.1L352.4 185.3L350.8 185.0L349.0 185.3L348.0 186.8L346.7 187.8L345.1 187.7L344.5 185.9L344.8 184.2L345.5 182.4L346.6 181.0L348.6 179.8L350.7 179.7L352.4 179.3L352.3 177.6L350.8 176.7L348.6 176.5L346.7 176.9L345.0 178.0L343.2 179.1L341.2 179.7L339.5 179.3L340.5 177.3L342.1 175.9L343.5 175.0L345.1 174.8L346.2 173.8L345.0 172.6L343.2 173.0L341.0 173.8L339.1 174.3L337.4 174.1L336.5 172.4L336.9 170.8L339.0 169.7L340.5 169.1L342.3 168.6L343.9 168.6L343.6 167.1L342.0 166.3L339.8 165.8L337.4 165.2L335.4 164.7L333.9 164.7L332.3 164.5L333.1 163.2L334.8 162.6L336.1 161.7L337.4 160.8L338.9 160.5L340.7 160.3L341.1 158.7L339.4 158.1L337.2 157.9L335.4 158.5L333.6 158.7L332.3 157.8L332.0 156.8" stroke="#FF453A" stroke-width="3.5"/><path d="M276.9 159.9L270.7 162.4L264.5 164.4L265.7 159.2L268.5 154.4L278.2 147.4L276.5 146.0L270.6 147.9L263.8 148.6L252.1 154.7L248.5 156.6L247.6 161.3L243.4 170.9L235.4 178.8L229.9 186.8L224.0 192.9L216.9 203.8L214.0 209.9L213.0 215.8L212.5 221.4L212.6 225.9L214.2 230.4L215.3 233.8L216.2 235.9L216.2 237.5L214.7 238.5L212.5 236.4L210.9 235.2L209.6 233.1L208.4 229.7L205.3 224.1L205.0 220.5L203.3 212.5L204.1 207.0L204.5 205.3L205.1 203.5L205.7 201.9L206.1 199.9L204.9 198.8L203.8 199.9L203.0 201.2L202.2 203.3L199.9 208.9L198.5 214.5L198.1 218.6L194.5 221.0L191.7 216.6L190.0 210.0L191.2 198.4L191.5 190.6L193.4 185.9L194.1 179.9L197.0 174.3L197.3 171.9L196.1 169.2L195.9 165.9L198.7 161.4L200.9 156.0L200.1 151.4L201.7 146.0L204.2 143.8L205.7 140.6L206.0 136.3L207.6 132.1L209.5 126.4L211.7 122.2L217.7 117.0L221.8 111.5L226.8 106.8L227.7 101.5L228.5 91.7L231.0 84.3L236.2 76.7L240.9 67.4L241.9 63.8L245.0 59.7L243.2 59.1L241.8 60.6L230.2 71.4L223.8 74.9L220.6 78.3L217.0 82.5L209.0 94.6L203.8 97.7L199.7 102.4L194.5 106.2L191.1 109.8L188.5 113.5L186.1 116.6L184.4 118.6L182.9 119.1L182.3 117.3L183.4 115.7L184.8 113.2L186.8 109.3L190.8 100.1L193.9 90.0L197.8 80.4L197.8 75.3L198.3 69.3L201.1 59.9L201.6 58.2L198.6 59.2L195.7 62.5L190.2 67.6L187.8 71.8L187.1 78.4L183.1 83.9L182.0 86.2L179.8 89.4L176.4 93.1L173.9 97.3L170.0 100.9L168.4 99.8L169.1 97.7L168.5 95.3L165.1 95.1M165.1 95.1L162.6 93.2L162.0 91.6L161.6 89.4L161.7 87.5L162.7 85.2L163.4 83.5L162.6 81.9L160.6 82.3L159.0 83.9L158.0 85.2L156.8 86.6L154.9 86.8L154.0 85.3L154.3 83.6L155.0 81.3L155.4 79.6L154.0 78.3L152.4 79.5L151.5 80.7L149.4 81.5L147.4 81.9L146.1 83.1L145.1 84.6L143.6 85.8L142.6 84.6L143.3 82.5L144.1 81.1L145.0 79.0L145.8 77.2L146.8 75.8L147.8 74.3L146.4 73.7L144.9 74.2L143.6 74.9L141.8 75.4L140.0 75.3L138.6 76.5L137.0 77.5L134.3 79.7L133.1 80.7L131.9 82.2L131.4 84.1L130.8 85.6L130.0 83.9L130.7 81.7L131.7 80.3L130.4 79.6L129.4 81.1L128.2 82.6L126.8 83.9L125.1 85.2L123.3 86.2L121.6 87.1L120.0 88.4L118.6 89.6L117.2 90.7L115.8 91.4L114.4 92.2L113.0 93.0L111.8 94.0L110.7 95.3L109.7 96.4L108.5 97.7L107.0 97.6L106.8 95.7L107.4 93.3L108.1 91.4L107.8 89.8L106.2 90.0L104.9 91.0L103.5 91.7L102.1 92.3L100.7 93.3L99.2 93.6L98.4 92.0L99.1 90.2L100.0 88.4L100.3 86.8L98.6 86.6L96.8 87.4L95.3 88.2L93.8 89.1L92.4 89.8L90.8 89.4L91.0 87.5L92.0 85.6L93.1 84.2L94.1 83.0L94.7 81.3L93.7 80.1L92.1 80.3L90.7 81.2L88.7 82.1L87.0 83.0L85.3 84.1L84.0 85.2L82.6 84.3L83.1 82.7L84.3 81.4L85.4 80.1L86.0 78.7L84.7 78.0L82.9 78.6L81.3 79.1L79.6 79.5L77.7 79.9L76.2 80.0L73.5 79.5L71.6 78.7L70.1 77.7L68.3 76.5L66.1 75.3L63.0 73.3L61.5 72.4L58.7 71.7L54.6 72.3L53.1 72.5L51.0 72.3L49.2 71.7L47.7 71.0L46.0 69.4L45.1 67.9L44.1 66.2M332.0 156.8L332.1 154.8L333.2 153.5L334.4 152.4L333.5 151.1L332.1 150.4L332.9 149.1L334.6 148.4L337.5 148.4L339.2 148.8L340.9 149.5L342.7 149.5L342.2 148.0L340.0 146.5L338.1 145.6L336.1 144.7L335.4 143.3L337.1 142.5L338.6 143.6L340.4 144.3L341.9 145.2L343.4 146.1L345.4 146.3L345.5 144.5L344.1 143.4L342.6 141.9L341.6 140.5L340.9 138.7L339.7 137.5L337.5 136.9L335.9 136.6L334.5 135.9L333.0 135.1L331.0 134.7L329.6 134.0L327.3 133.9L325.4 134.4L323.8 134.8L321.6 135.3L319.8 136.2L318.3 137.4L316.2 138.0L312.9 138.8L311.1 139.4L309.1 140.0L306.9 140.7L305.2 141.7L304.6 143.3L305.1 145.1L305.8 146.8L305.7 148.4L304.6 150.9L303.4 152.2L301.2 153.5L299.8 153.9L298.1 154.0L297.4 152.5L298.7 150.8L299.0 149.1L297.4 148.8L296.0 150.4L294.7 152.2L293.7 153.6L292.1 154.7L290.1 155.5L288.5 156.2L287.1 157.4L285.3 158.8L283.1 159.1L281.2 159.2L279.7 160.2L278.2 160.4L276.9 159.9" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
   <h2>Trails officiels</h2>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</p>
-  <ul class="rows"><li><span>Bolgen-Trail</span><span class="v">2,5 km</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Bolgen-Trail</span><span class="v">2,5 km</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 2</p>
-  <ul class="rows"><li><span>Chüggelibahn Section 1</span><span class="v">320 m</span></li><li><span>Technik-Trail</span><span class="v">180 m</span></li></ul>
+  <ul class="rows"><li data-k="t1"><span>Chüggelibahn Section 1</span><span class="v">320 m</span></li><li data-k="t2"><span>Technik-Trail</span><span class="v">180 m</span></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
-  <ul class="rows"><li><span>Jakobshornbahn Sektion 2</span><span class="v">Téléphérique · 638 m de dénivelé</span></li><li><span>Jakobshornbahn Sektion 1</span><span class="v">Téléphérique · 391 m de dénivelé</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Jakobshornbahn Sektion 2</span><span class="v">Téléphérique · 638 m de dénivelé</span></li><li data-k="l1"><span>Jakobshornbahn Sektion 1</span><span class="v">Téléphérique · 391 m de dénivelé</span></li></ul>
 
   <section class="help">
     <h2>Il manque un trail ?</h2>
@@ -172,6 +222,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/fr/parks/">Tous les bike parks</a> · <a href="/legal.html?lang=fr">Mentions légales et confidentialité</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

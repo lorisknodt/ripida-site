@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -138,12 +188,12 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Revolution Bike Park hat 5 offizielle Trails mit zusammen 3,2 km. Der längste ist Free Ride (RED) (1,4 km).</p>
 
   <h2>Trail-Karte</h2>
-  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Revolution Bike Park" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M613.5 925.1L621.9 925.8L631.7 924.5L636.4 923.6L649.4 924.4L655.5 922.3L656.3 918.2L654.6 914.2L657.5 911.4L663.6 911.5L667.0 908.0L666.4 903.1L662.9 899.0" stroke="#00E5FF" stroke-width="3.5"/><path d="M261.5 1050.9L261.3 1044.0L264.3 1039.2L273.9 1035.7L278.3 1036.2L282.6 1032.9L286.6 1031.4L294.7 1030.8L301.4 1023.2L322.0 1010.0L325.6 1005.2L328.1 1004.0L331.1 1004.4L339.6 1001.5L349.6 1000.5L357.0 997.7L362.6 996.1L365.9 993.8L368.8 988.5L372.4 988.3L379.7 994.6L384.0 995.1L393.7 993.5L397.4 992.2L398.8 988.4L397.1 984.4L399.2 981.1L411.3 973.1L414.1 967.7L420.3 962.7L426.4 963.4L434.2 966.9L438.6 971.2L443.9 970.4L449.4 962.0L458.8 964.3L460.6 959.2L463.7 956.3L468.4 957.7L470.5 956.5L467.6 950.4L471.1 945.6M481.5 949.7L484.2 948.1L482.6 945.3L484.2 940.0L491.0 935.7L498.5 930.7L507.1 930.1L513.4 932.1L527.8 936.6L539.4 934.8L546.0 932.5L552.4 928.1L560.6 930.4L563.4 931.1L566.9 928.3L567.8 923.3L573.5 920.5L580.7 919.7L591.6 921.0L604.2 922.7L613.5 925.1" stroke="#00E5FF" stroke-width="3.5"/><path d="M527.6 502.8L525.9 496.6L527.6 486.3L533.8 483.2L534.5 480.1L532.1 473.6L536.6 465.3L542.8 448.1L545.5 442.9L554.5 423.6L561.4 420.2L564.1 414.3L578.1 395.1L574.3 386.8L574.6 383.4L579.6 378.9L579.6 373.3L582.8 369.9L584.3 363.1L590.6 358.3L592.1 352.1L597.7 346.7L596.9 345.2L591.5 345.0L590.1 343.5L590.5 341.1L595.9 334.2L596.3 330.0L595.8 323.7L596.3 320.3L593.3 317.0L593.3 314.4L591.8 312.0L592.5 308.1L594.6 300.8L595.8 293.5L597.2 284.2L598.7 275.6L608.6 270.4L608.9 266.2L608.3 263.6L603.5 264.5L599.3 266.2L596.2 266.6L596.4 260.2L598.4 255.9L600.5 246.3L604.0 239.7L604.0 233.6L608.4 224.5L610.5 213.9L611.3 205.9L619.1 202.6L621.7 199.8L621.0 195.9L617.9 195.8L612.9 200.0L609.9 199.0L612.2 194.4L615.6 191.9L612.6 186.0L613.4 178.8L612.3 174.4L606.7 173.1L605.0 172.0L597.7 167.3L589.2 162.2L581.1 157.1L574.0 152.4L568.5 144.0L565.4 127.4L557.4 111.1L554.3 104.5L554.1 98.8L558.0 94.7L569.0 91.4L570.8 88.2L568.7 84.4L554.2 84.7L539.2 88.1L521.5 91.7L514.7 87.1L514.3 83.7" stroke="#00E5FF" stroke-width="3.5"/><path d="M662.9 899.0L654.4 894.6L642.0 893.9L633.9 892.6L621.1 887.1L610.8 883.4L604.4 877.3L596.2 872.3L585.6 865.7L573.0 859.3L569.6 856.7L552.9 846.9L537.4 835.1L523.0 824.9L510.6 812.8L501.3 802.1L494.6 795.4L486.6 789.4L474.0 785.1L465.2 779.4L458.3 768.0L454.9 759.2L450.9 749.7L444.1 743.4L442.6 737.6L443.7 733.3L448.9 730.8L451.8 727.8L451.5 721.8L448.6 716.9L444.3 711.9L443.0 706.0L449.2 699.4L449.5 694.7L447.5 690.4L447.8 686.5L460.5 685.3L470.3 688.3L476.9 689.8M457.6 668.5L453.7 655.5L442.7 648.6L440.3 643.1L444.4 640.3L449.6 639.3L451.8 636.7L447.8 634.1L446.8 629.3L451.5 630.9L456.4 630.6L459.5 628.5L453.5 624.8L453.7 622.5L458.4 623.5L460.1 623.7L462.7 625.4L466.6 623.4L465.8 620.2L460.5 620.3L455.4 619.4L454.6 615.8L457.0 614.3L467.9 612.4L481.3 615.3L493.9 613.0L500.8 608.3L504.5 597.4L503.2 593.4L501.3 587.1L510.2 572.1L516.6 551.8M646.9 936.1L648.6 929.5L657.4 924.0L671.2 914.9L672.6 904.7L662.9 899.0" stroke="#00E5FF" stroke-width="3.5"/><path d="M541.9 487.6L541.3 480.9L545.6 470.7L553.0 459.9L555.6 449.2L561.6 437.4L565.5 430.9L570.2 421.1L578.1 411.2L581.5 400.8L587.6 390.9L594.0 381.9L602.6 375.7L610.2 375.2L620.0 363.8L619.5 357.3L616.1 351.9L610.2 343.9L610.0 336.6L614.7 329.7L618.3 329.7L618.3 327.3L615.4 322.1L617.1 318.0L615.7 313.7L613.0 315.4L611.4 318.2L608.7 320.3L604.9 320.6L603.3 316.5L606.8 313.5L608.7 307.2L607.6 303.2L610.4 287.4L612.5 281.9L612.5 274.6L621.4 265.7L613.8 256.0L614.9 246.0L624.2 237.9L627.1 233.0L626.6 219.3L634.9 209.2L632.1 197.1L628.1 188.0L630.0 182.0L636.2 181.5L642.9 182.5L643.8 180.6L637.1 176.5L637.3 174.2L643.8 173.2L637.9 169.8L642.4 165.3L640.9 160.8L634.0 163.4L628.5 166.0L628.5 159.9L631.6 155.5L626.1 150.1L619.0 143.8L605.9 147.2L601.6 144.6L597.5 136.9L589.6 140.8L584.7 137.6L583.7 123.4L585.1 103.1L589.9 86.9L594.4 75.9L595.9 72.3L595.4 67.8L592.8 64.7L587.3 64.6L577.0 67.8L565.3 71.6L553.4 75.0L545.3 79.2L536.5 83.5L526.2 87.6L514.6 84.5L511.0 76.8M650.2 935.4L649.1 933.5L653.2 930.4L658.5 927.8L664.9 926.4L671.3 925.6L677.5 924.9L682.8 924.9L688.8 923.9L691.2 919.6L690.0 915.3L686.4 913.3L682.3 908.0L686.1 903.9L697.1 905.3L700.9 902.5L701.2 899.4L699.2 894.1L698.8 888.7L705.5 876.2L705.2 870.1L704.3 864.5L701.2 859.8L697.6 855.0L698.6 848.8L697.8 845.5L694.3 845.3L687.5 836.4L686.2 828.6L687.8 821.6L685.7 816.7L675.4 817.1L671.8 811.7L671.6 797.6L674.5 791.4L668.9 782.1L660.1 752.8L647.7 737.3L640.4 724.4L636.6 699.6L631.0 688.6L619.4 679.8L617.4 664.2L613.2 663.0L602.9 664.3L596.7 660.9L594.3 653.1L589.5 633.5L587.9 616.8L584.0 608.0L582.2 602.8L577.6 597.9L569.5 588.6L568.1 579.9L565.2 574.6L558.8 569.8L554.5 563.6L551.9 554.8L555.7 546.4L558.3 542.9L557.1 538.3L552.6 535.5L548.5 529.3L551.8 522.4L555.2 518.0L550.7 512.4L544.2 513.8L541.2 524.2L535.2 532.9L535.0 539.5L532.8 543.6L528.0 539.6L524.7 528.1L527.6 502.8" stroke="#00E5FF" stroke-width="3.5"/></svg></div>
-  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt.</p>
+  <div class="map" id="map" data-src="/park-data/gb-revolution-bike-park.json?v=e19907d1" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;&quot;:&quot;Ohne Einstufung&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/gb-revolution-bike-park.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[52.80917,-3.43161,52.82161,-3.38635],&quot;lang&quot;:&quot;de&quot;}"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Revolution Bike Park" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M613.5 925.1L621.9 925.8L631.7 924.5L636.4 923.6L649.4 924.4L655.5 922.3L656.3 918.2L654.6 914.2L657.5 911.4L663.6 911.5L667.0 908.0L666.4 903.1L662.9 899.0" stroke="#00E5FF" stroke-width="3.5"/><path d="M261.5 1050.9L261.3 1044.0L264.3 1039.2L273.9 1035.7L278.3 1036.2L282.6 1032.9L286.6 1031.4L294.7 1030.8L301.4 1023.2L322.0 1010.0L325.6 1005.2L328.1 1004.0L331.1 1004.4L339.6 1001.5L349.6 1000.5L357.0 997.7L362.6 996.1L365.9 993.8L368.8 988.5L372.4 988.3L379.7 994.6L384.0 995.1L393.7 993.5L397.4 992.2L398.8 988.4L397.1 984.4L399.2 981.1L411.3 973.1L414.1 967.7L420.3 962.7L426.4 963.4L434.2 966.9L438.6 971.2L443.9 970.4L449.4 962.0L458.8 964.3L460.6 959.2L463.7 956.3L468.4 957.7L470.5 956.5L467.6 950.4L471.1 945.6M481.5 949.7L484.2 948.1L482.6 945.3L484.2 940.0L491.0 935.7L498.5 930.7L507.1 930.1L513.4 932.1L527.8 936.6L539.4 934.8L546.0 932.5L552.4 928.1L560.6 930.4L563.4 931.1L566.9 928.3L567.8 923.3L573.5 920.5L580.7 919.7L591.6 921.0L604.2 922.7L613.5 925.1" stroke="#00E5FF" stroke-width="3.5"/><path d="M527.6 502.8L525.9 496.6L527.6 486.3L533.8 483.2L534.5 480.1L532.1 473.6L536.6 465.3L542.8 448.1L545.5 442.9L554.5 423.6L561.4 420.2L564.1 414.3L578.1 395.1L574.3 386.8L574.6 383.4L579.6 378.9L579.6 373.3L582.8 369.9L584.3 363.1L590.6 358.3L592.1 352.1L597.7 346.7L596.9 345.2L591.5 345.0L590.1 343.5L590.5 341.1L595.9 334.2L596.3 330.0L595.8 323.7L596.3 320.3L593.3 317.0L593.3 314.4L591.8 312.0L592.5 308.1L594.6 300.8L595.8 293.5L597.2 284.2L598.7 275.6L608.6 270.4L608.9 266.2L608.3 263.6L603.5 264.5L599.3 266.2L596.2 266.6L596.4 260.2L598.4 255.9L600.5 246.3L604.0 239.7L604.0 233.6L608.4 224.5L610.5 213.9L611.3 205.9L619.1 202.6L621.7 199.8L621.0 195.9L617.9 195.8L612.9 200.0L609.9 199.0L612.2 194.4L615.6 191.9L612.6 186.0L613.4 178.8L612.3 174.4L606.7 173.1L605.0 172.0L597.7 167.3L589.2 162.2L581.1 157.1L574.0 152.4L568.5 144.0L565.4 127.4L557.4 111.1L554.3 104.5L554.1 98.8L558.0 94.7L569.0 91.4L570.8 88.2L568.7 84.4L554.2 84.7L539.2 88.1L521.5 91.7L514.7 87.1L514.3 83.7" stroke="#00E5FF" stroke-width="3.5"/><path d="M662.9 899.0L654.4 894.6L642.0 893.9L633.9 892.6L621.1 887.1L610.8 883.4L604.4 877.3L596.2 872.3L585.6 865.7L573.0 859.3L569.6 856.7L552.9 846.9L537.4 835.1L523.0 824.9L510.6 812.8L501.3 802.1L494.6 795.4L486.6 789.4L474.0 785.1L465.2 779.4L458.3 768.0L454.9 759.2L450.9 749.7L444.1 743.4L442.6 737.6L443.7 733.3L448.9 730.8L451.8 727.8L451.5 721.8L448.6 716.9L444.3 711.9L443.0 706.0L449.2 699.4L449.5 694.7L447.5 690.4L447.8 686.5L460.5 685.3L470.3 688.3L476.9 689.8M457.6 668.5L453.7 655.5L442.7 648.6L440.3 643.1L444.4 640.3L449.6 639.3L451.8 636.7L447.8 634.1L446.8 629.3L451.5 630.9L456.4 630.6L459.5 628.5L453.5 624.8L453.7 622.5L458.4 623.5L460.1 623.7L462.7 625.4L466.6 623.4L465.8 620.2L460.5 620.3L455.4 619.4L454.6 615.8L457.0 614.3L467.9 612.4L481.3 615.3L493.9 613.0L500.8 608.3L504.5 597.4L503.2 593.4L501.3 587.1L510.2 572.1L516.6 551.8M646.9 936.1L648.6 929.5L657.4 924.0L671.2 914.9L672.6 904.7L662.9 899.0" stroke="#00E5FF" stroke-width="3.5"/><path d="M541.9 487.6L541.3 480.9L545.6 470.7L553.0 459.9L555.6 449.2L561.6 437.4L565.5 430.9L570.2 421.1L578.1 411.2L581.5 400.8L587.6 390.9L594.0 381.9L602.6 375.7L610.2 375.2L620.0 363.8L619.5 357.3L616.1 351.9L610.2 343.9L610.0 336.6L614.7 329.7L618.3 329.7L618.3 327.3L615.4 322.1L617.1 318.0L615.7 313.7L613.0 315.4L611.4 318.2L608.7 320.3L604.9 320.6L603.3 316.5L606.8 313.5L608.7 307.2L607.6 303.2L610.4 287.4L612.5 281.9L612.5 274.6L621.4 265.7L613.8 256.0L614.9 246.0L624.2 237.9L627.1 233.0L626.6 219.3L634.9 209.2L632.1 197.1L628.1 188.0L630.0 182.0L636.2 181.5L642.9 182.5L643.8 180.6L637.1 176.5L637.3 174.2L643.8 173.2L637.9 169.8L642.4 165.3L640.9 160.8L634.0 163.4L628.5 166.0L628.5 159.9L631.6 155.5L626.1 150.1L619.0 143.8L605.9 147.2L601.6 144.6L597.5 136.9L589.6 140.8L584.7 137.6L583.7 123.4L585.1 103.1L589.9 86.9L594.4 75.9L595.9 72.3L595.4 67.8L592.8 64.7L587.3 64.6L577.0 67.8L565.3 71.6L553.4 75.0L545.3 79.2L536.5 83.5L526.2 87.6L514.6 84.5L511.0 76.8M650.2 935.4L649.1 933.5L653.2 930.4L658.5 927.8L664.9 926.4L671.3 925.6L677.5 924.9L682.8 924.9L688.8 923.9L691.2 919.6L690.0 915.3L686.4 913.3L682.3 908.0L686.1 903.9L697.1 905.3L700.9 902.5L701.2 899.4L699.2 894.1L698.8 888.7L705.5 876.2L705.2 870.1L704.3 864.5L701.2 859.8L697.6 855.0L698.6 848.8L697.8 845.5L694.3 845.3L687.5 836.4L686.2 828.6L687.8 821.6L685.7 816.7L675.4 817.1L671.8 811.7L671.6 797.6L674.5 791.4L668.9 782.1L660.1 752.8L647.7 737.3L640.4 724.4L636.6 699.6L631.0 688.6L619.4 679.8L617.4 664.2L613.2 663.0L602.9 664.3L596.7 660.9L594.3 653.1L589.5 633.5L587.9 616.8L584.0 608.0L582.2 602.8L577.6 597.9L569.5 588.6L568.1 579.9L565.2 574.6L558.8 569.8L554.5 563.6L551.9 554.8L555.7 546.4L558.3 542.9L557.1 538.3L552.6 535.5L548.5 529.3L551.8 522.4L555.2 518.0L550.7 512.4L544.2 513.8L541.2 524.2L535.2 532.9L535.0 539.5L532.8 543.6L528.0 539.6L524.7 528.1L527.6 502.8" stroke="#00E5FF" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
   <h2>Offizielle Trails</h2>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Ohne Einstufung · 5</p>
-  <ul class="rows"><li><span>Free Ride (RED)</span><span class="v">1,4 km</span></li><li><span>Continental</span><span class="v">680 m</span></li><li><span>Reddy McRedface</span><span class="v">630 m</span></li><li><span>Red Downhill</span><span class="v">460 m</span></li><li><span>Red Downhill - Continental Link</span><span class="v">80 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Free Ride (RED)</span><span class="v">1,4 km</span></li><li data-k="t1"><span>Continental</span><span class="v">680 m</span></li><li data-k="t2"><span>Reddy McRedface</span><span class="v">630 m</span></li><li data-k="t3"><span>Red Downhill</span><span class="v">460 m</span></li><li data-k="t4"><span>Red Downhill - Continental Link</span><span class="v">80 m</span></li></ul>
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
 
@@ -165,6 +215,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/de/parks/">Alle Bikeparks</a> · <a href="/legal.html?lang=de">Impressum und Datenschutz</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

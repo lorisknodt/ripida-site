@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,18 +189,18 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Gromo compte 4 trails officiels, soit 3,8 km. Le plus long est Avert 1 (1,2 km). Une remontée prend les vélos : Vodala.</p>
 
   <h2>Carte des trails</h2>
-  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Carte des trails officiels et des remontées vélo de Gromo" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70.0 130.1L96.1 163.0L121.6 194.9L168.4 253.7L203.5 297.7L286.6 402.0L300.1 419.0L369.3 505.8L415.8 564.1L459.7 619.2L501.4 671.5L515.5 689.3L524.1 700.1L556.9 741.2L599.0 794.0L640.4 846.0L673.7 887.8L680.1 895.8L708.2 931.2L730.0 958.4L793.6 1038.3" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M704.7 445.6L695.2 430.1L679.7 416.1L669.8 408.9L665.5 404.4L667.0 398.8L674.0 385.7L673.8 377.2L671.6 368.9L665.3 363.2L641.9 354.8L635.3 351.1L629.8 344.9L626.2 339.0L624.4 329.3L625.8 321.0L626.0 295.6L629.4 287.7L630.2 279.9L624.6 253.0L625.6 244.3L629.2 228.4L627.4 218.9L620.5 179.5L621.7 169.2L628.4 146.4L638.5 129.6L642.1 121.6L641.5 115.9L632.8 101.6L630.2 93.1L625.8 87.7" stroke="#FF453A" stroke-width="3.5"/><path d="M793.6 1038.3L800.1 1034.1L808.7 1030.1L819.6 1023.5L837.5 1012.5L868.9 1008.2L876.4 1006.0L877.6 1003.2L871.9 992.3L868.9 981.2L867.5 965.2L861.6 962.4L858.0 924.2L845.3 890.1L833.2 873.4L825.9 860.2L820.8 842.1L814.6 828.9L814.2 824.9L815.5 820.6L816.0 808.9L816.8 799.6L813.3 786.0L808.8 779.1L808.2 768.1L804.0 753.9L795.8 738.1L790.0 722.0L788.0 725.2L783.3 707.3L769.7 687.4L761.3 679.8L755.5 675.8L751.2 669.0L753.6 657.4L756.8 642.5L750.9 621.9L744.5 609.8L744.3 598.5L750.5 584.5L759.0 574.8L758.6 570.4L752.2 560.3L748.7 544.5L743.7 516.5L742.5 508.0L739.6 503.4L728.5 494.3L719.9 483.2L708.7 462.0L704.7 445.6" stroke="#FF453A" stroke-width="3.5"/><path d="M704.7 445.6L700.8 444.4L698.3 446.0L693.7 450.8L689.4 456.6L684.3 466.0L682.4 465.7L675.0 462.8L662.3 448.6L661.0 447.6L654.5 442.6L649.2 437.5L644.9 429.1L644.2 425.1L625.8 413.3L617.9 412.0L602.6 408.7L588.5 402.4L582.0 397.0L565.5 378.2L559.4 373.9L551.8 371.7L542.3 368.0L533.0 366.5L525.6 362.6L517.7 361.5L506.7 354.3L500.2 356.8L493.8 351.3L484.1 347.6L483.0 357.7L481.0 372.0L474.8 370.6L459.6 359.2L447.0 350.0L435.7 342.4L429.9 338.0L423.8 332.0L415.7 329.5L413.2 323.9L401.3 316.0L395.7 309.5L388.9 304.9L379.9 302.2L366.6 295.4L366.2 288.0L368.7 285.3L379.1 274.1L381.9 262.2L381.4 252.2L382.8 246.6L383.1 236.8L379.2 232.1L365.8 229.0L354.9 216.6L347.9 212.5L341.9 209.2L326.7 198.6L313.4 183.9L288.7 166.8L273.5 158.5L263.6 154.2L249.6 147.4L242.9 145.4L236.3 132.2L233.3 123.0L225.2 117.9L217.5 113.6L201.9 106.0L187.7 99.9" stroke="#FF453A" stroke-width="3.5"/><path d="M625.8 87.7L610.0 91.7L605.0 97.5L598.3 98.1L590.8 101.8L583.6 97.3L576.3 89.7L569.6 86.8L561.6 88.9L552.7 97.1L548.8 97.1L544.4 91.9L542.0 87.9L535.3 88.5L527.6 89.9L518.6 95.3L513.7 90.7L507.3 94.9L500.0 94.5L494.5 90.3L468.7 84.6L460.2 75.9L454.6 76.5L451.7 76.7L444.7 86.6L438.2 85.2L429.7 89.1L421.0 99.8L414.2 101.8L385.3 84.2L374.8 85.2L353.6 96.1L347.5 91.9L344.5 85.0L340.1 81.0L322.9 74.1L290.4 81.2L267.6 79.8L249.2 76.7L238.1 71.1L223.2 75.1L211.9 82.2L198.3 97.7L187.7 99.9L185.4 100.4L162.4 101.8L144.7 115.1M129.2 160.9L131.1 163.5" stroke="#C9CDD3" stroke-width="6"/><path d="M625.8 87.7L610.0 91.7L605.0 97.5L598.3 98.1L590.8 101.8L583.6 97.3L576.3 89.7L569.6 86.8L561.6 88.9L552.7 97.1L548.8 97.1L544.4 91.9L542.0 87.9L535.3 88.5L527.6 89.9L518.6 95.3L513.7 90.7L507.3 94.9L500.0 94.5L494.5 90.3L468.7 84.6L460.2 75.9L454.6 76.5L451.7 76.7L444.7 86.6L438.2 85.2L429.7 89.1L421.0 99.8L414.2 101.8L385.3 84.2L374.8 85.2L353.6 96.1L347.5 91.9L344.5 85.0L340.1 81.0L322.9 74.1L290.4 81.2L267.6 79.8L249.2 76.7L238.1 71.1L223.2 75.1L211.9 82.2L198.3 97.7L187.7 99.9L185.4 100.4L162.4 101.8L144.7 115.1M129.2 160.9L131.1 163.5" stroke="#0B0B0C" stroke-width="3.5"/></svg></div>
-  <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.</p>
+  <div class="map" id="map" data-src="/park-data/it-gromo.json?v=26506749" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;red&quot;:&quot;Rouge&quot;,&quot;black&quot;:&quot;Noir&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-gromo.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.95394,9.94119,45.97531,9.99964],&quot;lang&quot;:&quot;fr&quot;}"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 4</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rouge · 3</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 1</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Carte des trails officiels et des remontées vélo de Gromo" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M70.0 130.1L96.1 163.0L121.6 194.9L168.4 253.7L203.5 297.7L286.6 402.0L300.1 419.0L369.3 505.8L415.8 564.1L459.7 619.2L501.4 671.5L515.5 689.3L524.1 700.1L556.9 741.2L599.0 794.0L640.4 846.0L673.7 887.8L680.1 895.8L708.2 931.2L730.0 958.4L793.6 1038.3" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M704.7 445.6L695.2 430.1L679.7 416.1L669.8 408.9L665.5 404.4L667.0 398.8L674.0 385.7L673.8 377.2L671.6 368.9L665.3 363.2L641.9 354.8L635.3 351.1L629.8 344.9L626.2 339.0L624.4 329.3L625.8 321.0L626.0 295.6L629.4 287.7L630.2 279.9L624.6 253.0L625.6 244.3L629.2 228.4L627.4 218.9L620.5 179.5L621.7 169.2L628.4 146.4L638.5 129.6L642.1 121.6L641.5 115.9L632.8 101.6L630.2 93.1L625.8 87.7" stroke="#FF453A" stroke-width="3.5"/><path d="M793.6 1038.3L800.1 1034.1L808.7 1030.1L819.6 1023.5L837.5 1012.5L868.9 1008.2L876.4 1006.0L877.6 1003.2L871.9 992.3L868.9 981.2L867.5 965.2L861.6 962.4L858.0 924.2L845.3 890.1L833.2 873.4L825.9 860.2L820.8 842.1L814.6 828.9L814.2 824.9L815.5 820.6L816.0 808.9L816.8 799.6L813.3 786.0L808.8 779.1L808.2 768.1L804.0 753.9L795.8 738.1L790.0 722.0L788.0 725.2L783.3 707.3L769.7 687.4L761.3 679.8L755.5 675.8L751.2 669.0L753.6 657.4L756.8 642.5L750.9 621.9L744.5 609.8L744.3 598.5L750.5 584.5L759.0 574.8L758.6 570.4L752.2 560.3L748.7 544.5L743.7 516.5L742.5 508.0L739.6 503.4L728.5 494.3L719.9 483.2L708.7 462.0L704.7 445.6" stroke="#FF453A" stroke-width="3.5"/><path d="M704.7 445.6L700.8 444.4L698.3 446.0L693.7 450.8L689.4 456.6L684.3 466.0L682.4 465.7L675.0 462.8L662.3 448.6L661.0 447.6L654.5 442.6L649.2 437.5L644.9 429.1L644.2 425.1L625.8 413.3L617.9 412.0L602.6 408.7L588.5 402.4L582.0 397.0L565.5 378.2L559.4 373.9L551.8 371.7L542.3 368.0L533.0 366.5L525.6 362.6L517.7 361.5L506.7 354.3L500.2 356.8L493.8 351.3L484.1 347.6L483.0 357.7L481.0 372.0L474.8 370.6L459.6 359.2L447.0 350.0L435.7 342.4L429.9 338.0L423.8 332.0L415.7 329.5L413.2 323.9L401.3 316.0L395.7 309.5L388.9 304.9L379.9 302.2L366.6 295.4L366.2 288.0L368.7 285.3L379.1 274.1L381.9 262.2L381.4 252.2L382.8 246.6L383.1 236.8L379.2 232.1L365.8 229.0L354.9 216.6L347.9 212.5L341.9 209.2L326.7 198.6L313.4 183.9L288.7 166.8L273.5 158.5L263.6 154.2L249.6 147.4L242.9 145.4L236.3 132.2L233.3 123.0L225.2 117.9L217.5 113.6L201.9 106.0L187.7 99.9" stroke="#FF453A" stroke-width="3.5"/><path d="M625.8 87.7L610.0 91.7L605.0 97.5L598.3 98.1L590.8 101.8L583.6 97.3L576.3 89.7L569.6 86.8L561.6 88.9L552.7 97.1L548.8 97.1L544.4 91.9L542.0 87.9L535.3 88.5L527.6 89.9L518.6 95.3L513.7 90.7L507.3 94.9L500.0 94.5L494.5 90.3L468.7 84.6L460.2 75.9L454.6 76.5L451.7 76.7L444.7 86.6L438.2 85.2L429.7 89.1L421.0 99.8L414.2 101.8L385.3 84.2L374.8 85.2L353.6 96.1L347.5 91.9L344.5 85.0L340.1 81.0L322.9 74.1L290.4 81.2L267.6 79.8L249.2 76.7L238.1 71.1L223.2 75.1L211.9 82.2L198.3 97.7L187.7 99.9L185.4 100.4L162.4 101.8L144.7 115.1M129.2 160.9L131.1 163.5" stroke="#C9CDD3" stroke-width="6"/><path d="M625.8 87.7L610.0 91.7L605.0 97.5L598.3 98.1L590.8 101.8L583.6 97.3L576.3 89.7L569.6 86.8L561.6 88.9L552.7 97.1L548.8 97.1L544.4 91.9L542.0 87.9L535.3 88.5L527.6 89.9L518.6 95.3L513.7 90.7L507.3 94.9L500.0 94.5L494.5 90.3L468.7 84.6L460.2 75.9L454.6 76.5L451.7 76.7L444.7 86.6L438.2 85.2L429.7 89.1L421.0 99.8L414.2 101.8L385.3 84.2L374.8 85.2L353.6 96.1L347.5 91.9L344.5 85.0L340.1 81.0L322.9 74.1L290.4 81.2L267.6 79.8L249.2 76.7L238.1 71.1L223.2 75.1L211.9 82.2L198.3 97.7L187.7 99.9L185.4 100.4L162.4 101.8L144.7 115.1M129.2 160.9L131.1 163.5" stroke="#0B0B0C" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
   <h2>Trails officiels</h2>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 3</p>
-  <ul class="rows"><li><span>Avert 1</span><span class="v">1,2 km</span></li><li><span>Grom de Fer</span><span class="v">1,1 km</span></li><li><span>Avert 2 (Grom de Fer)</span><span class="v">650 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Avert 1</span><span class="v">1,2 km</span></li><li data-k="t1"><span>Grom de Fer</span><span class="v">1,1 km</span></li><li data-k="t2"><span>Avert 2 (Grom de Fer)</span><span class="v">650 m</span></li></ul>
   <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 1</p>
-  <ul class="rows"><li><span>Avert 2</span><span class="v">870 m</span></li></ul>
+  <ul class="rows"><li data-k="t3"><span>Avert 2</span><span class="v">870 m</span></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
-  <ul class="rows"><li><span>Vodala</span><span class="v">Télésiège · 453 m de dénivelé</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Vodala</span><span class="v">Télésiège · 453 m de dénivelé</span></li></ul>
 
   <section class="help">
     <h2>Il manque un trail ?</h2>
@@ -170,6 +220,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/fr/parks/">Tous les bike parks</a> · <a href="/legal.html?lang=fr">Mentions légales et confidentialité</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

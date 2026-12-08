@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,18 +189,18 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Caspoggio hat 3 offizielle Trails mit zusammen 1,7 km. Der längste ist Trail delle Valli (1,0 km). 2 Lifte nehmen Bikes mit: Seggiovia Piazzo Cavalli, Seggiovia Sant'Antonio.</p>
 
   <h2>Trail-Karte</h2>
-  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Caspoggio" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M549.4 945.3L550.1 952.5L551.0 962.0L554.3 994.4L557.2 1024.0L561.3 1064.9L562.5 1076.6L563.2 1083.2L563.5 1086.8M488.2 849.0L492.7 855.5L498.0 864.0L505.3 875.9L508.9 881.7L516.7 894.3L523.8 905.7L531.4 918.2L534.9 923.8L540.8 933.4L544.0 938.5L545.6 941.2" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M507.1 948.2L504.6 946.9L503.4 945.3L501.5 946.3L501.8 949.0L502.5 951.0L500.6 950.6L498.3 948.8L497.8 950.9L494.6 949.7L493.5 948.2L492.0 946.7L490.3 945.4L489.8 943.6L489.1 940.7L489.1 940.1M489.1 940.1L487.9 938.1L488.1 935.5L487.3 933.2L488.3 931.1L489.8 929.3L487.8 927.6L487.5 925.3L488.3 923.8L489.7 922.4L489.0 920.7L487.9 919.1L485.8 919.7L484.2 919.3L484.6 917.5L484.0 914.8L485.0 912.3L483.2 911.6L481.3 910.9L479.6 911.6" stroke="#00E5FF" stroke-width="3.5"/><path d="M561.3 938.6L560.6 936.8L559.5 935.0L558.7 932.2L558.4 930.6L557.2 928.8L555.6 925.8L553.7 924.2L551.4 925.8L547.2 926.2L545.4 924.6L544.7 923.2L542.0 921.6L541.8 919.8L540.3 919.4L537.9 919.1L535.9 918.8L533.9 919.2L530.0 919.7L528.0 920.1L526.3 920.2L524.2 921.4L522.8 923.0L522.4 920.7L519.8 923.4L516.8 924.5L514.6 928.1L513.6 929.5L509.3 931.7L507.0 932.6L502.3 935.3L499.6 933.1L498.3 932.2L495.7 932.3L493.9 934.8L491.3 936.4L489.7 937.6L487.9 938.1L486.4 938.9L481.2 938.8L481.6 935.9L483.1 935.3L476.8 930.8L477.5 929.1L482.8 927.9L483.9 926.6L478.1 923.4L477.2 922.2L478.9 921.0L480.4 919.1L481.4 917.3L479.6 916.3L480.3 914.4L479.7 911.9L479.1 910.4L479.2 908.4L479.1 906.9M479.1 906.9L479.0 904.3L481.4 901.8M481.4 901.8L483.0 900.9L485.3 900.2L486.1 900.1" stroke="#00E5FF" stroke-width="3.5"/><path d="M433.4 77.3L434.5 75.5L437.3 76.2L438.7 75.1L442.7 75.3L443.8 76.7L445.5 77.1L445.8 78.6L448.1 79.4L449.8 78.5L452.6 78.4L460.7 82.1" stroke="#C9CDD3" stroke-width="6"/><path d="M433.4 77.3L434.5 75.5L437.3 76.2L438.7 75.1L442.7 75.3L443.8 76.7L445.5 77.1L445.8 78.6L448.1 79.4L449.8 78.5L452.6 78.4L460.7 82.1" stroke="#0B0B0C" stroke-width="3.5"/></svg></div>
-  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett.</p>
+  <div class="map" id="map" data-src="/park-data/it-caspoggio.json?v=964a1736" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;black&quot;:&quot;Schwarz&quot;,&quot;&quot;:&quot;Ohne Einstufung&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-caspoggio.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[46.24337,9.75406,46.31424,9.97965],&quot;lang&quot;:&quot;de&quot;}"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 3</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Schwarz · 1</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Ohne Einstufung · 2</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Caspoggio" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M549.4 945.3L550.1 952.5L551.0 962.0L554.3 994.4L557.2 1024.0L561.3 1064.9L562.5 1076.6L563.2 1083.2L563.5 1086.8M488.2 849.0L492.7 855.5L498.0 864.0L505.3 875.9L508.9 881.7L516.7 894.3L523.8 905.7L531.4 918.2L534.9 923.8L540.8 933.4L544.0 938.5L545.6 941.2" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M507.1 948.2L504.6 946.9L503.4 945.3L501.5 946.3L501.8 949.0L502.5 951.0L500.6 950.6L498.3 948.8L497.8 950.9L494.6 949.7L493.5 948.2L492.0 946.7L490.3 945.4L489.8 943.6L489.1 940.7L489.1 940.1M489.1 940.1L487.9 938.1L488.1 935.5L487.3 933.2L488.3 931.1L489.8 929.3L487.8 927.6L487.5 925.3L488.3 923.8L489.7 922.4L489.0 920.7L487.9 919.1L485.8 919.7L484.2 919.3L484.6 917.5L484.0 914.8L485.0 912.3L483.2 911.6L481.3 910.9L479.6 911.6" stroke="#00E5FF" stroke-width="3.5"/><path d="M561.3 938.6L560.6 936.8L559.5 935.0L558.7 932.2L558.4 930.6L557.2 928.8L555.6 925.8L553.7 924.2L551.4 925.8L547.2 926.2L545.4 924.6L544.7 923.2L542.0 921.6L541.8 919.8L540.3 919.4L537.9 919.1L535.9 918.8L533.9 919.2L530.0 919.7L528.0 920.1L526.3 920.2L524.2 921.4L522.8 923.0L522.4 920.7L519.8 923.4L516.8 924.5L514.6 928.1L513.6 929.5L509.3 931.7L507.0 932.6L502.3 935.3L499.6 933.1L498.3 932.2L495.7 932.3L493.9 934.8L491.3 936.4L489.7 937.6L487.9 938.1L486.4 938.9L481.2 938.8L481.6 935.9L483.1 935.3L476.8 930.8L477.5 929.1L482.8 927.9L483.9 926.6L478.1 923.4L477.2 922.2L478.9 921.0L480.4 919.1L481.4 917.3L479.6 916.3L480.3 914.4L479.7 911.9L479.1 910.4L479.2 908.4L479.1 906.9M479.1 906.9L479.0 904.3L481.4 901.8M481.4 901.8L483.0 900.9L485.3 900.2L486.1 900.1" stroke="#00E5FF" stroke-width="3.5"/><path d="M433.4 77.3L434.5 75.5L437.3 76.2L438.7 75.1L442.7 75.3L443.8 76.7L445.5 77.1L445.8 78.6L448.1 79.4L449.8 78.5L452.6 78.4L460.7 82.1" stroke="#C9CDD3" stroke-width="6"/><path d="M433.4 77.3L434.5 75.5L437.3 76.2L438.7 75.1L442.7 75.3L443.8 76.7L445.5 77.1L445.8 78.6L448.1 79.4L449.8 78.5L452.6 78.4L460.7 82.1" stroke="#0B0B0C" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
   <h2>Offizielle Trails</h2>
   <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Schwarz · 1</p>
-  <ul class="rows"><li><span>En Paluetto</span><span class="v">200 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>En Paluetto</span><span class="v">200 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Ohne Einstufung · 2</p>
-  <ul class="rows"><li><span>Trail delle Valli</span><span class="v">1,0 km</span></li><li><span>Mutarel</span><span class="v">480 m</span></li></ul>
+  <ul class="rows"><li data-k="t1"><span>Trail delle Valli</span><span class="v">1,0 km</span></li><li data-k="t2"><span>Mutarel</span><span class="v">480 m</span></li></ul>
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
   <h2>Lifte mit Bike-Transport</h2>
-  <ul class="rows"><li><span>Seggiovia Piazzo Cavalli</span><span class="v">Sessellift</span></li><li><span>Seggiovia Sant'Antonio</span><span class="v">Sessellift</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Seggiovia Piazzo Cavalli</span><span class="v">Sessellift</span></li><li data-k="l1"><span>Seggiovia Sant'Antonio</span><span class="v">Sessellift</span></li></ul>
 
   <section class="help">
     <h2>Fehlt ein Trail?</h2>
@@ -170,6 +220,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/de/parks/">Alle Bikeparks</a> · <a href="/legal.html?lang=de">Impressum und Datenschutz</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

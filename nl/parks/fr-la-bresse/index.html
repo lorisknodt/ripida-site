@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -138,12 +188,12 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">La Bresse heeft 4 officiële trails, samen 1,5 km. De langste is Schuss Line (610 m).</p>
 
   <h2>Trailkaart</h2>
-  <div class="map"><svg viewBox="0 0 1000 514" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in La Bresse" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-3491.7 -1679.1L-3492.5 -1675.9L-3487.6 -1667.7L-3477.5 -1656.6L-3452.1 -1645.1L-3422.4 -1636.0L-3420.1 -1635.5L-3389.6 -1623.8L-3383.9 -1621.0L-3380.3 -1616.6L-3379.8 -1607.8L-3381.9 -1598.3L-3384.0 -1591.1M-3576.7 -1487.0L-3588.7 -1490.7L-3602.4 -1496.9L-3614.6 -1504.1L-3633.9 -1519.8L-3655.9 -1540.7L-3669.6 -1558.1L-3679.0 -1568.8L-3697.6 -1602.7L-3717.9 -1630.2L-3734.3 -1647.5M-3384.0 -1591.1L-3387.2 -1586.3L-3390.7 -1578.0L-3390.4 -1568.6L-3381.1 -1558.4L-3382.3 -1549.7L-3390.2 -1539.6L-3400.3 -1534.8L-3415.0 -1528.3L-3423.1 -1518.2L-3430.2 -1499.3L-3440.6 -1474.2L-3447.8 -1465.1L-3455.7 -1461.8L-3470.9 -1461.0L-3479.8 -1462.3L-3501.5 -1468.5L-3522.3 -1473.7L-3548.3 -1478.3L-3555.2 -1479.1L-3566.5 -1485.3L-3576.7 -1487.0M-3488.7 -1717.5L-3485.6 -1704.3L-3491.7 -1679.1" stroke="#3A3D44" stroke-width="2.5"/><path d="M334.6 436.6L351.3 437.4L367.1 437.4L375.9 440.2L379.2 444.5L382.4 449.8L386.6 456.2L390.9 458.5" stroke="#00E5FF" stroke-width="3.5"/><path d="M368.1 423.0L370.4 421.3L371.9 417.2L371.1 415.0L370.0 411.7L362.6 407.3M176.6 137.6L174.5 133.6L173.6 127.0L171.7 124.2L169.2 123.6L165.7 125.6L161.3 127.9L158.0 127.1L156.8 126.1L155.4 121.9L154.2 114.9L152.5 112.2L150.3 111.3L147.2 111.8L144.1 113.6L140.7 115.1L138.5 115.0L137.2 113.5L135.5 109.8L132.4 107.5L129.6 108.6L127.6 110.7L127.0 116.3L124.5 118.2L121.2 118.3L118.0 115.7L115.9 111.8L111.1 100.8L105.6 91.2L98.7 87.0L85.3 77.4L77.3 73.2L69.8 71.2L61.2 71.1L45.1 72.2L39.1 72.6M270.2 50.6L261.4 55.4L255.2 59.7L247.9 69.5L244.4 78.0L239.2 92.0L231.6 107.0L224.6 113.3L217.8 118.2L210.1 125.0L204.1 132.6" stroke="#00E5FF" stroke-width="3.5"/><path d="M553.4 227.1L543.0 210.0L539.9 197.2L532.3 188.9L527.3 182.9L520.7 175.4L515.2 169.5L510.2 166.2L506.4 163.2L504.3 159.5L509.3 149.8L511.6 142.6L509.6 137.6L506.0 134.8L498.9 135.3L480.3 140.5L456.7 138.9L447.8 136.3L444.4 132.0L444.3 125.6L449.2 120.3L460.5 115.1L463.0 109.5L460.3 106.4L444.9 102.7L429.2 106.7L415.9 107.5L403.7 112.2L389.9 122.6L365.1 140.5L353.7 151.4L342.1 160.8L322.6 179.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M998.4 432.9L947.8 413.7L936.3 409.0L930.2 406.4L923.5 403.4L905.8 397.8L893.3 393.7L881.0 389.0L873.4 388.1L865.7 389.3L863.4 388.5L859.8 383.4L849.6 374.4L844.3 369.9L841.6 368.9L839.1 368.9L837.1 369.7L836.1 371.0L835.1 373.6L834.1 375.5L830.5 376.9L827.6 376.1L826.6 373.6L827.0 367.0L824.5 361.8L822.1 360.7L819.6 360.1L816.1 360.4L810.9 363.0L755.0 343.2L744.0 336.0L739.3 328.3L732.6 325.1L724.8 322.9L712.8 325.0L702.0 316.0L697.1 314.4L669.7 304.5L653.9 297.7L646.3 294.9L633.7 287.6L625.2 278.9L616.7 272.8L607.2 268.1L592.1 262.3L577.5 255.5L565.6 248.6L562.1 245.0L559.0 238.0L553.4 227.1" stroke="#00E5FF" stroke-width="3.5"/></svg></div>
-  <p class="note">De trails zijn gekleurd per moeilijkheid. Grijze lijnen horen bij parken in de buurt.</p>
+  <div class="map" id="map" data-src="/park-data/fr-la-bresse.json?v=58591781" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;&quot;:&quot;Geen moeilijkheid bekend&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-la-bresse.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[48.02685,6.96883,48.04484,6.99019],&quot;lang&quot;:&quot;nl&quot;}"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 514" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in La Bresse" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-3491.7 -1679.1L-3492.5 -1675.9L-3487.6 -1667.7L-3477.5 -1656.6L-3452.1 -1645.1L-3422.4 -1636.0L-3420.1 -1635.5L-3389.6 -1623.8L-3383.9 -1621.0L-3380.3 -1616.6L-3379.8 -1607.8L-3381.9 -1598.3L-3384.0 -1591.1M-3576.7 -1487.0L-3588.7 -1490.7L-3602.4 -1496.9L-3614.6 -1504.1L-3633.9 -1519.8L-3655.9 -1540.7L-3669.6 -1558.1L-3679.0 -1568.8L-3697.6 -1602.7L-3717.9 -1630.2L-3734.3 -1647.5M-3384.0 -1591.1L-3387.2 -1586.3L-3390.7 -1578.0L-3390.4 -1568.6L-3381.1 -1558.4L-3382.3 -1549.7L-3390.2 -1539.6L-3400.3 -1534.8L-3415.0 -1528.3L-3423.1 -1518.2L-3430.2 -1499.3L-3440.6 -1474.2L-3447.8 -1465.1L-3455.7 -1461.8L-3470.9 -1461.0L-3479.8 -1462.3L-3501.5 -1468.5L-3522.3 -1473.7L-3548.3 -1478.3L-3555.2 -1479.1L-3566.5 -1485.3L-3576.7 -1487.0M-3488.7 -1717.5L-3485.6 -1704.3L-3491.7 -1679.1" stroke="#3A3D44" stroke-width="2.5"/><path d="M334.6 436.6L351.3 437.4L367.1 437.4L375.9 440.2L379.2 444.5L382.4 449.8L386.6 456.2L390.9 458.5" stroke="#00E5FF" stroke-width="3.5"/><path d="M368.1 423.0L370.4 421.3L371.9 417.2L371.1 415.0L370.0 411.7L362.6 407.3M176.6 137.6L174.5 133.6L173.6 127.0L171.7 124.2L169.2 123.6L165.7 125.6L161.3 127.9L158.0 127.1L156.8 126.1L155.4 121.9L154.2 114.9L152.5 112.2L150.3 111.3L147.2 111.8L144.1 113.6L140.7 115.1L138.5 115.0L137.2 113.5L135.5 109.8L132.4 107.5L129.6 108.6L127.6 110.7L127.0 116.3L124.5 118.2L121.2 118.3L118.0 115.7L115.9 111.8L111.1 100.8L105.6 91.2L98.7 87.0L85.3 77.4L77.3 73.2L69.8 71.2L61.2 71.1L45.1 72.2L39.1 72.6M270.2 50.6L261.4 55.4L255.2 59.7L247.9 69.5L244.4 78.0L239.2 92.0L231.6 107.0L224.6 113.3L217.8 118.2L210.1 125.0L204.1 132.6" stroke="#00E5FF" stroke-width="3.5"/><path d="M553.4 227.1L543.0 210.0L539.9 197.2L532.3 188.9L527.3 182.9L520.7 175.4L515.2 169.5L510.2 166.2L506.4 163.2L504.3 159.5L509.3 149.8L511.6 142.6L509.6 137.6L506.0 134.8L498.9 135.3L480.3 140.5L456.7 138.9L447.8 136.3L444.4 132.0L444.3 125.6L449.2 120.3L460.5 115.1L463.0 109.5L460.3 106.4L444.9 102.7L429.2 106.7L415.9 107.5L403.7 112.2L389.9 122.6L365.1 140.5L353.7 151.4L342.1 160.8L322.6 179.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M998.4 432.9L947.8 413.7L936.3 409.0L930.2 406.4L923.5 403.4L905.8 397.8L893.3 393.7L881.0 389.0L873.4 388.1L865.7 389.3L863.4 388.5L859.8 383.4L849.6 374.4L844.3 369.9L841.6 368.9L839.1 368.9L837.1 369.7L836.1 371.0L835.1 373.6L834.1 375.5L830.5 376.9L827.6 376.1L826.6 373.6L827.0 367.0L824.5 361.8L822.1 360.7L819.6 360.1L816.1 360.4L810.9 363.0L755.0 343.2L744.0 336.0L739.3 328.3L732.6 325.1L724.8 322.9L712.8 325.0L702.0 316.0L697.1 314.4L669.7 304.5L653.9 297.7L646.3 294.9L633.7 287.6L625.2 278.9L616.7 272.8L607.2 268.1L592.1 262.3L577.5 255.5L565.6 248.6L562.1 245.0L559.0 238.0L553.4 227.1" stroke="#00E5FF" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">De trails zijn gekleurd per moeilijkheid. Grijze lijnen horen bij parken in de buurt.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 4</p>
-  <ul class="rows"><li><span>Schuss Line</span><span class="v">610 m</span></li><li><span>Schuss</span><span class="v">440 m</span></li><li><span>L'Enduro des Hautes Vosges</span><span class="v">380 m</span></li><li><span>Chemin du Grand Artimont</span><span class="v">80 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Schuss Line</span><span class="v">610 m</span></li><li data-k="t1"><span>Schuss</span><span class="v">440 m</span></li><li data-k="t2"><span>L'Enduro des Hautes Vosges</span><span class="v">380 m</span></li><li data-k="t3"><span>Chemin du Grand Artimont</span><span class="v">80 m</span></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
 
@@ -167,6 +217,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/nl/parks/">Alle bikeparks</a> · <a href="/legal.html?lang=nl">Juridische info en privacy</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

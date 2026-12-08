@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,18 +189,18 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Pfänder heeft 3 officiële trails, samen 1,2 km. De langste is Altes Gschlief (1,0 km). Eén lift neemt fietsen mee: Pfänderbahn.</p>
 
   <h2>Trailkaart</h2>
-  <div class="map"><svg viewBox="0 0 1000 872" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in Pfänder" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M102.2 114.5L876.6 69.4L1199.3 50.7L1236.1 48.6" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M15.5 802.6L45.3 808.6L69.5 805.4L84.9 802.4L101.3 800.4" stroke="#00E5FF" stroke-width="3.5"/><path d="M899.3 696.3L894.2 696.4L889.6 696.6L879.5 696.1L878.6 694.2L875.0 695.0L871.0 689.4L858.0 678.9L855.9 681.5L838.7 674.2L827.6 670.5L824.5 657.5L817.6 648.4L814.2 647.0L808.0 644.5L802.1 638.9L798.1 632.1L801.0 625.3L796.1 617.1L795.7 608.1L786.8 602.2L781.0 590.1L778.3 580.9L772.4 578.6L771.6 575.7L769.4 573.6L752.0 567.9L746.7 561.4L743.7 552.8L740.2 544.0L734.5 530.8L733.9 518.8L735.5 496.3L723.3 485.3L719.0 481.6L707.3 471.2L697.9 458.5L695.2 456.4M538.4 295.4L532.6 304.7L529.2 310.2L526.3 314.1L520.6 320.6L514.2 330.6L513.3 332.8L513.0 334.9L513.3 337.8L514.6 342.5L519.3 355.9L524.4 366.4L528.1 377.3L532.9 384.4M589.3 391.5L601.2 394.9L612.2 393.4L617.4 390.2L631.0 392.0L634.5 391.9L639.9 390.9L644.1 392.2L649.7 390.2L653.7 391.4L656.1 396.9L657.7 402.8L664.3 408.8L676.5 412.5L687.1 416.1M926.1 415.8L924.0 415.3L920.3 415.8L921.1 426.4M921.1 426.4L924.5 429.1L930.5 431.2" stroke="#C9CDD3" stroke-width="6"/><path d="M899.3 696.3L894.2 696.4L889.6 696.6L879.5 696.1L878.6 694.2L875.0 695.0L871.0 689.4L858.0 678.9L855.9 681.5L838.7 674.2L827.6 670.5L824.5 657.5L817.6 648.4L814.2 647.0L808.0 644.5L802.1 638.9L798.1 632.1L801.0 625.3L796.1 617.1L795.7 608.1L786.8 602.2L781.0 590.1L778.3 580.9L772.4 578.6L771.6 575.7L769.4 573.6L752.0 567.9L746.7 561.4L743.7 552.8L740.2 544.0L734.5 530.8L733.9 518.8L735.5 496.3L723.3 485.3L719.0 481.6L707.3 471.2L697.9 458.5L695.2 456.4M538.4 295.4L532.6 304.7L529.2 310.2L526.3 314.1L520.6 320.6L514.2 330.6L513.3 332.8L513.0 334.9L513.3 337.8L514.6 342.5L519.3 355.9L524.4 366.4L528.1 377.3L532.9 384.4M589.3 391.5L601.2 394.9L612.2 393.4L617.4 390.2L631.0 392.0L634.5 391.9L639.9 390.9L644.1 392.2L649.7 390.2L653.7 391.4L656.1 396.9L657.7 402.8L664.3 408.8L676.5 412.5L687.1 416.1M926.1 415.8L924.0 415.3L920.3 415.8L921.1 426.4M921.1 426.4L924.5 429.1L930.5 431.2" stroke="#0B0B0C" stroke-width="3.5"/></svg></div>
-  <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.</p>
+  <div class="map" id="map" data-src="/park-data/at-pfander.json?v=49176f93" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;black&quot;:&quot;Zwart&quot;,&quot;&quot;:&quot;Geen moeilijkheid bekend&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-pfander.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.48662,9.73572,47.51326,9.7887],&quot;lang&quot;:&quot;nl&quot;}"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 3</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 2</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 1</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 872" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in Pfänder" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M102.2 114.5L876.6 69.4L1199.3 50.7L1236.1 48.6" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M15.5 802.6L45.3 808.6L69.5 805.4L84.9 802.4L101.3 800.4" stroke="#00E5FF" stroke-width="3.5"/><path d="M899.3 696.3L894.2 696.4L889.6 696.6L879.5 696.1L878.6 694.2L875.0 695.0L871.0 689.4L858.0 678.9L855.9 681.5L838.7 674.2L827.6 670.5L824.5 657.5L817.6 648.4L814.2 647.0L808.0 644.5L802.1 638.9L798.1 632.1L801.0 625.3L796.1 617.1L795.7 608.1L786.8 602.2L781.0 590.1L778.3 580.9L772.4 578.6L771.6 575.7L769.4 573.6L752.0 567.9L746.7 561.4L743.7 552.8L740.2 544.0L734.5 530.8L733.9 518.8L735.5 496.3L723.3 485.3L719.0 481.6L707.3 471.2L697.9 458.5L695.2 456.4M538.4 295.4L532.6 304.7L529.2 310.2L526.3 314.1L520.6 320.6L514.2 330.6L513.3 332.8L513.0 334.9L513.3 337.8L514.6 342.5L519.3 355.9L524.4 366.4L528.1 377.3L532.9 384.4M589.3 391.5L601.2 394.9L612.2 393.4L617.4 390.2L631.0 392.0L634.5 391.9L639.9 390.9L644.1 392.2L649.7 390.2L653.7 391.4L656.1 396.9L657.7 402.8L664.3 408.8L676.5 412.5L687.1 416.1M926.1 415.8L924.0 415.3L920.3 415.8L921.1 426.4M921.1 426.4L924.5 429.1L930.5 431.2" stroke="#C9CDD3" stroke-width="6"/><path d="M899.3 696.3L894.2 696.4L889.6 696.6L879.5 696.1L878.6 694.2L875.0 695.0L871.0 689.4L858.0 678.9L855.9 681.5L838.7 674.2L827.6 670.5L824.5 657.5L817.6 648.4L814.2 647.0L808.0 644.5L802.1 638.9L798.1 632.1L801.0 625.3L796.1 617.1L795.7 608.1L786.8 602.2L781.0 590.1L778.3 580.9L772.4 578.6L771.6 575.7L769.4 573.6L752.0 567.9L746.7 561.4L743.7 552.8L740.2 544.0L734.5 530.8L733.9 518.8L735.5 496.3L723.3 485.3L719.0 481.6L707.3 471.2L697.9 458.5L695.2 456.4M538.4 295.4L532.6 304.7L529.2 310.2L526.3 314.1L520.6 320.6L514.2 330.6L513.3 332.8L513.0 334.9L513.3 337.8L514.6 342.5L519.3 355.9L524.4 366.4L528.1 377.3L532.9 384.4M589.3 391.5L601.2 394.9L612.2 393.4L617.4 390.2L631.0 392.0L634.5 391.9L639.9 390.9L644.1 392.2L649.7 390.2L653.7 391.4L656.1 396.9L657.7 402.8L664.3 408.8L676.5 412.5L687.1 416.1M926.1 415.8L924.0 415.3L920.3 415.8L921.1 426.4M921.1 426.4L924.5 429.1L930.5 431.2" stroke="#0B0B0C" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
   <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 2</p>
-  <ul class="rows"><li><span>Altes Gschlief</span><span class="v">1,0 km</span></li><li><span>Steig</span><span class="v">50 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Altes Gschlief</span><span class="v">1,0 km</span></li><li data-k="t1"><span>Steig</span><span class="v">50 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 1</p>
-  <ul class="rows"><li><span>Pfänderroute</span><span class="v">150 m</span></li></ul>
+  <ul class="rows"><li data-k="t2"><span>Pfänderroute</span><span class="v">150 m</span></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows"><li><span>Pfänderbahn</span><span class="v">Kabelbaan</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Pfänderbahn</span><span class="v">Kabelbaan</span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>
@@ -170,6 +220,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/nl/parks/">Alle bikeparks</a> · <a href="/legal.html?lang=nl">Juridische info en privacy</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,20 +189,20 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Södra Berget compte 4 trails officiels, soit 2,1 km. Le plus long est Önderbar (710 m). Une remontée prend les vélos.</p>
 
   <h2>Carte des trails</h2>
-  <div class="map"><svg viewBox="0 0 1000 444" role="img" aria-label="Carte des trails officiels et des remontées vélo de Södra Berget" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M950.9 55.8L946.3 60.3L899.9 105.9L862.2 143.0L835.7 169.1L797.3 206.8L771.0 232.7L703.2 299.4L681.1 321.1L677.8 324.4" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M243.5 351.3L237.2 350.4L231.1 351.0L224.8 352.7L218.6 355.3L215.0 357.5L210.5 361.0L205.4 364.1L197.3 368.3L192.9 370.5L191.0 372.2L188.7 372.4L185.6 372.1L183.5 372.1L181.4 372.7L180.8 374.7L180.6 376.3L179.9 378.1L176.6 379.2L173.4 378.3L168.7 376.3L164.5 374.6L162.6 373.8L160.8 371.0L159.6 368.5L159.4 366.7L159.4 365.0L160.7 363.8L163.8 362.1L167.5 359.7L168.7 358.6L168.9 355.3L167.1 353.3L163.2 351.1L159.4 350.1L153.1 349.4L146.9 348.2L143.0 346.6L135.3 343.2L125.6 339.8L121.4 338.6L115.2 339.2L110.9 339.8L107.9 339.7L104.6 338.9L101.7 337.8L97.6 335.9L92.3 334.0L87.3 332.5L84.8 331.3L83.3 331.0L80.8 331.5L78.3 332.4L77.0 330.3L76.5 328.3L75.5 327.2L73.6 326.5L71.4 326.7L68.8 328.3L67.3 331.6L65.7 335.5L65.3 339.1L66.4 340.8L70.8 341.3L74.5 341.8L80.3 345.4L84.1 348.2L88.6 350.3L91.6 350.3L96.5 352.0L99.6 353.5L102.1 353.5L105.3 355.1L107.2 355.8L109.3 356.9L110.3 359.9L109.2 361.3L107.0 359.6L104.9 358.6L102.5 357.3L100.0 357.3L98.3 358.6L95.0 358.7L92.0 357.9L90.0 356.4L87.1 354.8L83.1 351.5L80.7 348.8L77.9 345.9L75.7 344.3L72.7 343.0L69.5 342.1L67.2 341.8L66.1 342.8" stroke="#FF453A" stroke-width="3.5"/><path d="M707.6 329.0L717.1 328.3L724.8 326.5L727.7 324.8L729.0 322.8L730.3 317.9L731.9 315.9L735.0 315.2L737.6 315.5L742.9 317.4L752.0 320.4L755.3 322.1L758.4 322.6L759.4 320.7L759.4 317.9L759.4 316.0L758.0 311.1L756.2 308.1L755.4 306.5L755.9 304.3L757.0 303.0L758.7 302.4L762.1 303.8L763.8 305.3L766.1 306.1L767.5 304.2L766.6 300.4L762.1 295.2L760.5 293.9L759.5 292.1L760.1 290.4L761.9 288.9L764.7 288.6L767.4 289.0L771.8 291.2L776.1 293.6L778.4 295.3L779.2 297.2L779.5 300.4L781.3 300.3L781.4 297.9L779.5 291.1L777.3 285.5L776.0 283.3L771.3 279.0L769.8 275.9L768.4 273.8L768.2 271.4L769.5 270.5L771.9 270.5L774.9 270.5L776.9 269.3L778.6 267.1L778.2 260.3L777.3 254.8L777.8 252.8L778.8 250.4L781.5 248.9L784.0 249.4L785.7 250.6L789.5 258.5L792.0 264.3L792.9 266.9L794.9 268.3L796.9 268.3L799.3 267.7L803.0 265.4L805.3 263.2L807.5 261.2L811.1 257.9L813.5 256.9L815.5 257.7L819.6 260.7L827.8 266.3L829.9 267.0L832.4 267.3L834.9 267.2L837.3 266.7L840.7 265.4L845.7 262.5L850.3 259.6L852.7 258.1L853.3 255.5L852.5 254.1L850.7 253.6L847.7 253.4L843.8 254.1L840.8 254.5L839.0 254.5L836.8 252.5L836.2 249.2L836.8 246.5L838.9 237.2L839.3 232.8L840.7 228.2L841.7 226.5L844.0 225.6L847.3 225.4L850.6 225.4L854.2 225.7L857.1 225.7L858.8 225.9L862.2 227.3L866.1 230.4L868.5 231.8L869.9 232.3L869.9 229.7L867.3 227.0L865.5 224.4L863.6 219.7L857.0 210.1L852.8 206.2L848.0 202.7L846.2 197.8L845.5 196.1" stroke="#FF453A" stroke-width="3.5"/><path d="M836.1 184.3L830.5 179.6L828.3 178.3L825.7 176.8L820.8 175.4L815.6 172.5L811.8 166.1L809.5 162.0L808.3 159.7L807.0 157.8L806.7 156.2L807.2 154.7L808.9 154.5L813.7 156.2L818.8 158.6L820.4 160.6L821.8 162.7L823.6 163.1L824.2 160.0L822.6 157.8L820.0 155.5L819.0 154.0L818.6 152.5L819.5 151.0L821.2 150.5L823.8 150.4L826.3 151.7L829.3 154.0L831.4 154.1L832.8 152.4L832.8 150.6L831.6 148.6L829.0 146.2L827.1 144.3L825.7 141.0L824.9 139.6L822.8 137.7L819.8 136.4L817.9 135.0L818.1 132.9L819.5 132.1L821.5 132.0L826.4 135.4L833.9 139.6L835.9 140.3L838.5 137.9L838.2 135.9L836.8 134.1L832.7 132.0L830.5 130.7L829.4 128.9L829.4 127.3L831.0 126.4L834.0 126.2L840.4 128.4L843.1 131.1L844.7 133.2L846.3 134.3L848.5 131.8L848.0 129.1L843.1 124.3L838.2 121.2L835.1 119.9L830.1 119.2L827.1 118.3L825.6 117.7L823.2 115.7L821.7 112.2L820.9 108.5L821.3 105.0L822.7 102.2L825.8 98.0L829.7 95.1L835.5 91.8L843.1 89.7L846.9 89.2L850.2 89.9L854.8 90.4L858.2 89.7L860.5 88.2L862.5 85.6L865.1 80.5L868.0 76.5L870.4 74.1L875.1 72.0L881.2 69.4L885.7 67.8L889.7 65.6L891.9 65.4L893.9 65.8L896.7 67.5L899.7 72.4L903.1 79.2L905.2 81.0L911.1 84.5L915.5 85.9L917.6 86.4L922.6 87.1L925.2 86.4L926.6 85.7L930.5 83.3L933.4 80.4L936.3 77.7L940.8 76.0L943.3 75.6L949.9 76.2" stroke="#0A84FF" stroke-width="3.5"/><path d="M806.7 156.2L800.9 149.5L796.8 145.1L793.3 142.2L788.1 138.6L783.7 135.2L779.3 130.6L776.0 126.6L772.3 124.8L770.8 121.9L771.0 118.6L772.1 115.0L773.7 111.9L776.7 110.4L779.3 107.5L780.4 101.8L784.9 100.5L794.3 99.7L810.8 100.7L821.3 105.0" stroke="#C9CDD3" stroke-width="6"/><path d="M806.7 156.2L800.9 149.5L796.8 145.1L793.3 142.2L788.1 138.6L783.7 135.2L779.3 130.6L776.0 126.6L772.3 124.8L770.8 121.9L771.0 118.6L772.1 115.0L773.7 111.9L776.7 110.4L779.3 107.5L780.4 101.8L784.9 100.5L794.3 99.7L810.8 100.7L821.3 105.0" stroke="#0B0B0C" stroke-width="3.5"/></svg></div>
-  <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.</p>
+  <div class="map" id="map" data-src="/park-data/se-sundsvalls-stad.json?v=69b760de" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Bleu&quot;,&quot;red&quot;:&quot;Rouge&quot;,&quot;black&quot;:&quot;Noir&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/se-sundsvalls-stad.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[62.35739,17.29552,62.38351,17.33496],&quot;lang&quot;:&quot;fr&quot;}"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 4</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rouge · 2</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 1</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 444" role="img" aria-label="Carte des trails officiels et des remontées vélo de Södra Berget" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M950.9 55.8L946.3 60.3L899.9 105.9L862.2 143.0L835.7 169.1L797.3 206.8L771.0 232.7L703.2 299.4L681.1 321.1L677.8 324.4" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M243.5 351.3L237.2 350.4L231.1 351.0L224.8 352.7L218.6 355.3L215.0 357.5L210.5 361.0L205.4 364.1L197.3 368.3L192.9 370.5L191.0 372.2L188.7 372.4L185.6 372.1L183.5 372.1L181.4 372.7L180.8 374.7L180.6 376.3L179.9 378.1L176.6 379.2L173.4 378.3L168.7 376.3L164.5 374.6L162.6 373.8L160.8 371.0L159.6 368.5L159.4 366.7L159.4 365.0L160.7 363.8L163.8 362.1L167.5 359.7L168.7 358.6L168.9 355.3L167.1 353.3L163.2 351.1L159.4 350.1L153.1 349.4L146.9 348.2L143.0 346.6L135.3 343.2L125.6 339.8L121.4 338.6L115.2 339.2L110.9 339.8L107.9 339.7L104.6 338.9L101.7 337.8L97.6 335.9L92.3 334.0L87.3 332.5L84.8 331.3L83.3 331.0L80.8 331.5L78.3 332.4L77.0 330.3L76.5 328.3L75.5 327.2L73.6 326.5L71.4 326.7L68.8 328.3L67.3 331.6L65.7 335.5L65.3 339.1L66.4 340.8L70.8 341.3L74.5 341.8L80.3 345.4L84.1 348.2L88.6 350.3L91.6 350.3L96.5 352.0L99.6 353.5L102.1 353.5L105.3 355.1L107.2 355.8L109.3 356.9L110.3 359.9L109.2 361.3L107.0 359.6L104.9 358.6L102.5 357.3L100.0 357.3L98.3 358.6L95.0 358.7L92.0 357.9L90.0 356.4L87.1 354.8L83.1 351.5L80.7 348.8L77.9 345.9L75.7 344.3L72.7 343.0L69.5 342.1L67.2 341.8L66.1 342.8" stroke="#FF453A" stroke-width="3.5"/><path d="M707.6 329.0L717.1 328.3L724.8 326.5L727.7 324.8L729.0 322.8L730.3 317.9L731.9 315.9L735.0 315.2L737.6 315.5L742.9 317.4L752.0 320.4L755.3 322.1L758.4 322.6L759.4 320.7L759.4 317.9L759.4 316.0L758.0 311.1L756.2 308.1L755.4 306.5L755.9 304.3L757.0 303.0L758.7 302.4L762.1 303.8L763.8 305.3L766.1 306.1L767.5 304.2L766.6 300.4L762.1 295.2L760.5 293.9L759.5 292.1L760.1 290.4L761.9 288.9L764.7 288.6L767.4 289.0L771.8 291.2L776.1 293.6L778.4 295.3L779.2 297.2L779.5 300.4L781.3 300.3L781.4 297.9L779.5 291.1L777.3 285.5L776.0 283.3L771.3 279.0L769.8 275.9L768.4 273.8L768.2 271.4L769.5 270.5L771.9 270.5L774.9 270.5L776.9 269.3L778.6 267.1L778.2 260.3L777.3 254.8L777.8 252.8L778.8 250.4L781.5 248.9L784.0 249.4L785.7 250.6L789.5 258.5L792.0 264.3L792.9 266.9L794.9 268.3L796.9 268.3L799.3 267.7L803.0 265.4L805.3 263.2L807.5 261.2L811.1 257.9L813.5 256.9L815.5 257.7L819.6 260.7L827.8 266.3L829.9 267.0L832.4 267.3L834.9 267.2L837.3 266.7L840.7 265.4L845.7 262.5L850.3 259.6L852.7 258.1L853.3 255.5L852.5 254.1L850.7 253.6L847.7 253.4L843.8 254.1L840.8 254.5L839.0 254.5L836.8 252.5L836.2 249.2L836.8 246.5L838.9 237.2L839.3 232.8L840.7 228.2L841.7 226.5L844.0 225.6L847.3 225.4L850.6 225.4L854.2 225.7L857.1 225.7L858.8 225.9L862.2 227.3L866.1 230.4L868.5 231.8L869.9 232.3L869.9 229.7L867.3 227.0L865.5 224.4L863.6 219.7L857.0 210.1L852.8 206.2L848.0 202.7L846.2 197.8L845.5 196.1" stroke="#FF453A" stroke-width="3.5"/><path d="M836.1 184.3L830.5 179.6L828.3 178.3L825.7 176.8L820.8 175.4L815.6 172.5L811.8 166.1L809.5 162.0L808.3 159.7L807.0 157.8L806.7 156.2L807.2 154.7L808.9 154.5L813.7 156.2L818.8 158.6L820.4 160.6L821.8 162.7L823.6 163.1L824.2 160.0L822.6 157.8L820.0 155.5L819.0 154.0L818.6 152.5L819.5 151.0L821.2 150.5L823.8 150.4L826.3 151.7L829.3 154.0L831.4 154.1L832.8 152.4L832.8 150.6L831.6 148.6L829.0 146.2L827.1 144.3L825.7 141.0L824.9 139.6L822.8 137.7L819.8 136.4L817.9 135.0L818.1 132.9L819.5 132.1L821.5 132.0L826.4 135.4L833.9 139.6L835.9 140.3L838.5 137.9L838.2 135.9L836.8 134.1L832.7 132.0L830.5 130.7L829.4 128.9L829.4 127.3L831.0 126.4L834.0 126.2L840.4 128.4L843.1 131.1L844.7 133.2L846.3 134.3L848.5 131.8L848.0 129.1L843.1 124.3L838.2 121.2L835.1 119.9L830.1 119.2L827.1 118.3L825.6 117.7L823.2 115.7L821.7 112.2L820.9 108.5L821.3 105.0L822.7 102.2L825.8 98.0L829.7 95.1L835.5 91.8L843.1 89.7L846.9 89.2L850.2 89.9L854.8 90.4L858.2 89.7L860.5 88.2L862.5 85.6L865.1 80.5L868.0 76.5L870.4 74.1L875.1 72.0L881.2 69.4L885.7 67.8L889.7 65.6L891.9 65.4L893.9 65.8L896.7 67.5L899.7 72.4L903.1 79.2L905.2 81.0L911.1 84.5L915.5 85.9L917.6 86.4L922.6 87.1L925.2 86.4L926.6 85.7L930.5 83.3L933.4 80.4L936.3 77.7L940.8 76.0L943.3 75.6L949.9 76.2" stroke="#0A84FF" stroke-width="3.5"/><path d="M806.7 156.2L800.9 149.5L796.8 145.1L793.3 142.2L788.1 138.6L783.7 135.2L779.3 130.6L776.0 126.6L772.3 124.8L770.8 121.9L771.0 118.6L772.1 115.0L773.7 111.9L776.7 110.4L779.3 107.5L780.4 101.8L784.9 100.5L794.3 99.7L810.8 100.7L821.3 105.0" stroke="#C9CDD3" stroke-width="6"/><path d="M806.7 156.2L800.9 149.5L796.8 145.1L793.3 142.2L788.1 138.6L783.7 135.2L779.3 130.6L776.0 126.6L772.3 124.8L770.8 121.9L771.0 118.6L772.1 115.0L773.7 111.9L776.7 110.4L779.3 107.5L780.4 101.8L784.9 100.5L794.3 99.7L810.8 100.7L821.3 105.0" stroke="#0B0B0C" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
   <h2>Trails officiels</h2>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</p>
-  <ul class="rows"><li><span>Ögglan</span><span class="v">650 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Ögglan</span><span class="v">650 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 2</p>
-  <ul class="rows"><li><span>Önderbar</span><span class="v">710 m</span></li><li><span>Draksvansen</span><span class="v">580 m</span></li></ul>
+  <ul class="rows"><li data-k="t1"><span>Önderbar</span><span class="v">710 m</span></li><li data-k="t2"><span>Draksvansen</span><span class="v">580 m</span></li></ul>
   <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 1</p>
-  <ul class="rows"><li><span>Tögga möll</span><span class="v">200 m</span></li></ul>
+  <ul class="rows"><li data-k="t3"><span>Tögga möll</span><span class="v">200 m</span></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
-  <ul class="rows"><li><span>Téléski sans nom</span><span class="v">Téléski</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Téléski sans nom</span><span class="v">Téléski</span></li></ul>
 
   <section class="help">
     <h2>Il manque un trail ?</h2>
@@ -172,6 +222,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/fr/parks/">Tous les bike parks</a> · <a href="/legal.html?lang=fr">Mentions légales et confidentialité</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

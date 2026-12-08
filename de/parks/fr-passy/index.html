@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,16 +189,16 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Passy hat 3 offizielle Trails mit zusammen 4,3 km. Der längste ist Tour des Ayères (1,4 km). Ein Lift nimmt Bikes mit: Barmus.</p>
 
   <h2>Trail-Karte</h2>
-  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Passy" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-693.7 2078.5L-696.3 2074.2L-701.0 2072.2L-704.6 2072.2L-707.9 2073.8M-879.3 2056.8L-884.3 2056.3M-1019.7 1984.8L-1023.2 1984.9L-1041.3 1968.9L-1059.5 1959.9L-1064.2 1959.1L-1069.0 1954.5L-1069.0 1949.3L-1067.7 1944.1L-1070.5 1939.5L-1073.4 1937.5L-1075.6 1936.0L-1089.3 1931.8L-1093.1 1926.7L-1094.5 1924.7L-1114.9 1916.8L-1149.9 1906.0L-1159.0 1906.3L-1167.5 1906.5L-1173.0 1905.4L-1178.5 1904.3L-1187.9 1901.2L-1199.7 1898.5L-1205.4 1896.7L-1210.4 1893.6L-1217.3 1884.4L-1223.5 1876.2L-1236.0 1866.2L-1243.7 1858.8L-1248.6 1857.1L-1253.7 1855.3L-1266.4 1851.3L-1273.0 1850.7L-1280.3 1852.1L-1285.2 1850.7L-1297.0 1843.0L-1307.3 1839.4L-1319.6 1839.8L-1329.6 1838.6L-1337.8 1832.1L-1350.1 1827.1L-1367.6 1825.6L-1379.1 1814.6L-1386.3 1807.6L-1393.1 1803.9L-1401.5 1804.1L-1406.7 1803.5L-1412.5 1799.5L-1420.2 1794.6L-1433.5 1791.2L-1455.7 1783.2L-1467.2 1781.2L-1483.5 1774.3L-1497.7 1769.3L-1510.5 1766.3L-1535.5 1751.8M-868.4 2056.3L-869.0 2058.4L-872.0 2059.3L-875.2 2058.9L-879.3 2056.8M-884.3 2056.3L-891.3 2055.3L-910.3 2054.5L-924.3 2053.0L-947.7 2045.6L-961.1 2038.7L-975.9 2028.3" stroke="#3A3D44" stroke-width="2.5"/><path d="M396.8 298.3L413.9 286.5L425.7 278.3L461.4 252.3L470.4 245.8L511.3 215.9L543.8 192.2L552.3 186.0L575.7 167.9L622.6 134.0L661.4 106.4L704.7 75.7L739.1 51.3" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M745.9 50.1L751.0 55.1L758.2 62.3L760.4 70.4L764.8 76.2L766.0 77.9L775.6 82.8M624.8 125.5L623.1 120.6L619.1 117.9L613.6 117.4L609.4 120.9L606.4 124.9L601.7 126.7L601.1 129.9L602.9 132.3L606.8 135.5L607.8 137.7L604.3 137.4L602.4 137.8L602.6 139.3L603.2 140.7L602.1 141.7L598.4 143.4L593.7 147.0L585.6 154.5L581.5 156.5L580.1 161.4L578.4 161.6L577.0 160.5L577.3 157.0L577.4 153.3L576.3 152.0L573.9 153.5L574.3 156.0L573.8 157.6L563.0 150.0M546.0 167.4L550.2 172.0L559.8 182.4L561.1 185.0L557.3 184.4L552.4 183.7L552.3 186.0L556.2 188.6L558.5 190.5L556.9 191.1L553.2 189.9L549.7 189.6L554.7 197.5L559.9 204.2L553.1 205.9M563.5 280.0L567.7 285.1L570.9 288.3L571.2 290.3L568.1 292.2L566.5 293.2L562.1 296.8L568.2 298.9L557.1 304.6L554.6 306.2L560.5 310.1L568.5 311.8L571.9 312.4L565.4 314.2L570.2 317.5L564.0 322.1L565.9 326.5L539.7 333.5L535.1 338.5L534.6 343.8L527.0 349.4M513.1 354.8L506.2 358.9L511.1 363.8L501.6 364.6L506.1 367.6L497.9 369.8L505.2 371.5L485.6 377.3L495.6 380.9L486.6 386.8L489.5 392.2L488.7 397.2L488.1 401.8L482.5 408.2L488.2 410.4L483.5 414.8L490.6 418.5L468.4 421.0L457.1 423.0L448.1 429.9" stroke="#0A84FF" stroke-width="3.5"/><path d="M125.7 1046.3L127.4 1042.6L130.8 1039.4L138.3 1032.7L142.8 1027.5L145.2 1025.3L147.6 1023.8L150.1 1023.1L156.4 1022.9M261.3 706.2L256.7 712.3L244.5 716.0L232.2 716.3L224.3 718.9L216.4 718.8L207.4 710.9L198.5 704.3L191.3 702.9L184.7 705.1L175.4 710.0L169.2 711.6L164.5 711.2L158.9 709.3L155.9 712.7L150.8 715.0L150.2 717.8L153.8 719.7L166.1 724.9L172.6 725.4L181.6 730.2L191.6 733.7L193.0 736.5L187.7 739.4L177.7 743.1L172.5 747.4L167.4 752.6L165.4 758.7L162.8 760.7L158.7 763.5L155.1 773.0L149.6 786.9L146.6 788.7L139.7 788.5L133.6 791.6L125.5 796.2L123.6 799.7L112.8 805.3L111.9 809.9L116.1 811.7L120.4 812.4L129.3 808.6L145.5 806.1L147.2 807.9L142.6 815.0L132.3 831.1L125.1 839.8L120.9 849.0L116.2 853.0L110.4 856.4L109.6 859.6L111.8 863.2L117.6 863.2L124.4 861.9L126.6 864.4L125.8 871.8L122.3 874.9L123.3 877.4L128.1 876.6L137.5 867.3L149.0 859.0L157.9 855.4L171.8 860.9L190.4 874.4L193.8 882.7L194.3 887.9" stroke="#0A84FF" stroke-width="3.5"/><path d="M907.0 403.7L904.5 402.0L902.5 401.2L897.3 400.8L891.6 398.9L888.0 397.0L883.8 391.5L880.8 386.0L878.7 381.6L878.1 375.8L877.6 371.0L874.2 367.4L868.2 363.5L856.7 360.7L850.5 358.2L847.5 357.8L841.0 360.0L833.8 361.5L825.9 361.4L818.6 361.4L808.6 362.3L803.2 362.3L798.0 361.4L785.3 357.3L782.2 356.7L772.1 357.1L764.7 358.3L758.6 361.2L753.9 365.9L750.1 369.8L745.7 376.0L744.6 379.0L744.2 382.9L744.4 388.3L744.1 390.0L743.2 391.7L740.2 394.9L738.0 398.1L734.3 401.1L716.7 412.3L709.7 416.6L703.9 420.7L702.1 423.0L699.1 423.7L694.8 423.7L691.0 424.9M518.5 483.8L516.1 482.7L512.0 480.9L510.2 480.4L507.7 480.8L503.6 482.1L499.2 483.3L495.1 483.8L490.5 483.8L486.1 482.7L481.4 480.8L477.2 478.7L473.2 475.5L463.5 467.3L458.2 461.4L455.5 457.5L453.8 453.8L451.2 446.5L449.1 442.1M691.0 424.9L685.7 429.2L682.7 431.8L681.1 435.1L680.2 439.9L678.5 452.0L677.3 455.7L674.1 460.7L669.1 465.0L658.4 471.3L649.8 475.5L643.3 477.2L635.1 476.9L624.4 475.5L614.4 470.5L607.5 468.0L603.2 467.6L598.2 469.4L594.5 469.6L592.4 469.2L590.7 468.1L587.5 466.0L584.4 465.1L582.4 464.5L579.9 464.4L575.7 466.0M575.7 466.0L573.7 467.5L571.5 468.8L568.7 471.6L566.5 473.8L564.2 475.4L561.3 475.5L556.6 474.7L554.0 474.8L550.3 475.7L545.3 478.0L539.5 481.1L535.3 483.4L528.1 485.3L524.9 485.7L521.4 485.1L518.5 483.8" stroke="#0A84FF" stroke-width="3.5"/></svg></div>
-  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett. Graue Linien gehören zu Nachbarparks.</p>
+  <div class="map" id="map" data-src="/park-data/fr-passy.json?v=dae4acd2" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blau&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-passy.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.9289,6.69636,45.96452,6.79068],&quot;lang&quot;:&quot;de&quot;}"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Passy" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-693.7 2078.5L-696.3 2074.2L-701.0 2072.2L-704.6 2072.2L-707.9 2073.8M-879.3 2056.8L-884.3 2056.3M-1019.7 1984.8L-1023.2 1984.9L-1041.3 1968.9L-1059.5 1959.9L-1064.2 1959.1L-1069.0 1954.5L-1069.0 1949.3L-1067.7 1944.1L-1070.5 1939.5L-1073.4 1937.5L-1075.6 1936.0L-1089.3 1931.8L-1093.1 1926.7L-1094.5 1924.7L-1114.9 1916.8L-1149.9 1906.0L-1159.0 1906.3L-1167.5 1906.5L-1173.0 1905.4L-1178.5 1904.3L-1187.9 1901.2L-1199.7 1898.5L-1205.4 1896.7L-1210.4 1893.6L-1217.3 1884.4L-1223.5 1876.2L-1236.0 1866.2L-1243.7 1858.8L-1248.6 1857.1L-1253.7 1855.3L-1266.4 1851.3L-1273.0 1850.7L-1280.3 1852.1L-1285.2 1850.7L-1297.0 1843.0L-1307.3 1839.4L-1319.6 1839.8L-1329.6 1838.6L-1337.8 1832.1L-1350.1 1827.1L-1367.6 1825.6L-1379.1 1814.6L-1386.3 1807.6L-1393.1 1803.9L-1401.5 1804.1L-1406.7 1803.5L-1412.5 1799.5L-1420.2 1794.6L-1433.5 1791.2L-1455.7 1783.2L-1467.2 1781.2L-1483.5 1774.3L-1497.7 1769.3L-1510.5 1766.3L-1535.5 1751.8M-868.4 2056.3L-869.0 2058.4L-872.0 2059.3L-875.2 2058.9L-879.3 2056.8M-884.3 2056.3L-891.3 2055.3L-910.3 2054.5L-924.3 2053.0L-947.7 2045.6L-961.1 2038.7L-975.9 2028.3" stroke="#3A3D44" stroke-width="2.5"/><path d="M396.8 298.3L413.9 286.5L425.7 278.3L461.4 252.3L470.4 245.8L511.3 215.9L543.8 192.2L552.3 186.0L575.7 167.9L622.6 134.0L661.4 106.4L704.7 75.7L739.1 51.3" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M745.9 50.1L751.0 55.1L758.2 62.3L760.4 70.4L764.8 76.2L766.0 77.9L775.6 82.8M624.8 125.5L623.1 120.6L619.1 117.9L613.6 117.4L609.4 120.9L606.4 124.9L601.7 126.7L601.1 129.9L602.9 132.3L606.8 135.5L607.8 137.7L604.3 137.4L602.4 137.8L602.6 139.3L603.2 140.7L602.1 141.7L598.4 143.4L593.7 147.0L585.6 154.5L581.5 156.5L580.1 161.4L578.4 161.6L577.0 160.5L577.3 157.0L577.4 153.3L576.3 152.0L573.9 153.5L574.3 156.0L573.8 157.6L563.0 150.0M546.0 167.4L550.2 172.0L559.8 182.4L561.1 185.0L557.3 184.4L552.4 183.7L552.3 186.0L556.2 188.6L558.5 190.5L556.9 191.1L553.2 189.9L549.7 189.6L554.7 197.5L559.9 204.2L553.1 205.9M563.5 280.0L567.7 285.1L570.9 288.3L571.2 290.3L568.1 292.2L566.5 293.2L562.1 296.8L568.2 298.9L557.1 304.6L554.6 306.2L560.5 310.1L568.5 311.8L571.9 312.4L565.4 314.2L570.2 317.5L564.0 322.1L565.9 326.5L539.7 333.5L535.1 338.5L534.6 343.8L527.0 349.4M513.1 354.8L506.2 358.9L511.1 363.8L501.6 364.6L506.1 367.6L497.9 369.8L505.2 371.5L485.6 377.3L495.6 380.9L486.6 386.8L489.5 392.2L488.7 397.2L488.1 401.8L482.5 408.2L488.2 410.4L483.5 414.8L490.6 418.5L468.4 421.0L457.1 423.0L448.1 429.9" stroke="#0A84FF" stroke-width="3.5"/><path d="M125.7 1046.3L127.4 1042.6L130.8 1039.4L138.3 1032.7L142.8 1027.5L145.2 1025.3L147.6 1023.8L150.1 1023.1L156.4 1022.9M261.3 706.2L256.7 712.3L244.5 716.0L232.2 716.3L224.3 718.9L216.4 718.8L207.4 710.9L198.5 704.3L191.3 702.9L184.7 705.1L175.4 710.0L169.2 711.6L164.5 711.2L158.9 709.3L155.9 712.7L150.8 715.0L150.2 717.8L153.8 719.7L166.1 724.9L172.6 725.4L181.6 730.2L191.6 733.7L193.0 736.5L187.7 739.4L177.7 743.1L172.5 747.4L167.4 752.6L165.4 758.7L162.8 760.7L158.7 763.5L155.1 773.0L149.6 786.9L146.6 788.7L139.7 788.5L133.6 791.6L125.5 796.2L123.6 799.7L112.8 805.3L111.9 809.9L116.1 811.7L120.4 812.4L129.3 808.6L145.5 806.1L147.2 807.9L142.6 815.0L132.3 831.1L125.1 839.8L120.9 849.0L116.2 853.0L110.4 856.4L109.6 859.6L111.8 863.2L117.6 863.2L124.4 861.9L126.6 864.4L125.8 871.8L122.3 874.9L123.3 877.4L128.1 876.6L137.5 867.3L149.0 859.0L157.9 855.4L171.8 860.9L190.4 874.4L193.8 882.7L194.3 887.9" stroke="#0A84FF" stroke-width="3.5"/><path d="M907.0 403.7L904.5 402.0L902.5 401.2L897.3 400.8L891.6 398.9L888.0 397.0L883.8 391.5L880.8 386.0L878.7 381.6L878.1 375.8L877.6 371.0L874.2 367.4L868.2 363.5L856.7 360.7L850.5 358.2L847.5 357.8L841.0 360.0L833.8 361.5L825.9 361.4L818.6 361.4L808.6 362.3L803.2 362.3L798.0 361.4L785.3 357.3L782.2 356.7L772.1 357.1L764.7 358.3L758.6 361.2L753.9 365.9L750.1 369.8L745.7 376.0L744.6 379.0L744.2 382.9L744.4 388.3L744.1 390.0L743.2 391.7L740.2 394.9L738.0 398.1L734.3 401.1L716.7 412.3L709.7 416.6L703.9 420.7L702.1 423.0L699.1 423.7L694.8 423.7L691.0 424.9M518.5 483.8L516.1 482.7L512.0 480.9L510.2 480.4L507.7 480.8L503.6 482.1L499.2 483.3L495.1 483.8L490.5 483.8L486.1 482.7L481.4 480.8L477.2 478.7L473.2 475.5L463.5 467.3L458.2 461.4L455.5 457.5L453.8 453.8L451.2 446.5L449.1 442.1M691.0 424.9L685.7 429.2L682.7 431.8L681.1 435.1L680.2 439.9L678.5 452.0L677.3 455.7L674.1 460.7L669.1 465.0L658.4 471.3L649.8 475.5L643.3 477.2L635.1 476.9L624.4 475.5L614.4 470.5L607.5 468.0L603.2 467.6L598.2 469.4L594.5 469.6L592.4 469.2L590.7 468.1L587.5 466.0L584.4 465.1L582.4 464.5L579.9 464.4L575.7 466.0M575.7 466.0L573.7 467.5L571.5 468.8L568.7 471.6L566.5 473.8L564.2 475.4L561.3 475.5L556.6 474.7L554.0 474.8L550.3 475.7L545.3 478.0L539.5 481.1L535.3 483.4L528.1 485.3L524.9 485.7L521.4 485.1L518.5 483.8" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett. Graue Linien gehören zu Nachbarparks.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
   <h2>Offizielle Trails</h2>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blau · 3</p>
-  <ul class="rows"><li><span>Tour des Ayères</span><span class="v">1,4 km</span></li><li><span>Grand Bois de Joux</span><span class="v">1,4 km</span></li><li><span>Descente D-Fiz</span><span class="v">1,4 km</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Tour des Ayères</span><span class="v">1,4 km</span></li><li data-k="t1"><span>Grand Bois de Joux</span><span class="v">1,4 km</span></li><li data-k="t2"><span>Descente D-Fiz</span><span class="v">1,4 km</span></li></ul>
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
   <h2>Lifte mit Bike-Transport</h2>
-  <ul class="rows"><li><span>Barmus</span><span class="v">Sessellift</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Barmus</span><span class="v">Sessellift</span></li></ul>
 
   <section class="help">
     <h2>Fehlt ein Trail?</h2>
@@ -170,6 +220,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/de/parks/">Alle Bikeparks</a> · <a href="/legal.html?lang=de">Impressum und Datenschutz</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

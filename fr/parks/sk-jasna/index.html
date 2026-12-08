@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -138,14 +188,14 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Jasná compte 3 trails officiels, soit 3,4 km. Le plus long est Flow trail (1,5 km).</p>
 
   <h2>Carte des trails</h2>
-  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Carte des trails officiels et des remontées vélo de Jasná" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M156.4 293.7L160.1 287.4L162.7 281.8L164.9 273.2L167.3 246.5L168.4 232.7L168.4 215.2L168.2 202.5L168.9 185.6L168.8 139.6L170.5 128.5L173.1 119.0L176.0 113.2L179.6 107.5L184.6 101.9L189.5 97.9L198.0 91.2L209.7 83.7L220.2 78.8L225.7 75.3L228.9 72.5M780.9 1061.6L788.5 1039.4L785.0 1027.4L783.0 1020.5L779.4 1001.3M317.7 160.3L312.6 152.5L282.3 120.8L228.9 72.5M779.4 1001.3L780.4 993.5L779.9 975.1L784.3 959.3M154.7 345.1L145.8 333.7L150.2 324.9L154.3 317.4L156.4 293.7M332.5 162.0L317.7 160.3" stroke="#FF453A" stroke-width="3.5"/><path d="M414.5 409.6L398.8 411.1L374.1 414.2M691.4 748.7L669.5 731.2L666.5 699.2L646.1 674.2L634.1 622.5L610.2 587.0L594.8 527.1L570.1 490.4L553.9 417.6L503.8 330.8L492.6 274.1L481.5 242.9L466.7 245.1M374.1 414.2L346.5 401.2L342.6 371.5L348.0 348.5L348.2 335.1L348.8 305.6L343.9 285.3M343.9 285.3L336.9 264.7L337.0 252.7L337.5 224.6M332.5 162.0L330.5 153.0L340.5 140.5L359.0 117.4L361.7 108.6L371.4 76.8M800.0 936.2L798.0 916.9L788.6 902.0L792.7 893.9L793.0 884.1L779.6 877.9L764.7 869.7L777.3 855.5L782.6 848.6L770.3 832.6L778.7 816.5L759.3 794.9L777.0 783.9L777.2 778.8L761.9 759.0L758.2 751.6L757.7 739.6L743.3 732.0L738.2 717.8M738.2 717.8L745.5 706.6L738.3 695.9M784.3 954.9L800.0 936.2M337.5 224.6L341.1 215.3L343.2 209.9L332.5 162.0" stroke="#FF453A" stroke-width="3.5"/><path d="M822.2 951.7L835.6 949.2L838.6 937.7L829.0 915.6L832.0 889.3L823.6 867.4L824.6 852.4L852.0 843.9L825.5 817.3L861.4 797.5L838.3 782.6L868.7 756.0L845.3 740.9L805.6 744.5L808.8 729.3L790.1 733.6L783.2 716.1L759.1 725.6L738.2 717.8M490.3 1016.6L486.9 1018.0L477.8 1020.5L467.2 1023.2L455.8 1022.4L426.9 1018.5L413.2 1003.8L437.6 991.2L425.7 981.7L415.2 973.3L390.4 937.1L426.6 922.8L363.9 890.3L378.7 849.3L358.4 833.8L373.5 792.8L351.5 753.2L354.7 748.6L369.4 727.7L343.2 675.3L363.2 633.3L334.6 568.2L355.3 539.6L343.4 513.9L334.9 495.5L348.0 424.9L327.7 390.1L343.3 332.2L341.2 307.8L321.1 266.5L326.4 252.9L337.5 224.6M800.0 936.2L811.0 929.9L818.3 932.3L822.2 951.7" stroke="#0A84FF" stroke-width="3.5"/></svg></div>
-  <p class="note">Les trails sont colorés par difficulté.</p>
+  <div class="map" id="map" data-src="/park-data/sk-jasna.json?v=60da17ef" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Bleu&quot;,&quot;red&quot;:&quot;Rouge&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/sk-jasna.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[48.9601,19.56639,48.973,19.6058],&quot;lang&quot;:&quot;fr&quot;}"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rouge · 2</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Carte des trails officiels et des remontées vélo de Jasná" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M156.4 293.7L160.1 287.4L162.7 281.8L164.9 273.2L167.3 246.5L168.4 232.7L168.4 215.2L168.2 202.5L168.9 185.6L168.8 139.6L170.5 128.5L173.1 119.0L176.0 113.2L179.6 107.5L184.6 101.9L189.5 97.9L198.0 91.2L209.7 83.7L220.2 78.8L225.7 75.3L228.9 72.5M780.9 1061.6L788.5 1039.4L785.0 1027.4L783.0 1020.5L779.4 1001.3M317.7 160.3L312.6 152.5L282.3 120.8L228.9 72.5M779.4 1001.3L780.4 993.5L779.9 975.1L784.3 959.3M154.7 345.1L145.8 333.7L150.2 324.9L154.3 317.4L156.4 293.7M332.5 162.0L317.7 160.3" stroke="#FF453A" stroke-width="3.5"/><path d="M414.5 409.6L398.8 411.1L374.1 414.2M691.4 748.7L669.5 731.2L666.5 699.2L646.1 674.2L634.1 622.5L610.2 587.0L594.8 527.1L570.1 490.4L553.9 417.6L503.8 330.8L492.6 274.1L481.5 242.9L466.7 245.1M374.1 414.2L346.5 401.2L342.6 371.5L348.0 348.5L348.2 335.1L348.8 305.6L343.9 285.3M343.9 285.3L336.9 264.7L337.0 252.7L337.5 224.6M332.5 162.0L330.5 153.0L340.5 140.5L359.0 117.4L361.7 108.6L371.4 76.8M800.0 936.2L798.0 916.9L788.6 902.0L792.7 893.9L793.0 884.1L779.6 877.9L764.7 869.7L777.3 855.5L782.6 848.6L770.3 832.6L778.7 816.5L759.3 794.9L777.0 783.9L777.2 778.8L761.9 759.0L758.2 751.6L757.7 739.6L743.3 732.0L738.2 717.8M738.2 717.8L745.5 706.6L738.3 695.9M784.3 954.9L800.0 936.2M337.5 224.6L341.1 215.3L343.2 209.9L332.5 162.0" stroke="#FF453A" stroke-width="3.5"/><path d="M822.2 951.7L835.6 949.2L838.6 937.7L829.0 915.6L832.0 889.3L823.6 867.4L824.6 852.4L852.0 843.9L825.5 817.3L861.4 797.5L838.3 782.6L868.7 756.0L845.3 740.9L805.6 744.5L808.8 729.3L790.1 733.6L783.2 716.1L759.1 725.6L738.2 717.8M490.3 1016.6L486.9 1018.0L477.8 1020.5L467.2 1023.2L455.8 1022.4L426.9 1018.5L413.2 1003.8L437.6 991.2L425.7 981.7L415.2 973.3L390.4 937.1L426.6 922.8L363.9 890.3L378.7 849.3L358.4 833.8L373.5 792.8L351.5 753.2L354.7 748.6L369.4 727.7L343.2 675.3L363.2 633.3L334.6 568.2L355.3 539.6L343.4 513.9L334.9 495.5L348.0 424.9L327.7 390.1L343.3 332.2L341.2 307.8L321.1 266.5L326.4 252.9L337.5 224.6M800.0 936.2L811.0 929.9L818.3 932.3L822.2 951.7" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Les trails sont colorés par difficulté.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
   <h2>Trails officiels</h2>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</p>
-  <ul class="rows"><li><span>Flow trail</span><span class="v">1,5 km</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Flow trail</span><span class="v">1,5 km</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 2</p>
-  <ul class="rows"><li><span>Sport trail</span><span class="v">1,3 km</span></li><li><span>Gravel trail</span><span class="v">550 m</span></li></ul>
+  <ul class="rows"><li data-k="t1"><span>Sport trail</span><span class="v">1,3 km</span></li><li data-k="t2"><span>Gravel trail</span><span class="v">550 m</span></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
 
@@ -167,6 +217,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/fr/parks/">Tous les bike parks</a> · <a href="/legal.html?lang=fr">Mentions légales et confidentialité</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,20 +189,20 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Kranjska Gora has 6 official trails, 2.7 km in total. The longest is North Shore (700 m). 2 lifts take bikes: Vitranc 1, Brsnina.</p>
 
   <h2>Trail map</h2>
-  <div class="map"><svg viewBox="0 0 1000 420" role="img" aria-label="Map of the official trails and bike lifts at Kranjska Gora" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M936.7 97.1L930.4 98.7L894.1 109.0L811.2 130.1L737.7 148.8L666.0 167.0L598.2 184.3L507.6 207.4L440.5 224.5L339.4 250.2L195.2 286.9L142.6 300.3M577.5 -116.3L566.2 170.6" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M578.6 136.9L584.7 128.4L589.5 122.4L599.3 115.9L603.9 113.4L610.9 109.5L623.9 107.2L637.7 106.3L653.7 110.4L672.0 115.0L680.2 116.8" stroke="#00E5FF" stroke-width="3.5"/><path d="M770.0 123.9L774.6 122.9L776.2 122.6L782.7 120.2L781.2 114.3L782.8 109.5L784.6 105.0L787.8 102.4L791.8 102.1L794.7 103.4L797.4 105.8L801.3 108.3L804.8 109.3L808.1 108.9L809.7 106.8L811.1 103.8L811.2 102.0L809.2 97.5L807.4 92.1L805.4 85.8L806.6 80.6L810.5 78.8L813.4 80.3L818.3 84.0L824.5 89.2L831.3 95.5L836.9 96.7L838.3 94.1L835.7 87.2L833.9 80.9L834.1 75.9L836.6 74.1L839.2 73.3L843.6 73.1L847.3 74.3L852.9 76.9L860.8 79.4L865.9 82.0L870.3 82.9L873.7 82.3L880.3 81.0L888.9 83.1L891.6 83.6L894.8 84.2L905.5 86.1" stroke="#FF453A" stroke-width="3.5"/><path d="M573.2 167.9L577.8 168.2L585.0 166.4L587.6 164.5L587.7 159.5L588.7 155.8L591.1 155.2L594.0 155.5L595.7 154.5L603.2 154.8L607.6 154.1L610.5 152.0L609.7 150.1L606.5 141.9L608.0 138.1L611.7 135.4L615.4 135.7L623.1 135.2L627.8 136.5L631.6 140.0L635.3 142.6L637.7 142.1L638.3 138.5L637.2 135.9L634.8 132.6L632.7 130.2L631.4 124.5L632.3 122.4L633.2 116.7L638.3 114.0L647.7 115.7L659.5 116.8L671.1 117.1L680.2 116.8L682.1 114.9L678.7 111.2L671.1 103.1L671.3 98.8L673.8 96.7L678.9 95.4L689.5 95.6L706.2 95.9L721.3 97.0L729.8 98.4L735.9 101.6L742.9 107.1L751.4 114.9L763.1 122.4L770.0 123.9" stroke="#FF453A" stroke-width="3.5"/><path d="M33.6 248.8L34.8 243.8L36.9 241.2L41.6 236.4L44.7 231.0L53.1 226.7L64.7 222.2L69.6 219.5L75.4 215.8L76.0 212.8L79.1 210.9L83.5 211.8L92.2 210.2L100.6 207.2L104.6 203.0L106.2 197.7L109.5 195.8L111.7 194.5L116.6 190.2L118.5 189.3L119.6 187.8L123.4 185.1L123.0 182.1L118.4 178.8L118.8 177.3L121.9 178.5L124.7 178.2L128.0 178.6L129.2 176.7L127.2 172.8L128.5 170.0L131.4 169.0L136.5 169.2L139.8 165.6L140.4 164.0L140.7 160.8L142.5 159.4L145.2 157.9L153.9 158.7L158.7 157.0L160.2 154.9L161.6 150.9L163.1 149.9L165.0 150.5L168.6 150.2L175.5 150.8L178.9 150.2L180.9 145.9L181.3 143.2L182.8 141.1L187.1 139.5L190.7 139.0L196.7 141.6L200.9 141.2L207.5 142.5L217.0 141.8L225.3 142.2L229.1 142.8L235.4 146.2L240.5 149.4L243.9 151.5L250.2 153.0L259.2 152.4L265.3 151.1L272.1 150.6L278.0 151.3L283.3 154.2L285.4 156.3L287.4 156.0L288.7 154.3L288.9 150.6L289.4 148.3L290.5 147.2L292.5 147.0L295.3 146.5L297.2 147.5L300.3 151.2L303.8 154.4L307.7 157.3L309.7 157.3L311.3 156.3L312.4 153.0L310.7 146.6L307.8 143.0L308.3 140.3L311.7 138.6L313.5 140.9L316.4 143.4L319.4 141.8L321.4 138.1L323.3 136.7L332.3 139.3L342.7 146.4L344.5 148.5" stroke="#FF453A" stroke-width="3.5"/><path d="M573.2 167.9L574.5 165.3L576.2 162.0L577.2 159.8L575.5 156.6L574.2 153.8L573.7 151.7L576.0 148.9L577.8 143.5L578.6 136.9L579.3 131.1L578.7 127.6L578.9 123.5L582.9 119.6L590.3 114.6L595.7 109.3L597.5 107.7L602.1 103.7L611.1 98.5L613.9 97.0L618.2 94.8L621.9 88.6L623.7 86.6L626.4 83.4L633.0 80.2L641.0 76.6L649.8 71.7L656.5 70.6L666.5 72.7L681.6 76.2L695.9 76.6L699.9 76.7L706.2 77.4L714.4 77.9L722.2 81.2L731.4 88.5L740.2 95.7L746.4 102.2L749.4 103.6L754.4 102.4L759.3 99.4L762.5 94.8L767.2 91.9L773.3 91.3L783.1 94.0L789.7 96.2L795.3 96.5L796.8 94.5L797.1 90.5L795.5 82.5L795.2 76.2L796.5 73.4L802.6 72.4L806.0 71.7L809.8 69.5L812.7 66.1L817.7 64.5L826.6 66.2L833.0 66.3L837.9 65.5L847.5 69.1L858.0 74.4L865.9 75.2L875.9 75.6L878.9 76.4L882.0 77.1L889.5 79.3L893.3 80.4L905.5 86.1L915.4 85.2L931.2 83.8L936.1 83.3L945.6 88.8L948.9 92.3L950.1 95.3L946.9 97.4" stroke="#FF453A" stroke-width="3.5"/><path d="M239.4 341.5L244.8 337.1L247.1 336.4L249.5 337.4L253.4 338.4L256.9 336.1L258.7 336.4L262.3 340.6L266.2 345.3L268.1 349.5L274.1 349.8L279.3 348.5L282.6 346.2L286.3 347.1L296.1 343.9L303.0 338.7L309.5 334.5L316.1 333.8L319.0 333.3L322.4 337.6L328.4 342.0L329.5 344.8L332.5 344.3L334.5 347.3L335.9 350.5L342.7 350.5L345.1 354.5L347.6 355.3L354.2 346.6L356.3 346.3L357.5 349.5L359.6 351.5L361.4 355.5L367.7 356.8L379.1 355.8L389.0 352.2L394.9 350.5L401.0 343.0L407.2 339.3L410.7 333.7L414.4 331.2L420.7 331.8L425.6 327.9L429.8 322.6L433.0 317.0L436.3 315.3L439.1 314.9L445.0 312.7L447.8 311.8L450.9 302.8L452.7 297.6L452.1 290.4L451.2 284.4L449.3 278.0L448.2 271.3L446.3 265.5L442.3 260.2L441.3 251.9L445.1 245.8M445.1 245.8L443.9 236.3M443.9 236.3L443.7 233.6L444.0 230.8L445.5 226.5" stroke="#C9CDD3" stroke-width="6"/><path d="M239.4 341.5L244.8 337.1L247.1 336.4L249.5 337.4L253.4 338.4L256.9 336.1L258.7 336.4L262.3 340.6L266.2 345.3L268.1 349.5L274.1 349.8L279.3 348.5L282.6 346.2L286.3 347.1L296.1 343.9L303.0 338.7L309.5 334.5L316.1 333.8L319.0 333.3L322.4 337.6L328.4 342.0L329.5 344.8L332.5 344.3L334.5 347.3L335.9 350.5L342.7 350.5L345.1 354.5L347.6 355.3L354.2 346.6L356.3 346.3L357.5 349.5L359.6 351.5L361.4 355.5L367.7 356.8L379.1 355.8L389.0 352.2L394.9 350.5L401.0 343.0L407.2 339.3L410.7 333.7L414.4 331.2L420.7 331.8L425.6 327.9L429.8 322.6L433.0 317.0L436.3 315.3L439.1 314.9L445.0 312.7L447.8 311.8L450.9 302.8L452.7 297.6L452.1 290.4L451.2 284.4L449.3 278.0L448.2 271.3L446.3 265.5L442.3 260.2L441.3 251.9L445.1 245.8M445.1 245.8L443.9 236.3M443.9 236.3L443.7 233.6L444.0 230.8L445.5 226.5" stroke="#0B0B0C" stroke-width="3.5"/></svg></div>
-  <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.</p>
+  <div class="map" id="map" data-src="/park-data/si-kranjska-gora.json?v=23f37f4a" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;red&quot;:&quot;Red&quot;,&quot;black&quot;:&quot;Black&quot;,&quot;&quot;:&quot;Not graded&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/si-kranjska-gora.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.47398,13.75695,46.496,13.77935],&quot;lang&quot;:&quot;en&quot;}"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 6</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 4</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Black · 1</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Not graded · 1</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 420" role="img" aria-label="Map of the official trails and bike lifts at Kranjska Gora" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M936.7 97.1L930.4 98.7L894.1 109.0L811.2 130.1L737.7 148.8L666.0 167.0L598.2 184.3L507.6 207.4L440.5 224.5L339.4 250.2L195.2 286.9L142.6 300.3M577.5 -116.3L566.2 170.6" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M578.6 136.9L584.7 128.4L589.5 122.4L599.3 115.9L603.9 113.4L610.9 109.5L623.9 107.2L637.7 106.3L653.7 110.4L672.0 115.0L680.2 116.8" stroke="#00E5FF" stroke-width="3.5"/><path d="M770.0 123.9L774.6 122.9L776.2 122.6L782.7 120.2L781.2 114.3L782.8 109.5L784.6 105.0L787.8 102.4L791.8 102.1L794.7 103.4L797.4 105.8L801.3 108.3L804.8 109.3L808.1 108.9L809.7 106.8L811.1 103.8L811.2 102.0L809.2 97.5L807.4 92.1L805.4 85.8L806.6 80.6L810.5 78.8L813.4 80.3L818.3 84.0L824.5 89.2L831.3 95.5L836.9 96.7L838.3 94.1L835.7 87.2L833.9 80.9L834.1 75.9L836.6 74.1L839.2 73.3L843.6 73.1L847.3 74.3L852.9 76.9L860.8 79.4L865.9 82.0L870.3 82.9L873.7 82.3L880.3 81.0L888.9 83.1L891.6 83.6L894.8 84.2L905.5 86.1" stroke="#FF453A" stroke-width="3.5"/><path d="M573.2 167.9L577.8 168.2L585.0 166.4L587.6 164.5L587.7 159.5L588.7 155.8L591.1 155.2L594.0 155.5L595.7 154.5L603.2 154.8L607.6 154.1L610.5 152.0L609.7 150.1L606.5 141.9L608.0 138.1L611.7 135.4L615.4 135.7L623.1 135.2L627.8 136.5L631.6 140.0L635.3 142.6L637.7 142.1L638.3 138.5L637.2 135.9L634.8 132.6L632.7 130.2L631.4 124.5L632.3 122.4L633.2 116.7L638.3 114.0L647.7 115.7L659.5 116.8L671.1 117.1L680.2 116.8L682.1 114.9L678.7 111.2L671.1 103.1L671.3 98.8L673.8 96.7L678.9 95.4L689.5 95.6L706.2 95.9L721.3 97.0L729.8 98.4L735.9 101.6L742.9 107.1L751.4 114.9L763.1 122.4L770.0 123.9" stroke="#FF453A" stroke-width="3.5"/><path d="M33.6 248.8L34.8 243.8L36.9 241.2L41.6 236.4L44.7 231.0L53.1 226.7L64.7 222.2L69.6 219.5L75.4 215.8L76.0 212.8L79.1 210.9L83.5 211.8L92.2 210.2L100.6 207.2L104.6 203.0L106.2 197.7L109.5 195.8L111.7 194.5L116.6 190.2L118.5 189.3L119.6 187.8L123.4 185.1L123.0 182.1L118.4 178.8L118.8 177.3L121.9 178.5L124.7 178.2L128.0 178.6L129.2 176.7L127.2 172.8L128.5 170.0L131.4 169.0L136.5 169.2L139.8 165.6L140.4 164.0L140.7 160.8L142.5 159.4L145.2 157.9L153.9 158.7L158.7 157.0L160.2 154.9L161.6 150.9L163.1 149.9L165.0 150.5L168.6 150.2L175.5 150.8L178.9 150.2L180.9 145.9L181.3 143.2L182.8 141.1L187.1 139.5L190.7 139.0L196.7 141.6L200.9 141.2L207.5 142.5L217.0 141.8L225.3 142.2L229.1 142.8L235.4 146.2L240.5 149.4L243.9 151.5L250.2 153.0L259.2 152.4L265.3 151.1L272.1 150.6L278.0 151.3L283.3 154.2L285.4 156.3L287.4 156.0L288.7 154.3L288.9 150.6L289.4 148.3L290.5 147.2L292.5 147.0L295.3 146.5L297.2 147.5L300.3 151.2L303.8 154.4L307.7 157.3L309.7 157.3L311.3 156.3L312.4 153.0L310.7 146.6L307.8 143.0L308.3 140.3L311.7 138.6L313.5 140.9L316.4 143.4L319.4 141.8L321.4 138.1L323.3 136.7L332.3 139.3L342.7 146.4L344.5 148.5" stroke="#FF453A" stroke-width="3.5"/><path d="M573.2 167.9L574.5 165.3L576.2 162.0L577.2 159.8L575.5 156.6L574.2 153.8L573.7 151.7L576.0 148.9L577.8 143.5L578.6 136.9L579.3 131.1L578.7 127.6L578.9 123.5L582.9 119.6L590.3 114.6L595.7 109.3L597.5 107.7L602.1 103.7L611.1 98.5L613.9 97.0L618.2 94.8L621.9 88.6L623.7 86.6L626.4 83.4L633.0 80.2L641.0 76.6L649.8 71.7L656.5 70.6L666.5 72.7L681.6 76.2L695.9 76.6L699.9 76.7L706.2 77.4L714.4 77.9L722.2 81.2L731.4 88.5L740.2 95.7L746.4 102.2L749.4 103.6L754.4 102.4L759.3 99.4L762.5 94.8L767.2 91.9L773.3 91.3L783.1 94.0L789.7 96.2L795.3 96.5L796.8 94.5L797.1 90.5L795.5 82.5L795.2 76.2L796.5 73.4L802.6 72.4L806.0 71.7L809.8 69.5L812.7 66.1L817.7 64.5L826.6 66.2L833.0 66.3L837.9 65.5L847.5 69.1L858.0 74.4L865.9 75.2L875.9 75.6L878.9 76.4L882.0 77.1L889.5 79.3L893.3 80.4L905.5 86.1L915.4 85.2L931.2 83.8L936.1 83.3L945.6 88.8L948.9 92.3L950.1 95.3L946.9 97.4" stroke="#FF453A" stroke-width="3.5"/><path d="M239.4 341.5L244.8 337.1L247.1 336.4L249.5 337.4L253.4 338.4L256.9 336.1L258.7 336.4L262.3 340.6L266.2 345.3L268.1 349.5L274.1 349.8L279.3 348.5L282.6 346.2L286.3 347.1L296.1 343.9L303.0 338.7L309.5 334.5L316.1 333.8L319.0 333.3L322.4 337.6L328.4 342.0L329.5 344.8L332.5 344.3L334.5 347.3L335.9 350.5L342.7 350.5L345.1 354.5L347.6 355.3L354.2 346.6L356.3 346.3L357.5 349.5L359.6 351.5L361.4 355.5L367.7 356.8L379.1 355.8L389.0 352.2L394.9 350.5L401.0 343.0L407.2 339.3L410.7 333.7L414.4 331.2L420.7 331.8L425.6 327.9L429.8 322.6L433.0 317.0L436.3 315.3L439.1 314.9L445.0 312.7L447.8 311.8L450.9 302.8L452.7 297.6L452.1 290.4L451.2 284.4L449.3 278.0L448.2 271.3L446.3 265.5L442.3 260.2L441.3 251.9L445.1 245.8M445.1 245.8L443.9 236.3M443.9 236.3L443.7 233.6L444.0 230.8L445.5 226.5" stroke="#C9CDD3" stroke-width="6"/><path d="M239.4 341.5L244.8 337.1L247.1 336.4L249.5 337.4L253.4 338.4L256.9 336.1L258.7 336.4L262.3 340.6L266.2 345.3L268.1 349.5L274.1 349.8L279.3 348.5L282.6 346.2L286.3 347.1L296.1 343.9L303.0 338.7L309.5 334.5L316.1 333.8L319.0 333.3L322.4 337.6L328.4 342.0L329.5 344.8L332.5 344.3L334.5 347.3L335.9 350.5L342.7 350.5L345.1 354.5L347.6 355.3L354.2 346.6L356.3 346.3L357.5 349.5L359.6 351.5L361.4 355.5L367.7 356.8L379.1 355.8L389.0 352.2L394.9 350.5L401.0 343.0L407.2 339.3L410.7 333.7L414.4 331.2L420.7 331.8L425.6 327.9L429.8 322.6L433.0 317.0L436.3 315.3L439.1 314.9L445.0 312.7L447.8 311.8L450.9 302.8L452.7 297.6L452.1 290.4L451.2 284.4L449.3 278.0L448.2 271.3L446.3 265.5L442.3 260.2L441.3 251.9L445.1 245.8M445.1 245.8L443.9 236.3M443.9 236.3L443.7 233.6L444.0 230.8L445.5 226.5" stroke="#0B0B0C" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
   <h2>Official trails</h2>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 4</p>
-  <ul class="rows"><li><span>North Shore</span><span class="v">700 m</span></li><li><span>Morning Wood</span><span class="v">610 m</span></li><li><span>Middle Berms MTB Trail</span><span class="v">430 m</span></li><li><span>Sand Box</span><span class="v">310 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>North Shore</span><span class="v">700 m</span></li><li data-k="t1"><span>Morning Wood</span><span class="v">610 m</span></li><li data-k="t2"><span>Middle Berms MTB Trail</span><span class="v">430 m</span></li><li data-k="t3"><span>Sand Box</span><span class="v">310 m</span></li></ul>
   <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Black · 1</p>
-  <ul class="rows"><li><span>Funky Jazz</span><span class="v">500 m</span></li></ul>
+  <ul class="rows"><li data-k="t4"><span>Funky Jazz</span><span class="v">500 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Not graded · 1</p>
-  <ul class="rows"><li><span>DH North Shore MTB Trail</span><span class="v">160 m</span></li></ul>
+  <ul class="rows"><li data-k="t5"><span>DH North Shore MTB Trail</span><span class="v">160 m</span></li></ul>
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows"><li><span>Vitranc 1</span><span class="v">Chairlift</span></li><li><span>Brsnina</span><span class="v">Drag lift</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Vitranc 1</span><span class="v">Chairlift</span></li><li data-k="l1"><span>Brsnina</span><span class="v">Drag lift</span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>
@@ -172,6 +222,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/en/parks/">All bike parks</a> · <a href="/legal.html?lang=en">Legal notice and privacy</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

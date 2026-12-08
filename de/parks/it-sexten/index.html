@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,18 +189,18 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Sexten hat 3 offizielle Trails mit zusammen 4,5 km. Der längste ist Erla Trail (2,5 km). 2 Lifte nehmen Bikes mit: Rotwand - Croda Rossa.</p>
 
   <h2>Trail-Karte</h2>
-  <div class="map"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Sexten" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M495.3 489.5L500.4 482.6L501.5 481.1L511.9 467.2L546.8 420.2L562.1 399.7L608.2 337.6L642.1 292.1L680.6 240.2L726.1 179.1L763.8 128.5L802.7 76.1L823.0 48.9L824.6 46.7L828.7 42.1M123.7 461.5L125.7 467.5L130.6 481.7L140.2 509.5L152.9 546.2L163.3 576.4L172.8 604.0L183.7 635.6L194.3 666.3L205.5 698.8L210.2 712.6L227.9 764.0L244.9 813.2L264.0 868.6L275.3 901.5L287.3 936.3L292.1 950.3L297.7 966.4L301.6 977.9" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M490.8 1034.3L492.1 1033.2L499.0 1025.5L499.4 1023.9L501.6 1016.2L504.3 1010.0L505.5 1003.9L507.5 1000.0L509.7 995.7L513.0 990.0L516.4 985.9L516.8 981.0L513.9 976.5L512.1 974.7L511.7 970.2L510.2 962.4L508.7 959.9L505.7 960.0L504.8 958.8L510.8 955.4L514.1 956.6L515.9 956.4L515.4 954.4L512.9 950.7L512.5 948.5L518.8 948.0L521.9 947.5L524.7 945.4L523.9 941.8L523.3 933.8L525.3 930.5L526.2 925.9L526.1 921.5L525.3 917.7L523.7 911.1L522.5 909.5L520.0 905.7L517.9 902.1L515.9 898.3L516.3 891.5L520.1 884.6L521.0 879.2L521.8 876.5L523.2 871.3L523.5 868.7L523.5 867.0M515.3 846.1L517.7 841.3L521.1 832.8L523.2 827.8L523.5 821.7L525.2 813.8L525.3 809.6L526.3 805.3L532.4 799.6L535.5 796.5L536.5 793.2L538.2 787.0L538.1 782.4L538.6 770.5L536.3 763.9L537.4 758.4L539.6 753.4L541.1 749.9L543.9 746.3L546.3 743.0L548.7 737.1L551.2 729.9L548.5 727.6L545.2 729.2L542.0 728.2L541.3 726.1L541.4 722.4L540.9 714.3L540.3 711.4L540.5 709.8L541.4 706.0L546.8 701.7L554.2 699.7L557.4 703.9L559.9 706.1L562.7 708.0L566.7 704.0L567.2 700.9L567.6 696.2L570.7 694.1L575.6 693.7L576.7 690.4L575.5 683.5L575.2 681.4L572.9 673.3L572.3 671.4L568.7 665.6L565.6 663.1L559.4 658.1L556.1 657.2L551.9 654.3L547.2 652.0L545.0 649.9L544.3 646.9L544.7 644.8L547.5 641.2M468.9 979.0L470.3 976.9L472.6 978.0L471.3 988.7L474.0 999.6L478.6 1011.4L482.5 1018.2L484.0 1026.1L485.5 1033.0L488.1 1036.6L490.8 1034.3" stroke="#FF453A" stroke-width="3.5"/><path d="M773.5 128.4L768.9 127.4L762.3 125.5L760.9 124.7L758.1 123.5L756.5 123.2L754.1 123.1L752.3 122.4L753.2 124.5L756.4 129.5L759.6 137.0L760.8 139.0L763.6 144.4L763.5 146.2L761.8 146.9L758.7 143.6L756.9 141.1L755.2 140.9L753.9 145.6L754.3 148.8L755.3 150.6L755.6 154.4L756.5 156.5L756.6 158.8L754.3 158.3L752.8 158.5L753.1 161.1L752.1 162.3L749.4 161.3L745.6 160.1L742.8 160.3L742.2 164.1L742.6 168.6L737.1 166.9L735.4 166.6L733.1 167.2L730.9 166.5L729.2 165.8L727.4 166.3L726.0 167.4L726.0 169.4L727.1 173.7L727.7 175.7L725.3 176.7L723.2 175.6L721.3 175.4L717.7 171.4L716.3 174.2L717.0 179.0L717.1 180.9L718.6 183.5L716.9 183.6L715.2 181.0L713.6 179.2L709.5 174.2L705.8 172.8L703.7 171.5L702.9 175.6L703.7 181.0L702.6 183.6L702.7 185.5L703.5 187.3L704.2 189.8L704.9 191.7L702.9 192.3L701.2 191.3L698.5 188.0L695.4 185.3L690.7 180.9L688.0 178.8L686.4 177.0L684.5 174.7L683.1 174.0L681.3 173.9L679.6 174.6L678.4 176.2L678.0 179.0L678.8 181.8L680.7 184.9L680.8 189.0L680.5 193.7L680.3 196.1L679.8 198.9L679.7 201.3L679.1 203.5L674.3 200.7L672.4 199.4L670.8 196.0L668.3 194.4L664.6 193.8L662.8 194.1L660.5 195.0L658.4 196.7L659.1 199.2L661.9 202.7L659.4 202.8L656.5 202.4L656.0 206.4L653.6 207.6L651.7 206.7L649.8 209.1L650.3 211.6L647.5 211.9L644.1 218.0L640.3 217.7L636.9 218.0L631.5 219.5L628.6 219.6L626.3 220.0L626.2 221.7L624.5 224.3L625.4 225.6L627.5 226.0L627.2 227.5L628.9 229.1M569.7 393.9L564.2 399.1L560.4 403.5L555.2 407.8L552.7 410.6L551.4 413.5L550.6 415.4L550.3 418.4L548.6 420.3L547.0 420.9L545.3 421.1L543.3 421.3L544.1 423.5L545.1 425.6L541.6 425.2L542.0 427.1L540.2 427.5L542.5 431.1L544.2 433.2L543.8 434.3M638.6 231.0L639.7 232.7L637.8 243.9L636.8 245.9L636.7 247.8L636.0 250.2L634.4 253.3L633.8 257.1L633.1 263.6L632.8 266.8L629.8 275.7L632.0 276.5L632.5 278.3L631.2 279.6L629.2 280.4L629.0 282.5L630.5 284.5L630.7 287.6L631.6 289.4L631.5 291.2L632.1 292.7L634.5 295.5L634.9 296.9L632.2 296.3L628.8 295.9L625.3 295.8L624.4 298.5L623.2 299.4L618.8 296.3L618.1 298.5L618.9 300.2L620.9 302.9L622.5 305.3L624.8 308.0L622.5 309.1L618.8 307.6L616.6 307.0L612.7 306.3L609.8 305.2L606.3 302.1L603.8 301.0L602.4 302.4L603.7 307.8L605.5 312.8L607.4 316.5L603.4 316.1L601.2 314.5L598.7 313.0L597.2 311.6L595.5 313.4L596.2 315.7L597.6 319.9L596.6 323.9L598.7 327.3L601.1 331.4L601.9 334.4L602.5 337.1L603.7 339.1L605.6 342.8L601.3 341.8L597.9 339.9L594.1 338.5L591.9 340.8L590.6 343.0L582.7 339.7L582.4 342.3L580.7 346.0L581.3 349.7L577.8 349.5L576.3 352.2L575.5 354.4L571.9 360.6L569.9 362.2L568.8 366.3M568.8 366.3L569.5 371.1L570.5 377.8L570.9 382.0L569.8 389.8L569.7 393.9" stroke="#FF453A" stroke-width="3.5"/><path d="M816.6 -177.9L814.6 -176.4L810.8 -175.1L803.4 -170.6L794.5 -168.8L788.8 -168.0" stroke="#30D158" stroke-width="3.5"/></svg></div>
-  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett.</p>
+  <div class="map" id="map" data-src="/park-data/it-sexten.json?v=14b41a48" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Grün&quot;,&quot;red&quot;:&quot;Rot&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-sexten.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.65781,12.31398,46.70034,12.45036],&quot;lang&quot;:&quot;de&quot;}"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 3</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Grün · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rot · 2</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Sexten" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M495.3 489.5L500.4 482.6L501.5 481.1L511.9 467.2L546.8 420.2L562.1 399.7L608.2 337.6L642.1 292.1L680.6 240.2L726.1 179.1L763.8 128.5L802.7 76.1L823.0 48.9L824.6 46.7L828.7 42.1M123.7 461.5L125.7 467.5L130.6 481.7L140.2 509.5L152.9 546.2L163.3 576.4L172.8 604.0L183.7 635.6L194.3 666.3L205.5 698.8L210.2 712.6L227.9 764.0L244.9 813.2L264.0 868.6L275.3 901.5L287.3 936.3L292.1 950.3L297.7 966.4L301.6 977.9" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M490.8 1034.3L492.1 1033.2L499.0 1025.5L499.4 1023.9L501.6 1016.2L504.3 1010.0L505.5 1003.9L507.5 1000.0L509.7 995.7L513.0 990.0L516.4 985.9L516.8 981.0L513.9 976.5L512.1 974.7L511.7 970.2L510.2 962.4L508.7 959.9L505.7 960.0L504.8 958.8L510.8 955.4L514.1 956.6L515.9 956.4L515.4 954.4L512.9 950.7L512.5 948.5L518.8 948.0L521.9 947.5L524.7 945.4L523.9 941.8L523.3 933.8L525.3 930.5L526.2 925.9L526.1 921.5L525.3 917.7L523.7 911.1L522.5 909.5L520.0 905.7L517.9 902.1L515.9 898.3L516.3 891.5L520.1 884.6L521.0 879.2L521.8 876.5L523.2 871.3L523.5 868.7L523.5 867.0M515.3 846.1L517.7 841.3L521.1 832.8L523.2 827.8L523.5 821.7L525.2 813.8L525.3 809.6L526.3 805.3L532.4 799.6L535.5 796.5L536.5 793.2L538.2 787.0L538.1 782.4L538.6 770.5L536.3 763.9L537.4 758.4L539.6 753.4L541.1 749.9L543.9 746.3L546.3 743.0L548.7 737.1L551.2 729.9L548.5 727.6L545.2 729.2L542.0 728.2L541.3 726.1L541.4 722.4L540.9 714.3L540.3 711.4L540.5 709.8L541.4 706.0L546.8 701.7L554.2 699.7L557.4 703.9L559.9 706.1L562.7 708.0L566.7 704.0L567.2 700.9L567.6 696.2L570.7 694.1L575.6 693.7L576.7 690.4L575.5 683.5L575.2 681.4L572.9 673.3L572.3 671.4L568.7 665.6L565.6 663.1L559.4 658.1L556.1 657.2L551.9 654.3L547.2 652.0L545.0 649.9L544.3 646.9L544.7 644.8L547.5 641.2M468.9 979.0L470.3 976.9L472.6 978.0L471.3 988.7L474.0 999.6L478.6 1011.4L482.5 1018.2L484.0 1026.1L485.5 1033.0L488.1 1036.6L490.8 1034.3" stroke="#FF453A" stroke-width="3.5"/><path d="M773.5 128.4L768.9 127.4L762.3 125.5L760.9 124.7L758.1 123.5L756.5 123.2L754.1 123.1L752.3 122.4L753.2 124.5L756.4 129.5L759.6 137.0L760.8 139.0L763.6 144.4L763.5 146.2L761.8 146.9L758.7 143.6L756.9 141.1L755.2 140.9L753.9 145.6L754.3 148.8L755.3 150.6L755.6 154.4L756.5 156.5L756.6 158.8L754.3 158.3L752.8 158.5L753.1 161.1L752.1 162.3L749.4 161.3L745.6 160.1L742.8 160.3L742.2 164.1L742.6 168.6L737.1 166.9L735.4 166.6L733.1 167.2L730.9 166.5L729.2 165.8L727.4 166.3L726.0 167.4L726.0 169.4L727.1 173.7L727.7 175.7L725.3 176.7L723.2 175.6L721.3 175.4L717.7 171.4L716.3 174.2L717.0 179.0L717.1 180.9L718.6 183.5L716.9 183.6L715.2 181.0L713.6 179.2L709.5 174.2L705.8 172.8L703.7 171.5L702.9 175.6L703.7 181.0L702.6 183.6L702.7 185.5L703.5 187.3L704.2 189.8L704.9 191.7L702.9 192.3L701.2 191.3L698.5 188.0L695.4 185.3L690.7 180.9L688.0 178.8L686.4 177.0L684.5 174.7L683.1 174.0L681.3 173.9L679.6 174.6L678.4 176.2L678.0 179.0L678.8 181.8L680.7 184.9L680.8 189.0L680.5 193.7L680.3 196.1L679.8 198.9L679.7 201.3L679.1 203.5L674.3 200.7L672.4 199.4L670.8 196.0L668.3 194.4L664.6 193.8L662.8 194.1L660.5 195.0L658.4 196.7L659.1 199.2L661.9 202.7L659.4 202.8L656.5 202.4L656.0 206.4L653.6 207.6L651.7 206.7L649.8 209.1L650.3 211.6L647.5 211.9L644.1 218.0L640.3 217.7L636.9 218.0L631.5 219.5L628.6 219.6L626.3 220.0L626.2 221.7L624.5 224.3L625.4 225.6L627.5 226.0L627.2 227.5L628.9 229.1M569.7 393.9L564.2 399.1L560.4 403.5L555.2 407.8L552.7 410.6L551.4 413.5L550.6 415.4L550.3 418.4L548.6 420.3L547.0 420.9L545.3 421.1L543.3 421.3L544.1 423.5L545.1 425.6L541.6 425.2L542.0 427.1L540.2 427.5L542.5 431.1L544.2 433.2L543.8 434.3M638.6 231.0L639.7 232.7L637.8 243.9L636.8 245.9L636.7 247.8L636.0 250.2L634.4 253.3L633.8 257.1L633.1 263.6L632.8 266.8L629.8 275.7L632.0 276.5L632.5 278.3L631.2 279.6L629.2 280.4L629.0 282.5L630.5 284.5L630.7 287.6L631.6 289.4L631.5 291.2L632.1 292.7L634.5 295.5L634.9 296.9L632.2 296.3L628.8 295.9L625.3 295.8L624.4 298.5L623.2 299.4L618.8 296.3L618.1 298.5L618.9 300.2L620.9 302.9L622.5 305.3L624.8 308.0L622.5 309.1L618.8 307.6L616.6 307.0L612.7 306.3L609.8 305.2L606.3 302.1L603.8 301.0L602.4 302.4L603.7 307.8L605.5 312.8L607.4 316.5L603.4 316.1L601.2 314.5L598.7 313.0L597.2 311.6L595.5 313.4L596.2 315.7L597.6 319.9L596.6 323.9L598.7 327.3L601.1 331.4L601.9 334.4L602.5 337.1L603.7 339.1L605.6 342.8L601.3 341.8L597.9 339.9L594.1 338.5L591.9 340.8L590.6 343.0L582.7 339.7L582.4 342.3L580.7 346.0L581.3 349.7L577.8 349.5L576.3 352.2L575.5 354.4L571.9 360.6L569.9 362.2L568.8 366.3M568.8 366.3L569.5 371.1L570.5 377.8L570.9 382.0L569.8 389.8L569.7 393.9" stroke="#FF453A" stroke-width="3.5"/><path d="M816.6 -177.9L814.6 -176.4L810.8 -175.1L803.4 -170.6L794.5 -168.8L788.8 -168.0" stroke="#30D158" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
   <h2>Offizielle Trails</h2>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Grün · 1</p>
-  <ul class="rows"><li><span>Pfad</span><span class="v">110 m</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Pfad</span><span class="v">110 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rot · 2</p>
-  <ul class="rows"><li><span>Erla Trail</span><span class="v">2,5 km</span></li><li><span>Standschutzen Trail</span><span class="v">1,9 km</span></li></ul>
+  <ul class="rows"><li data-k="t1"><span>Erla Trail</span><span class="v">2,5 km</span></li><li data-k="t2"><span>Standschutzen Trail</span><span class="v">1,9 km</span></li></ul>
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
   <h2>Lifte mit Bike-Transport</h2>
-  <ul class="rows"><li><span>Gondelbahn ohne Namen</span><span class="v">Gondelbahn</span></li><li><span>Rotwand - Croda Rossa</span><span class="v">Gondelbahn</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Gondelbahn ohne Namen</span><span class="v">Gondelbahn</span></li><li data-k="l1"><span>Rotwand - Croda Rossa</span><span class="v">Gondelbahn</span></li></ul>
 
   <section class="help">
     <h2>Fehlt ein Trail?</h2>
@@ -170,6 +220,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/de/parks/">Alle Bikeparks</a> · <a href="/legal.html?lang=de">Impressum und Datenschutz</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

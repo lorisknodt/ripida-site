@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
 <style>
 :root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
-.map svg{display:block;width:100%;height:auto;max-height:78vh}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
 .note{margin:12px 2px 0;color:var(--mut);font-size:15px}
 .grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
 .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
@@ -77,6 +78,55 @@ footer a{display:inline-block;padding:10px 0}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
 header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
 .top-r{display:flex;align-items:center;gap:10px}
@@ -139,18 +189,18 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Windischgarsten ha 3 trail ufficiali, 3,0 km in tutto. Il più lungo è Blue Lollipop (1,1 km). Un impianto porta le bici: Wurbauerkogel.</p>
 
   <h2>Mappa dei trail</h2>
-  <div class="map"><svg viewBox="0 0 1000 598" role="img" aria-label="Mappa dei trail ufficiali e degli impianti aperti alle bici di Windischgarsten" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M47.4 528.0L100.7 508.0L124.0 499.3L194.0 473.0L264.1 446.7L406.5 392.7L584.6 323.7L666.5 292.2L799.9 240.8L867.9 214.8L931.6 189.5" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M819.1 189.0L829.9 181.8L836.6 166.8L834.1 155.5L825.0 148.0L823.0 128.0L821.9 121.9L818.0 120.7L812.9 123.2L808.9 128.8L807.1 138.6L807.1 150.1L803.8 160.5L789.4 167.4L781.3 166.0L771.2 157.9L762.6 143.3L753.9 132.3L740.9 124.9L719.6 115.0L711.7 113.6L709.4 116.7L710.6 120.6L721.9 132.5L729.2 139.5L732.5 148.0L730.9 156.5L727.0 157.6L722.6 149.4L708.6 138.3L695.5 132.7L688.1 132.7L681.4 134.5L680.8 143.5L685.5 159.1L690.0 173.0L686.3 181.8L681.7 191.1L681.6 206.4L670.6 212.7L648.7 226.2L626.3 244.7L617.0 252.6L609.9 271.5L608.4 283.5L592.6 297.7M813.4 209.3L808.5 216.1L807.0 223.7L809.6 233.0L812.0 241.3L812.0 258.4L810.1 266.0L810.7 271.2L813.7 272.9L817.9 272.1L821.5 267.0L826.3 255.3L833.6 239.6L839.5 231.3L843.3 230.1L847.9 230.9L849.1 232.1L849.3 239.3L843.9 256.5L836.9 273.3L836.8 280.6L838.0 284.7L839.7 286.1L844.5 286.4L849.4 282.8L863.3 264.0L868.3 254.3L882.0 227.5L891.1 217.5L898.4 212.7L906.1 210.8L909.7 209.2L910.1 207.5" stroke="#FF453A" stroke-width="3.5"/><path d="M521.5 334.9L524.9 333.5L528.9 331.7L535.4 330.9L541.7 329.7L551.5 322.1L561.5 314.4L568.3 308.7L575.5 308.4L583.1 308.6L588.4 306.7L589.4 302.3L592.6 297.7M813.4 209.3L812.8 220.6L812.8 228.1L815.0 231.4L818.9 231.0L820.7 228.7L823.7 224.5L828.7 222.9L834.9 223.2L847.9 225.9L865.3 224.6L879.8 220.0L891.2 212.4L898.4 209.1L910.1 207.5M819.1 189.0L818.9 195.5L813.4 209.3M35.5 516.2L33.3 518.8L31.2 526.2L32.5 533.3L44.2 554.8L60.0 553.6L70.0 551.3L75.8 545.7L76.1 537.9L74.8 531.0L75.0 525.9L80.1 524.0L93.8 521.1L109.1 515.3L117.5 515.3L125.8 516.3L134.7 515.6L146.4 508.0L152.6 501.5L161.1 498.3L166.7 498.1L186.3 494.0L204.7 490.9L217.8 484.0L224.7 480.9L232.2 480.5L241.1 482.7L251.9 483.4L266.5 481.0L278.4 479.3L283.4 479.1L289.5 483.0L294.4 485.6L299.6 485.5L304.1 480.7L304.4 472.6L306.9 461.8L312.9 450.1L313.6 443.3L314.0 437.1L317.9 434.1L321.6 433.0L327.8 438.1L332.1 443.7L337.1 445.4L343.0 444.3L351.6 437.9L358.8 430.3L365.0 423.0L366.7 417.0L365.8 412.6L366.8 409.4L369.4 407.4L376.6 405.9L391.1 400.3L403.2 396.4L411.0 392.6L417.4 387.8L432.1 379.8L451.3 372.4L489.1 356.6L496.7 353.9L500.1 353.6L506.4 354.9L509.4 354.9L515.8 351.6L524.8 350.6L528.3 348.4L524.2 341.8L521.5 334.9M592.6 297.7L611.4 289.8L629.2 286.1L646.3 272.0L658.2 262.1L662.7 249.2L668.0 231.7L681.9 215.6L698.3 208.6L704.2 202.8L706.4 185.3L710.4 171.6L712.6 163.0L718.4 159.6L728.3 163.9L742.6 170.4L748.9 176.2L750.3 188.2L755.5 194.7L761.4 192.9L764.4 179.4L767.4 174.9L771.8 174.9L784.3 174.9L795.1 171.2L804.5 165.6L807.8 166.0L814.0 170.2L819.1 189.0" stroke="#0A84FF" stroke-width="3.5"/><path d="M521.5 334.9L521.4 325.9L523.9 318.2L529.4 318.3L541.0 323.2L543.4 322.8L546.1 320.4L546.6 316.7L543.1 311.5L540.2 307.1L538.2 302.6L540.6 299.7L546.6 300.8L553.4 305.9L560.1 307.2L559.4 302.6L553.6 297.5L549.3 292.3L549.7 288.7L554.5 287.5L561.4 289.8L568.9 294.5L575.6 297.9L577.9 295.8L577.2 292.2L574.6 289.2L567.9 280.9L567.1 276.3L569.5 274.4L573.4 275.3L581.4 281.5L592.3 286.3L595.7 284.5L588.7 273.0L583.0 258.7L583.4 254.5L588.1 252.4L593.0 254.8L599.9 267.0L604.9 271.0L608.0 268.1L611.2 246.5L614.2 231.1L612.6 219.4L610.7 193.1L617.0 185.9L625.9 181.2L632.7 181.6L639.0 192.1L645.3 202.6L654.3 204.8L655.7 194.5L652.8 183.9L650.4 165.5L653.3 160.1L662.0 163.8L674.8 177.0L679.7 179.5L682.3 177.2L678.9 167.6L669.9 156.9L665.2 147.9L666.6 129.3L666.6 105.1L667.1 90.0L670.2 85.6L674.4 83.9L682.2 92.3L690.2 105.2L695.8 106.3L697.3 96.3L699.4 87.8L703.5 88.1L707.2 96.8L710.6 103.7L716.8 103.0L717.7 99.5L716.4 88.5L718.5 78.9L722.8 76.0L726.2 78.9L725.5 92.7L728.0 100.1L732.9 102.3L738.1 98.9L739.7 91.5L744.5 87.7L750.1 89.0L757.3 91.3L769.8 87.0L777.2 73.5L783.4 70.0L787.2 72.6L787.6 87.7L790.2 95.9L798.0 104.3L804.2 107.2L812.2 104.1L818.1 106.3L822.0 114.7L828.8 120.5L832.6 118.3L836.6 105.2L837.0 92.5L841.9 86.6L848.8 86.2L861.7 96.3L866.7 103.2L870.2 103.6L873.9 89.5L875.1 77.4L889.3 57.9L895.1 44.2L898.8 41.6L901.4 42.9L902.1 45.8L903.4 49.9L901.5 61.1L897.5 73.4L897.9 78.8L902.3 83.0L908.5 84.1L913.2 88.8L918.3 91.9L922.9 91.3L926.2 84.1L929.2 74.1L934.6 72.6L941.2 75.8L943.7 82.2L944.8 94.7L944.6 106.8L939.6 123.2L930.0 140.0L909.9 168.7L903.6 186.3L903.2 195.7L906.6 203.9L910.1 207.5" stroke="#0A84FF" stroke-width="3.5"/></svg></div>
-  <p class="note">I trail sono colorati per difficoltà. Gli impianti aperti alle bici sono in viola.</p>
+  <div class="map" id="map" data-src="/park-data/at-windischgarsten.json?v=86d1d731" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blu&quot;,&quot;red&quot;:&quot;Rosso&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-windischgarsten.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.71831,14.32542,47.73219,14.34441],&quot;lang&quot;:&quot;it&quot;}"><div class="chips" role="group" aria-label="Filtra per difficoltà" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tutti · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blu · 2</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rosso · 1</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 598" role="img" aria-label="Mappa dei trail ufficiali e degli impianti aperti alle bici di Windischgarsten" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M47.4 528.0L100.7 508.0L124.0 499.3L194.0 473.0L264.1 446.7L406.5 392.7L584.6 323.7L666.5 292.2L799.9 240.8L867.9 214.8L931.6 189.5" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M819.1 189.0L829.9 181.8L836.6 166.8L834.1 155.5L825.0 148.0L823.0 128.0L821.9 121.9L818.0 120.7L812.9 123.2L808.9 128.8L807.1 138.6L807.1 150.1L803.8 160.5L789.4 167.4L781.3 166.0L771.2 157.9L762.6 143.3L753.9 132.3L740.9 124.9L719.6 115.0L711.7 113.6L709.4 116.7L710.6 120.6L721.9 132.5L729.2 139.5L732.5 148.0L730.9 156.5L727.0 157.6L722.6 149.4L708.6 138.3L695.5 132.7L688.1 132.7L681.4 134.5L680.8 143.5L685.5 159.1L690.0 173.0L686.3 181.8L681.7 191.1L681.6 206.4L670.6 212.7L648.7 226.2L626.3 244.7L617.0 252.6L609.9 271.5L608.4 283.5L592.6 297.7M813.4 209.3L808.5 216.1L807.0 223.7L809.6 233.0L812.0 241.3L812.0 258.4L810.1 266.0L810.7 271.2L813.7 272.9L817.9 272.1L821.5 267.0L826.3 255.3L833.6 239.6L839.5 231.3L843.3 230.1L847.9 230.9L849.1 232.1L849.3 239.3L843.9 256.5L836.9 273.3L836.8 280.6L838.0 284.7L839.7 286.1L844.5 286.4L849.4 282.8L863.3 264.0L868.3 254.3L882.0 227.5L891.1 217.5L898.4 212.7L906.1 210.8L909.7 209.2L910.1 207.5" stroke="#FF453A" stroke-width="3.5"/><path d="M521.5 334.9L524.9 333.5L528.9 331.7L535.4 330.9L541.7 329.7L551.5 322.1L561.5 314.4L568.3 308.7L575.5 308.4L583.1 308.6L588.4 306.7L589.4 302.3L592.6 297.7M813.4 209.3L812.8 220.6L812.8 228.1L815.0 231.4L818.9 231.0L820.7 228.7L823.7 224.5L828.7 222.9L834.9 223.2L847.9 225.9L865.3 224.6L879.8 220.0L891.2 212.4L898.4 209.1L910.1 207.5M819.1 189.0L818.9 195.5L813.4 209.3M35.5 516.2L33.3 518.8L31.2 526.2L32.5 533.3L44.2 554.8L60.0 553.6L70.0 551.3L75.8 545.7L76.1 537.9L74.8 531.0L75.0 525.9L80.1 524.0L93.8 521.1L109.1 515.3L117.5 515.3L125.8 516.3L134.7 515.6L146.4 508.0L152.6 501.5L161.1 498.3L166.7 498.1L186.3 494.0L204.7 490.9L217.8 484.0L224.7 480.9L232.2 480.5L241.1 482.7L251.9 483.4L266.5 481.0L278.4 479.3L283.4 479.1L289.5 483.0L294.4 485.6L299.6 485.5L304.1 480.7L304.4 472.6L306.9 461.8L312.9 450.1L313.6 443.3L314.0 437.1L317.9 434.1L321.6 433.0L327.8 438.1L332.1 443.7L337.1 445.4L343.0 444.3L351.6 437.9L358.8 430.3L365.0 423.0L366.7 417.0L365.8 412.6L366.8 409.4L369.4 407.4L376.6 405.9L391.1 400.3L403.2 396.4L411.0 392.6L417.4 387.8L432.1 379.8L451.3 372.4L489.1 356.6L496.7 353.9L500.1 353.6L506.4 354.9L509.4 354.9L515.8 351.6L524.8 350.6L528.3 348.4L524.2 341.8L521.5 334.9M592.6 297.7L611.4 289.8L629.2 286.1L646.3 272.0L658.2 262.1L662.7 249.2L668.0 231.7L681.9 215.6L698.3 208.6L704.2 202.8L706.4 185.3L710.4 171.6L712.6 163.0L718.4 159.6L728.3 163.9L742.6 170.4L748.9 176.2L750.3 188.2L755.5 194.7L761.4 192.9L764.4 179.4L767.4 174.9L771.8 174.9L784.3 174.9L795.1 171.2L804.5 165.6L807.8 166.0L814.0 170.2L819.1 189.0" stroke="#0A84FF" stroke-width="3.5"/><path d="M521.5 334.9L521.4 325.9L523.9 318.2L529.4 318.3L541.0 323.2L543.4 322.8L546.1 320.4L546.6 316.7L543.1 311.5L540.2 307.1L538.2 302.6L540.6 299.7L546.6 300.8L553.4 305.9L560.1 307.2L559.4 302.6L553.6 297.5L549.3 292.3L549.7 288.7L554.5 287.5L561.4 289.8L568.9 294.5L575.6 297.9L577.9 295.8L577.2 292.2L574.6 289.2L567.9 280.9L567.1 276.3L569.5 274.4L573.4 275.3L581.4 281.5L592.3 286.3L595.7 284.5L588.7 273.0L583.0 258.7L583.4 254.5L588.1 252.4L593.0 254.8L599.9 267.0L604.9 271.0L608.0 268.1L611.2 246.5L614.2 231.1L612.6 219.4L610.7 193.1L617.0 185.9L625.9 181.2L632.7 181.6L639.0 192.1L645.3 202.6L654.3 204.8L655.7 194.5L652.8 183.9L650.4 165.5L653.3 160.1L662.0 163.8L674.8 177.0L679.7 179.5L682.3 177.2L678.9 167.6L669.9 156.9L665.2 147.9L666.6 129.3L666.6 105.1L667.1 90.0L670.2 85.6L674.4 83.9L682.2 92.3L690.2 105.2L695.8 106.3L697.3 96.3L699.4 87.8L703.5 88.1L707.2 96.8L710.6 103.7L716.8 103.0L717.7 99.5L716.4 88.5L718.5 78.9L722.8 76.0L726.2 78.9L725.5 92.7L728.0 100.1L732.9 102.3L738.1 98.9L739.7 91.5L744.5 87.7L750.1 89.0L757.3 91.3L769.8 87.0L777.2 73.5L783.4 70.0L787.2 72.6L787.6 87.7L790.2 95.9L798.0 104.3L804.2 107.2L812.2 104.1L818.1 106.3L822.0 114.7L828.8 120.5L832.6 118.3L836.6 105.2L837.0 92.5L841.9 86.6L848.8 86.2L861.7 96.3L866.7 103.2L870.2 103.6L873.9 89.5L875.1 77.4L889.3 57.9L895.1 44.2L898.8 41.6L901.4 42.9L902.1 45.8L903.4 49.9L901.5 61.1L897.5 73.4L897.9 78.8L902.3 83.0L908.5 84.1L913.2 88.8L918.3 91.9L922.9 91.3L926.2 84.1L929.2 74.1L934.6 72.6L941.2 75.8L943.7 82.2L944.8 94.7L944.6 106.8L939.6 123.2L930.0 140.0L909.9 168.7L903.6 186.3L903.2 195.7L906.6 203.9L910.1 207.5" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
+  <p class="note">I trail sono colorati per difficoltà. Gli impianti aperti alle bici sono in viola.<span class="pick-note"> Scegli un trail sulla mappa o nella lista per vedere dove passa.</span></p>
 
   <h2>Trail ufficiali</h2>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blu · 2</p>
-  <ul class="rows"><li><span>Blue Lollipop</span><span class="v">1,1 km</span></li><li><span>Black Widow</span><span class="v">1,1 km</span></li></ul>
+  <ul class="rows"><li data-k="t0"><span>Blue Lollipop</span><span class="v">1,1 km</span></li><li data-k="t1"><span>Black Widow</span><span class="v">1,1 km</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rosso · 1</p>
-  <ul class="rows"><li><span>Big Red</span><span class="v">780 m</span></li></ul>
+  <ul class="rows"><li data-k="t2"><span>Big Red</span><span class="v">780 m</span></li></ul>
   <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
 
   <h2>Impianti aperti alle bici</h2>
-  <ul class="rows"><li><span>Wurbauerkogel</span><span class="v">Seggiovia</span></li></ul>
+  <ul class="rows"><li data-k="l0"><span>Wurbauerkogel</span><span class="v">Seggiovia</span></li></ul>
 
   <section class="help">
     <h2>Manca un trail?</h2>
@@ -170,6 +220,9 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <span><a href="/it/parks/">Tutti i bike park</a> · <a href="/legal.html?lang=it">Note legali e privacy</a></span>
   </footer>
 </main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=6a0f9df1"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

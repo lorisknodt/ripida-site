@@ -98,6 +98,9 @@
     const b = document.createElement('b'); b.textContent = x.n;
     const t = document.createElement('span'); t.textContent = T.trails.replace('{n}', x.t.toLocaleString(document.documentElement.lang));
     const sub = document.createElement('span'); sub.textContent = x.s;
+    // km à part (build_park_pages.mjs --units) : écrits dans l'unité choisie (site/prefs.js) à chaque ouverture
+    const subText = () => [x.s, window.RIPIDA_U ? window.RIPIDA_U.total(x.km) : `${x.km.toLocaleString(document.documentElement.lang, { maximumFractionDigits: x.km >= 100 ? 0 : 1, minimumFractionDigits: x.km >= 100 ? 0 : 1 })} km`, x.l].filter(Boolean).join(' · ');
+    if (x.km != null) { sub.textContent = subText(); m.on('popupopen', () => { sub.textContent = subText(); }); }
     const a = document.createElement('a'); a.href = `/${document.documentElement.lang}/parks/${x.id}/`; a.textContent = T.open;
     div.append(b, t, sub, a);
     // fiche assez étroite pour ne pas passer sous les boutons de la carte

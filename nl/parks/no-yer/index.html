@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Noorwegen","item":"https://ripida.com/nl/parks/noorwegen/"},{"@type":"ListItem","position":4,"name":"Øyer","item":"https://ripida.com/nl/parks/no-yer/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/nl/parks/no-yer/#page","url":"https://ripida.com/nl/parks/no-yer/","name":"Øyer: bikepark, trails, liften en kaart · Ripida","description":"Øyer (Noorwegen): 22 officiële trails (groen 7, blauw 7, zwart 8) van samen 20,0 km en 3 liften voor fietsen. Trailkaart en tijden van je runs met Ripida.","inLanguage":"nl","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/no-yer-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/no-yer/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/no-yer-trail-map.png","url":"https://ripida.com/maps/no-yer-trail-map.png","contentUrl":"https://ripida.com/maps/no-yer-trail-map.png","width":1200,"height":630,"caption":"Kaart van de officiële trails en de liften voor fietsen in Øyer","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/no-yer/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Øyer","geo":{"@type":"GeoCoordinates","latitude":61.2379,"longitude":10.4766},"address":{"@type":"PostalAddress","addressCountry":"NO"},"image":"https://ripida.com/maps/no-yer-trail-map.png","hasMap":"https://ripida.com/maps/no-yer-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/nl/crew/">Crew</a>
       <a href="/nl/parks/" aria-current="page">Bikeparks</a>
       <a class="nav-cta" href="/nl/#inscription">Hou me op de hoogte</a>
-      <ul class="langs"><li><a href="/fr/parks/no-yer/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/no-yer/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/no-yer/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/no-yer/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/no-yer/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Taal en eenheden · Nederlands"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>NL</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Taal</p><ul class="prefs-langs"><li><a href="/fr/parks/no-yer/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/no-yer/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/no-yer/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/no-yer/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/no-yer/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Eenheden</p><div class="prefs-seg" role="group" aria-label="Eenheden"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,22 +257,22 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Hafjell, Innlandet, Noorwegen</p>
   <ul class="facts">
     <li><b>22</b><span>officiële trails</span></li>
-    <li><b>20,0</b><span>km trails</span></li>
+    <li><b data-m="20000.9" data-u="n1">20,0</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li><b>3</b><span>liften voor fietsen</span></li>
   </ul>
-  <p class="intro">Øyer heeft 22 officiële trails, samen 20,0 km. De langste is Roller Coaster (1,9 km). 3 liften nemen fietsen mee: Gondolen, Hafjellheis 2, Hafjellheis 1.</p>
+  <p class="intro">Øyer heeft 22 officiële trails, samen <span data-m="20000.9" data-u="k1">20,0 km</span>. De langste is Roller Coaster (<span data-m="1923.1" data-u="d">1,9 km</span>). 3 liften nemen fietsen mee: Gondolen, Hafjellheis 2, Hafjellheis 1.</p>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/no-yer.json?v=19fb88cd" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Groen&quot;,&quot;blue&quot;:&quot;Blauw&quot;,&quot;black&quot;:&quot;Zwart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/no-yer.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[61.21371,10.44175,61.26311,10.51361],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/no-yer.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 22</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Groen · 7</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 7</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 8</button></div><div class="map-stage"><div class="map-view"><img src="/maps/no-yer-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Øyer" width="1000" height="410" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
-  <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 7 · 6,9 km</p>
-  <ul class="rows tr"><li data-k="t0"><span>Familieløypa</span><span class="v">1,9 km</span><small>Cross-country · IMBA 0 · Aarde · Eenrichting · Breedte 0,5 m</small></li><li data-k="t1"><span>Flowklypa</span><span class="v">1,4 km</span><small>Downhill · IMBA 0 · Aarde · Eenrichting</small></li><li data-k="t2"><span>Parkløypa</span><span class="v">1,2 km</span><small>Freeride · IMBA 1</small></li><li data-k="t3"><span>Moe'Town</span><span class="v">1,1 km</span><small>Downhill · IMBA 1 · Eenrichting · Breedte 1 m</small></li><li data-k="t4"><span>Dessert</span><span class="v">670 m</span><small>IMBA 1 · Onverhard</small></li><li data-k="t5"><span>Nameless</span><span class="v">410 m</span><small>Downhill · IMBA 1 · Grind · Eenrichting</small></li><li data-k="t6"><span>Flowklypa via ISAs hytte</span><span class="v">240 m</span><small>Downhill · IMBA 0 · Aarde · Eenrichting</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 7 · 4,9 km</p>
-  <ul class="rows tr"><li data-k="t7"><span>Buldreløypa</span><span class="v">1,6 km</span><small>Downhill · IMBA 2</small></li><li data-k="t8"><span>Gressløypa</span><span class="v">1,6 km</span><small>Downhill · IMBA 2</small></li><li data-k="t9"><span>Expressen</span><span class="v">620 m</span><small>Downhill · IMBA 2 · Eenrichting</small></li><li data-k="t10"><span>Brattlykja</span><span class="v">490 m</span><small>Cross-country · S1</small></li><li data-k="t11"><span>Long Sleeve</span><span class="v">220 m</span><small>Downhill · IMBA 2</small></li><li data-k="t12"><span>Even Longer Sleeve</span><span class="v">190 m</span><small>Downhill · IMBA 2</small></li><li data-k="t13"><span>Vestcut</span><span class="v">190 m</span><small>Downhill · IMBA 2</small></li></ul>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 8 · 8,2 km</p>
-  <ul class="rows tr"><li data-k="t14"><span>Roller Coaster</span><span class="v">1,9 km</span><small>Downhill · IMBA 3 · Aarde · Breedte 1 m</small></li><li data-k="t15"><span>NM-Løypa</span><span class="v">1,9 km</span><small>Downhill · IMBA 4</small></li><li data-k="t16"><span>Illenberg</span><span class="v">1,4 km</span><small>Downhill · IMBA 3</small></li><li data-k="t17"><span>New School</span><span class="v">1,3 km</span><small>Freeride · IMBA 3</small></li><li data-k="t18"><span>Old School</span><span class="v">1,1 km</span><small>Freeride · IMBA 3</small></li><li data-k="t19"><span>Råbølstien</span><span class="v">380 m</span><small>Freeride · IMBA 3</small></li><li data-k="t20"><span>EM-Løypa</span><span class="v">260 m</span><small>Downhill · IMBA 4</small></li><li data-k="t21"><span>Ekspressen</span><span class="v">40 m</span><small>Freeride · IMBA 3</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 7 · <span data-m="6855.1" data-u="d">6,9 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Familieløypa</span><span class="v" data-m="1871.4" data-u="d">1,9 km</span><small>Cross-country · IMBA 0 · Aarde · Eenrichting · Breedte <span data-m="0.5" data-u="w">0,5 m</span></small></li><li data-k="t1"><span>Flowklypa</span><span class="v" data-m="1363.1" data-u="d">1,4 km</span><small>Downhill · IMBA 0 · Aarde · Eenrichting</small></li><li data-k="t2"><span>Parkløypa</span><span class="v" data-m="1168.3" data-u="d">1,2 km</span><small>Freeride · IMBA 1</small></li><li data-k="t3"><span>Moe'Town</span><span class="v" data-m="1135.1" data-u="d">1,1 km</span><small>Downhill · IMBA 1 · Eenrichting · Breedte <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t4"><span>Dessert</span><span class="v" data-m="669.4" data-u="d">670 m</span><small>IMBA 1 · Onverhard</small></li><li data-k="t5"><span>Nameless</span><span class="v" data-m="410.7" data-u="d">410 m</span><small>Downhill · IMBA 1 · Grind · Eenrichting</small></li><li data-k="t6"><span>Flowklypa via ISAs hytte</span><span class="v" data-m="237.1" data-u="d">240 m</span><small>Downhill · IMBA 0 · Aarde · Eenrichting</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 7 · <span data-m="4897.1" data-u="d">4,9 km</span></p>
+  <ul class="rows tr"><li data-k="t7"><span>Buldreløypa</span><span class="v" data-m="1621.2" data-u="d">1,6 km</span><small>Downhill · IMBA 2</small></li><li data-k="t8"><span>Gressløypa</span><span class="v" data-m="1562.2" data-u="d">1,6 km</span><small>Downhill · IMBA 2</small></li><li data-k="t9"><span>Expressen</span><span class="v" data-m="623.6" data-u="d">620 m</span><small>Downhill · IMBA 2 · Eenrichting</small></li><li data-k="t10"><span>Brattlykja</span><span class="v" data-m="488.2" data-u="d">490 m</span><small>Cross-country · S1</small></li><li data-k="t11"><span>Long Sleeve</span><span class="v" data-m="221" data-u="d">220 m</span><small>Downhill · IMBA 2</small></li><li data-k="t12"><span>Even Longer Sleeve</span><span class="v" data-m="194" data-u="d">190 m</span><small>Downhill · IMBA 2</small></li><li data-k="t13"><span>Vestcut</span><span class="v" data-m="187" data-u="d">190 m</span><small>Downhill · IMBA 2</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 8 · <span data-m="8248.7" data-u="d">8,2 km</span></p>
+  <ul class="rows tr"><li data-k="t14"><span>Roller Coaster</span><span class="v" data-m="1923.1" data-u="d">1,9 km</span><small>Downhill · IMBA 3 · Aarde · Breedte <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t15"><span>NM-Løypa</span><span class="v" data-m="1877.4" data-u="d">1,9 km</span><small>Downhill · IMBA 4</small></li><li data-k="t16"><span>Illenberg</span><span class="v" data-m="1392.4" data-u="d">1,4 km</span><small>Downhill · IMBA 3</small></li><li data-k="t17"><span>New School</span><span class="v" data-m="1254" data-u="d">1,3 km</span><small>Freeride · IMBA 3</small></li><li data-k="t18"><span>Old School</span><span class="v" data-m="1109.3" data-u="d">1,1 km</span><small>Freeride · IMBA 3</small></li><li data-k="t19"><span>Råbølstien</span><span class="v" data-m="384" data-u="d">380 m</span><small>Freeride · IMBA 3</small></li><li data-k="t20"><span>EM-Løypa</span><span class="v" data-m="263.5" data-u="d">260 m</span><small>Downhill · IMBA 4</small></li><li data-k="t21"><span>Ekspressen</span><span class="v" data-m="44.9" data-u="d">40 m</span><small>Freeride · IMBA 3</small></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
@@ -264,7 +298,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -279,5 +313,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

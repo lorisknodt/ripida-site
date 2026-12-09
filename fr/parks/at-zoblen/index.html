@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ripida.com/fr/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/fr/parks/"},{"@type":"ListItem","position":3,"name":"Autriche","item":"https://ripida.com/fr/parks/autriche/"},{"@type":"ListItem","position":4,"name":"Zöblen","item":"https://ripida.com/fr/parks/at-zoblen/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/fr/parks/at-zoblen/#page","url":"https://ripida.com/fr/parks/at-zoblen/","name":"Zöblen : bike park, trails, remontées et carte · Ripida","description":"Zöblen (Bezirk Reutte, Autriche) : 3 trails officiels (bleu 1, rouge 2) sur 1,0 km et une remontée vélo. Carte des trails et chrono de tes runs avec Ripida.","inLanguage":"fr","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/at-zoblen-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/at-zoblen/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/at-zoblen-trail-map.png","url":"https://ripida.com/maps/at-zoblen-trail-map.png","contentUrl":"https://ripida.com/maps/at-zoblen-trail-map.png","width":1200,"height":630,"caption":"Carte des trails officiels et des remontées vélo de Zöblen","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/at-zoblen/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Zöblen","geo":{"@type":"GeoCoordinates","latitude":47.5058,"longitude":10.471},"address":{"@type":"PostalAddress","addressCountry":"AT"},"image":"https://ripida.com/maps/at-zoblen-trail-map.png","hasMap":"https://ripida.com/maps/at-zoblen-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/fr/crew/">Crew</a>
       <a href="/fr/parks/" aria-current="page">Bike parks</a>
       <a class="nav-cta" href="/fr/#inscription">Préviens-moi</a>
-      <ul class="langs"><li><a href="/fr/parks/at-zoblen/" hreflang="fr" lang="fr" aria-current="page">fr</a></li><li><a href="/en/parks/at-zoblen/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/at-zoblen/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/at-zoblen/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/at-zoblen/" hreflang="nl" lang="nl">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Langue et unités · Français"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>FR</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Langue</p><ul class="prefs-langs"><li><a href="/fr/parks/at-zoblen/" hreflang="fr" lang="fr" aria-current="page">Français</a></li><li><a href="/en/parks/at-zoblen/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/at-zoblen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/at-zoblen/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/at-zoblen/" hreflang="nl" lang="nl">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unités</p><div class="prefs-seg" role="group" aria-label="Unités"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,20 +257,20 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Zöblen-Schattwald, Bezirk Reutte, Autriche</p>
   <ul class="facts">
     <li><b>3</b><span>trails officiels</span></li>
-    <li><b>1,0</b><span>km de trails</span></li>
+    <li><b data-m="953.1" data-u="n1">1,0</b><span data-m="0" data-u="lbl">km de trails</span></li>
     <li><b>1</b><span>remontée vélo</span></li>
   </ul>
-  <p class="intro">Zöblen compte 3 trails officiels, soit 1,0 km. Le plus long est Pontenline (540 m). Une remontée prend les vélos : Mühlhanglift.</p>
+  <p class="intro">Zöblen compte 3 trails officiels, soit <span data-m="953.1" data-u="k1">1,0 km</span>. Le plus long est Pontenline (<span data-m="543.2" data-u="d">540 m</span>). Une remontée prend les vélos : Mühlhanglift.</p>
 
   <h2>Carte des trails</h2>
   <div class="map" id="map" data-src="/park-data/at-zoblen.json?v=0d35b802" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Bleu&quot;,&quot;red&quot;:&quot;Rouge&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-zoblen.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.50418,10.46743,47.50722,10.47541],&quot;lang&quot;:&quot;fr&quot;}" data-relief="/park-relief/at-zoblen.json"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rouge · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/at-zoblen-trail-map.svg" alt="Carte des trails officiels et des remontées vélo de Zöblen" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
   <h2>Trails officiels</h2>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1 · 540 m</p>
-  <ul class="rows tr"><li data-k="t0"><span>Pontenline</span><span class="v">540 m</span><small>S1 · Gravier · Sens unique</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 2 · 410 m</p>
-  <ul class="rows tr"><li data-k="t1"><span>Rohnenline</span><span class="v">260 m</span><small>S2 · Gravier · Sens unique</small></li><li data-k="t2"><span>Zirleseckline</span><span class="v">150 m</span><small>S2 · Gravier · Sens unique</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 1 · <span data-m="543.2" data-u="d">540 m</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Pontenline</span><span class="v" data-m="543.2" data-u="d">540 m</span><small>S1 · Gravier · Sens unique</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 2 · <span data-m="409.9" data-u="d">410 m</span></p>
+  <ul class="rows tr"><li data-k="t1"><span>Rohnenline</span><span class="v" data-m="263.4" data-u="d">260 m</span><small>S2 · Gravier · Sens unique</small></li><li data-k="t2"><span>Zirleseckline</span><span class="v" data-m="146.5" data-u="d">150 m</span><small>S2 · Gravier · Sens unique</small></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
@@ -262,7 +296,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -277,5 +311,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

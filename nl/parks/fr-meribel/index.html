@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Frankrijk","item":"https://ripida.com/nl/parks/frankrijk/"},{"@type":"ListItem","position":4,"name":"Méribel","item":"https://ripida.com/nl/parks/fr-meribel/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/nl/parks/fr-meribel/#page","url":"https://ripida.com/nl/parks/fr-meribel/","name":"Méribel: bikepark, trails, liften en kaart · Ripida","description":"Méribel (Frankrijk): 23 officiële trails (groen 2, blauw 7, rood 10, zwart 3) en 6 liften voor fietsen. Trailkaart en tijden van je runs met Ripida.","inLanguage":"nl","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/fr-meribel-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/fr-meribel/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/fr-meribel-trail-map.png","url":"https://ripida.com/maps/fr-meribel-trail-map.png","contentUrl":"https://ripida.com/maps/fr-meribel-trail-map.png","width":1200,"height":630,"caption":"Kaart van de officiële trails en de liften voor fietsen in Méribel","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/fr-meribel/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Méribel","geo":{"@type":"GeoCoordinates","latitude":45.3793,"longitude":6.579},"address":{"@type":"PostalAddress","addressCountry":"FR"},"image":"https://ripida.com/maps/fr-meribel-trail-map.png","hasMap":"https://ripida.com/maps/fr-meribel-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/nl/crew/">Crew</a>
       <a href="/nl/parks/" aria-current="page">Bikeparks</a>
       <a class="nav-cta" href="/nl/#inscription">Hou me op de hoogte</a>
-      <ul class="langs"><li><a href="/fr/parks/fr-meribel/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/fr-meribel/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/fr-meribel/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/fr-meribel/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/fr-meribel/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Taal en eenheden · Nederlands"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>NL</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Taal</p><ul class="prefs-langs"><li><a href="/fr/parks/fr-meribel/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/fr-meribel/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/fr-meribel/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/fr-meribel/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/fr-meribel/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Eenheden</p><div class="prefs-seg" role="group" aria-label="Eenheden"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,30 +257,30 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Les 3 Vallées, Savoie, Frankrijk</p>
   <ul class="facts">
     <li><b>23</b><span>officiële trails</span></li>
-    <li><b>60,7</b><span>km trails</span></li>
+    <li><b data-m="60733.8" data-u="n1">60,7</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li><b>6</b><span>liften voor fietsen</span></li>
   </ul>
-  <p class="intro">Méribel heeft 23 officiële trails, samen 60,7 km. De langste is Bellevue (7,3 km). 6 liften nemen fietsen mee: Saint Martin Express, Saint Martin 1, Pas du Lac 1, Tougnète 1…</p>
+  <p class="intro">Méribel heeft 23 officiële trails, samen <span data-m="60733.8" data-u="k1">60,7 km</span>. De langste is Bellevue (<span data-m="7263.1" data-u="d">7,3 km</span>). 6 liften nemen fietsen mee: Saint Martin Express, Saint Martin 1, Pas du Lac 1, Tougnète 1…</p>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/fr-meribel.json?v=87ae67c5" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Groen&quot;,&quot;blue&quot;:&quot;Blauw&quot;,&quot;red&quot;:&quot;Rood&quot;,&quot;black&quot;:&quot;Zwart&quot;,&quot;&quot;:&quot;Geen moeilijkheid bekend&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-meribel.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[45.30357,6.45521,45.4511,6.69172],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/fr-meribel.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 23</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Groen · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 7</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rood · 10</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 3</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-meribel-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Méribel" width="1000" height="731" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars. Grijze lijnen horen bij parken in de buurt.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
-  <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 2 · 10,3 km</p>
-  <ul class="rows tr"><li data-k="t0"><span>Easy Rider</span><span class="v">5,2 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t1"><span>Bike Slope</span><span class="v">5,1 km</span><small>Downhill · IMBA 1 · Aarde · Eenrichting</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 7 · 20,2 km</p>
-  <ul class="rows tr"><li data-k="t2"><span>Bellevue</span><span class="v">7,3 km</span><small>Downhill · Aarde · Eenrichting · Breedte 4 m</small></li><li data-k="t3"><span>Blue Line</span><span class="v">4,6 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t4"><span>Blue Lagoon</span><span class="v">4,3 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t5"><span>Woodstocked</span><span class="v">1,7 km</span><small>Downhill · Eenrichting</small></li><li data-k="t6"><span>La Bombée</span><span class="v">1,2 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t7"><span>La Croé Bombée</span><span class="v">630 m</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t8"><span>L'Ours</span><span class="v">530 m</span></li></ul>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rood · 10 · 24,6 km</p>
-  <ul class="rows tr"><li data-k="t9"><span>Modzon</span><span class="v">4,2 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t10"><span>Top Down</span><span class="v">3,8 km</span></li><li data-k="t11"><span>Le Creux de la Stetta</span><span class="v">3,5 km</span><small>Enduro · Aarde</small></li><li data-k="t12"><span>Tougnète Rocket</span><span class="v">2,9 km</span><small>Downhill · Asfalt · Eenrichting</small></li><li data-k="t13"><span>Motta-Red</span><span class="v">2,8 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t14"><span>Forest Jump</span><span class="v">2,5 km</span><small>Downhill · Eenrichting</small></li><li data-k="t15"><span>Pas de Cherferie</span><span class="v">2,1 km</span><small>Enduro · Aarde</small></li><li data-k="t16"><span>Dos de Crêt Voland</span><span class="v">1,3 km</span><small>Cross-country · Aarde</small></li><li data-k="t17"><span>B'hell'ville Line</span><span class="v">890 m</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t18"><span>Red-Line</span><span class="v">640 m</span><small>Downhill · Eenrichting</small></li></ul>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 3 · 5,6 km</p>
-  <ul class="rows tr"><li data-k="t19"><span>La Loyale</span><span class="v">3,1 km</span><small>Cross-country · Aarde</small></li><li data-k="t20"><span>La 7</span><span class="v">1,4 km</span><small>Downhill · Eenrichting</small></li><li data-k="t21"><span>La G-FORCE</span><span class="v">1,1 km</span><small>Downhill · Eenrichting</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 1 · 20 m</p>
-  <ul class="rows tr"><li data-k="t22"><span>Balcon de Tougnète</span><span class="v">20 m</span><small>Eenrichting</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 2 · <span data-m="10312.5" data-u="d">10,3 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Easy Rider</span><span class="v" data-m="5169.3" data-u="d">5,2 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t1"><span>Bike Slope</span><span class="v" data-m="5143.1" data-u="d">5,1 km</span><small>Downhill · IMBA 1 · Aarde · Eenrichting</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 7 · <span data-m="20186.5" data-u="d">20,2 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Bellevue</span><span class="v" data-m="7263.1" data-u="d">7,3 km</span><small>Downhill · Aarde · Eenrichting · Breedte <span data-m="4" data-u="w">4 m</span></small></li><li data-k="t3"><span>Blue Line</span><span class="v" data-m="4647.1" data-u="d">4,6 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t4"><span>Blue Lagoon</span><span class="v" data-m="4300.6" data-u="d">4,3 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t5"><span>Woodstocked</span><span class="v" data-m="1663.9" data-u="d">1,7 km</span><small>Downhill · Eenrichting</small></li><li data-k="t6"><span>La Bombée</span><span class="v" data-m="1152.3" data-u="d">1,2 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t7"><span>La Croé Bombée</span><span class="v" data-m="628" data-u="d">630 m</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t8"><span>L'Ours</span><span class="v" data-m="531.5" data-u="d">530 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rood · 10 · <span data-m="24586.4" data-u="d">24,6 km</span></p>
+  <ul class="rows tr"><li data-k="t9"><span>Modzon</span><span class="v" data-m="4218.2" data-u="d">4,2 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t10"><span>Top Down</span><span class="v" data-m="3778.8" data-u="d">3,8 km</span></li><li data-k="t11"><span>Le Creux de la Stetta</span><span class="v" data-m="3534.9" data-u="d">3,5 km</span><small>Enduro · Aarde</small></li><li data-k="t12"><span>Tougnète Rocket</span><span class="v" data-m="2872" data-u="d">2,9 km</span><small>Downhill · Asfalt · Eenrichting</small></li><li data-k="t13"><span>Motta-Red</span><span class="v" data-m="2750.2" data-u="d">2,8 km</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t14"><span>Forest Jump</span><span class="v" data-m="2511.8" data-u="d">2,5 km</span><small>Downhill · Eenrichting</small></li><li data-k="t15"><span>Pas de Cherferie</span><span class="v" data-m="2134.4" data-u="d">2,1 km</span><small>Enduro · Aarde</small></li><li data-k="t16"><span>Dos de Crêt Voland</span><span class="v" data-m="1259.2" data-u="d">1,3 km</span><small>Cross-country · Aarde</small></li><li data-k="t17"><span>B'hell'ville Line</span><span class="v" data-m="885.5" data-u="d">890 m</span><small>Downhill · Aarde · Eenrichting</small></li><li data-k="t18"><span>Red-Line</span><span class="v" data-m="641.5" data-u="d">640 m</span><small>Downhill · Eenrichting</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 3 · <span data-m="5623.6" data-u="d">5,6 km</span></p>
+  <ul class="rows tr"><li data-k="t19"><span>La Loyale</span><span class="v" data-m="3137.7" data-u="d">3,1 km</span><small>Cross-country · Aarde</small></li><li data-k="t20"><span>La 7</span><span class="v" data-m="1397.3" data-u="d">1,4 km</span><small>Downhill · Eenrichting</small></li><li data-k="t21"><span>La G-FORCE</span><span class="v" data-m="1088.7" data-u="d">1,1 km</span><small>Downhill · Eenrichting</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 1 · <span data-m="24.8" data-u="d">20 m</span></p>
+  <ul class="rows tr"><li data-k="t22"><span>Balcon de Tougnète</span><span class="v" data-m="24.8" data-u="d">20 m</span><small>Eenrichting</small></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Saint Martin Express</span><span class="v">Stoeltjeslift · 652 hoogtemeters</span></li><li data-k="l1"><span>Saint Martin 1</span><span class="v">Gondel</span></li><li data-k="l2"><span>Pas du Lac 1</span><span class="v">Gondel · 524 hoogtemeters</span></li><li data-k="l3"><span>Tougnète 1</span><span class="v">Gondel · 474 hoogtemeters</span></li><li data-k="l4"><span>Tougnète 2</span><span class="v">Stoeltjeslift · 491 hoogtemeters</span></li><li data-k="l5"><span>Pas du Lac 2</span><span class="v">Gondel · 467 hoogtemeters</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Saint Martin Express</span><span class="v">Stoeltjeslift · <span data-m="652" data-u="up">652 hoogtemeters</span></span></li><li data-k="l1"><span>Saint Martin 1</span><span class="v">Gondel</span></li><li data-k="l2"><span>Pas du Lac 1</span><span class="v">Gondel · <span data-m="524" data-u="up">524 hoogtemeters</span></span></li><li data-k="l3"><span>Tougnète 1</span><span class="v">Gondel · <span data-m="474" data-u="up">474 hoogtemeters</span></span></li><li data-k="l4"><span>Tougnète 2</span><span class="v">Stoeltjeslift · <span data-m="491" data-u="up">491 hoogtemeters</span></span></li><li data-k="l5"><span>Pas du Lac 2</span><span class="v">Gondel · <span data-m="467" data-u="up">467 hoogtemeters</span></span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>
@@ -261,7 +295,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   </section>
 
   <h2>Bikeparks in de buurt</h2>
-  <ul class="rows"><li><a href="/nl/parks/fr-courchevel/">Courchevel</a><span class="v">5 km</span></li><li><a href="/nl/parks/fr-les-menuires/">Les Menuires</a><span class="v">8 km</span></li><li><a href="/nl/parks/fr-val-thorens/">Val Thorens</a><span class="v">9 km</span></li><li><a href="/nl/parks/fr-champagny-en-vanoise/">Champagny-en-Vanoise</a><span class="v">13 km</span></li><li><a href="/nl/parks/fr-pralognan-la-vanoise/">Pralognan-la-Vanoise</a><span class="v">14 km</span></li><li><a href="/nl/parks/fr-valmorel/">Valmorel</a><span class="v">15 km</span></li><li><a href="/nl/parks/fr-la-plagne/">La Plagne</a><span class="v">17 km</span></li><li><a href="/nl/parks/fr-montchavin-les-coches/">Montchavin-Les Coches</a><span class="v">18 km</span></li></ul>
+  <ul class="rows"><li><a href="/nl/parks/fr-courchevel/">Courchevel</a><span class="v" data-m="5165.4" data-u="k0">5 km</span></li><li><a href="/nl/parks/fr-les-menuires/">Les Menuires</a><span class="v" data-m="7667.4" data-u="k0">8 km</span></li><li><a href="/nl/parks/fr-val-thorens/">Val Thorens</a><span class="v" data-m="9053.4" data-u="k0">9 km</span></li><li><a href="/nl/parks/fr-champagny-en-vanoise/">Champagny-en-Vanoise</a><span class="v" data-m="13026.5" data-u="k0">13 km</span></li><li><a href="/nl/parks/fr-pralognan-la-vanoise/">Pralognan-la-Vanoise</a><span class="v" data-m="13527.1" data-u="k0">14 km</span></li><li><a href="/nl/parks/fr-valmorel/">Valmorel</a><span class="v" data-m="15130.2" data-u="k0">15 km</span></li><li><a href="/nl/parks/fr-la-plagne/">La Plagne</a><span class="v" data-m="17046.8" data-u="k0">17 km</span></li><li><a href="/nl/parks/fr-montchavin-les-coches/">Montchavin-Les Coches</a><span class="v" data-m="17791.9" data-u="k0">18 km</span></li></ul>
 
   <footer>
     <span>Ripida is een onafhankelijke app en heeft geen band met Méribel. Kaartgegevens © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, stand 4 december 2026.</span>
@@ -270,7 +304,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -285,5 +319,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

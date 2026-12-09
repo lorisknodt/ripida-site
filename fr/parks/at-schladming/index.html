@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ripida.com/fr/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/fr/parks/"},{"@type":"ListItem","position":3,"name":"Autriche","item":"https://ripida.com/fr/parks/autriche/"},{"@type":"ListItem","position":4,"name":"Schladming","item":"https://ripida.com/fr/parks/at-schladming/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/fr/parks/at-schladming/#page","url":"https://ripida.com/fr/parks/at-schladming/","name":"Schladming : bike park, trails, remontées et carte · Ripida","description":"Schladming (Autriche) : 21 trails officiels (bleu 5, rouge 7, noir 8) sur 38,4 km et 4 remontées vélo. Carte des trails et chrono de tes runs avec Ripida.","inLanguage":"fr","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-09","primaryImageOfPage":{"@id":"https://ripida.com/maps/at-schladming-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/at-schladming/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/at-schladming-trail-map.png","url":"https://ripida.com/maps/at-schladming-trail-map.png","contentUrl":"https://ripida.com/maps/at-schladming-trail-map.png","width":1200,"height":630,"caption":"Carte des trails officiels et des remontées vélo de Schladming","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/at-schladming/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Schladming","geo":{"@type":"GeoCoordinates","latitude":47.3774,"longitude":13.6604},"address":{"@type":"PostalAddress","addressCountry":"AT"},"image":"https://ripida.com/maps/at-schladming-trail-map.png","hasMap":"https://ripida.com/maps/at-schladming-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/fr/crew/">Crew</a>
       <a href="/fr/parks/" aria-current="page">Bike parks</a>
       <a class="nav-cta" href="/fr/#inscription">Préviens-moi</a>
-      <ul class="langs"><li><a href="/fr/parks/at-schladming/" hreflang="fr" lang="fr" aria-current="page">fr</a></li><li><a href="/en/parks/at-schladming/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/at-schladming/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/at-schladming/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/at-schladming/" hreflang="nl" lang="nl">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Langue et unités · Français"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>FR</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Langue</p><ul class="prefs-langs"><li><a href="/fr/parks/at-schladming/" hreflang="fr" lang="fr" aria-current="page">Français</a></li><li><a href="/en/parks/at-schladming/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/at-schladming/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/at-schladming/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/at-schladming/" hreflang="nl" lang="nl">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unités</p><div class="prefs-seg" role="group" aria-label="Unités"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,28 +257,28 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Planai &amp; Hochwurzen, Bezirk Liezen, Autriche</p>
   <ul class="facts">
     <li><b>21</b><span>trails officiels</span></li>
-    <li><b>38,4</b><span>km de trails</span></li>
+    <li><b data-m="38449.9" data-u="n1">38,4</b><span data-m="0" data-u="lbl">km de trails</span></li>
     <li><b>4</b><span>remontées vélo</span></li>
   </ul>
-  <p class="intro">Schladming compte 21 trails officiels, soit 38,4 km. Le plus long est Peak Flowline (7,1 km). 4 remontées prennent les vélos : Preunegg Jet, Planaibahn I, Planaibahn II, Planai West I.</p>
+  <p class="intro">Schladming compte 21 trails officiels, soit <span data-m="38449.9" data-u="k1">38,4 km</span>. Le plus long est Peak Flowline (<span data-m="7124.2" data-u="d">7,1 km</span>). 4 remontées prennent les vélos : Preunegg Jet, Planaibahn I, Planaibahn II, Planai West I.</p>
 
   <h2>Carte des trails</h2>
   <div class="map" id="map" data-src="/park-data/at-schladming.json?v=0f9d9e7d" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Bleu&quot;,&quot;red&quot;:&quot;Rouge&quot;,&quot;black&quot;:&quot;Noir&quot;,&quot;&quot;:&quot;Sans difficulté connue&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-schladming.pmtiles&quot;,&quot;z&quot;:[10,14],&quot;b&quot;:[47.27951,13.5607,47.47468,13.76244],&quot;lang&quot;:&quot;fr&quot;}" data-relief="/park-relief/at-schladming.json"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 21</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Bleu · 5</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rouge · 7</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 8</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Sans difficulté connue · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/at-schladming-trail-map.svg" alt="Carte des trails officiels et des remontées vélo de Schladming" width="1000" height="439" decoding="async"></div></div></div>
   <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
   <h2>Trails officiels</h2>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 5 · 17,7 km</p>
-  <ul class="rows tr"><li data-k="t0"><span>Peak Flowline</span><span class="v">7,1 km</span><small>Terre · Sens unique</small></li><li data-k="t1"><span>Eiskar Trail</span><span class="v">4,4 km</span><small>Non revêtu · Sens unique · Largeur 1 m</small></li><li data-k="t2"><span>Stadium Flowline</span><span class="v">3,9 km</span><small>Sens unique</small></li><li data-k="t3"><span>Schnepfenwald Trail</span><span class="v">1,8 km</span><small>Terre · Sens unique · Largeur 1 m</small></li><li data-k="t4"><span>Vorberg Trail</span><span class="v">450 m</span><small>S1</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 7 · 8,6 km</p>
-  <ul class="rows tr"><li data-k="t5"><span>Rookie Downhill</span><span class="v">2,4 km</span><small>Sens unique</small></li><li data-k="t6"><span>Buckelwald Trail</span><span class="v">1,5 km</span><small>Terre · Largeur 0,5 m</small></li><li data-k="t7"><span>Downtown Line</span><span class="v">1,3 km</span><small>Terre · Sens unique · Largeur 1,5 m</small></li><li data-k="t8"><span>Kessler Line</span><span class="v">1,2 km</span><small>Terre · Sens unique</small></li><li data-k="t9"><span>Hochalm Trail</span><span class="v">920 m</span></li><li data-k="t10"><span>Holzer Trail</span><span class="v">810 m</span><small>Non revêtu · Sens unique · Largeur 1 m</small></li><li data-k="t11"><span>Route 66</span><span class="v">530 m</span><small>Gravier</small></li></ul>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 8 · 11,8 km</p>
-  <ul class="rows tr"><li data-k="t12"><span>99 Jumpline</span><span class="v">3,1 km</span><small>Terre · Sens unique</small></li><li data-k="t13"><span>Worldcup Downhill</span><span class="v">2,3 km</span><small>Sens unique</small></li><li data-k="t14"><span>Pro Downhill</span><span class="v">2,2 km</span><small>Sens unique</small></li><li data-k="t15"><span>Gassl Trail</span><span class="v">1,9 km</span><small>Terre · Sens unique · Largeur 1 m</small></li><li data-k="t16"><span>Enduro Trail</span><span class="v">920 m</span><small>Sens unique</small></li><li data-k="t17"><span>Monster Jumpline</span><span class="v">550 m</span><small>Terre · Sens unique · Largeur 4 m</small></li><li data-k="t18"><span>Jump Trail</span><span class="v">530 m</span><small>Sens unique</small></li><li data-k="t19"><span>Jack Lumber Trail</span><span class="v">370 m</span><small>Sens unique</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Sans difficulté connue · 1 · 360 m</p>
-  <ul class="rows tr"><li data-k="t20"><span>Uphill Flow Trail</span><span class="v">360 m</span><small>Sens unique</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 5 · <span data-m="17686.2" data-u="d">17,7 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Peak Flowline</span><span class="v" data-m="7124.2" data-u="d">7,1 km</span><small>Terre · Sens unique</small></li><li data-k="t1"><span>Eiskar Trail</span><span class="v" data-m="4398.3" data-u="d">4,4 km</span><small>Non revêtu · Sens unique · Largeur <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t2"><span>Stadium Flowline</span><span class="v" data-m="3867.5" data-u="d">3,9 km</span><small>Sens unique</small></li><li data-k="t3"><span>Schnepfenwald Trail</span><span class="v" data-m="1841.5" data-u="d">1,8 km</span><small>Terre · Sens unique · Largeur <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t4"><span>Vorberg Trail</span><span class="v" data-m="454.6" data-u="d">450 m</span><small>S1</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 7 · <span data-m="8602.8" data-u="d">8,6 km</span></p>
+  <ul class="rows tr"><li data-k="t5"><span>Rookie Downhill</span><span class="v" data-m="2434.7" data-u="d">2,4 km</span><small>Sens unique</small></li><li data-k="t6"><span>Buckelwald Trail</span><span class="v" data-m="1479.5" data-u="d">1,5 km</span><small>Terre · Largeur <span data-m="0.5" data-u="w">0,5 m</span></small></li><li data-k="t7"><span>Downtown Line</span><span class="v" data-m="1251.7" data-u="d">1,3 km</span><small>Terre · Sens unique · Largeur <span data-m="1.5" data-u="w">1,5 m</span></small></li><li data-k="t8"><span>Kessler Line</span><span class="v" data-m="1180" data-u="d">1,2 km</span><small>Terre · Sens unique</small></li><li data-k="t9"><span>Hochalm Trail</span><span class="v" data-m="918.4" data-u="d">920 m</span></li><li data-k="t10"><span>Holzer Trail</span><span class="v" data-m="811.9" data-u="d">810 m</span><small>Non revêtu · Sens unique · Largeur <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t11"><span>Route 66</span><span class="v" data-m="526.5" data-u="d">530 m</span><small>Gravier</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 8 · <span data-m="11797.9" data-u="d">11,8 km</span></p>
+  <ul class="rows tr"><li data-k="t12"><span>99 Jumpline</span><span class="v" data-m="3111.9" data-u="d">3,1 km</span><small>Terre · Sens unique</small></li><li data-k="t13"><span>Worldcup Downhill</span><span class="v" data-m="2276.7" data-u="d">2,3 km</span><small>Sens unique</small></li><li data-k="t14"><span>Pro Downhill</span><span class="v" data-m="2172.4" data-u="d">2,2 km</span><small>Sens unique</small></li><li data-k="t15"><span>Gassl Trail</span><span class="v" data-m="1860.5" data-u="d">1,9 km</span><small>Terre · Sens unique · Largeur <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t16"><span>Enduro Trail</span><span class="v" data-m="923.6" data-u="d">920 m</span><small>Sens unique</small></li><li data-k="t17"><span>Monster Jumpline</span><span class="v" data-m="550.6" data-u="d">550 m</span><small>Terre · Sens unique · Largeur <span data-m="4" data-u="w">4 m</span></small></li><li data-k="t18"><span>Jump Trail</span><span class="v" data-m="533.5" data-u="d">530 m</span><small>Sens unique</small></li><li data-k="t19"><span>Jack Lumber Trail</span><span class="v" data-m="368.8" data-u="d">370 m</span><small>Sens unique</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Sans difficulté connue · 1 · <span data-m="363" data-u="d">360 m</span></p>
+  <ul class="rows tr"><li data-k="t20"><span>Uphill Flow Trail</span><span class="v" data-m="363" data-u="d">360 m</span><small>Sens unique</small></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Preunegg Jet</span><span class="v">Télécabine · 710 m de dénivelé</span></li><li data-k="l1"><span>Planaibahn I</span><span class="v">Télécabine</span></li><li data-k="l2"><span>Planaibahn II</span><span class="v">Télécabine</span></li><li data-k="l3"><span>Planai West I</span><span class="v">Télécabine</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Preunegg Jet</span><span class="v">Télécabine · <span data-m="710" data-u="up">710 m de dénivelé</span></span></li><li data-k="l1"><span>Planaibahn I</span><span class="v">Télécabine</span></li><li data-k="l2"><span>Planaibahn II</span><span class="v">Télécabine</span></li><li data-k="l3"><span>Planai West I</span><span class="v">Télécabine</span></li></ul>
 
   <section class="help">
     <h2>Il manque un trail ?</h2>
@@ -266,7 +300,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -281,5 +315,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

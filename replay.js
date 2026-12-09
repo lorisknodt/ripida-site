@@ -95,8 +95,10 @@
   let curI = -1, shown = 0;
   function runRow(s, fresh) {
     const li = document.createElement('li');
+    // miles et pieds si le visiteur les a choisis (site/prefs.js)
+    const U = window.RIPIDA_U && window.RIPIDA_U.imp() ? window.RIPIDA_U : null;
     if (fresh) li.className = 'new';
-    li.innerHTML = `<span class="rp-n">${s.n}</span><span><b>${TRAILS[s.key].name}</b><span>${clock(s.r0)} · ${mmss(s.rd)} · ↓ ${nf(s.drop)} m · ${nf(s.km, 1)} km</span></span><span class="rp-v">${s.vmax}<small> km/h</small></span>`;
+    li.innerHTML = `<span class="rp-n">${s.n}</span><span><b>${TRAILS[s.key].name}</b><span>${clock(s.r0)} · ${mmss(s.rd)} · ↓ ${U ? U.elev(s.drop) : `${nf(s.drop)} m`} · ${U ? U.dist(s.km * 1000) : `${nf(s.km, 1)} km`}</span></span><span class="rp-v">${U ? U.speed(s.vmax)[0] : s.vmax}<small> ${U ? U.speed(s.vmax)[1] : 'km/h'}</small></span>`;
     return li;
   }
 
@@ -136,7 +138,9 @@
     const liftsDone = done('lift');
     out.lifts.textContent = nf(liftsDone);
     runsUnit(runsDone); liftsUnit(liftsDone);
-    out.drop.textContent = nf(Math.round(drop));
+    const ft = window.RIPIDA_U && window.RIPIDA_U.imp();
+    out.drop.textContent = nf(Math.round(ft ? drop * 3.28084 : drop));
+    if (out.drop.nextElementSibling && out.drop.nextElementSibling.tagName === 'I') out.drop.nextElementSibling.textContent = ft ? 'ft' : 'm';
     out.day.textContent = dayLen(real);
 
     // déroulé : toute la largeur = la journée jusqu'ici

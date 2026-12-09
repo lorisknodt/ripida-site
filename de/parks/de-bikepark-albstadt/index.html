@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://ripida.com/de/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/de/parks/"},{"@type":"ListItem","position":3,"name":"Deutschland","item":"https://ripida.com/de/parks/deutschland/"},{"@type":"ListItem","position":4,"name":"Bikepark Albstadt","item":"https://ripida.com/de/parks/de-bikepark-albstadt/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/de/parks/de-bikepark-albstadt/#page","url":"https://ripida.com/de/parks/de-bikepark-albstadt/","name":"Bikepark Albstadt: Trails, Lifte und Karte · Ripida","description":"Bikepark Albstadt (Deutschland): 8 offizielle Trails (rot 4) auf 1,7 km und ein Lift mit Bike-Transport. Trail-Karte und Zeiten deiner Runs mit Ripida.","inLanguage":"de","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-07","primaryImageOfPage":{"@id":"https://ripida.com/maps/de-bikepark-albstadt-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/de-bikepark-albstadt/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/de-bikepark-albstadt-trail-map.png","url":"https://ripida.com/maps/de-bikepark-albstadt-trail-map.png","contentUrl":"https://ripida.com/maps/de-bikepark-albstadt-trail-map.png","width":1200,"height":630,"caption":"Karte der offiziellen Trails und der Lifte mit Bike-Transport in Bikepark Albstadt","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/de-bikepark-albstadt/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Bikepark Albstadt","geo":{"@type":"GeoCoordinates","latitude":48.2426,"longitude":9.0274},"address":{"@type":"PostalAddress","addressCountry":"DE"},"image":"https://ripida.com/maps/de-bikepark-albstadt-trail-map.png","hasMap":"https://ripida.com/maps/de-bikepark-albstadt-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/de/crew/">Crew</a>
       <a href="/de/parks/" aria-current="page">Bikeparks</a>
       <a class="nav-cta" href="/de/#inscription">Sag mir Bescheid</a>
-      <ul class="langs"><li><a href="/fr/parks/de-bikepark-albstadt/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/de-bikepark-albstadt/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/de-bikepark-albstadt/" hreflang="de" lang="de" aria-current="page">de</a></li><li><a href="/it/parks/de-bikepark-albstadt/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/de-bikepark-albstadt/" hreflang="nl" lang="nl">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Sprache und Einheiten · Deutsch"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>DE</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Sprache</p><ul class="prefs-langs"><li><a href="/fr/parks/de-bikepark-albstadt/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/de-bikepark-albstadt/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/de-bikepark-albstadt/" hreflang="de" lang="de" aria-current="page">Deutsch</a></li><li><a href="/it/parks/de-bikepark-albstadt/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/de-bikepark-albstadt/" hreflang="nl" lang="nl">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Einheiten</p><div class="prefs-seg" role="group" aria-label="Einheiten"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,20 +257,20 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Wintersportverein Tailfingen e. V., Albstadt, Zollernalbkreis, Deutschland</p>
   <ul class="facts">
     <li><b>8</b><span>offizielle Trails</span></li>
-    <li><b>1,7</b><span>km Trails</span></li>
+    <li><b data-m="1661.8" data-u="n1">1,7</b><span data-m="0" data-u="lbl">km Trails</span></li>
     <li><b>1</b><span>Lift mit Bike-Transport</span></li>
   </ul>
-  <p class="intro">Bikepark Albstadt hat 8 offizielle Trails mit zusammen 1,7 km. Der längste ist Schönhalden Downhill (520 m). Ein Lift nimmt Bikes mit: Skilift am Schloßberg.</p>
+  <p class="intro">Bikepark Albstadt hat 8 offizielle Trails mit zusammen <span data-m="1661.8" data-u="k1">1,7 km</span>. Der längste ist Schönhalden Downhill (<span data-m="516.6" data-u="d">520 m</span>). Ein Lift nimmt Bikes mit: Skilift am Schloßberg.</p>
 
   <h2>Trail-Karte</h2>
   <div class="map" id="map" data-src="/park-data/de-bikepark-albstadt.json?v=5bdd34d6" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;red&quot;:&quot;Rot&quot;,&quot;&quot;:&quot;Ohne Einstufung&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/de-bikepark-albstadt.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[48.22658,8.99009,48.25721,9.06474],&quot;lang&quot;:&quot;de&quot;}" data-relief="/park-relief/de-bikepark-albstadt.json"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 8</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rot · 4</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Ohne Einstufung · 4</button></div><div class="map-stage"><div class="map-view"><img src="/maps/de-bikepark-albstadt-trail-map.svg" alt="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Bikepark Albstadt" width="1000" height="1054" decoding="async"></div></div></div>
   <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
   <h2>Offizielle Trails</h2>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rot · 4 · 830 m</p>
-  <ul class="rows tr"><li data-k="t0"><span>Schönhalden Downhill</span><span class="v">520 m</span><small>S2 · Breite 0,5 m</small></li><li data-k="t1"><span>Teufelswellen</span><span class="v">190 m</span><small>S2 · Schotter</small></li><li data-k="t2"><span>Deep Hole</span><span class="v">100 m</span><small>S2 · Erde</small></li><li data-k="t3"><span>Bikezone Albstadt Drop</span><span class="v">20 m</span><small>S2 · Holz</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Ohne Einstufung · 4 · 840 m</p>
-  <ul class="rows tr"><li data-k="t4"><span>ALB-Gold Wadenbeißer</span><span class="v">490 m</span><small>Erde · Breite 1 m</small></li><li data-k="t5"><span>GONSO Trail</span><span class="v">220 m</span><small>Wiese</small></li><li data-k="t6"><span>Dual Climb</span><span class="v">80 m</span><small>Erde</small></li><li data-k="t7"><span>B-Line Teufelswellen</span><span class="v">50 m</span><small>Erde</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rot · 4 · <span data-m="825.2" data-u="d">830 m</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Schönhalden Downhill</span><span class="v" data-m="516.6" data-u="d">520 m</span><small>S2 · Breite <span data-m="0.5" data-u="w">0,5 m</span></small></li><li data-k="t1"><span>Teufelswellen</span><span class="v" data-m="189.3" data-u="d">190 m</span><small>S2 · Schotter</small></li><li data-k="t2"><span>Deep Hole</span><span class="v" data-m="103.4" data-u="d">100 m</span><small>S2 · Erde</small></li><li data-k="t3"><span>Bikezone Albstadt Drop</span><span class="v" data-m="15.8" data-u="d">20 m</span><small>S2 · Holz</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Ohne Einstufung · 4 · <span data-m="836.6" data-u="d">840 m</span></p>
+  <ul class="rows tr"><li data-k="t4"><span>ALB-Gold Wadenbeißer</span><span class="v" data-m="488.8" data-u="d">490 m</span><small>Erde · Breite <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t5"><span>GONSO Trail</span><span class="v" data-m="219.5" data-u="d">220 m</span><small>Wiese</small></li><li data-k="t6"><span>Dual Climb</span><span class="v" data-m="78.1" data-u="d">80 m</span><small>Erde</small></li><li data-k="t7"><span>B-Line Teufelswellen</span><span class="v" data-m="50.2" data-u="d">50 m</span><small>Erde</small></li></ul>
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
   <h2>Lifte mit Bike-Transport</h2>
@@ -262,7 +296,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -277,5 +311,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

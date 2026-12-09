@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Tsjechië","item":"https://ripida.com/nl/parks/tsjechie/"},{"@type":"ListItem","position":4,"name":"Klínovec","item":"https://ripida.com/nl/parks/cz-saint-joachimsthal/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/nl/parks/cz-saint-joachimsthal/#page","url":"https://ripida.com/nl/parks/cz-saint-joachimsthal/","name":"Klínovec: bikepark, trails, liften en kaart · Ripida","description":"Klínovec (Tsjechië): 5 officiële trails (blauw 1, rood 3, zwart 1) van samen 24,9 km en één lift voor fietsen. Trailkaart en tijden van je runs met Ripida.","inLanguage":"nl","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-07","primaryImageOfPage":{"@id":"https://ripida.com/maps/cz-saint-joachimsthal-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/cz-saint-joachimsthal/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/cz-saint-joachimsthal-trail-map.png","url":"https://ripida.com/maps/cz-saint-joachimsthal-trail-map.png","contentUrl":"https://ripida.com/maps/cz-saint-joachimsthal-trail-map.png","width":1200,"height":630,"caption":"Kaart van de officiële trails en de liften voor fietsen in Klínovec","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/cz-saint-joachimsthal/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Klínovec","geo":{"@type":"GeoCoordinates","latitude":50.3899,"longitude":12.9558},"address":{"@type":"PostalAddress","addressCountry":"CZ"},"image":"https://ripida.com/maps/cz-saint-joachimsthal-trail-map.png","hasMap":"https://ripida.com/maps/cz-saint-joachimsthal-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/nl/crew/">Crew</a>
       <a href="/nl/parks/" aria-current="page">Bikeparks</a>
       <a class="nav-cta" href="/nl/#inscription">Hou me op de hoogte</a>
-      <ul class="langs"><li><a href="/fr/parks/cz-saint-joachimsthal/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/cz-saint-joachimsthal/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/cz-saint-joachimsthal/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/cz-saint-joachimsthal/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/cz-saint-joachimsthal/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Taal en eenheden · Nederlands"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>NL</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Taal</p><ul class="prefs-langs"><li><a href="/fr/parks/cz-saint-joachimsthal/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/cz-saint-joachimsthal/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/cz-saint-joachimsthal/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/cz-saint-joachimsthal/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/cz-saint-joachimsthal/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Eenheden</p><div class="prefs-seg" role="group" aria-label="Eenheden"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,22 +257,22 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Skiareál Klínovec, okres Karlovy Vary, Tsjechië</p>
   <ul class="facts">
     <li><b>5</b><span>officiële trails</span></li>
-    <li><b>24,9</b><span>km trails</span></li>
+    <li><b data-m="24866.1" data-u="n1">24,9</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li><b>1</b><span>lift voor fietsen</span></li>
   </ul>
-  <p class="intro">Klínovec heeft 5 officiële trails, samen 24,9 km. De langste is Azur (9,5 km). Eén lift neemt fietsen mee: Mapy.com Express.</p>
+  <p class="intro">Klínovec heeft 5 officiële trails, samen <span data-m="24866.1" data-u="k1">24,9 km</span>. De langste is Azur (<span data-m="9520" data-u="d">9,5 km</span>). Eén lift neemt fietsen mee: Mapy.com Express.</p>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/cz-saint-joachimsthal.json?v=0c193392" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blauw&quot;,&quot;red&quot;:&quot;Rood&quot;,&quot;black&quot;:&quot;Zwart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/cz-saint-joachimsthal.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[50.36013,12.90862,50.40627,13.01365],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/cz-saint-joachimsthal.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 5</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rood · 3</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/cz-saint-joachimsthal-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Klínovec" width="1000" height="943" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1 · 9,5 km</p>
-  <ul class="rows tr"><li data-k="t0"><span>Azur</span><span class="v">9,5 km</span><small>Grind · Eenrichting · Breedte 0,5 m</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rood · 3 · 9,7 km</p>
-  <ul class="rows tr"><li data-k="t1"><span>Rubín</span><span class="v">5,8 km</span><small>Aarde · Eenrichting · Breedte 0,5 m</small></li><li data-k="t2"><span>iXS Downhill</span><span class="v">2,3 km</span><small>Aarde · Eenrichting · Breedte 1,5 m</small></li><li data-k="t3"><span>Downhill</span><span class="v">1,7 km</span><small>Aarde · Eenrichting</small></li></ul>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 1 · 5,7 km</p>
-  <ul class="rows tr"><li data-k="t4"><span>Baron</span><span class="v">5,7 km</span><small>Aarde · Eenrichting · Breedte 0,5 m</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1 · <span data-m="9520" data-u="d">9,5 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Azur</span><span class="v" data-m="9520" data-u="d">9,5 km</span><small>Grind · Eenrichting · Breedte <span data-m="0.5" data-u="w">0,5 m</span></small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rood · 3 · <span data-m="9662.8" data-u="d">9,7 km</span></p>
+  <ul class="rows tr"><li data-k="t1"><span>Rubín</span><span class="v" data-m="5755" data-u="d">5,8 km</span><small>Aarde · Eenrichting · Breedte <span data-m="0.5" data-u="w">0,5 m</span></small></li><li data-k="t2"><span>iXS Downhill</span><span class="v" data-m="2252.1" data-u="d">2,3 km</span><small>Aarde · Eenrichting · Breedte <span data-m="1.5" data-u="w">1,5 m</span></small></li><li data-k="t3"><span>Downhill</span><span class="v" data-m="1655.7" data-u="d">1,7 km</span><small>Aarde · Eenrichting</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 1 · <span data-m="5683.3" data-u="d">5,7 km</span></p>
+  <ul class="rows tr"><li data-k="t4"><span>Baron</span><span class="v" data-m="5683.3" data-u="d">5,7 km</span><small>Aarde · Eenrichting · Breedte <span data-m="0.5" data-u="w">0,5 m</span></small></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
@@ -257,7 +291,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   </section>
 
   <h2>Bikeparks in de buurt</h2>
-  <ul class="rows"><li><a href="/nl/parks/cz-plesivec/">Plešivec</a><span class="v">9 km</span></li></ul>
+  <ul class="rows"><li><a href="/nl/parks/cz-plesivec/">Plešivec</a><span class="v" data-m="9108.2" data-u="k0">9 km</span></li></ul>
 
   <footer>
     <span>Ripida is een onafhankelijke app en heeft geen band met Klínovec. Kaartgegevens © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, stand 7 december 2026.</span>
@@ -266,7 +300,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -281,5 +315,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

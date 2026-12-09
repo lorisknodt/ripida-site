@@ -196,14 +196,15 @@
     let relief = null;
     const lang = document.documentElement.lang || 'en';
     // le modèle de terrain a une maille de 10 à 30 m : altitudes arrondies à 10 m
-    const alt = (m) => `${(Math.round(m / 10) * 10).toLocaleString(lang)}\u00A0m`;
+    // en pieds si le visiteur a choisi les miles (site/prefs.js)
+    const alt = (m) => (window.RIPIDA_U ? window.RIPIDA_U.alt(m) : `${(Math.round(m / 10) * 10).toLocaleString(lang)}\u00A0m`);
     const info = (it) => (relief ? relief[it.key[0]][+it.key.slice(1)] : null);
     /** « 2 270 → 1 350 m » : un trail du haut vers le bas, une remontée du bas vers le haut. */
     function span(it) {
       const r = info(it);
       if (!r || r.hi[2] - r.lo[2] < 20) return null;
       const [a, b] = it.g === 'lift' ? [r.lo, r.hi] : [r.hi, r.lo];
-      return `${alt(a[2]).replace(/\u00A0m$/, '')} → ${alt(b[2])}`;
+      return `${alt(a[2]).replace(/\u00A0(m|ft)$/, '')} → ${alt(b[2])}`;
     }
     for (const [name, z] of [['relief', 250], ['contours', 260], ['arrows', 440], ['alts', 460]]) {
       const pane = map.createPane(name);
@@ -275,7 +276,7 @@
       if (!relief) return;
       // vue d'ensemble : courbes serrées, donc discrètes ; de près, elles s'espacent et se renforcent
       map.getPane('contours').style.opacity = Math.min(1, 0.62 + 0.19 * Math.max(0, map.getZoom() - map.getBoundsZoom(home)));
-      labels(relief.cl, contourLabels, [90, 60]);
+      labels(relief.cl.map(([ll, e, cls]) => [ll, window.RIPIDA_U ? window.RIPIDA_U.curve(e) : e.toLocaleString(lang), cls]), contourLabels, [90, 60]);
     }
     if (box.dataset.relief && !light) {
       fetch(box.dataset.relief).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then((J) => {
@@ -287,7 +288,7 @@
           const parts = c.p.map(dec);
           L.polyline(parts, { renderer: C, interactive: false, color: '#FFFFFF', opacity: main ? 0.3 : 0.14, weight: main ? 1.3 : 1 }).addTo(map);
           // altitude écrite sur les courbes maîtresses assez longues, vers leur milieu
-          if (main) for (const p of parts) if (p.length > 24) J.cl.push([p[p.length >> 1], c.e.toLocaleString(lang), 'curve']);
+          if (main) for (const p of parts) if (p.length > 24) J.cl.push([p[p.length >> 1], c.e, 'curve']);
         }
         view.classList.add('has-relief');
         map.attributionControl.addAttribution('<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>');
@@ -296,6 +297,8 @@
         contourMarks();
       }).catch(() => {});
       map.on('zoomend', () => { marks(); contourMarks(); });
+      // unités changées : altitudes, courbes et pastille réécrites
+      window.addEventListener('ripida-units', () => { apply(); contourMarks(); });
     }
 
     function fit(b, pad) {

@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ripida.com/fr/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/fr/parks/"},{"@type":"ListItem","position":3,"name":"Suisse","item":"https://ripida.com/fr/parks/suisse/"},{"@type":"ListItem","position":4,"name":"Saas-Grund","item":"https://ripida.com/fr/parks/ch-saas-grund/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/fr/parks/ch-saas-grund/#page","url":"https://ripida.com/fr/parks/ch-saas-grund/","name":"Saas-Grund : bike park, trails, remontées et carte · Ripida","description":"Saas-Grund (Visp, Suisse) : 5 trails officiels (vert 2, bleu 2, rouge 1) sur 4,3 km et 2 remontées vélo. Carte des trails et chrono de tes runs avec Ripida.","inLanguage":"fr","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/ch-saas-grund-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/ch-saas-grund/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/ch-saas-grund-trail-map.png","url":"https://ripida.com/maps/ch-saas-grund-trail-map.png","contentUrl":"https://ripida.com/maps/ch-saas-grund-trail-map.png","width":1200,"height":630,"caption":"Carte des trails officiels et des remontées vélo de Saas-Grund","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/ch-saas-grund/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Saas-Grund","geo":{"@type":"GeoCoordinates","latitude":46.1361,"longitude":7.9645},"address":{"@type":"PostalAddress","addressCountry":"CH"},"image":"https://ripida.com/maps/ch-saas-grund-trail-map.png","hasMap":"https://ripida.com/maps/ch-saas-grund-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/fr/crew/">Crew</a>
       <a href="/fr/parks/" aria-current="page">Bike parks</a>
       <a class="nav-cta" href="/fr/#inscription">Préviens-moi</a>
-      <ul class="langs"><li><a href="/fr/parks/ch-saas-grund/" hreflang="fr" lang="fr" aria-current="page">fr</a></li><li><a href="/en/parks/ch-saas-grund/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/ch-saas-grund/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/ch-saas-grund/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/ch-saas-grund/" hreflang="nl" lang="nl">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Langue et unités · Français"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>FR</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Langue</p><ul class="prefs-langs"><li><a href="/fr/parks/ch-saas-grund/" hreflang="fr" lang="fr" aria-current="page">Français</a></li><li><a href="/en/parks/ch-saas-grund/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/ch-saas-grund/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/ch-saas-grund/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/ch-saas-grund/" hreflang="nl" lang="nl">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unités</p><div class="prefs-seg" role="group" aria-label="Unités"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,26 +257,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Visp, Suisse</p>
   <ul class="facts">
     <li><b>5</b><span>trails officiels</span></li>
-    <li><b>4,3</b><span>km de trails</span></li>
+    <li><b data-m="4255.3" data-u="n1">4,3</b><span data-m="0" data-u="lbl">km de trails</span></li>
     <li><b>2</b><span>remontées vélo</span></li>
   </ul>
-  <p class="intro">Saas-Grund compte 5 trails officiels, soit 4,3 km. Le plus long est Trift flowtrail (2,9 km). 2 remontées prennent les vélos : Gondelbahn Saas-Grund - Kreuzboden, Gondelbahn Kreuzboden - Hohsaas.</p>
+  <p class="intro">Saas-Grund compte 5 trails officiels, soit <span data-m="4255.3" data-u="k1">4,3 km</span>. Le plus long est Trift flowtrail (<span data-m="2859.7" data-u="d">2,9 km</span>). 2 remontées prennent les vélos : Gondelbahn Saas-Grund - Kreuzboden, Gondelbahn Kreuzboden - Hohsaas.</p>
 
   <h2>Carte des trails</h2>
   <div class="map" id="map" data-src="/park-data/ch-saas-grund.json?v=a612c489" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Vert&quot;,&quot;blue&quot;:&quot;Bleu&quot;,&quot;red&quot;:&quot;Rouge&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/ch-saas-grund.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.12415,7.93897,46.14664,7.98182],&quot;lang&quot;:&quot;fr&quot;}" data-relief="/park-relief/ch-saas-grund.json"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 5</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Vert · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Bleu · 2</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rouge · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/ch-saas-grund-trail-map.svg" alt="Carte des trails officiels et des remontées vélo de Saas-Grund" width="1000" height="857" decoding="async"></div></div></div>
   <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
   <h2>Trails officiels</h2>
-  <p class="grade"><span class="dot" style="--c:#30D158"></span>Vert · 2 · 620 m</p>
-  <ul class="rows tr"><li data-k="t0"><span>Bike Skill Park grün + Uphill</span><span class="v">500 m</span><small>S0 · Compacté</small></li><li data-k="t1"><span>Bike Skill Park grün Beginner Loop</span><span class="v">120 m</span><small>S0 · Compacté</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 2 · 3,2 km</p>
-  <ul class="rows tr"><li data-k="t2"><span>Trift flowtrail</span><span class="v">2,9 km</span><small>S1 · Gravier</small></li><li data-k="t3"><span>Bike Skills Park blau</span><span class="v">350 m</span><small>S1 · Compacté · Sens unique</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 1 · 430 m</p>
-  <ul class="rows tr"><li data-k="t4"><span>Bike Skills Park rot</span><span class="v">430 m</span><small>S2 · Compacté · Sens unique</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Vert · 2 · <span data-m="620.7" data-u="d">620 m</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Bike Skill Park grün + Uphill</span><span class="v" data-m="504.7" data-u="d">500 m</span><small>S0 · Compacté</small></li><li data-k="t1"><span>Bike Skill Park grün Beginner Loop</span><span class="v" data-m="116" data-u="d">120 m</span><small>S0 · Compacté</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 2 · <span data-m="3209" data-u="d">3,2 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Trift flowtrail</span><span class="v" data-m="2859.7" data-u="d">2,9 km</span><small>S1 · Gravier</small></li><li data-k="t3"><span>Bike Skills Park blau</span><span class="v" data-m="349.4" data-u="d">350 m</span><small>S1 · Compacté · Sens unique</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rouge · 1 · <span data-m="425.5" data-u="d">430 m</span></p>
+  <ul class="rows tr"><li data-k="t4"><span>Bike Skills Park rot</span><span class="v" data-m="425.5" data-u="d">430 m</span><small>S2 · Compacté · Sens unique</small></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Gondelbahn Saas-Grund - Kreuzboden</span><span class="v">Télécabine · 845 m de dénivelé</span></li><li data-k="l1"><span>Gondelbahn Kreuzboden - Hohsaas</span><span class="v">Télécabine · 700 m de dénivelé</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Gondelbahn Saas-Grund - Kreuzboden</span><span class="v">Télécabine · <span data-m="845" data-u="up">845 m de dénivelé</span></span></li><li data-k="l1"><span>Gondelbahn Kreuzboden - Hohsaas</span><span class="v">Télécabine · <span data-m="700" data-u="up">700 m de dénivelé</span></span></li></ul>
 
   <section class="help">
     <h2>Il manque un trail ?</h2>
@@ -264,7 +298,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -279,5 +313,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

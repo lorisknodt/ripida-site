@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/it/"},{"@type":"ListItem","position":2,"name":"Bike park","item":"https://ripida.com/it/parks/"},{"@type":"ListItem","position":3,"name":"Slovacchia","item":"https://ripida.com/it/parks/slovacchia/"},{"@type":"ListItem","position":4,"name":"Kálnica","item":"https://ripida.com/it/parks/sk-kalnica/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/it/parks/sk-kalnica/#page","url":"https://ripida.com/it/parks/sk-kalnica/","name":"Kálnica: bike park, trail, impianti e mappa · Ripida","description":"Kálnica (Trenčiansky kraj, Slovacchia): 16 trail ufficiali (blu 11, nero 5) per 6,8 km. Mappa dei trail e tempi dei tuoi run con Ripida.","inLanguage":"it","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/sk-kalnica-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/sk-kalnica/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/sk-kalnica-trail-map.png","url":"https://ripida.com/maps/sk-kalnica-trail-map.png","contentUrl":"https://ripida.com/maps/sk-kalnica-trail-map.png","width":1200,"height":630,"caption":"Mappa dei trail ufficiali e degli impianti aperti alle bici di Kálnica","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/sk-kalnica/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Kálnica","geo":{"@type":"GeoCoordinates","latitude":48.764,"longitude":17.921},"address":{"@type":"PostalAddress","addressCountry":"SK"},"image":"https://ripida.com/maps/sk-kalnica-trail-map.png","hasMap":"https://ripida.com/maps/sk-kalnica-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/it/crew/">Crew</a>
       <a href="/it/parks/" aria-current="page">Bike park</a>
       <a class="nav-cta" href="/it/#inscription">Avvisami</a>
-      <ul class="langs"><li><a href="/fr/parks/sk-kalnica/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/sk-kalnica/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/sk-kalnica/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/sk-kalnica/" hreflang="it" lang="it" aria-current="page">it</a></li><li><a href="/nl/parks/sk-kalnica/" hreflang="nl" lang="nl">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Lingua e unità · Italiano"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>IT</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Lingua</p><ul class="prefs-langs"><li><a href="/fr/parks/sk-kalnica/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/sk-kalnica/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/sk-kalnica/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/sk-kalnica/" hreflang="it" lang="it" aria-current="page">Italiano</a></li><li><a href="/nl/parks/sk-kalnica/" hreflang="nl" lang="nl">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unità</p><div class="prefs-seg" role="group" aria-label="Unità"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,19 +257,19 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Kálnica, Trenčiansky kraj, Slovacchia</p>
   <ul class="facts two">
     <li><b>16</b><span>trail ufficiali</span></li>
-    <li><b>6,8</b><span>km di trail</span></li>
+    <li><b data-m="6792.3" data-u="n1">6,8</b><span data-m="0" data-u="lbl">km di trail</span></li>
   </ul>
-  <p class="intro">Kálnica ha 16 trail ufficiali, 6,8 km in tutto. Il più lungo è Slovenský pohár (860 m).</p>
+  <p class="intro">Kálnica ha 16 trail ufficiali, <span data-m="6792.3" data-u="k1">6,8 km</span> in tutto. Il più lungo è Slovenský pohár (<span data-m="861.7" data-u="d">860 m</span>).</p>
 
   <h2>Mappa dei trail</h2>
   <div class="map" id="map" data-src="/park-data/sk-kalnica.json?v=52f79c22" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blu&quot;,&quot;black&quot;:&quot;Nero&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/sk-kalnica.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[48.74867,17.92485,48.75817,17.94367],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/sk-kalnica.json"><div class="chips" role="group" aria-label="Filtra per difficoltà" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tutti · 16</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blu · 11</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 5</button></div><div class="map-stage"><div class="map-view"><img src="/maps/sk-kalnica-trail-map.svg" alt="Mappa dei trail ufficiali e degli impianti aperti alle bici di Kálnica" width="1000" height="850" decoding="async"></div></div></div>
   <p class="note">I trail sono colorati per difficoltà.<span class="pick-note"> Scegli un trail sulla mappa o nella lista per vedere dove passa.</span></p>
 
   <h2>Trail ufficiali</h2>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blu · 11 · 4,3 km</p>
-  <ul class="rows tr"><li data-k="t0"><span>Funny enduro</span><span class="v">820 m</span><small>IMBA 2 · Terra</small></li><li data-k="t1"><span>Era</span><span class="v">680 m</span><small>IMBA 2 · Terra</small></li><li data-k="t2"><span>Fox</span><span class="v">620 m</span><small>IMBA 2 · Terra</small></li><li data-k="t3"><span>Slope Style</span><span class="v">580 m</span><small>IMBA 2</small></li><li data-k="t4"><span>Super Enduro</span><span class="v">510 m</span><small>IMBA 2 · Terra</small></li><li data-k="t5"><span>aiR line</span><span class="v">380 m</span><small>IMBA 2 · Terra</small></li><li data-k="t6"><span>Pump Line Enduro</span><span class="v">330 m</span><small>IMBA 2 · Terra</small></li><li data-k="t7"><span>Table Line</span><span class="v">120 m</span><small>IMBA 2 · Terra</small></li><li data-k="t8"><span>Dual Pumptrack</span><span class="v">110 m</span><small>IMBA 2 · Terra</small></li><li data-k="t9"><span>Dirt Line</span><span class="v">80 m</span><small>IMBA 2 · Terra</small></li><li data-k="t10"><span>Upper Pumptrack</span><span class="v">30 m</span><small>IMBA 2 · Terra</small></li></ul>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 5 · 2,5 km</p>
-  <ul class="rows tr"><li data-k="t11"><span>Slovenský pohár</span><span class="v">860 m</span><small>IMBA 3 · Compatto</small></li><li data-k="t12"><span>Comeback</span><span class="v">500 m</span><small>IMBA 3 · Terra</small></li><li data-k="t13"><span>BIG aiR line</span><span class="v">430 m</span><small>IMBA 3</small></li><li data-k="t14"><span>Vito</span><span class="v">390 m</span><small>IMBA 3 · Terra</small></li><li data-k="t15"><span>Australia</span><span class="v">360 m</span><small>IMBA 3 · Terra</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blu · 11 · <span data-m="4256.3" data-u="d">4,3 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Funny enduro</span><span class="v" data-m="818.8" data-u="d">820 m</span><small>IMBA 2 · Terra</small></li><li data-k="t1"><span>Era</span><span class="v" data-m="676.8" data-u="d">680 m</span><small>IMBA 2 · Terra</small></li><li data-k="t2"><span>Fox</span><span class="v" data-m="623.2" data-u="d">620 m</span><small>IMBA 2 · Terra</small></li><li data-k="t3"><span>Slope Style</span><span class="v" data-m="582.3" data-u="d">580 m</span><small>IMBA 2</small></li><li data-k="t4"><span>Super Enduro</span><span class="v" data-m="508.5" data-u="d">510 m</span><small>IMBA 2 · Terra</small></li><li data-k="t5"><span>aiR line</span><span class="v" data-m="380.9" data-u="d">380 m</span><small>IMBA 2 · Terra</small></li><li data-k="t6"><span>Pump Line Enduro</span><span class="v" data-m="326.1" data-u="d">330 m</span><small>IMBA 2 · Terra</small></li><li data-k="t7"><span>Table Line</span><span class="v" data-m="116.1" data-u="d">120 m</span><small>IMBA 2 · Terra</small></li><li data-k="t8"><span>Dual Pumptrack</span><span class="v" data-m="111" data-u="d">110 m</span><small>IMBA 2 · Terra</small></li><li data-k="t9"><span>Dirt Line</span><span class="v" data-m="79.5" data-u="d">80 m</span><small>IMBA 2 · Terra</small></li><li data-k="t10"><span>Upper Pumptrack</span><span class="v" data-m="33.2" data-u="d">30 m</span><small>IMBA 2 · Terra</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 5 · <span data-m="2536" data-u="d">2,5 km</span></p>
+  <ul class="rows tr"><li data-k="t11"><span>Slovenský pohár</span><span class="v" data-m="861.7" data-u="d">860 m</span><small>IMBA 3 · Compatto</small></li><li data-k="t12"><span>Comeback</span><span class="v" data-m="495.7" data-u="d">500 m</span><small>IMBA 3 · Terra</small></li><li data-k="t13"><span>BIG aiR line</span><span class="v" data-m="426.8" data-u="d">430 m</span><small>IMBA 3</small></li><li data-k="t14"><span>Vito</span><span class="v" data-m="388.8" data-u="d">390 m</span><small>IMBA 3 · Terra</small></li><li data-k="t15"><span>Australia</span><span class="v" data-m="363" data-u="d">360 m</span><small>IMBA 3 · Terra</small></li></ul>
   <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
 
 
@@ -259,7 +293,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -274,5 +308,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

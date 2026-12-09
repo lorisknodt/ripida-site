@@ -193,6 +193,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Verenigde Staten","item":"https://ripida.com/nl/parks/verenigde-staten/"},{"@type":"ListItem","position":4,"name":"Mt. Bachelor","item":"https://ripida.com/nl/parks/us-mt-bachelor/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/nl/parks/us-mt-bachelor/#page","url":"https://ripida.com/nl/parks/us-mt-bachelor/","name":"Mt. Bachelor: bikepark, trails, liften en kaart · Ripida","description":"Mt. Bachelor (Bend, Oregon, Verenigde Staten): 22 officiële trails (groen 2, blauw 12, zwart 7, dubbel zwart 1). Trailkaart en tijden van je runs met Ripida.","inLanguage":"nl","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/us-mt-bachelor-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/us-mt-bachelor/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/us-mt-bachelor-trail-map.png","url":"https://ripida.com/maps/us-mt-bachelor-trail-map.png","contentUrl":"https://ripida.com/maps/us-mt-bachelor-trail-map.png","width":1200,"height":630,"caption":"Kaart van de officiële trails en de liften voor fietsen in Mt. Bachelor","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/us-mt-bachelor/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Mt. Bachelor","geo":{"@type":"GeoCoordinates","latitude":43.98,"longitude":-121.69},"address":{"@type":"PostalAddress","addressCountry":"US"},"image":"https://ripida.com/maps/us-mt-bachelor-trail-map.png","hasMap":"https://ripida.com/maps/us-mt-bachelor-trail-map.svg"}]}</script>
@@ -212,7 +246,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/nl/crew/">Crew</a>
       <a href="/nl/parks/" aria-current="page">Bikeparks</a>
       <a class="nav-cta" href="/nl/#inscription">Hou me op de hoogte</a>
-      <ul class="langs"><li><a href="/fr/parks/us-mt-bachelor/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/us-mt-bachelor/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/us-mt-bachelor/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/us-mt-bachelor/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/us-mt-bachelor/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Taal en eenheden · Nederlands"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>NL</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Taal</p><ul class="prefs-langs"><li><a href="/fr/parks/us-mt-bachelor/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/us-mt-bachelor/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/us-mt-bachelor/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/us-mt-bachelor/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/us-mt-bachelor/" hreflang="nl" lang="nl" aria-current="page">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Eenheden</p><div class="prefs-seg" role="group" aria-label="Eenheden"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -223,23 +257,23 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="where">Bend, Oregon, Verenigde Staten</p>
   <ul class="facts two">
     <li><b>22</b><span>officiële trails</span></li>
-    <li><b>45,2</b><span>km trails</span></li>
+    <li><b data-m="45197.7" data-u="n1">45,2</b><span data-m="0" data-u="lbl">km trails</span></li>
   </ul>
-  <p class="intro">Mt. Bachelor heeft 22 officiële trails, samen 45,2 km. De langste is Metolius-Windigo Trail (8,7 km).</p>
+  <p class="intro">Mt. Bachelor heeft 22 officiële trails, samen <span data-m="45197.7" data-u="k1">45,2 km</span>. De langste is Metolius-Windigo Trail (<span data-m="8729.4" data-u="d">8,7 km</span>).</p>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/us-mt-bachelor.json?v=d892ce63" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Groen&quot;,&quot;blue&quot;:&quot;Blauw&quot;,&quot;black&quot;:&quot;Zwart&quot;,&quot;double_black&quot;:&quot;Dubbel zwart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/us-mt-bachelor.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[43.93757,-121.79701,44.06572,-121.62052],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/us-mt-bachelor.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 22</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Groen · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 12</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 7</button><button type="button" class="chip" data-g="double_black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Dubbel zwart · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/us-mt-bachelor-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Mt. Bachelor" width="1000" height="643" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
-  <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 2 · 2,2 km</p>
-  <ul class="rows tr"><li data-k="t0"><span>Lava Flow (Lower)</span><span class="v">1,1 km</span><small>IMBA 1 · Onverhard · Eenrichting</small></li><li data-k="t1"><span>FTL (First Timer Line)</span><span class="v">1,1 km</span><small>IMBA 1 · Aarde · Eenrichting</small></li></ul>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 12 · 22,5 km</p>
-  <ul class="rows tr"><li data-k="t2"><span>Evergreen Trail</span><span class="v">6,9 km</span><small>IMBA 2 · Zand · Breedte 2 m</small></li><li data-k="t3"><span>Flagline Access Trail #40.1</span><span class="v">3,2 km</span><small>IMBA 2 · Aarde</small></li><li data-k="t4"><span>Lava Flow (Upper)</span><span class="v">3,0 km</span><small>IMBA 2 · Eenrichting</small></li><li data-k="t5"><span>Cone Run</span><span class="v">2,4 km</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t6"><span>Lava Flow (Middle)</span><span class="v">2,1 km</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t7"><span>Hanger</span><span class="v">1,1 km</span><small>IMBA 2 · Aarde · Eenrichting</small></li><li data-k="t8"><span>Way Out</span><span class="v">1,1 km</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t9"><span>Last Chance (Lower)</span><span class="v">1,1 km</span><small>IMBA 2 · Aarde · Eenrichting</small></li><li data-k="t10"><span>Blade Runner</span><span class="v">650 m</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t11"><span>DSM</span><span class="v">630 m</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t12"><span>Swizzle Sticks</span><span class="v">160 m</span><small>IMBA 2 · Aarde · Eenrichting</small></li><li data-k="t13"><span>Tumalo Mountain Trail #38</span><span class="v">40 m</span><small>IMBA 2 · Aarde</small></li></ul>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 7 · 19,0 km</p>
-  <ul class="rows tr"><li data-k="t14"><span>Metolius-Windigo Trail</span><span class="v">8,7 km</span><small>IMBA 3 · Aarde</small></li><li data-k="t15"><span>Redline</span><span class="v">2,4 km</span><small>IMBA 3 · Onverhard · Eenrichting</small></li><li data-k="t16"><span>Last Chance (Upper)</span><span class="v">2,4 km</span><small>IMBA 3 · Aarde · Eenrichting</small></li><li data-k="t17"><span>Last Chance (Middle)</span><span class="v">2,4 km</span><small>IMBA 3 · Aarde · Eenrichting</small></li><li data-k="t18"><span>Rattlesnake</span><span class="v">1,8 km</span><small>IMBA 3 · Onverhard · Eenrichting</small></li><li data-k="t19"><span>Hot Dust</span><span class="v">630 m</span><small>IMBA 3 · Onverhard · Eenrichting · Breedte 0,5 m</small></li><li data-k="t20"><span>Big Wood</span><span class="v">580 m</span><small>IMBA 3 · Onverhard · Eenrichting</small></li></ul>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Dubbel zwart · 1 · 1,5 km</p>
-  <ul class="rows tr"><li data-k="t21"><span>Rockfall</span><span class="v">1,5 km</span><small>IMBA 4 · Onverhard · Eenrichting · Breedte 0,5 m</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 2 · <span data-m="2170.7" data-u="d">2,2 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Lava Flow (Lower)</span><span class="v" data-m="1096.3" data-u="d">1,1 km</span><small>IMBA 1 · Onverhard · Eenrichting</small></li><li data-k="t1"><span>FTL (First Timer Line)</span><span class="v" data-m="1074.4" data-u="d">1,1 km</span><small>IMBA 1 · Aarde · Eenrichting</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 12 · <span data-m="22541.4" data-u="d">22,5 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Evergreen Trail</span><span class="v" data-m="6945.2" data-u="d">6,9 km</span><small>IMBA 2 · Zand · Breedte <span data-m="2" data-u="w">2 m</span></small></li><li data-k="t3"><span>Flagline Access Trail #40.1</span><span class="v" data-m="3244.2" data-u="d">3,2 km</span><small>IMBA 2 · Aarde</small></li><li data-k="t4"><span>Lava Flow (Upper)</span><span class="v" data-m="2990.8" data-u="d">3,0 km</span><small>IMBA 2 · Eenrichting</small></li><li data-k="t5"><span>Cone Run</span><span class="v" data-m="2369.7" data-u="d">2,4 km</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t6"><span>Lava Flow (Middle)</span><span class="v" data-m="2132.3" data-u="d">2,1 km</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t7"><span>Hanger</span><span class="v" data-m="1138" data-u="d">1,1 km</span><small>IMBA 2 · Aarde · Eenrichting</small></li><li data-k="t8"><span>Way Out</span><span class="v" data-m="1125.6" data-u="d">1,1 km</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t9"><span>Last Chance (Lower)</span><span class="v" data-m="1102.7" data-u="d">1,1 km</span><small>IMBA 2 · Aarde · Eenrichting</small></li><li data-k="t10"><span>Blade Runner</span><span class="v" data-m="650.1" data-u="d">650 m</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t11"><span>DSM</span><span class="v" data-m="633.7" data-u="d">630 m</span><small>IMBA 2 · Onverhard · Eenrichting</small></li><li data-k="t12"><span>Swizzle Sticks</span><span class="v" data-m="164.2" data-u="d">160 m</span><small>IMBA 2 · Aarde · Eenrichting</small></li><li data-k="t13"><span>Tumalo Mountain Trail #38</span><span class="v" data-m="44.8" data-u="d">40 m</span><small>IMBA 2 · Aarde</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 7 · <span data-m="19030.9" data-u="d">19,0 km</span></p>
+  <ul class="rows tr"><li data-k="t14"><span>Metolius-Windigo Trail</span><span class="v" data-m="8729.4" data-u="d">8,7 km</span><small>IMBA 3 · Aarde</small></li><li data-k="t15"><span>Redline</span><span class="v" data-m="2449.5" data-u="d">2,4 km</span><small>IMBA 3 · Onverhard · Eenrichting</small></li><li data-k="t16"><span>Last Chance (Upper)</span><span class="v" data-m="2444.1" data-u="d">2,4 km</span><small>IMBA 3 · Aarde · Eenrichting</small></li><li data-k="t17"><span>Last Chance (Middle)</span><span class="v" data-m="2369.2" data-u="d">2,4 km</span><small>IMBA 3 · Aarde · Eenrichting</small></li><li data-k="t18"><span>Rattlesnake</span><span class="v" data-m="1821.1" data-u="d">1,8 km</span><small>IMBA 3 · Onverhard · Eenrichting</small></li><li data-k="t19"><span>Hot Dust</span><span class="v" data-m="634.1" data-u="d">630 m</span><small>IMBA 3 · Onverhard · Eenrichting · Breedte <span data-m="0.5" data-u="w">0,5 m</span></small></li><li data-k="t20"><span>Big Wood</span><span class="v" data-m="583.5" data-u="d">580 m</span><small>IMBA 3 · Onverhard · Eenrichting</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Dubbel zwart · 1 · <span data-m="1454.6" data-u="d">1,5 km</span></p>
+  <ul class="rows tr"><li data-k="t21"><span>Rockfall</span><span class="v" data-m="1454.6" data-u="d">1,5 km</span><small>IMBA 4 · Onverhard · Eenrichting · Breedte <span data-m="0.5" data-u="w">0,5 m</span></small></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
 
@@ -263,7 +297,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=e57bb099"></script>
+<script defer src="/park-map.js?v=18b7879b"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -278,5 +312,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

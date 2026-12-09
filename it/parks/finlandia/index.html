@@ -190,6 +190,40 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .bars{display:none}
   .top.open .menu-btn .x{display:block}
 }
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/it/"},{"@type":"ListItem","position":2,"name":"Bike park","item":"https://ripida.com/it/parks/"},{"@type":"ListItem","position":3,"name":"Finlandia","item":"https://ripida.com/it/parks/finlandia/"}]},{"@type":"CollectionPage","@id":"https://ripida.com/it/parks/finlandia/#page","url":"https://ripida.com/it/parks/finlandia/","name":"Finlandia: bike park, trail e impianti · Ripida","description":"Finlandia: 6 bike park, 70 trail ufficiali e 1 impianti aperti alle bici. Per ogni park, la mappa dei trail colorata per difficoltà.","inLanguage":"it","isPartOf":{"@id":"https://ripida.com/#site"},"mainEntity":{"@type":"ItemList","numberOfItems":6,"itemListElement":[{"@type":"ListItem","position":1,"name":"Sappee","url":"https://ripida.com/it/parks/fi-sappee/"},{"@type":"ListItem","position":2,"name":"Levi Bike Park","url":"https://ripida.com/it/parks/fi-levi-bike-park/"},{"@type":"ListItem","position":3,"name":"Ylläs Bike Park","url":"https://ripida.com/it/parks/fi-yllas-bike-park/"},{"@type":"ListItem","position":4,"name":"Ruka Bike Park","url":"https://ripida.com/it/parks/fi-ruka-bike-park/"},{"@type":"ListItem","position":5,"name":"Saariselkä Bike Park","url":"https://ripida.com/it/parks/fi-saariselka-bike-park/"},{"@type":"ListItem","position":6,"name":"Ounasvaara Bikepark","url":"https://ripida.com/it/parks/fi-ounasvaara-bikepark/"}]}}]}</script>
 </head>
@@ -208,7 +242,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <a href="/it/crew/">Crew</a>
       <a href="/it/parks/" aria-current="page">Bike park</a>
       <a class="nav-cta" href="/it/#inscription">Avvisami</a>
-      <ul class="langs"><li><a href="/fr/parks/finlande/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/finland/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/finnland/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/finlandia/" hreflang="it" lang="it" aria-current="page">it</a></li><li><a href="/nl/parks/finland/" hreflang="nl" lang="nl">nl</a></li></ul>
+      <details class="prefs"><summary aria-label="Lingua e unità · Italiano"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>IT</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Lingua</p><ul class="prefs-langs"><li><a href="/fr/parks/finlande/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/finland/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/finnland/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/finlandia/" hreflang="it" lang="it" aria-current="page">Italiano</a></li><li><a href="/nl/parks/finland/" hreflang="nl" lang="nl">Nederlands</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unità</p><div class="prefs-seg" role="group" aria-label="Unità"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
     </nav>
   </div>
 </header>
@@ -219,14 +253,14 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <ul class="facts">
     <li><b>6</b><span>bike park</span></li>
     <li><b>70</b><span>trail ufficiali</span></li>
-    <li><b>62</b><span>km di trail</span></li>
+    <li><b data-m="61962.3" data-u="n0">62</b><span data-m="0" data-u="lbl">km di trail</span></li>
   </ul>
   <p class="intro">I bike park più grandi del paese per numero di trail ufficiali: Sappee (20), Levi Bike Park (17), Ylläs Bike Park (12).</p>
-  <div class="map cmap" id="cmap" hidden data-t="{&quot;all&quot;:&quot;Tutto il paese&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;open&quot;:&quot;Apri il park&quot;,&quot;trails&quot;:&quot;{n} trail&quot;}" data-tiles="{&quot;pm&quot;:&quot;/country-tiles/fi.pmtiles&quot;,&quot;z&quot;:[2,6],&quot;b&quot;:[59.81984,0.85048,69.71336,52.55662],&quot;lang&quot;:&quot;it&quot;}" data-parks="[{&quot;id&quot;:&quot;fi-sappee&quot;,&quot;n&quot;:&quot;Sappee&quot;,&quot;a&quot;:61.39,&quot;o&quot;:24.512,&quot;t&quot;:20,&quot;s&quot;:&quot;Pälkäne, Pirkanmaa · 9,6 km&quot;},{&quot;id&quot;:&quot;fi-levi-bike-park&quot;,&quot;n&quot;:&quot;Levi Bike Park&quot;,&quot;a&quot;:67.7912,&quot;o&quot;:24.8297,&quot;t&quot;:17,&quot;s&quot;:&quot;Levin hiihtokeskus, Kittilä, Lappi · 23,9 km&quot;},{&quot;id&quot;:&quot;fi-yllas-bike-park&quot;,&quot;n&quot;:&quot;Ylläs Bike Park&quot;,&quot;a&quot;:67.5556,&quot;o&quot;:24.2498,&quot;t&quot;:12,&quot;s&quot;:&quot;Ylläs Ski Resort, Ylläsjärvi, Kolari, Lappi · 13,7 km · 1 impianto aperto alle bici&quot;},{&quot;id&quot;:&quot;fi-ruka-bike-park&quot;,&quot;n&quot;:&quot;Ruka Bike Park&quot;,&quot;a&quot;:66.1665,&quot;o&quot;:29.1573,&quot;t&quot;:9,&quot;s&quot;:&quot;Rukatunturi, Kuusamo, Pohjois-Pohjanmaa · 9,4 km&quot;},{&quot;id&quot;:&quot;fi-saariselka-bike-park&quot;,&quot;n&quot;:&quot;Saariselkä Bike Park&quot;,&quot;a&quot;:68.4233,&quot;o&quot;:27.457,&quot;t&quot;:8,&quot;s&quot;:&quot;Ski Saariselkä, Inari, Lappi · 1,7 km&quot;},{&quot;id&quot;:&quot;fi-ounasvaara-bikepark&quot;,&quot;n&quot;:&quot;Ounasvaara Bikepark&quot;,&quot;a&quot;:66.5045,&quot;o&quot;:25.7881,&quot;t&quot;:4,&quot;s&quot;:&quot;Ounasvaaran laskettelukeskus, Rovaniemi, Lappi · 3,6 km&quot;}]"><div class="map-stage"><div class="map-view"></div></div></div>
+  <div class="map cmap" id="cmap" hidden data-t="{&quot;all&quot;:&quot;Tutto il paese&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;open&quot;:&quot;Apri il park&quot;,&quot;trails&quot;:&quot;{n} trail&quot;}" data-tiles="{&quot;pm&quot;:&quot;/country-tiles/fi.pmtiles&quot;,&quot;z&quot;:[2,6],&quot;b&quot;:[59.81984,0.85048,69.71336,52.55662],&quot;lang&quot;:&quot;it&quot;}" data-parks="[{&quot;id&quot;:&quot;fi-sappee&quot;,&quot;n&quot;:&quot;Sappee&quot;,&quot;a&quot;:61.39,&quot;o&quot;:24.512,&quot;t&quot;:20,&quot;s&quot;:&quot;Pälkäne, Pirkanmaa&quot;,&quot;km&quot;:9.6,&quot;l&quot;:null},{&quot;id&quot;:&quot;fi-levi-bike-park&quot;,&quot;n&quot;:&quot;Levi Bike Park&quot;,&quot;a&quot;:67.7912,&quot;o&quot;:24.8297,&quot;t&quot;:17,&quot;s&quot;:&quot;Levin hiihtokeskus, Kittilä, Lappi&quot;,&quot;km&quot;:23.93,&quot;l&quot;:null},{&quot;id&quot;:&quot;fi-yllas-bike-park&quot;,&quot;n&quot;:&quot;Ylläs Bike Park&quot;,&quot;a&quot;:67.5556,&quot;o&quot;:24.2498,&quot;t&quot;:12,&quot;s&quot;:&quot;Ylläs Ski Resort, Ylläsjärvi, Kolari, Lappi&quot;,&quot;km&quot;:13.74,&quot;l&quot;:&quot;1 impianto aperto alle bici&quot;},{&quot;id&quot;:&quot;fi-ruka-bike-park&quot;,&quot;n&quot;:&quot;Ruka Bike Park&quot;,&quot;a&quot;:66.1665,&quot;o&quot;:29.1573,&quot;t&quot;:9,&quot;s&quot;:&quot;Rukatunturi, Kuusamo, Pohjois-Pohjanmaa&quot;,&quot;km&quot;:9.39,&quot;l&quot;:null},{&quot;id&quot;:&quot;fi-saariselka-bike-park&quot;,&quot;n&quot;:&quot;Saariselkä Bike Park&quot;,&quot;a&quot;:68.4233,&quot;o&quot;:27.457,&quot;t&quot;:8,&quot;s&quot;:&quot;Ski Saariselkä, Inari, Lappi&quot;,&quot;km&quot;:1.67,&quot;l&quot;:null},{&quot;id&quot;:&quot;fi-ounasvaara-bikepark&quot;,&quot;n&quot;:&quot;Ounasvaara Bikepark&quot;,&quot;a&quot;:66.5045,&quot;o&quot;:25.7881,&quot;t&quot;:4,&quot;s&quot;:&quot;Ounasvaaran laskettelukeskus, Rovaniemi, Lappi&quot;,&quot;km&quot;:3.65,&quot;l&quot;:null}]"><div class="map-stage"><div class="map-view"></div></div></div>
   <p class="note cmap-note" hidden>Ogni punto è un bike park, più grande se ha più trail. Tocca un punto per i suoi numeri e la sua pagina.</p>
 
   <h2>I park</h2>
-  <ul class="rows ct"><li data-id="fi-sappee"><a href="/it/parks/fi-sappee/">Sappee</a><span class="v">20 trail</span><small>Pälkäne, Pirkanmaa · 9,6 km</small></li><li data-id="fi-levi-bike-park"><a href="/it/parks/fi-levi-bike-park/">Levi Bike Park</a><span class="v">17 trail</span><small>Levin hiihtokeskus, Kittilä, Lappi · 23,9 km</small></li><li data-id="fi-yllas-bike-park"><a href="/it/parks/fi-yllas-bike-park/">Ylläs Bike Park</a><span class="v">12 trail</span><small>Ylläs Ski Resort, Ylläsjärvi, Kolari, Lappi · 13,7 km · 1 impianto aperto alle bici</small></li><li data-id="fi-ruka-bike-park"><a href="/it/parks/fi-ruka-bike-park/">Ruka Bike Park</a><span class="v">9 trail</span><small>Rukatunturi, Kuusamo, Pohjois-Pohjanmaa · 9,4 km</small></li><li data-id="fi-saariselka-bike-park"><a href="/it/parks/fi-saariselka-bike-park/">Saariselkä Bike Park</a><span class="v">8 trail</span><small>Ski Saariselkä, Inari, Lappi · 1,7 km</small></li><li data-id="fi-ounasvaara-bikepark"><a href="/it/parks/fi-ounasvaara-bikepark/">Ounasvaara Bikepark</a><span class="v">4 trail</span><small>Ounasvaaran laskettelukeskus, Rovaniemi, Lappi · 3,6 km</small></li></ul>
+  <ul class="rows ct"><li data-id="fi-sappee"><a href="/it/parks/fi-sappee/">Sappee</a><span class="v">20 trail</span><small>Pälkäne, Pirkanmaa · <span data-m="9599.9" data-u="kt">9,6 km</span></small></li><li data-id="fi-levi-bike-park"><a href="/it/parks/fi-levi-bike-park/">Levi Bike Park</a><span class="v">17 trail</span><small>Levin hiihtokeskus, Kittilä, Lappi · <span data-m="23926" data-u="kt">23,9 km</span></small></li><li data-id="fi-yllas-bike-park"><a href="/it/parks/fi-yllas-bike-park/">Ylläs Bike Park</a><span class="v">12 trail</span><small>Ylläs Ski Resort, Ylläsjärvi, Kolari, Lappi · <span data-m="13735.1" data-u="kt">13,7 km</span> · 1 impianto aperto alle bici</small></li><li data-id="fi-ruka-bike-park"><a href="/it/parks/fi-ruka-bike-park/">Ruka Bike Park</a><span class="v">9 trail</span><small>Rukatunturi, Kuusamo, Pohjois-Pohjanmaa · <span data-m="9385.4" data-u="kt">9,4 km</span></small></li><li data-id="fi-saariselka-bike-park"><a href="/it/parks/fi-saariselka-bike-park/">Saariselkä Bike Park</a><span class="v">8 trail</span><small>Ski Saariselkä, Inari, Lappi · <span data-m="1670.6" data-u="kt">1,7 km</span></small></li><li data-id="fi-ounasvaara-bikepark"><a href="/it/parks/fi-ounasvaara-bikepark/">Ounasvaara Bikepark</a><span class="v">4 trail</span><small>Ounasvaaran laskettelukeskus, Rovaniemi, Lappi · <span data-m="3645.2" data-u="kt">3,6 km</span></small></li></ul>
   <p class="note">Dal più grande al più piccolo, per numero di trail ufficiali.</p>
 
   <section class="app">
@@ -245,7 +279,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/country-map.js?v=26fb8469"></script>
+<script defer src="/country-map.js?v=b8bfeedb"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {
@@ -260,5 +294,6 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
 })();
 </script>
+<script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

@@ -85,7 +85,8 @@
   const marks = new Map();
   for (const x of [...parks].sort((a, b) => b.t - a.t)) {
     const m = L.circleMarker([x.a, x.o], { radius: k * (5 + 9 * Math.sqrt(x.t / max)), ...style(false) }).addTo(map);
-    m.bindTooltip(x.n, { className: 'tip', direction: 'top', offset: [0, -8] });
+    // nom en texte : une chaîne serait lue comme du HTML par Leaflet
+    m.bindTooltip(document.createTextNode(x.n), { className: 'tip', direction: 'top', offset: [0, -8] });
     const div = document.createElement('div');
     const b = document.createElement('b'); b.textContent = x.n;
     const t = document.createElement('span'); t.textContent = T.trails.replace('{n}', x.t.toLocaleString(document.documentElement.lang));

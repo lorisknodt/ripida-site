@@ -127,7 +127,8 @@
       const name = row ? row.firstElementChild.textContent : '';
       const hit = L.polyline(parts, { renderer: hitR, pane: 'hit', opacity: 0, weight: 22, bubblingMouseEvents: false }).addTo(map);
       const it = { key, g: grade, row, name, parts, bounds: hit.getBounds(), els: lines.map((l) => l.getElement()), hit: hit.getElement() };
-      if (name) hit.bindTooltip(name, { sticky: true, direction: 'top', offset: [0, -10], className: 'tip' });
+      // nom en texte : une chaîne serait lue comme du HTML par Leaflet, et les noms viennent d'OSM
+      if (name) hit.bindTooltip(document.createTextNode(name), { sticky: true, direction: 'top', offset: [0, -10], className: 'tip' });
       hit.on('click', () => select(key, false));
       hit.on('mouseover', () => hover(it, true));
       hit.on('mouseout', () => hover(it, false));

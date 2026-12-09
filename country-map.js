@@ -3,6 +3,8 @@
 // (/country-tiles/<cc>.pmtiles, fait par scripts/build_park_tiles.mjs --countries). Un point : nom au
 // survol, chiffres et lien vers la page du park au toucher. Sans ce script, la carte reste cachée et
 // la page garde sa liste.
+// Aussi la carte du monde de la liste des parks (data-world, build_park_pages.mjs --world) : tous
+// les parks, fond /country-tiles/world.pmtiles (zooms 0 à 5, sans routes).
 (() => {
   const box = document.getElementById('cmap');
   if (!box || !window.L || !window.protomapsL) return;
@@ -10,6 +12,7 @@
   const T = JSON.parse(box.dataset.t);
   const pm = JSON.parse(box.dataset.tiles);
   const parks = JSON.parse(box.dataset.parks);
+  const world = !!box.dataset.world;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // mêmes couleurs que le fond des pages de parks (site/park-map.js)
   const BASE = (() => {
@@ -63,10 +66,10 @@
   const FIT = { maxZoom: 9, paddingTopLeft: [10, 10], paddingBottomRight: [58, 10] };
   map.fitBounds(home, FIT);
   const [s, w, n, e] = pm.b;
-  map.setMinZoom(Math.max(pm.z[0] + 0.5, map.getZoom() - 1));
+  map.setMinZoom(world ? 1 : Math.max(pm.z[0] + 0.5, map.getZoom() - 1));
   map.setMaxZoom(pm.z[1] + 3);
   // du jeu autour du fond : sinon la limite repousse la carte (et la fiche d'un park) sous les boutons
-  map.setMaxBounds(L.latLngBounds([[s, w], [n, e]]).pad(0.6));
+  map.setMaxBounds(world ? [[s, w], [n, e]] : L.latLngBounds([[s, w], [n, e]]).pad(0.6));
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   map.attributionControl.addAttribution('© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
   // une tuile de zoom z du fichier est dessinée au zoom z + 1 de la carte ; au-delà du dernier, agrandie
@@ -80,11 +83,15 @@
   // ---- parks : un point par park, plus gros quand il a plus de trails ; les plus petits au-dessus ----
   const max = Math.max(...parks.map((x) => x.t));
   const k = view.clientWidth < 520 ? 0.7 : 1; // points plus petits sur un téléphone
-  const rows = new Map([...document.querySelectorAll('.rows.ct li[data-id]')].map((li) => [li.dataset.id, li]));
+  const rows = new Map([...document.querySelectorAll('.rows.ct li[data-id], .cols li[data-id]')].map((li) => [li.dataset.id, li]));
   const style = (on) => ({ color: on ? '#F4F4F2' : '#0E0F11', weight: on ? 3 : 2, fillColor: '#00E5FF', fillOpacity: on ? 1 : 0.85 });
   const marks = new Map();
+  // carte du monde : points plus petits tant qu'on regarde de loin (sinon l'Europe n'est qu'une tache)
+  const zs = () => (world ? Math.max(0.6, Math.min(1, 0.4 + 0.1 * map.getZoom())) : 1);
   for (const x of [...parks].sort((a, b) => b.t - a.t)) {
-    const m = L.circleMarker([x.a, x.o], { radius: k * (5 + 9 * Math.sqrt(x.t / max)), ...style(false) }).addTo(map);
+    const r = k * (5 + 9 * Math.sqrt(x.t / max));
+    const m = L.circleMarker([x.a, x.o], { radius: r * zs(), ...style(false) }).addTo(map);
+    m.r = r;
     // nom en texte : une chaîne serait lue comme du HTML par Leaflet
     m.bindTooltip(document.createTextNode(x.n), { className: 'tip', direction: 'top', offset: [0, -8] });
     const div = document.createElement('div');
@@ -107,6 +114,8 @@
     }
     marks.set(x.id, m);
   }
+
+  if (world) map.on('zoomend', () => { for (const m of marks.values()) m.setRadius(m.r * zs()); });
 
   // ---- boutons : zoom et retour à tout le pays ----
   L.control.zoom({ position: 'topright', zoomInTitle: T.zin, zoomOutTitle: T.zout }).addTo(map);

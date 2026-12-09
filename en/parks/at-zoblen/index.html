@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zöblen bike park: trails, lifts and trail map · Ripida</title>
-<meta name="description" content="Zöblen bike park, Austria: 3 official trails (blue 1, red 2) and one bike lift. Trail map and run timing with Ripida.">
+<meta name="description" content="Zöblen bike park, Bezirk Reutte, Austria: 3 official trails (blue 1, red 2) over 1.0 km and one bike lift. Trail map and run timing with Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/en/parks/at-zoblen/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/at-zoblen/">
@@ -14,11 +14,14 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/at-zoblen/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/at-zoblen/">
 <meta property="og:title" content="Zöblen bike park: trails, lifts and trail map · Ripida">
-<meta property="og:description" content="Zöblen bike park, Austria: 3 official trails (blue 1, red 2) and one bike lift. Trail map and run timing with Ripida.">
+<meta property="og:description" content="Zöblen bike park, Bezirk Reutte, Austria: 3 official trails (blue 1, red 2) over 1.0 km and one bike lift. Trail map and run timing with Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/en/parks/at-zoblen/">
 <meta property="og:site_name" content="Ripida">
-<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image" content="https://ripida.com/maps/at-zoblen-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the official trails and bike lifts at Zöblen">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -76,6 +79,11 @@ footer a{display:inline-block;padding:10px 0}
 .cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .cols a{color:var(--tx);text-decoration:none}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -167,6 +175,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/en/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/en/parks/"},{"@type":"ListItem","position":3,"name":"Zöblen","item":"https://ripida.com/en/parks/at-zoblen/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/en/parks/at-zoblen/#page","url":"https://ripida.com/en/parks/at-zoblen/","name":"Zöblen bike park: trails, lifts and trail map · Ripida","description":"Zöblen bike park, Bezirk Reutte, Austria: 3 official trails (blue 1, red 2) over 1.0 km and one bike lift. Trail map and run timing with Ripida.","inLanguage":"en","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/at-zoblen-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/at-zoblen/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/at-zoblen-trail-map.png","url":"https://ripida.com/maps/at-zoblen-trail-map.png","contentUrl":"https://ripida.com/maps/at-zoblen-trail-map.png","width":1200,"height":630,"caption":"Map of the official trails and bike lifts at Zöblen","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/at-zoblen/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Zöblen","geo":{"@type":"GeoCoordinates","latitude":47.5058,"longitude":10.471},"address":{"@type":"PostalAddress","addressCountry":"AT"},"image":"https://ripida.com/maps/at-zoblen-trail-map.png","hasMap":"https://ripida.com/maps/at-zoblen-trail-map.svg"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -200,18 +209,18 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Zöblen has 3 official trails, 1.0 km in total. The longest is Pontenline (540 m). One lift takes bikes: Mühlhanglift.</p>
 
   <h2>Trail map</h2>
-  <div class="map" id="map" data-src="/park-data/at-zoblen.json?v=0d35b802" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;,&quot;red&quot;:&quot;Red&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-zoblen.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.50418,10.46743,47.50722,10.47541],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/at-zoblen.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 2</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Map of the official trails and bike lifts at Zöblen" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M930.3 -37.0L-242.3 1008.7" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M509.4 732.4L559.3 721.8L593.1 708.3L612.1 703.6L612.9 692.2L603.7 676.9L599.0 663.2L601.9 644.1L608.1 631.3L622.6 615.1L626.8 593.0L621.0 561.2L622.2 549.7L636.8 528.2L637.6 503.5L636.1 486.0L649.0 469.1L649.3 456.5L638.7 450.1L617.1 466.6L591.9 477.9L588.6 467.5L596.7 443.0L621.9 429.3L659.5 413.0L668.7 392.4L674.1 369.1L686.4 351.4L708.5 337.9L735.1 318.5L758.0 294.5" stroke="#FF453A" stroke-width="3.5"/><path d="M123.6 1040.3L133.5 1026.0L147.9 1014.9L158.7 1002.8L165.6 989.1L167.6 972.2L172.8 959.3L182.1 951.7L197.8 946.1L215.1 947.7L232.0 956.1L245.7 956.1L255.7 949.2L261.4 935.2L265.8 924.3L275.8 919.1L284.7 923.1L287.5 932.0L284.7 941.6L281.9 954.1L281.9 964.6L289.5 965.8L302.4 956.5L339.4 923.5L349.1 907.4L354.7 890.5L374.0 878.4L403.8 870.4L429.6 859.9L452.9 841.4L460.9 818.9L465.8 790.7L482.7 772.2L504.4 765.8L518.9 763.4L534.2 765.0L554.3 767.4L544.6 752.9L536.6 742.4L555.9 738.4L565.6 743.2L590.5 733.5L609.0 720.7L628.4 702.2L629.2 683.7L627.5 666.0L634.0 651.5L639.6 624.9L652.5 604.8L667.8 592.7L674.2 576.6L696.0 560.5L725.6 551.1L751.5 527.9L762.9 518.9L769.2 480.0L774.0 459.1L778.0 445.4L777.2 429.3L781.3 411.6L774.8 385.9L786.9 368.2L788.5 344.0L783.7 329.5L777.6 317.5L776.0 309.0L780.9 302.2L789.7 297.5" stroke="#FF453A" stroke-width="3.5"/><path d="M133.5 1026.0L125.2 1019.8L114.2 1016.7L88.8 1019.5L75.9 996.1L100.5 964.9L125.2 950.7L156.4 940.3L182.4 940.3L206.3 928.2L211.1 917.4L211.1 905.3L194.2 896.5L151.2 888.5L109.4 873.4L104.4 866.6L105.0 860.7L112.1 854.1L146.8 857.3L160.8 854.5L174.2 851.6L187.2 858.4L204.0 864.7L215.9 866.4L227.6 865.1L232.5 858.9L234.9 847.8L228.8 837.7L220.2 831.4L205.2 827.6L174.4 823.2L159.4 818.7L151.2 812.0L151.1 803.6L155.2 795.4L163.3 790.7L175.7 791.8L210.4 789.8L253.8 783.0L277.1 767.8L289.3 757.5L288.3 740.5L294.9 732.7L303.1 729.7L323.4 731.4L332.4 734.8L336.3 744.8L341.4 764.6L350.0 776.4L357.0 777.1L363.8 773.8L373.4 766.8L386.5 754.4L405.1 750.7L454.3 736.3L509.4 732.4L516.9 721.9L514.9 714.6L503.7 707.8L486.4 707.0L420.0 707.0L403.8 700.0L395.6 685.6L417.6 642.7L442.4 599.7L429.3 533.5L437.9 526.7L447.7 526.0L489.8 548.9L503.7 541.1L522.9 515.2L541.3 459.3L555.6 407.3L577.3 379.0L634.7 336.2L696.2 303.0L728.8 293.4L758.0 294.5L772.7 294.0L789.7 297.5L804.9 292.6L807.3 279.3L799.3 267.0L781.0 260.6L758.9 258.4L749.1 253.0L745.1 242.9L746.8 236.4L751.1 233.2L790.7 228.5L816.7 229.0L832.5 238.0L841.4 234.4L842.8 223.1L832.9 212.6L821.2 206.4L810.5 201.4L795.8 203.4L770.6 209.5L755.2 209.4L745.2 203.2L744.4 198.6L746.7 192.6L754.0 188.0L781.9 181.9L816.7 177.8L820.8 174.2L818.6 166.0L812.7 161.4L804.4 160.7L787.6 157.0L772.8 150.5L771.8 143.4L776.9 135.6L787.5 130.9L834.7 122.9L864.4 124.3L882.7 121.4L895.6 80.5L908.3 29.1L928.2 8.6L937.5 -6.7" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/at-zoblen.json?v=0d35b802" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;,&quot;red&quot;:&quot;Red&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-zoblen.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.50418,10.46743,47.50722,10.47541],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/at-zoblen.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/at-zoblen-trail-map.svg" alt="Map of the official trails and bike lifts at Zöblen" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
   <h2>Official trails</h2>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 1</p>
-  <ul class="rows"><li data-k="t0"><span>Pontenline</span><span class="v">540 m</span></li></ul>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 2</p>
-  <ul class="rows"><li data-k="t1"><span>Rohnenline</span><span class="v">260 m</span></li><li data-k="t2"><span>Zirleseckline</span><span class="v">150 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 1 · 540 m</p>
+  <ul class="rows tr"><li data-k="t0"><span>Pontenline</span><span class="v">540 m</span><small>S1 · Gravel · One way</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 2 · 410 m</p>
+  <ul class="rows tr"><li data-k="t1"><span>Rohnenline</span><span class="v">260 m</span><small>S2 · Gravel · One way</small></li><li data-k="t2"><span>Zirleseckline</span><span class="v">150 m</span><small>S2 · Gravel · One way</small></li></ul>
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows"><li data-k="l0"><span>Mühlhanglift</span><span class="v">Drag lift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Mühlhanglift</span><span class="v">Drag lift</span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>
@@ -233,7 +242,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=951e054a"></script>
+<script defer src="/park-map.js?v=fe45b461"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

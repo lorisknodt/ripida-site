@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oberammergau: Bikepark, Trails, Lifte und Karte · Ripida</title>
-<meta name="description" content="Oberammergau (Deutschland): 4 offizielle Trails (grün 1, blau 1, schwarz 2). Trail-Karte und Zeiten deiner Runs mit Ripida.">
+<meta name="description" content="Oberammergau (Deutschland): 4 offizielle Trails (grün 1, blau 1, schwarz 2) auf 2,6 km. Trail-Karte und Zeiten deiner Runs mit Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/de/parks/de-oberammergau/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/de-oberammergau/">
@@ -14,11 +14,14 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/de-oberammergau/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/de-oberammergau/">
 <meta property="og:title" content="Oberammergau: Bikepark, Trails, Lifte und Karte · Ripida">
-<meta property="og:description" content="Oberammergau (Deutschland): 4 offizielle Trails (grün 1, blau 1, schwarz 2). Trail-Karte und Zeiten deiner Runs mit Ripida.">
+<meta property="og:description" content="Oberammergau (Deutschland): 4 offizielle Trails (grün 1, blau 1, schwarz 2) auf 2,6 km. Trail-Karte und Zeiten deiner Runs mit Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/de/parks/de-oberammergau/">
 <meta property="og:site_name" content="Ripida">
-<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image" content="https://ripida.com/maps/de-oberammergau-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Oberammergau">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -76,6 +79,11 @@ footer a{display:inline-block;padding:10px 0}
 .cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .cols a{color:var(--tx);text-decoration:none}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -167,6 +175,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://ripida.com/de/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/de/parks/"},{"@type":"ListItem","position":3,"name":"Oberammergau","item":"https://ripida.com/de/parks/de-oberammergau/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/de/parks/de-oberammergau/#page","url":"https://ripida.com/de/parks/de-oberammergau/","name":"Oberammergau: Bikepark, Trails, Lifte und Karte · Ripida","description":"Oberammergau (Deutschland): 4 offizielle Trails (grün 1, blau 1, schwarz 2) auf 2,6 km. Trail-Karte und Zeiten deiner Runs mit Ripida.","inLanguage":"de","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/de-oberammergau-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/de-oberammergau/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/de-oberammergau-trail-map.png","url":"https://ripida.com/maps/de-oberammergau-trail-map.png","contentUrl":"https://ripida.com/maps/de-oberammergau-trail-map.png","width":1200,"height":630,"caption":"Karte der offiziellen Trails und der Lifte mit Bike-Transport in Oberammergau","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/de-oberammergau/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Oberammergau","geo":{"@type":"GeoCoordinates","latitude":47.59,"longitude":11.035},"address":{"@type":"PostalAddress","addressCountry":"DE"},"image":"https://ripida.com/maps/de-oberammergau-trail-map.png","hasMap":"https://ripida.com/maps/de-oberammergau-trail-map.svg"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -199,16 +208,16 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Oberammergau hat 4 offizielle Trails mit zusammen 2,6 km. Der längste ist Kleiner Hobbit (910 m).</p>
 
   <h2>Trail-Karte</h2>
-  <div class="map" id="map" data-src="/park-data/de-oberammergau.json?v=f00ef7f6" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Grün&quot;,&quot;blue&quot;:&quot;Blau&quot;,&quot;black&quot;:&quot;Schwarz&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/de-oberammergau.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.58853,11.03053,47.60079,11.05762],&quot;lang&quot;:&quot;de&quot;}" data-relief="/park-relief/de-oberammergau.json"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 4</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Grün · 1</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blau · 1</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Schwarz · 2</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 967" role="img" aria-label="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Oberammergau" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M138.0 883.9L165.5 895.3L175.9 897.0L188.9 888.7L215.5 895.3L233.2 891.8L264.5 875.0L268.5 877.5L268.5 884.9L274.9 889.5L296.7 873.9L308.0 873.3L320.4 884.5M320.4 884.5L321.5 907.2L344.9 906.1L366.5 879.3L376.5 880.0L389.8 892.2L402.9 897.8L422.2 894.9L425.9 885.4L413.1 856.3L420.7 847.6L430.7 843.8L451.7 810.6L462.1 803.9L465.4 781.3" stroke="#0A84FF" stroke-width="3.5"/><path d="M465.4 781.3L485.5 770.2L497.0 767.0L511.8 767.7L529.2 765.2L542.0 761.6L553.2 757.2L579.4 755.3L601.8 763.2L633.0 751.2L651.1 739.9L673.1 715.0L694.4 714.8L720.7 683.3L775.0 701.2L786.8 677.5L810.5 653.4L848.9 605.9L881.8 566.4L899.6 534.2L929.8 495.9L950.7 463.9L975.9 421.1L994.5 373.7" stroke="#30D158" stroke-width="3.5"/><path d="M465.4 781.3L460.6 774.4L469.8 757.6L485.3 682.4L484.9 637.1L482.9 609.3L473.3 608.9L465.0 603.7L471.6 586.6L506.5 578.1L515.3 570.4L532.5 574.4L537.9 566.7L534.4 564.0L534.8 547.4L548.5 544.5L556.6 552.0L568.9 553.4L570.7 537.4L559.9 532.6L554.3 525.8L556.8 520.8L575.5 522.9L588.6 528.1L603.7 527.9L610.4 536.6L631.0 530.1L631.8 517.5L644.9 507.9L681.6 460.4L688.9 450.2L686.2 432.3L686.2 417.6L699.9 412.8L686.4 398.7L705.9 398.9L728.6 374.4L737.9 361.9L748.1 362.9L753.9 354.6L752.5 351.1L745.2 348.4L747.7 341.8L756.8 325.5L760.6 307.9L769.7 296.5L795.3 285.9L798.2 280.3L807.8 274.6L824.3 258.8L825.8 251.6L821.3 238.9L837.8 217.3L834.1 187.7L829.9 167.8L822.3 164.8L811.4 143.3L810.2 128.5L821.8 122.8L829.7 124.3L834.2 122.2L834.2 117.1L826.0 105.6L825.2 101.4L833.9 94.6L837.1 90.9L838.6 70.0L844.0 50.0L855.2 37.3L863.8 33.6M657.1 412.5L649.8 397.4L636.4 391.1L625.2 404.5L614.6 413.9L611.3 440.6L589.9 452.5L575.3 452.5L559.4 440.3L515.3 476.4L500.8 482.0L482.0 504.5L469.2 508.4L442.6 497.6L434.6 498.4L426.7 528.2L404.2 528.2L360.4 536.0L341.1 548.0L331.1 572.5L323.4 576.9L298.5 576.6L293.4 580.7L284.3 608.0L276.5 612.5L259.1 610.4L251.4 613.2L246.4 618.8L229.6 648.6L223.1 649.7L191.1 631.2L176.5 627.7L164.6 629.6L147.3 668.7L142.2 671.0L137.2 671.1L134.5 668.0L127.0 650.6L112.2 641.1L93.2 647.9L90.2 663.9L84.6 668.5L80.2 667.7L73.2 658.3L70.2 656.2L66.7 655.4L59.4 661.1L25.8 662.4" stroke="#C9CDD3" stroke-width="6"/><path d="M465.4 781.3L460.6 774.4L469.8 757.6L485.3 682.4L484.9 637.1L482.9 609.3L473.3 608.9L465.0 603.7L471.6 586.6L506.5 578.1L515.3 570.4L532.5 574.4L537.9 566.7L534.4 564.0L534.8 547.4L548.5 544.5L556.6 552.0L568.9 553.4L570.7 537.4L559.9 532.6L554.3 525.8L556.8 520.8L575.5 522.9L588.6 528.1L603.7 527.9L610.4 536.6L631.0 530.1L631.8 517.5L644.9 507.9L681.6 460.4L688.9 450.2L686.2 432.3L686.2 417.6L699.9 412.8L686.4 398.7L705.9 398.9L728.6 374.4L737.9 361.9L748.1 362.9L753.9 354.6L752.5 351.1L745.2 348.4L747.7 341.8L756.8 325.5L760.6 307.9L769.7 296.5L795.3 285.9L798.2 280.3L807.8 274.6L824.3 258.8L825.8 251.6L821.3 238.9L837.8 217.3L834.1 187.7L829.9 167.8L822.3 164.8L811.4 143.3L810.2 128.5L821.8 122.8L829.7 124.3L834.2 122.2L834.2 117.1L826.0 105.6L825.2 101.4L833.9 94.6L837.1 90.9L838.6 70.0L844.0 50.0L855.2 37.3L863.8 33.6M657.1 412.5L649.8 397.4L636.4 391.1L625.2 404.5L614.6 413.9L611.3 440.6L589.9 452.5L575.3 452.5L559.4 440.3L515.3 476.4L500.8 482.0L482.0 504.5L469.2 508.4L442.6 497.6L434.6 498.4L426.7 528.2L404.2 528.2L360.4 536.0L341.1 548.0L331.1 572.5L323.4 576.9L298.5 576.6L293.4 580.7L284.3 608.0L276.5 612.5L259.1 610.4L251.4 613.2L246.4 618.8L229.6 648.6L223.1 649.7L191.1 631.2L176.5 627.7L164.6 629.6L147.3 668.7L142.2 671.0L137.2 671.1L134.5 668.0L127.0 650.6L112.2 641.1L93.2 647.9L90.2 663.9L84.6 668.5L80.2 667.7L73.2 658.3L70.2 656.2L66.7 655.4L59.4 661.1L25.8 662.4" stroke="#0B0B0C" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/de-oberammergau.json?v=f00ef7f6" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Grün&quot;,&quot;blue&quot;:&quot;Blau&quot;,&quot;black&quot;:&quot;Schwarz&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/de-oberammergau.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.58853,11.03053,47.60079,11.05762],&quot;lang&quot;:&quot;de&quot;}" data-relief="/park-relief/de-oberammergau.json"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 4</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Grün · 1</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blau · 1</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Schwarz · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/de-oberammergau-trail-map.svg" alt="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Oberammergau" width="1000" height="967" decoding="async"></div></div></div>
   <p class="note">Die Trails sind nach Schwierigkeit eingefärbt.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
   <h2>Offizielle Trails</h2>
-  <p class="grade"><span class="dot" style="--c:#30D158"></span>Grün · 1</p>
-  <ul class="rows"><li data-k="t0"><span>Flow Trail Teil 2</span><span class="v">600 m</span></li></ul>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blau · 1</p>
-  <ul class="rows"><li data-k="t1"><span>Flow Trail Teil 1</span><span class="v">390 m</span></li></ul>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Schwarz · 2</p>
-  <ul class="rows"><li data-k="t2"><span>Kleiner Hobbit</span><span class="v">910 m</span></li><li data-k="t3"><span>Fichtenschreck</span><span class="v">690 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Grün · 1 · 600 m</p>
+  <ul class="rows tr"><li data-k="t0"><span>Flow Trail Teil 2</span><span class="v">600 m</span><small>IMBA 1</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blau · 1 · 390 m</p>
+  <ul class="rows tr"><li data-k="t1"><span>Flow Trail Teil 1</span><span class="v">390 m</span><small>IMBA 2</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Schwarz · 2 · 1,6 km</p>
+  <ul class="rows tr"><li data-k="t2"><span>Kleiner Hobbit</span><span class="v">910 m</span><small>IMBA 3</small></li><li data-k="t3"><span>Fichtenschreck</span><span class="v">690 m</span><small>IMBA 3</small></li></ul>
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
 
@@ -232,7 +241,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=951e054a"></script>
+<script defer src="/park-map.js?v=fe45b461"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

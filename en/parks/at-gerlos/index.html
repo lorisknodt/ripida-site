@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gerlos bike park: trails, lifts and trail map · Ripida</title>
-<meta name="description" content="Gerlos bike park, Austria: 6 official trails (green 1, red 3) and one bike lift. Trail map and run timing with Ripida.">
+<meta name="description" content="Gerlos bike park, Austria: 6 official trails (green 1, red 3) over 5.9 km and one bike lift. Trail map and run timing with Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/en/parks/at-gerlos/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/at-gerlos/">
@@ -14,11 +14,14 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/at-gerlos/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/at-gerlos/">
 <meta property="og:title" content="Gerlos bike park: trails, lifts and trail map · Ripida">
-<meta property="og:description" content="Gerlos bike park, Austria: 6 official trails (green 1, red 3) and one bike lift. Trail map and run timing with Ripida.">
+<meta property="og:description" content="Gerlos bike park, Austria: 6 official trails (green 1, red 3) over 5.9 km and one bike lift. Trail map and run timing with Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/en/parks/at-gerlos/">
 <meta property="og:site_name" content="Ripida">
-<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image" content="https://ripida.com/maps/at-gerlos-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the official trails and bike lifts at Gerlos">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -76,6 +79,11 @@ footer a{display:inline-block;padding:10px 0}
 .cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .cols a{color:var(--tx);text-decoration:none}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -167,6 +175,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/en/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/en/parks/"},{"@type":"ListItem","position":3,"name":"Gerlos","item":"https://ripida.com/en/parks/at-gerlos/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/en/parks/at-gerlos/#page","url":"https://ripida.com/en/parks/at-gerlos/","name":"Gerlos bike park: trails, lifts and trail map · Ripida","description":"Gerlos bike park, Austria: 6 official trails (green 1, red 3) over 5.9 km and one bike lift. Trail map and run timing with Ripida.","inLanguage":"en","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-07","primaryImageOfPage":{"@id":"https://ripida.com/maps/at-gerlos-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/at-gerlos/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/at-gerlos-trail-map.png","url":"https://ripida.com/maps/at-gerlos-trail-map.png","contentUrl":"https://ripida.com/maps/at-gerlos-trail-map.png","width":1200,"height":630,"caption":"Map of the official trails and bike lifts at Gerlos","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/at-gerlos/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Gerlos","geo":{"@type":"GeoCoordinates","latitude":47.2382,"longitude":12.0558},"address":{"@type":"PostalAddress","addressCountry":"AT"},"image":"https://ripida.com/maps/at-gerlos-trail-map.png","hasMap":"https://ripida.com/maps/at-gerlos-trail-map.svg"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -200,20 +209,20 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Gerlos has 6 official trails, 5.9 km in total. The longest is Iss-Flow (2.5 km). One lift takes bikes: Isskogelbahn.</p>
 
   <h2>Trail map</h2>
-  <div class="map" id="map" data-src="/park-data/at-gerlos.json?v=5242017b" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Green&quot;,&quot;red&quot;:&quot;Red&quot;,&quot;&quot;:&quot;Not graded&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-gerlos.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.21142,12.02602,47.26594,12.08556],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/at-gerlos.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 6</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Green · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 3</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Not graded · 2</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 482" role="img" aria-label="Map of the official trails and bike lifts at Gerlos" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M355.7 526.1L341.4 503.1L317.5 464.4L296.1 429.7L267.9 384.2L245.9 348.6L232.7 326.1L203.2 279.6L192.5 262.3L191.7 261.0L184.2 248.9L178.0 238.9L151.8 196.5L127.4 157.1L112.3 132.6L100.0 112.8L91.5 99.0L69.1 62.9L62.3 51.8" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M192.2 150.7L198.5 152.4L207.0 144.9L212.3 152.9L217.8 147.3L225.6 154.6L233.1 156.9" stroke="#00E5FF" stroke-width="3.5"/><path d="M182.9 111.4L188.6 110.2L191.2 118.5L192.1 133.0L192.2 150.7L192.8 154.3L189.0 162.4L185.9 163.1" stroke="#00E5FF" stroke-width="3.5"/><path d="M139.7 347.0L135.4 350.1L132.7 352.3L130.8 358.5L137.4 359.1L148.9 360.9L143.3 368.8L144.4 369.8L149.5 369.1L150.2 376.0L154.6 378.1L152.4 382.5L150.0 388.8L153.3 392.2L160.0 388.7L162.9 389.3L167.9 390.7L169.1 391.8L168.0 398.5L173.0 399.3L176.8 396.1L186.9 398.3L187.4 400.5L192.2 400.8L198.7 398.5L204.2 398.6L204.2 401.0L196.9 406.3L192.2 411.4L193.3 412.6L197.1 410.7L195.1 419.3L200.1 417.3L197.5 423.8" stroke="#FF453A" stroke-width="3.5"/><path d="M106.9 153.5L106.7 155.6L112.1 162.0L107.5 172.4L106.5 175.7L105.0 178.1L103.1 179.5L100.4 179.9L99.2 181.6L96.6 187.6L98.9 188.0L101.8 189.3L103.5 187.0L107.1 186.6L103.1 193.1L102.6 195.0L105.3 194.8L107.4 192.3L108.7 191.4L108.4 193.9L104.9 198.4L101.1 200.6L100.3 202.2L105.5 203.2L99.5 208.1L97.4 209.6L93.7 212.0L101.9 210.6L103.1 211.8L110.9 211.9L114.6 210.5L116.3 212.2L115.8 213.7L110.7 214.8L110.3 216.4L112.2 219.2L115.6 219.7L120.1 217.5L122.8 214.8L124.7 218.0L127.5 218.2L128.8 216.7L130.7 216.5L134.6 217.6L137.5 216.5L140.2 217.2L139.1 219.3L130.2 223.2L128.5 226.2L124.0 230.5L132.1 232.5L136.7 233.8L137.8 232.6L143.9 231.9L138.6 237.0L143.6 237.6L146.4 235.6L152.4 237.3L155.1 236.1L156.7 236.6L155.3 240.6L165.7 241.8L173.0 239.2L171.3 241.9L183.2 240.4L179.4 246.4L177.1 249.5L180.4 250.3L184.6 247.6L183.3 251.4L181.5 252.7L189.6 250.2L188.8 251.9L187.1 255.0L185.1 255.9L187.4 257.2L192.1 255.9L191.3 259.3L192.5 261.2L191.9 263.2L194.6 264.1" stroke="#FF453A" stroke-width="3.5"/><path d="M56.4 67.4L58.7 66.8L61.7 68.6L66.3 68.4L69.2 74.9L71.7 78.9L74.4 81.6L78.3 83.4L83.5 83.2L86.7 82.2L86.8 80.6L81.4 78.7L78.2 75.7L76.4 72.9L80.5 74.9L86.5 74.8L92.1 75.1L97.7 76.3L107.1 76.4L111.4 76.1L117.1 77.8L118.9 78.3L120.8 74.8L127.7 77.1L128.6 74.3L130.3 69.4L132.5 71.2L134.7 80.7L137.1 87.1L142.0 92.4L143.9 87.4L148.0 89.9L146.6 92.4L146.5 97.7L143.3 100.7L144.3 106.9L141.1 109.8L140.5 113.1L137.9 117.5L139.0 124.4L140.3 127.1L139.3 132.2L144.3 130.7L146.3 129.5L147.9 126.9L149.2 123.6L152.6 122.0L155.9 123.3L158.3 122.5L160.8 120.6L165.2 120.0L172.6 118.5L180.4 112.3L182.9 111.4L182.1 117.3L181.2 124.1L182.5 125.8L182.1 127.4L184.7 127.6L185.4 131.7L182.2 143.2L178.6 149.0L178.7 154.1L177.3 159.6L172.6 166.5L175.2 166.7L186.9 157.4L185.9 163.1L183.7 166.6L191.9 163.0L195.5 162.3L193.2 166.8L193.8 170.0L186.8 177.6L190.9 176.6L193.7 177.0L198.7 176.0L201.7 172.5L204.2 172.9L209.0 166.2L213.6 165.9L218.5 161.9L217.9 167.9L219.7 167.4L233.1 156.9L238.0 153.1L238.5 156.1L236.8 157.5L233.9 171.2L229.5 177.6L221.1 189.1L215.4 196.7L212.5 204.1L209.3 213.0L198.5 227.0L188.9 236.9L184.0 241.2L175.1 249.0L165.7 255.2L164.9 257.6L173.8 255.9L180.1 254.6L173.2 261.4L182.5 260.0L177.5 265.8L194.6 264.1L207.2 259.8L200.0 268.3L198.3 275.0L193.6 275.6L187.2 279.2L180.7 284.1L174.7 289.7" stroke="#FF453A" stroke-width="3.5"/><path d="M978.0 278.6L966.4 278.2L952.5 283.5L942.9 284.0L935.5 281.8L933.3 280.5L930.8 281.5L927.8 280.8L923.2 279.8L918.0 279.0L915.4 279.1L913.0 279.0L911.2 276.7L907.3 273.4L903.6 270.7L901.8 269.3L898.8 269.2L895.0 269.8L890.2 270.7L886.9 270.3L883.3 269.1L879.2 264.2L876.8 262.0L873.5 260.7L868.8 260.6L864.7 261.9L858.1 265.2L854.3 266.1L848.0 265.7L843.5 265.1L835.7 262.0L823.5 254.5L820.0 253.7L815.1 254.6L808.0 257.5L803.8 258.4L798.3 258.8L788.4 256.5L783.6 255.6L772.8 257.1L769.1 256.9L757.4 252.2L751.8 251.3L744.3 252.0L739.2 252.5L735.4 253.4L721.7 259.8L700.6 262.0L693.6 260.5" stroke="#30D158" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/at-gerlos.json?v=5242017b" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Green&quot;,&quot;red&quot;:&quot;Red&quot;,&quot;&quot;:&quot;Not graded&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-gerlos.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.21142,12.02602,47.26594,12.08556],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/at-gerlos.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 6</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Green · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 3</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Not graded · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/at-gerlos-trail-map.svg" alt="Map of the official trails and bike lifts at Gerlos" width="1000" height="482" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
   <h2>Official trails</h2>
-  <p class="grade"><span class="dot" style="--c:#30D158"></span>Green · 1</p>
-  <ul class="rows"><li data-k="t0"><span>Singletrail Fingsingau</span><span class="v">1.1 km</span></li></ul>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 3</p>
-  <ul class="rows"><li data-k="t1"><span>Iss-Flow</span><span class="v">2.5 km</span></li><li data-k="t2"><span>Iss-Tough</span><span class="v">1.3 km</span></li><li data-k="t3"><span>Iss-Shore</span><span class="v">670 m</span></li></ul>
-  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Not graded · 2</p>
-  <ul class="rows"><li data-k="t4"><span>Iss-Natural</span><span class="v">220 m</span></li><li data-k="t5"><span>Iss-Vertical</span><span class="v">190 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Green · 1 · 1.1 km</p>
+  <ul class="rows tr"><li data-k="t0"><span>Singletrail Fingsingau</span><span class="v">1.1 km</span><small>S0 · Gravel</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 3 · 4.4 km</p>
+  <ul class="rows tr"><li data-k="t1"><span>Iss-Flow</span><span class="v">2.5 km</span><small>S2 · Dirt · One way</small></li><li data-k="t2"><span>Iss-Tough</span><span class="v">1.3 km</span><small>S2 · Gravel · One way</small></li><li data-k="t3"><span>Iss-Shore</span><span class="v">670 m</span><small>S2 · Dirt</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Not graded · 2 · 410 m</p>
+  <ul class="rows tr"><li data-k="t4"><span>Iss-Natural</span><span class="v">220 m</span><small>One way</small></li><li data-k="t5"><span>Iss-Vertical</span><span class="v">190 m</span><small>One way</small></li></ul>
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows"><li data-k="l0"><span>Isskogelbahn</span><span class="v">Gondola</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Isskogelbahn</span><span class="v">Gondola</span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>
@@ -235,7 +244,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=951e054a"></script>
+<script defer src="/park-map.js?v=fe45b461"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

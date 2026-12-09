@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aprica: bike park, trail, impianti e mappa · Ripida</title>
-<meta name="description" content="Aprica (Italia): 4 trail ufficiali (nero 3) e un impianto aperto alle bici. Mappa dei trail e tempi dei tuoi run con Ripida.">
+<meta name="description" content="Aprica (Sondrio, Italia): 4 trail ufficiali (nero 3) per 3,9 km e un impianto aperto alle bici. Mappa dei trail e tempi dei tuoi run con Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/it/parks/it-aprica/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/it-aprica/">
@@ -14,11 +14,14 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/it-aprica/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/it-aprica/">
 <meta property="og:title" content="Aprica: bike park, trail, impianti e mappa · Ripida">
-<meta property="og:description" content="Aprica (Italia): 4 trail ufficiali (nero 3) e un impianto aperto alle bici. Mappa dei trail e tempi dei tuoi run con Ripida.">
+<meta property="og:description" content="Aprica (Sondrio, Italia): 4 trail ufficiali (nero 3) per 3,9 km e un impianto aperto alle bici. Mappa dei trail e tempi dei tuoi run con Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/it/parks/it-aprica/">
 <meta property="og:site_name" content="Ripida">
-<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image" content="https://ripida.com/maps/it-aprica-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mappa dei trail ufficiali e degli impianti aperti alle bici di Aprica">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -76,6 +79,11 @@ footer a{display:inline-block;padding:10px 0}
 .cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .cols a{color:var(--tx);text-decoration:none}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -167,6 +175,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/it/"},{"@type":"ListItem","position":2,"name":"Bike park","item":"https://ripida.com/it/parks/"},{"@type":"ListItem","position":3,"name":"Aprica","item":"https://ripida.com/it/parks/it-aprica/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/it/parks/it-aprica/#page","url":"https://ripida.com/it/parks/it-aprica/","name":"Aprica: bike park, trail, impianti e mappa · Ripida","description":"Aprica (Sondrio, Italia): 4 trail ufficiali (nero 3) per 3,9 km e un impianto aperto alle bici. Mappa dei trail e tempi dei tuoi run con Ripida.","inLanguage":"it","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/it-aprica-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/it-aprica/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/it-aprica-trail-map.png","url":"https://ripida.com/maps/it-aprica-trail-map.png","contentUrl":"https://ripida.com/maps/it-aprica-trail-map.png","width":1200,"height":630,"caption":"Mappa dei trail ufficiali e degli impianti aperti alle bici di Aprica","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/it-aprica/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Aprica","geo":{"@type":"GeoCoordinates","latitude":46.141,"longitude":10.1432},"address":{"@type":"PostalAddress","addressCountry":"IT"},"image":"https://ripida.com/maps/it-aprica-trail-map.png","hasMap":"https://ripida.com/maps/it-aprica-trail-map.svg"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -200,18 +209,18 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Aprica ha 4 trail ufficiali, 3,9 km in tutto. Il più lungo è Caio (1,5 km). Un impianto porta le bici: Magnolta.</p>
 
   <h2>Mappa dei trail</h2>
-  <div class="map" id="map" data-src="/park-data/it-aprica.json?v=5ae0eb39" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;black&quot;:&quot;Nero&quot;,&quot;&quot;:&quot;Senza difficoltà nota&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-aprica.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.10909,10.09711,46.18257,10.19558],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/it-aprica.json"><div class="chips" role="group" aria-label="Filtra per difficoltà" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tutti · 4</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 3</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Senza difficoltà nota · 1</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 603" role="img" aria-label="Mappa dei trail ufficiali e degli impianti aperti alle bici di Aprica" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M500.1 221.7L498.0 229.7L492.1 252.0L486.6 273.1L483.6 284.4L475.0 316.9L468.4 341.9L466.0 350.9L462.6 363.8L456.0 388.9L448.4 417.9L443.3 437.3L435.3 467.4L433.6 473.9L430.2 486.8L423.8 511.1L417.8 533.8L412.0 556.0L406.6 576.5L402.3 592.8L398.3 607.9" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M716.7 427.3L718.8 424.8L720.5 422.9L725.5 422.0L737.3 426.9L746.4 428.8L753.9 431.9L768.5 431.6L781.5 429.6L793.5 429.1L803.4 427.9L809.6 422.7L811.4 420.3L816.1 415.6L821.7 413.9L825.7 408.8L826.8 400.2L830.4 393.9L836.8 387.5L854.0 387.5L862.8 386.0L871.1 383.6L878.4 383.6L885.0 381.9L891.3 376.5L897.6 373.2L902.5 372.8L909.9 371.4L917.5 368.1L927.3 362.2L930.8 362.0L937.5 361.9L945.1 360.2L949.6 358.2L954.4 358.0" stroke="#00E5FF" stroke-width="3.5"/><path d="M508.3 98.9L502.8 96.7L500.7 95.9L497.4 94.9L493.7 96.1L490.1 95.8L487.7 95.5L484.2 95.4L483.3 92.5L482.1 91.6L473.5 92.0L467.8 90.6L465.2 90.4L461.6 89.2L458.4 89.0L454.4 88.8L449.1 88.2L443.3 88.6L437.8 88.0L433.6 88.2L428.1 89.3L424.4 89.4L416.1 91.1L411.4 92.2L406.4 94.1L401.6 95.8L396.2 94.5L393.3 95.9L390.1 96.0L387.0 97.0L384.6 99.3L383.9 100.7L382.8 99.4L381.3 102.0L380.3 100.7L378.9 102.2L378.8 105.0L376.9 105.3M275.7 79.3L278.8 80.0L281.8 81.6L284.5 82.6L289.5 84.0L297.1 83.2L301.4 84.1L303.9 85.3L311.3 84.9L318.9 82.3L325.5 83.0L331.3 79.8L341.5 79.1L346.4 77.5L348.6 76.5L351.4 76.7L353.0 75.0L358.5 75.9L358.5 72.8L357.4 69.7L359.7 69.2L363.0 68.4L364.8 67.8L367.9 69.2L369.7 70.4L371.4 70.6L371.5 72.6L373.5 72.9L376.1 75.7L378.3 74.6L380.8 74.4L381.4 75.8L380.4 78.5L384.3 79.0L381.2 82.7L384.3 83.9L382.2 87.0L384.2 89.1L377.4 96.5L376.0 101.6L376.9 105.3M263.0 77.7L260.2 78.0L258.5 77.8L256.8 78.1L256.0 79.8L252.5 81.2L248.8 79.7L246.9 81.1L245.0 80.5L241.7 83.5L239.3 83.5L230.3 84.8L226.7 83.8L221.1 84.7L212.2 85.7L209.0 87.0L206.2 88.5L206.8 96.0L200.7 96.9L192.7 97.1L186.3 98.9L184.1 103.4L177.3 101.4L172.2 98.3L168.1 102.4L164.2 103.1L162.7 105.6L158.9 107.3L154.0 104.6L146.5 104.8L143.1 105.9L139.1 105.8L136.1 107.4L132.8 110.7L130.5 116.3L127.7 116.0L124.7 112.4L123.1 109.5L122.4 107.2L121.3 105.0L119.9 103.9L118.3 103.4L115.6 103.7L113.3 102.6L110.8 103.0L108.3 102.3L106.5 100.9L104.4 100.0L101.7 100.2L97.6 99.6L94.4 99.6L90.1 97.8L87.3 97.2M87.3 97.2L84.2 96.5L82.2 94.9L78.3 95.1L74.8 94.3L72.1 95.0L69.2 96.2L66.6 97.3L62.7 102.1L61.5 103.1L59.9 105.2" stroke="#C9CDD3" stroke-width="6"/><path d="M508.3 98.9L502.8 96.7L500.7 95.9L497.4 94.9L493.7 96.1L490.1 95.8L487.7 95.5L484.2 95.4L483.3 92.5L482.1 91.6L473.5 92.0L467.8 90.6L465.2 90.4L461.6 89.2L458.4 89.0L454.4 88.8L449.1 88.2L443.3 88.6L437.8 88.0L433.6 88.2L428.1 89.3L424.4 89.4L416.1 91.1L411.4 92.2L406.4 94.1L401.6 95.8L396.2 94.5L393.3 95.9L390.1 96.0L387.0 97.0L384.6 99.3L383.9 100.7L382.8 99.4L381.3 102.0L380.3 100.7L378.9 102.2L378.8 105.0L376.9 105.3M275.7 79.3L278.8 80.0L281.8 81.6L284.5 82.6L289.5 84.0L297.1 83.2L301.4 84.1L303.9 85.3L311.3 84.9L318.9 82.3L325.5 83.0L331.3 79.8L341.5 79.1L346.4 77.5L348.6 76.5L351.4 76.7L353.0 75.0L358.5 75.9L358.5 72.8L357.4 69.7L359.7 69.2L363.0 68.4L364.8 67.8L367.9 69.2L369.7 70.4L371.4 70.6L371.5 72.6L373.5 72.9L376.1 75.7L378.3 74.6L380.8 74.4L381.4 75.8L380.4 78.5L384.3 79.0L381.2 82.7L384.3 83.9L382.2 87.0L384.2 89.1L377.4 96.5L376.0 101.6L376.9 105.3M263.0 77.7L260.2 78.0L258.5 77.8L256.8 78.1L256.0 79.8L252.5 81.2L248.8 79.7L246.9 81.1L245.0 80.5L241.7 83.5L239.3 83.5L230.3 84.8L226.7 83.8L221.1 84.7L212.2 85.7L209.0 87.0L206.2 88.5L206.8 96.0L200.7 96.9L192.7 97.1L186.3 98.9L184.1 103.4L177.3 101.4L172.2 98.3L168.1 102.4L164.2 103.1L162.7 105.6L158.9 107.3L154.0 104.6L146.5 104.8L143.1 105.9L139.1 105.8L136.1 107.4L132.8 110.7L130.5 116.3L127.7 116.0L124.7 112.4L123.1 109.5L122.4 107.2L121.3 105.0L119.9 103.9L118.3 103.4L115.6 103.7L113.3 102.6L110.8 103.0L108.3 102.3L106.5 100.9L104.4 100.0L101.7 100.2L97.6 99.6L94.4 99.6L90.1 97.8L87.3 97.2M87.3 97.2L84.2 96.5L82.2 94.9L78.3 95.1L74.8 94.3L72.1 95.0L69.2 96.2L66.6 97.3L62.7 102.1L61.5 103.1L59.9 105.2" stroke="#0B0B0C" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/it-aprica.json?v=5ae0eb39" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;black&quot;:&quot;Nero&quot;,&quot;&quot;:&quot;Senza difficoltà nota&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-aprica.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.10909,10.09711,46.18257,10.19558],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/it-aprica.json"><div class="chips" role="group" aria-label="Filtra per difficoltà" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tutti · 4</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 3</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Senza difficoltà nota · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/it-aprica-trail-map.svg" alt="Mappa dei trail ufficiali e degli impianti aperti alle bici di Aprica" width="1000" height="603" decoding="async"></div></div></div>
   <p class="note">I trail sono colorati per difficoltà. Gli impianti aperti alle bici sono in viola.<span class="pick-note"> Scegli un trail sulla mappa o nella lista per vedere dove passa.</span></p>
 
   <h2>Trail ufficiali</h2>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 3</p>
-  <ul class="rows"><li data-k="t0"><span>Caio</span><span class="v">1,5 km</span></li><li data-k="t1"><span>Alpini Trail</span><span class="v">1,0 km</span></li><li data-k="t2"><span>Taglio diretto</span><span class="v">150 m</span></li></ul>
-  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Senza difficoltà nota · 1</p>
-  <ul class="rows"><li data-k="t3"><span>Palabione - Baradello - Aprica</span><span class="v">1,3 km</span></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 3 · 2,6 km</p>
+  <ul class="rows tr"><li data-k="t0"><span>Caio</span><span class="v">1,5 km</span><small>Enduro · S3 · Sterrato · Larghezza 0,5 m</small></li><li data-k="t1"><span>Alpini Trail</span><span class="v">1,0 km</span><small>Enduro · S3</small></li><li data-k="t2"><span>Taglio diretto</span><span class="v">150 m</span><small>Enduro · S3</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Senza difficoltà nota · 1 · 1,3 km</p>
+  <ul class="rows tr"><li data-k="t3"><span>Palabione - Baradello - Aprica</span><span class="v">1,3 km</span></li></ul>
   <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
 
   <h2>Impianti aperti alle bici</h2>
-  <ul class="rows"><li data-k="l0"><span>Magnolta</span><span class="v">Cabinovia · 660 m di dislivello</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Magnolta</span><span class="v">Cabinovia · 660 m di dislivello</span></li></ul>
 
   <section class="help">
     <h2>Manca un trail?</h2>
@@ -233,7 +242,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=951e054a"></script>
+<script defer src="/park-map.js?v=fe45b461"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

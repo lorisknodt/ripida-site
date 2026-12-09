@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gérardmer bike park: trails, lifts and trail map · Ripida</title>
-<meta name="description" content="Gérardmer bike park, France: 3 official trails (blue 1, red 2). Trail map and run timing with Ripida.">
+<meta name="description" content="Gérardmer bike park, Vosges, France: 3 official trails (blue 1, red 2) over 2.3 km. Trail map and run timing with Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/en/parks/fr-gerardmer/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/fr-gerardmer/">
@@ -14,11 +14,14 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/fr-gerardmer/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/fr-gerardmer/">
 <meta property="og:title" content="Gérardmer bike park: trails, lifts and trail map · Ripida">
-<meta property="og:description" content="Gérardmer bike park, France: 3 official trails (blue 1, red 2). Trail map and run timing with Ripida.">
+<meta property="og:description" content="Gérardmer bike park, Vosges, France: 3 official trails (blue 1, red 2) over 2.3 km. Trail map and run timing with Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/en/parks/fr-gerardmer/">
 <meta property="og:site_name" content="Ripida">
-<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image" content="https://ripida.com/maps/fr-gerardmer-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the official trails and bike lifts at Gérardmer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -76,6 +79,11 @@ footer a{display:inline-block;padding:10px 0}
 .cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .cols a{color:var(--tx);text-decoration:none}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -167,6 +175,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/en/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/en/parks/"},{"@type":"ListItem","position":3,"name":"Gérardmer","item":"https://ripida.com/en/parks/fr-gerardmer/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/en/parks/fr-gerardmer/#page","url":"https://ripida.com/en/parks/fr-gerardmer/","name":"Gérardmer bike park: trails, lifts and trail map · Ripida","description":"Gérardmer bike park, Vosges, France: 3 official trails (blue 1, red 2) over 2.3 km. Trail map and run timing with Ripida.","inLanguage":"en","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/fr-gerardmer-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/fr-gerardmer/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/fr-gerardmer-trail-map.png","url":"https://ripida.com/maps/fr-gerardmer-trail-map.png","contentUrl":"https://ripida.com/maps/fr-gerardmer-trail-map.png","width":1200,"height":630,"caption":"Map of the official trails and bike lifts at Gérardmer","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/fr-gerardmer/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Gérardmer","geo":{"@type":"GeoCoordinates","latitude":48.059,"longitude":6.888},"address":{"@type":"PostalAddress","addressCountry":"FR"},"image":"https://ripida.com/maps/fr-gerardmer-trail-map.png","hasMap":"https://ripida.com/maps/fr-gerardmer-trail-map.svg"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -199,14 +208,14 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Gérardmer has 3 official trails, 2.3 km in total. The longest is Single chaume Francis (840 m).</p>
 
   <h2>Trail map</h2>
-  <div class="map" id="map" data-src="/park-data/fr-gerardmer.json?v=d9b9365a" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;,&quot;red&quot;:&quot;Red&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-gerardmer.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[48.03252,6.86319,48.08315,6.93587],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/fr-gerardmer.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 2</button></div><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 623" role="img" aria-label="Map of the official trails and bike lifts at Gérardmer" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M300.7 176.3L288.3 157.0L277.0 141.7L268.7 131.2L258.6 121.1L260.0 118.0L260.3 115.2L260.0 113.1L256.1 110.0L248.4 100.7L243.0 95.3L235.4 87.2L219.3 69.1L200.3 42.4L191.6 32.4L187.7 28.1" stroke="#FF453A" stroke-width="3.5"/><path d="M891.7 367.9L893.2 372.0L896.8 375.9L905.8 380.0L916.3 383.2L928.0 387.6L930.0 388.6L931.3 390.1L931.5 393.3L930.7 396.7L930.0 399.2M861.5 436.2L857.2 434.9L852.4 432.7L848.0 430.2L841.2 424.6L833.3 417.1L828.5 411.0L825.1 407.1L818.5 395.1L811.3 385.3L805.5 379.2M930.0 399.2L928.8 400.9L927.6 403.9L927.7 407.2L931.0 410.8L930.6 413.9L927.8 417.5L924.2 419.2L919.0 421.5L916.1 425.1L913.5 431.8L909.9 440.8L907.3 444.0L904.5 445.2L899.1 445.5L895.9 445.0L888.2 442.8L880.8 440.9L871.6 439.3L869.1 439.0L865.1 436.8L861.5 436.2M892.8 354.3L893.9 359.0L891.7 367.9" stroke="#FF453A" stroke-width="3.5"/><path d="M185.2 504.8L177.4 510.4L170.7 514.0L163.8 516.7L159.2 516.7L154.5 516.4L148.4 517.9L142.6 519.4L139.7 519.0L135.9 518.5L132.6 517.3L128.8 515.5L125.2 514.7L123.2 514.1L121.8 514.8L120.5 516.0L120.1 517.8L120.1 520.7L120.5 524.6L121.6 527.8L122.8 532.8L124.9 535.1L126.1 536.6M69.1 455.9L69.3 459.6L69.3 463.4L69.8 470.2L69.2 476.1L71.8 481.3L72.4 484.7L74.6 488.7L74.7 491.2L76.1 495.2L77.8 497.5L79.8 502.8L83.4 509.8L85.7 512.9L88.1 514.8L90.6 517.4L93.1 521.2L97.5 524.2L100.2 526.3L104.6 529.2M126.1 536.6L128.2 538.7L128.1 543.3L126.2 545.7L124.4 548.1L119.7 550.2L115.1 551.3L111.1 554.7L107.4 556.4L104.2 556.5L100.2 553.9L99.5 553.4M104.6 529.2L111.1 532.5L114.8 534.6L117.9 536.2L126.1 536.6" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/fr-gerardmer.json?v=d9b9365a" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;,&quot;red&quot;:&quot;Red&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-gerardmer.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[48.03252,6.86319,48.08315,6.93587],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/fr-gerardmer.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-gerardmer-trail-map.svg" alt="Map of the official trails and bike lifts at Gérardmer" width="1000" height="623" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
   <h2>Official trails</h2>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 1</p>
-  <ul class="rows"><li data-k="t0"><span>Single Derrière le Haut</span><span class="v">800 m</span></li></ul>
-  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 2</p>
-  <ul class="rows"><li data-k="t1"><span>Single chaume Francis</span><span class="v">840 m</span></li><li data-k="t2"><span>Single du costet</span><span class="v">620 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 1 · 800 m</p>
+  <ul class="rows tr"><li data-k="t0"><span>Single Derrière le Haut</span><span class="v">800 m</span><small>Cross-country · S1 · Dirt · Width 0.5 m</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 2 · 1.5 km</p>
+  <ul class="rows tr"><li data-k="t1"><span>Single chaume Francis</span><span class="v">840 m</span><small>Cross-country · S2 · Dirt · Width 0.5 m</small></li><li data-k="t2"><span>Single du costet</span><span class="v">620 m</span><small>Cross-country · S2 · Dirt · Width 0.5 m</small></li></ul>
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
 
@@ -232,7 +241,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=951e054a"></script>
+<script defer src="/park-map.js?v=fe45b461"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

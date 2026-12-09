@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kopaonik bike park: trails, lifts and trail map · Ripida</title>
-<meta name="description" content="Kopaonik bike park, Serbia: 3 official trails (blue 3). Trail map and run timing with Ripida.">
+<meta name="description" content="Kopaonik bike park, Raška, Raški okrug, Serbia: 3 official trails (blue 3) over 1.2 km. Longest trail: Струга (640 m). Trail map and run timing with Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/en/parks/rs-kopaonik/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/rs-kopaonik/">
@@ -14,11 +14,14 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/rs-kopaonik/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/rs-kopaonik/">
 <meta property="og:title" content="Kopaonik bike park: trails, lifts and trail map · Ripida">
-<meta property="og:description" content="Kopaonik bike park, Serbia: 3 official trails (blue 3). Trail map and run timing with Ripida.">
+<meta property="og:description" content="Kopaonik bike park, Raška, Raški okrug, Serbia: 3 official trails (blue 3) over 1.2 km. Longest trail: Струга (640 m). Trail map and run timing with Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/en/parks/rs-kopaonik/">
 <meta property="og:site_name" content="Ripida">
-<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image" content="https://ripida.com/maps/rs-kopaonik-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Map of the official trails and bike lifts at Kopaonik">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -76,6 +79,11 @@ footer a{display:inline-block;padding:10px 0}
 .cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .cols a{color:var(--tx);text-decoration:none}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -167,6 +175,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/en/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/en/parks/"},{"@type":"ListItem","position":3,"name":"Kopaonik","item":"https://ripida.com/en/parks/rs-kopaonik/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/en/parks/rs-kopaonik/#page","url":"https://ripida.com/en/parks/rs-kopaonik/","name":"Kopaonik bike park: trails, lifts and trail map · Ripida","description":"Kopaonik bike park, Raška, Raški okrug, Serbia: 3 official trails (blue 3) over 1.2 km. Longest trail: Струга (640 m). Trail map and run timing with Ripida.","inLanguage":"en","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/rs-kopaonik-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/rs-kopaonik/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/rs-kopaonik-trail-map.png","url":"https://ripida.com/maps/rs-kopaonik-trail-map.png","contentUrl":"https://ripida.com/maps/rs-kopaonik-trail-map.png","width":1200,"height":630,"caption":"Map of the official trails and bike lifts at Kopaonik","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/rs-kopaonik/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Kopaonik","geo":{"@type":"GeoCoordinates","latitude":43.285,"longitude":20.81},"address":{"@type":"PostalAddress","addressCountry":"RS"},"image":"https://ripida.com/maps/rs-kopaonik-trail-map.png","hasMap":"https://ripida.com/maps/rs-kopaonik-trail-map.svg"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -199,12 +208,12 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Kopaonik has 3 official trails, 1.2 km in total. The longest is Струга (640 m).</p>
 
   <h2>Trail map</h2>
-  <div class="map" id="map" data-src="/park-data/rs-kopaonik.json?v=235a5de1" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/rs-kopaonik.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[43.27378,20.80171,43.28166,20.82549],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/rs-kopaonik.json"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Map of the official trails and bike lifts at Kopaonik" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M235.0 485.8L256.3 447.2" stroke="#0A84FF" stroke-width="3.5"/><path d="M459.8 711.4L450.3 723.7L413.1 756.4L412.6 767.3L452.8 796.6L484.5 813.9L520.2 834.2L520.7 844.7L510.3 854.1L506.3 859.5L511.3 866.0L521.2 863.5L540.0 859.5L557.9 864.0L569.3 879.4L591.6 883.8L623.3 891.8L636.2 900.7L623.8 912.1L608.5 934.4L600.0 940.3L606.0 951.7L628.3 955.2L653.6 956.7L671.4 949.8L675.4 954.2L647.1 974.1L630.8 985.0L632.2 993.9L643.6 992.9L666.4 984.0L689.3 984.0L720.5 982.0L739.0 984.7L740.9 999.4L724.5 1008.3L721.4 1022.7L727.7 1035.3" stroke="#0A84FF" stroke-width="3.5"/><path d="M261.0 31.3L268.3 63.3L285.3 77.3L302.9 80.8L318.1 91.9L313.4 100.7L297.0 111.3L307.0 121.8L381.3 148.1L397.7 165.7L414.1 191.5L417.6 205.5L404.2 212.5L375.5 201.4L353.2 204.9L336.8 219.0L399.5 260.5L401.8 279.3L411.2 288.1L405.9 293.9L422.3 319.1L419.4 347.8L435.2 361.2L433.4 391.7L453.3 428.0L462.7 453.7L462.7 491.8L487.5 531.5L466.7 562.6L465.2 580.4L476.6 606.2L491.9 624.0L488.5 633.5L488.0 646.4L488.5 674.1L459.8 711.4" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/rs-kopaonik.json?v=235a5de1" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/rs-kopaonik.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[43.27378,20.80171,43.28166,20.82549],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/rs-kopaonik.json"><div class="map-stage"><div class="map-view"><img src="/maps/rs-kopaonik-trail-map.svg" alt="Map of the official trails and bike lifts at Kopaonik" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
   <h2>Official trails</h2>
-  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 3</p>
-  <ul class="rows"><li data-k="t0"><span>Струга</span><span class="v">640 m</span></li><li data-k="t1"><span>Мордор</span><span class="v">500 m</span></li><li data-k="t2"><span>Везна стаза Крст - Панчићев врх</span><span class="v">30 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 3 · 1.2 km</p>
+  <ul class="rows tr"><li data-k="t0"><span>Струга</span><span class="v">640 m</span><small>S1 · Dirt · Width 1 m</small></li><li data-k="t1"><span>Мордор</span><span class="v">500 m</span><small>S1 · Dirt · Width 1 m</small></li><li data-k="t2"><span>Везна стаза Крст - Панчићев врх</span><span class="v">30 m</span><small>One way</small></li></ul>
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
 
@@ -228,7 +237,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=951e054a"></script>
+<script defer src="/park-map.js?v=fe45b461"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

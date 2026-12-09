@@ -72,7 +72,11 @@
   function start(D) {
     const stage = box.querySelector('.map-stage');
     const view = box.querySelector('.map-view');
+    // carte en image (PARK_EXTRAS) : elle sort du cadre mais reste dans la page, masquée, pour que la
+    // recherche d'images la trouve aussi une fois la carte interactive en place
+    const still = view.querySelector('img');
     view.textContent = '';
+    if (still) { still.hidden = true; box.appendChild(still); }
     view.removeAttribute('role');
     view.classList.add('live');
     if (raster && !raster.light) view.classList.add('dark');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bernex: bikepark, trails, liften en kaart · Ripida</title>
-<meta name="description" content="Bernex (Frankrijk): 5 officiële trails en één lift voor fietsen. Trailkaart en tijden van je runs met Ripida.">
+<meta name="description" content="Bernex (Haute-Savoie, Frankrijk): 5 officiële trails van samen 3,9 km en één lift voor fietsen. Trailkaart en tijden van je runs met Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/nl/parks/fr-bernex/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/fr-bernex/">
@@ -14,11 +14,14 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/fr-bernex/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/fr-bernex/">
 <meta property="og:title" content="Bernex: bikepark, trails, liften en kaart · Ripida">
-<meta property="og:description" content="Bernex (Frankrijk): 5 officiële trails en één lift voor fietsen. Trailkaart en tijden van je runs met Ripida.">
+<meta property="og:description" content="Bernex (Haute-Savoie, Frankrijk): 5 officiële trails van samen 3,9 km en één lift voor fietsen. Trailkaart en tijden van je runs met Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/nl/parks/fr-bernex/">
 <meta property="og:site_name" content="Ripida">
-<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image" content="https://ripida.com/maps/fr-bernex-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kaart van de officiële trails en de liften voor fietsen in Bernex">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -76,6 +79,11 @@ footer a{display:inline-block;padding:10px 0}
 .cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .cols a{color:var(--tx);text-decoration:none}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -167,6 +175,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Bernex","item":"https://ripida.com/nl/parks/fr-bernex/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/nl/parks/fr-bernex/#page","url":"https://ripida.com/nl/parks/fr-bernex/","name":"Bernex: bikepark, trails, liften en kaart · Ripida","description":"Bernex (Haute-Savoie, Frankrijk): 5 officiële trails van samen 3,9 km en één lift voor fietsen. Trailkaart en tijden van je runs met Ripida.","inLanguage":"nl","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/fr-bernex-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/fr-bernex/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/fr-bernex-trail-map.png","url":"https://ripida.com/maps/fr-bernex-trail-map.png","contentUrl":"https://ripida.com/maps/fr-bernex-trail-map.png","width":1200,"height":630,"caption":"Kaart van de officiële trails en de liften voor fietsen in Bernex","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/fr-bernex/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Bernex","geo":{"@type":"GeoCoordinates","latitude":46.3514,"longitude":6.6931},"address":{"@type":"PostalAddress","addressCountry":"FR"},"image":"https://ripida.com/maps/fr-bernex-trail-map.png","hasMap":"https://ripida.com/maps/fr-bernex-trail-map.svg"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -200,16 +209,16 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Bernex heeft 5 officiële trails, samen 3,9 km. De langste is Bern'land (1,5 km). Eén lift neemt fietsen mee: Télésiège du Pré Richard.</p>
 
   <h2>Trailkaart</h2>
-  <div class="map" id="map" data-src="/park-data/fr-bernex.json?v=7c986681" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;&quot;:&quot;Geen moeilijkheid bekend&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-bernex.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.33971,6.68045,46.35994,6.71713],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/fr-bernex.json"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 813" role="img" aria-label="Kaart van de officiële trails en de liften voor fietsen in Bernex" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-30.2 -122.8L-3.2 -68.7L36.3 10.6L53.0 44.0L110.0 158.1L147.8 233.9L187.9 314.1L200.1 338.6L243.4 425.4L288.1 514.9L331.8 602.4L347.1 633.2L350.6 640.0L366.2 671.4" stroke="#A78BFA" stroke-width="3" stroke-dasharray="2 7"/><path d="M367.4 493.3L365.8 490.6L367.2 484.8L365.4 480.0L357.3 475.3L345.6 467.6L339.4 461.7L338.7 455.5L339.6 442.9L342.5 438.0L344.9 426.0L347.4 420.1L357.3 415.9" stroke="#00E5FF" stroke-width="3.5"/><path d="M399.0 527.0L405.9 524.2L408.7 519.8L407.4 516.5L400.5 512.2L401.0 508.9L408.2 505.7L411.1 504.0L410.1 497.5L397.0 489.3L390.2 478.4L389.2 464.9L381.8 455.6L374.6 447.5L372.7 445.3L372.0 439.4L377.7 429.1L379.2 419.9L376.3 410.0L370.7 401.0L364.0 389.8L360.7 383.3L356.1 376.4L349.8 368.7L343.5 362.4L338.8 354.5L335.7 350.9L330.3 341.2L325.2 333.1L316.2 327.5L310.8 324.2L303.5 321.4L301.2 320.5L294.5 320.3L291.7 321.9L288.7 328.2L286.6 332.0" stroke="#00E5FF" stroke-width="3.5"/><path d="M854.8 622.4L855.4 615.1L855.7 610.5L854.4 603.4L852.8 597.0L852.5 589.9L856.1 583.5L861.2 577.7L868.7 569.5L870.6 565.4L872.0 561.4L881.6 562.4L885.9 557.1L889.9 541.6L890.8 538.0L891.0 527.3L888.3 516.3L885.4 510.8L878.5 504.7L877.1 503.5L875.4 500.8L869.7 491.0L867.4 485.6L861.3 477.7L857.2 473.0L851.0 470.2L848.2 466.3L849.7 463.7L858.8 460.8L864.1 458.8L868.2 460.4L871.3 459.8L871.1 455.0L866.0 449.8L858.2 447.2L849.6 444.5L836.6 433.4L828.6 427.4L821.0 419.7L812.9 412.0L801.7 406.1L787.3 403.0L779.7 396.2L775.0 386.8L762.9 381.4L760.0 376.1L759.8 368.3L768.4 360.9L770.9 356.4L773.1 352.1L770.0 347.9L762.2 346.4L757.6 340.3L759.1 334.0L764.7 330.6L775.9 327.0L779.7 324.2L781.7 320.0L778.0 317.2L759.9 312.5L749.4 310.3L736.9 303.7L721.0 302.9L714.6 293.9L710.1 287.2L706.8 282.0L706.1 280.4L704.4 277.7L702.0 275.7L692.0 270.5L688.8 268.8L686.2 264.7L684.1 260.8L682.0 257.3" stroke="#00E5FF" stroke-width="3.5"/><path d="M625.4 684.7L629.0 689.1L635.5 692.4L644.0 695.7L647.9 696.8L660.9 698.3L672.4 700.5L681.3 706.8L691.5 711.1L705.2 716.3L713.2 717.4L732.1 716.9L742.9 722.8L751.4 723.8L761.1 731.1L768.2 736.0L774.8 742.6L785.9 744.1L791.0 746.5L796.0 753.0L799.0 757.2L802.9 760.4L804.1 756.2L798.9 746.7L799.3 741.0L807.9 739.0L814.3 742.0L817.9 746.5L825.5 751.0L830.0 748.3L834.8 742.6L843.5 739.3L849.1 739.2L855.2 742.2L860.2 743.1L863.2 741.0L864.4 736.3L861.4 731.4L858.4 725.6L855.4 720.7L854.5 717.5L856.3 713.8L867.4 712.1L872.2 709.7L876.4 705.3L881.4 690.6L883.5 687.5L890.5 681.3L892.2 679.8L899.9 669.6L904.2 664.6L905.0 660.0M897.7 651.6L897.7 641.9L905.9 633.2L930.3 611.9L939.9 606.1L955.6 602.1L967.3 590.1L979.0 562.2L977.9 549.4L971.8 527.8L965.7 515.6L960.8 508.1L951.6 500.6L937.3 491.5L930.3 485.4L928.9 478.1L927.7 467.8L925.2 463.4L907.6 454.5L891.9 446.0L881.8 440.7L877.8 434.6L864.5 430.6L858.4 425.0L851.4 411.6L844.3 397.1L837.5 389.1L826.3 382.6L818.3 377.2L808.5 366.9L805.7 362.7L803.3 352.8L803.8 346.7L805.7 341.8L801.5 330.3L803.1 319.8L788.6 315.3L778.0 317.2" stroke="#00E5FF" stroke-width="3.5"/><path d="M350.4 693.7L348.2 695.0L346.0 695.8L343.5 696.6L341.2 697.1L337.5 697.5L335.7 697.6L333.5 697.5L329.1 696.5L326.2 696.1L324.2 695.9L321.6 695.9L312.0 695.8L309.5 695.5L307.0 694.8L304.7 693.7L302.9 692.6L301.2 691.3L299.6 689.7L298.4 688.3L297.2 686.4L293.2 676.6L292.8 675.1L292.6 672.8L292.9 670.5L298.5 653.0L299.6 650.2L300.8 647.5L302.3 644.8L304.0 642.2L305.9 639.9L308.1 637.4L310.7 635.1L314.1 632.6L324.8 623.2L326.7 621.8L329.1 620.3L331.8 618.9L338.8 615.6L340.5 615.1L343.2 614.4L345.8 613.8L349.2 613.3L351.9 612.9L362.2 612.3L364.9 611.6L366.9 610.3L375.0 603.8L376.3 603.1L377.9 602.6L382.1 602.3L383.7 602.0L385.0 600.9L385.5 599.3L385.1 597.6L383.4 596.2L381.8 596.2L378.9 597.5L377.1 597.6L375.9 595.7L376.8 593.8L378.2 592.1L379.4 590.5L389.5 574.1L390.5 572.5L391.6 571.4L393.0 570.7L396.6 569.5L397.7 568.4L397.8 566.6L396.4 563.8L395.1 562.5L393.5 561.7L391.7 561.6L387.0 561.9L384.5 562.1L382.5 561.9L377.4 561.2L374.5 561.1L362.0 561.4L360.5 560.8L359.6 558.9L360.2 557.3L362.0 556.0L369.7 551.9L372.5 550.3L383.7 540.8L384.9 539.6L386.7 538.3L396.4 531.7L397.7 530.1L398.6 528.5L399.0 527.0L399.0 524.0L396.3 522.6L386.4 523.2L371.2 521.7L368.0 518.7L368.2 512.4L369.9 506.8L364.6 505.1L360.9 500.1L363.2 497.2L367.4 493.3L369.9 489.4L372.1 486.4L379.5 479.9L382.4 474.7L378.2 469.4L373.5 464.1L369.2 461.0L362.7 458.4L355.5 455.0L352.2 450.4L350.7 445.8L352.7 443.8L361.5 439.6L362.5 434.1L356.4 431.6L356.4 424.3L357.3 415.9L363.1 409.4L355.8 396.8L347.1 393.7L347.5 385.2L346.0 377.9L337.8 374.8L329.3 372.3L316.4 377.0L307.8 381.5L302.4 383.2L297.5 378.3L298.9 370.6L296.2 347.0L291.5 337.5L286.6 332.0L271.2 327.2L268.3 326.1L265.1 324.0L261.9 321.6L258.1 318.6L255.1 315.5L252.7 312.4L251.0 309.6L249.5 306.4L248.7 303.0L248.3 297.8L247.9 295.1L245.0 281.9L244.8 278.9L244.7 276.0L244.9 272.3L245.5 268.6L246.2 264.3L247.7 259.9L249.8 256.6L256.7 246.6L257.7 244.5L257.8 242.2L257.7 238.3L258.2 236.1L259.7 233.5L260.4 231.2L261.0 228.5L260.3 226.0L257.8 224.5L250.2 220.5L232.1 206.8L221.7 204.3L209.4 202.6L205.2 200.2L204.7 197.6L207.6 192.9L215.6 187.1L218.6 181.3L218.7 176.8L205.6 171.7L195.6 156.6L188.9 152.7L167.7 155.2L154.8 150.9L153.0 149.8L151.1 147.0L135.9 129.1L134.4 127.1L132.6 125.0L130.7 123.4L128.8 122.2L126.9 121.1L124.9 120.3L122.8 119.6L120.8 119.2L118.6 119.0L116.2 119.0L113.8 119.3L111.6 119.9L97.9 124.4L96.1 124.7L93.5 124.7L91.6 123.7L90.3 121.8L90.1 119.8L92.6 112.6L93.2 110.6L93.7 108.3L94.6 103.2L94.9 100.6L94.5 97.9L93.8 96.0L88.7 86.6L87.3 84.4L85.3 81.7L81.0 77.2L78.2 75.0L74.4 72.7L69.7 69.9L66.4 68.4L62.6 67.1L59.0 66.2L54.9 65.6L49.8 65.3L45.9 65.2" stroke="#00E5FF" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/fr-bernex.json?v=7c986681" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;&quot;:&quot;Geen moeilijkheid bekend&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-bernex.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.33971,6.68045,46.35994,6.71713],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/fr-bernex.json"><div class="map-stage"><div class="map-view"><img src="/maps/fr-bernex-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Bernex" width="1000" height="813" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
-  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 5</p>
-  <ul class="rows"><li data-k="t0"><span>Bern'land</span><span class="v">1,5 km</span></li><li data-k="t1"><span>Chill Trail</span><span class="v">1,2 km</span></li><li data-k="t2"><span>La Verte</span><span class="v">750 m</span></li><li data-k="t3"><span>River Creek</span><span class="v">380 m</span></li><li data-k="t4"><span>Wood Roots</span><span class="v">130 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Geen moeilijkheid bekend · 5 · 3,9 km</p>
+  <ul class="rows tr"><li data-k="t0"><span>Bern'land</span><span class="v">1,5 km</span><small>Aarde</small></li><li data-k="t1"><span>Chill Trail</span><span class="v">1,2 km</span></li><li data-k="t2"><span>La Verte</span><span class="v">750 m</span></li><li data-k="t3"><span>River Creek</span><span class="v">380 m</span></li><li data-k="t4"><span>Wood Roots</span><span class="v">130 m</span></li></ul>
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows"><li data-k="l0"><span>Télésiège du Pré Richard</span><span class="v">Stoeltjeslift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Télésiège du Pré Richard</span><span class="v">Stoeltjeslift</span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>
@@ -233,7 +242,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=951e054a"></script>
+<script defer src="/park-map.js?v=fe45b461"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

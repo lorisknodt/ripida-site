@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Lioran: bike park, trail, impianti e mappa · Ripida</title>
-<meta name="description" content="Le Lioran (Francia): 3 trail ufficiali (nero 3). Mappa dei trail e tempi dei tuoi run con Ripida.">
+<meta name="description" content="Le Lioran (Francia): 3 trail ufficiali (nero 3) per 1,5 km. Trail più lungo: Vulpin (640 m). Mappa dei trail e tempi dei tuoi run con Ripida.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/it/parks/fr-le-lioran/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/fr-le-lioran/">
@@ -14,11 +14,14 @@
 <link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/fr-le-lioran/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/fr-le-lioran/">
 <meta property="og:title" content="Le Lioran: bike park, trail, impianti e mappa · Ripida">
-<meta property="og:description" content="Le Lioran (Francia): 3 trail ufficiali (nero 3). Mappa dei trail e tempi dei tuoi run con Ripida.">
+<meta property="og:description" content="Le Lioran (Francia): 3 trail ufficiali (nero 3) per 1,5 km. Trail più lungo: Vulpin (640 m). Mappa dei trail e tempi dei tuoi run con Ripida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/it/parks/fr-le-lioran/">
 <meta property="og:site_name" content="Ripida">
-<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta property="og:image" content="https://ripida.com/maps/fr-le-lioran-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mappa dei trail ufficiali e degli impianti aperti alle bici di Le Lioran">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link href="/fonts/fonts.css" rel="stylesheet">
@@ -76,6 +79,11 @@ footer a{display:inline-block;padding:10px 0}
 .cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .cols a{color:var(--tx);text-decoration:none}
 .cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -167,6 +175,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/it/"},{"@type":"ListItem","position":2,"name":"Bike park","item":"https://ripida.com/it/parks/"},{"@type":"ListItem","position":3,"name":"Le Lioran","item":"https://ripida.com/it/parks/fr-le-lioran/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/it/parks/fr-le-lioran/#page","url":"https://ripida.com/it/parks/fr-le-lioran/","name":"Le Lioran: bike park, trail, impianti e mappa · Ripida","description":"Le Lioran (Francia): 3 trail ufficiali (nero 3) per 1,5 km. Trail più lungo: Vulpin (640 m). Mappa dei trail e tempi dei tuoi run con Ripida.","inLanguage":"it","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/fr-le-lioran-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/fr-le-lioran/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/fr-le-lioran-trail-map.png","url":"https://ripida.com/maps/fr-le-lioran-trail-map.png","contentUrl":"https://ripida.com/maps/fr-le-lioran-trail-map.png","width":1200,"height":630,"caption":"Mappa dei trail ufficiali e degli impianti aperti alle bici di Le Lioran","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/fr-le-lioran/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Le Lioran","geo":{"@type":"GeoCoordinates","latitude":45.069,"longitude":2.76},"address":{"@type":"PostalAddress","addressCountry":"FR"},"image":"https://ripida.com/maps/fr-le-lioran-trail-map.png","hasMap":"https://ripida.com/maps/fr-le-lioran-trail-map.svg"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -199,12 +208,12 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Le Lioran ha 3 trail ufficiali, 1,5 km in tutto. Il più lungo è Vulpin (640 m).</p>
 
   <h2>Mappa dei trail</h2>
-  <div class="map" id="map" data-src="/park-data/fr-le-lioran.json?v=81ffb4d3" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;black&quot;:&quot;Nero&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-le-lioran.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.08112,2.72032,45.09646,2.73677],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/fr-le-lioran.json"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 492" role="img" aria-label="Mappa dei trail ufficiali e degli impianti aperti alle bici di Le Lioran" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M547.9 442.8L556.4 437.1L561.3 426.8L563.0 422.0L570.2 412.7L586.5 401.4L599.2 399.6L615.7 401.9L635.8 400.4L648.0 398.2L654.3 396.6L668.9 395.1L684.9 394.5L703.9 394.4L732.8 388.6L751.9 385.0L767.1 383.7L789.9 382.4L812.4 379.6L836.1 378.8L853.0 377.9L869.1 377.7L883.2 378.9L893.9 379.1L900.9 380.6L908.6 383.7L917.1 385.4L923.0 386.8L930.9 386.7L934.0 383.7L933.2 377.7L930.1 372.7L927.0 368.5L924.0 365.9L922.0 364.0L915.1 359.3L909.6 356.8L905.5 353.8L899.3 350.7L894.9 346.9L887.7 341.2L882.7 338.1L881.8 333.1L879.0 331.4L881.2 327.3L882.8 321.3L882.7 316.4L878.4 312.6L872.6 303.9L868.7 297.1L863.9 288.0L859.0 279.0L854.0 273.9L851.5 270.7L854.2 267.5L864.3 258.7L871.2 253.8L877.3 246.9L886.3 242.2L891.4 235.3L896.6 225.2L898.4 217.1L899.5 208.4M30.1 209.6L45.4 211.6L56.1 213.1L69.9 213.8L81.2 211.1L91.0 208.6L101.1 192.7L109.1 174.7L121.1 160.9L133.7 144.3L146.2 141.0L158.5 127.3L165.8 119.7L168.1 108.4L169.5 102.5L178.4 100.0L187.6 100.1L198.9 101.5L206.2 106.0L213.7 111.7L225.2 112.8L240.5 114.6L246.0 115.1L253.3 114.9L258.7 118.6L264.0 124.5L271.0 133.1L277.3 133.7L286.8 129.4L296.6 124.1L302.9 120.7L309.5 118.3L317.5 118.7L323.2 118.9L326.3 115.9L327.1 112.0L327.8 106.9L329.2 103.1L331.5 99.5L335.9 95.4L341.9 92.2L347.7 86.8L351.2 82.7L356.8 76.3L361.2 72.5L365.6 70.0L371.8 66.5L377.2 64.9L401.8 58.9M178.0 364.7L185.4 361.8L193.2 356.5L202.3 351.1L210.3 347.6L215.9 345.4L216.9 341.6L227.8 340.3L236.1 337.9L245.6 336.8L255.1 333.4L265.0 328.6L268.9 320.9L272.3 312.8L278.9 308.9L293.7 307.6L305.0 305.7L316.4 298.4L324.6 291.1L332.2 285.0L339.8 279.8L351.0 273.8L357.8 267.7L366.7 257.3L374.6 248.6L387.6 241.8L394.9 235.8L405.3 232.4L417.5 227.1L425.1 221.6L435.1 214.6L440.2 210.0L448.1 203.1L462.6 198.4L475.5 193.0L489.7 187.8L501.5 180.1L509.1 172.9L510.8 170.1" stroke="#C9CDD3" stroke-width="6"/><path d="M547.9 442.8L556.4 437.1L561.3 426.8L563.0 422.0L570.2 412.7L586.5 401.4L599.2 399.6L615.7 401.9L635.8 400.4L648.0 398.2L654.3 396.6L668.9 395.1L684.9 394.5L703.9 394.4L732.8 388.6L751.9 385.0L767.1 383.7L789.9 382.4L812.4 379.6L836.1 378.8L853.0 377.9L869.1 377.7L883.2 378.9L893.9 379.1L900.9 380.6L908.6 383.7L917.1 385.4L923.0 386.8L930.9 386.7L934.0 383.7L933.2 377.7L930.1 372.7L927.0 368.5L924.0 365.9L922.0 364.0L915.1 359.3L909.6 356.8L905.5 353.8L899.3 350.7L894.9 346.9L887.7 341.2L882.7 338.1L881.8 333.1L879.0 331.4L881.2 327.3L882.8 321.3L882.7 316.4L878.4 312.6L872.6 303.9L868.7 297.1L863.9 288.0L859.0 279.0L854.0 273.9L851.5 270.7L854.2 267.5L864.3 258.7L871.2 253.8L877.3 246.9L886.3 242.2L891.4 235.3L896.6 225.2L898.4 217.1L899.5 208.4M30.1 209.6L45.4 211.6L56.1 213.1L69.9 213.8L81.2 211.1L91.0 208.6L101.1 192.7L109.1 174.7L121.1 160.9L133.7 144.3L146.2 141.0L158.5 127.3L165.8 119.7L168.1 108.4L169.5 102.5L178.4 100.0L187.6 100.1L198.9 101.5L206.2 106.0L213.7 111.7L225.2 112.8L240.5 114.6L246.0 115.1L253.3 114.9L258.7 118.6L264.0 124.5L271.0 133.1L277.3 133.7L286.8 129.4L296.6 124.1L302.9 120.7L309.5 118.3L317.5 118.7L323.2 118.9L326.3 115.9L327.1 112.0L327.8 106.9L329.2 103.1L331.5 99.5L335.9 95.4L341.9 92.2L347.7 86.8L351.2 82.7L356.8 76.3L361.2 72.5L365.6 70.0L371.8 66.5L377.2 64.9L401.8 58.9M178.0 364.7L185.4 361.8L193.2 356.5L202.3 351.1L210.3 347.6L215.9 345.4L216.9 341.6L227.8 340.3L236.1 337.9L245.6 336.8L255.1 333.4L265.0 328.6L268.9 320.9L272.3 312.8L278.9 308.9L293.7 307.6L305.0 305.7L316.4 298.4L324.6 291.1L332.2 285.0L339.8 279.8L351.0 273.8L357.8 267.7L366.7 257.3L374.6 248.6L387.6 241.8L394.9 235.8L405.3 232.4L417.5 227.1L425.1 221.6L435.1 214.6L440.2 210.0L448.1 203.1L462.6 198.4L475.5 193.0L489.7 187.8L501.5 180.1L509.1 172.9L510.8 170.1" stroke="#0B0B0C" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/fr-le-lioran.json?v=81ffb4d3" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;black&quot;:&quot;Nero&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-le-lioran.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.08112,2.72032,45.09646,2.73677],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/fr-le-lioran.json"><div class="map-stage"><div class="map-view"><img src="/maps/fr-le-lioran-trail-map.svg" alt="Mappa dei trail ufficiali e degli impianti aperti alle bici di Le Lioran" width="1000" height="492" decoding="async"></div></div></div>
   <p class="note">I trail sono colorati per difficoltà.<span class="pick-note"> Scegli un trail sulla mappa o nella lista per vedere dove passa.</span></p>
 
   <h2>Trail ufficiali</h2>
-  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 3</p>
-  <ul class="rows"><li data-k="t0"><span>Vulpin</span><span class="v">640 m</span></li><li data-k="t1"><span>Sapinette</span><span class="v">470 m</span></li><li data-k="t2"><span>NoFlow</span><span class="v">400 m</span></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 3 · 1,5 km</p>
+  <ul class="rows tr"><li data-k="t0"><span>Vulpin</span><span class="v">640 m</span><small>S3 · Senso unico</small></li><li data-k="t1"><span>Sapinette</span><span class="v">470 m</span><small>S4 · Senso unico</small></li><li data-k="t2"><span>NoFlow</span><span class="v">400 m</span><small>S3 · Senso unico</small></li></ul>
   <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
 
 
@@ -228,7 +237,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=951e054a"></script>
+<script defer src="/park-map.js?v=fe45b461"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

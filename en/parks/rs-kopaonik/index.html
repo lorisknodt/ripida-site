@@ -125,6 +125,17 @@ footer a{display:inline-block;padding:10px 0}
 .leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
 .leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
 .leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
 @media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
 @media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
 
@@ -188,7 +199,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="intro">Kopaonik has 3 official trails, 1.2 km in total. The longest is Струга (640 m).</p>
 
   <h2>Trail map</h2>
-  <div class="map" id="map" data-src="/park-data/rs-kopaonik.json?v=235a5de1" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/rs-kopaonik.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[43.27378,20.80171,43.28166,20.82549],&quot;lang&quot;:&quot;en&quot;}"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Map of the official trails and bike lifts at Kopaonik" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M235.0 485.8L256.3 447.2" stroke="#0A84FF" stroke-width="3.5"/><path d="M459.8 711.4L450.3 723.7L413.1 756.4L412.6 767.3L452.8 796.6L484.5 813.9L520.2 834.2L520.7 844.7L510.3 854.1L506.3 859.5L511.3 866.0L521.2 863.5L540.0 859.5L557.9 864.0L569.3 879.4L591.6 883.8L623.3 891.8L636.2 900.7L623.8 912.1L608.5 934.4L600.0 940.3L606.0 951.7L628.3 955.2L653.6 956.7L671.4 949.8L675.4 954.2L647.1 974.1L630.8 985.0L632.2 993.9L643.6 992.9L666.4 984.0L689.3 984.0L720.5 982.0L739.0 984.7L740.9 999.4L724.5 1008.3L721.4 1022.7L727.7 1035.3" stroke="#0A84FF" stroke-width="3.5"/><path d="M261.0 31.3L268.3 63.3L285.3 77.3L302.9 80.8L318.1 91.9L313.4 100.7L297.0 111.3L307.0 121.8L381.3 148.1L397.7 165.7L414.1 191.5L417.6 205.5L404.2 212.5L375.5 201.4L353.2 204.9L336.8 219.0L399.5 260.5L401.8 279.3L411.2 288.1L405.9 293.9L422.3 319.1L419.4 347.8L435.2 361.2L433.4 391.7L453.3 428.0L462.7 453.7L462.7 491.8L487.5 531.5L466.7 562.6L465.2 580.4L476.6 606.2L491.9 624.0L488.5 633.5L488.0 646.4L488.5 674.1L459.8 711.4" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
+  <div class="map" id="map" data-src="/park-data/rs-kopaonik.json?v=235a5de1" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/rs-kopaonik.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[43.27378,20.80171,43.28166,20.82549],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/rs-kopaonik.json"><div class="map-stage"><div class="map-view"><svg viewBox="0 0 1000 1100" role="img" aria-label="Map of the official trails and bike lifts at Kopaonik" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M235.0 485.8L256.3 447.2" stroke="#0A84FF" stroke-width="3.5"/><path d="M459.8 711.4L450.3 723.7L413.1 756.4L412.6 767.3L452.8 796.6L484.5 813.9L520.2 834.2L520.7 844.7L510.3 854.1L506.3 859.5L511.3 866.0L521.2 863.5L540.0 859.5L557.9 864.0L569.3 879.4L591.6 883.8L623.3 891.8L636.2 900.7L623.8 912.1L608.5 934.4L600.0 940.3L606.0 951.7L628.3 955.2L653.6 956.7L671.4 949.8L675.4 954.2L647.1 974.1L630.8 985.0L632.2 993.9L643.6 992.9L666.4 984.0L689.3 984.0L720.5 982.0L739.0 984.7L740.9 999.4L724.5 1008.3L721.4 1022.7L727.7 1035.3" stroke="#0A84FF" stroke-width="3.5"/><path d="M261.0 31.3L268.3 63.3L285.3 77.3L302.9 80.8L318.1 91.9L313.4 100.7L297.0 111.3L307.0 121.8L381.3 148.1L397.7 165.7L414.1 191.5L417.6 205.5L404.2 212.5L375.5 201.4L353.2 204.9L336.8 219.0L399.5 260.5L401.8 279.3L411.2 288.1L405.9 293.9L422.3 319.1L419.4 347.8L435.2 361.2L433.4 391.7L453.3 428.0L462.7 453.7L462.7 491.8L487.5 531.5L466.7 562.6L465.2 580.4L476.6 606.2L491.9 624.0L488.5 633.5L488.0 646.4L488.5 674.1L459.8 711.4" stroke="#0A84FF" stroke-width="3.5"/></svg></div></div></div>
   <p class="note">Trails are coloured by difficulty.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
   <h2>Official trails</h2>
@@ -217,7 +228,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/park-map.js?v=6a0f9df1"></script>
+<script defer src="/park-map.js?v=951e054a"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

@@ -2,6 +2,9 @@
 // PARK_MAP de build_site.py). Sans ce script, la page garde son dessin SVG figé et sa liste.
 // Leaflet (site/vendor/leaflet-1.9.4) dessine les trails de /park-data/<id>.json : déplacer, zoomer,
 // choisir un trail ou une remontée sur la carte ou dans la liste, filtrer par difficulté.
+// Relief (data-relief, fait par scripts/build_park_relief.mjs) : ombrage du terrain et courbes de
+// niveau sous les lignes, flèches de sens sur les remontées (vers le haut) et sur le trail choisi
+// (vers le bas), altitude des gares et des deux bouts du trail choisi.
 (() => {
   const box = document.getElementById('map');
   if (!box || !window.L || !box.dataset.src) return;
@@ -119,7 +122,7 @@
       const row = document.querySelector(`li[data-k="${key}"]`);
       const name = row ? row.firstElementChild.textContent : '';
       const hit = L.polyline(parts, { renderer: hitR, pane: 'hit', opacity: 0, weight: 22, bubblingMouseEvents: false }).addTo(map);
-      const it = { key, g: grade, row, name, bounds: hit.getBounds(), els: lines.map((l) => l.getElement()), hit: hit.getElement() };
+      const it = { key, g: grade, row, name, parts, bounds: hit.getBounds(), els: lines.map((l) => l.getElement()), hit: hit.getElement() };
       if (name) hit.bindTooltip(name, { sticky: true, direction: 'top', offset: [0, -10], className: 'tip' });
       hit.on('click', () => select(key, false));
       hit.on('mouseover', () => hover(it, true));
@@ -179,8 +182,115 @@
         dot.style.setProperty('--c', it.g === 'lift' ? '#A78BFA' : COLOR[it.g] || '#00E5FF');
         pill.querySelector('b').textContent = it.name;
         const v = it.row ? it.row.querySelector('.v') : null;
-        pill.querySelector('.meta').textContent = [it.g === 'lift' ? null : T.g[it.g], v && v.textContent].filter(Boolean).join(' · ');
+        pill.querySelector('.meta').textContent = [it.g === 'lift' ? null : T.g[it.g], v && v.textContent, span(it)].filter(Boolean).join(' · ');
       }
+      marks();
+    }
+
+    // ---- relief : ombrage, courbes de niveau, sens et altitudes ----
+    let relief = null;
+    const lang = document.documentElement.lang || 'en';
+    // le modèle de terrain a une maille de 10 à 30 m : altitudes arrondies à 10 m
+    const alt = (m) => `${(Math.round(m / 10) * 10).toLocaleString(lang)}\u00A0m`;
+    const info = (it) => (relief ? relief[it.key[0]][+it.key.slice(1)] : null);
+    /** « 2 270 → 1 350 m » : un trail du haut vers le bas, une remontée du bas vers le haut. */
+    function span(it) {
+      const r = info(it);
+      if (!r || r.hi[2] - r.lo[2] < 20) return null;
+      const [a, b] = it.g === 'lift' ? [r.lo, r.hi] : [r.hi, r.lo];
+      return `${alt(a[2]).replace(/\u00A0m$/, '')} → ${alt(b[2])}`;
+    }
+    for (const [name, z] of [['relief', 250], ['contours', 260], ['arrows', 440], ['alts', 460]]) {
+      const pane = map.createPane(name);
+      pane.style.zIndex = z;
+      pane.style.pointerEvents = 'none';
+    }
+    const markLayer = L.layerGroup().addTo(map), contourLabels = L.layerGroup().addTo(map);
+    const chevron = (deg, cls) => L.divIcon({
+      className: `arr ${cls}`, iconSize: [16, 16],
+      html: `<svg viewBox="-8 -8 16 16" width="16" height="16" style="transform:rotate(${deg.toFixed(0)}deg)" aria-hidden="true"><path class="o" d="M-3 -5 3 0-3 5"/><path class="i" d="M-3 -5 3 0-3 5"/></svg>`,
+    });
+    /** Chevrons le long d'un tracé, dans son sens, tous les `step` points d'écran. */
+    function arrows(pts, cls, step) {
+      const q = pts.map((ll) => map.latLngToLayerPoint(ll));
+      let total = 0;
+      for (let i = 1; i < q.length; i += 1) total += q[i].distanceTo(q[i - 1]);
+      if (total < 28) return;
+      // réparties sur la longueur : au moins une flèche, jamais collée à un bout
+      const n = Math.max(1, Math.round(total / step));
+      let next = total / n / 2, run = 0;
+      for (let i = 1; i < q.length; i += 1) {
+        const len = q[i].distanceTo(q[i - 1]);
+        while (len && next <= run + len) {
+          const f = (next - run) / len;
+          const at = L.point(q[i - 1].x + (q[i].x - q[i - 1].x) * f, q[i - 1].y + (q[i].y - q[i - 1].y) * f);
+          const deg = (Math.atan2(q[i].y - q[i - 1].y, q[i].x - q[i - 1].x) * 180) / Math.PI;
+          L.marker(map.layerPointToLatLng(at), { icon: chevron(deg, cls), pane: 'arrows', interactive: false, keyboard: false }).addTo(markLayer);
+          next += total / n;
+        }
+        run += len;
+      }
+    }
+    /** Étiquettes d'altitude, les plus importantes d'abord : une étiquette qui en toucherait une
+     *  autre n'est pas posée. */
+    function labels(list, layer, gap) {
+      const placed = [];
+      for (const [ll, text, cls] of list) {
+        const p = map.latLngToLayerPoint(ll);
+        if (placed.some((o) => Math.abs(o.x - p.x) < gap[0] && Math.abs(o.y - p.y) < gap[1])) continue;
+        placed.push(p);
+        L.marker(ll, { icon: L.divIcon({ className: `alt ${cls}`, iconSize: [0, 0], html: `<span>${text}</span>` }), pane: 'alts', interactive: false, keyboard: false }).addTo(layer);
+      }
+    }
+    function marks() {
+      markLayer.clearLayers();
+      if (!relief) return;
+      const list = [];
+      for (const it of items.values()) {
+        const lift = it.g === 'lift';
+        if (!(sel ? it.key === sel : lift)) continue;
+        const r = info(it);
+        if (!r) continue;
+        // remontée : flèches vers le haut ; trail : vers le bas
+        it.parts.forEach((c, i) => {
+          const d = r.d[i];
+          if (d === '-') return;
+          arrows((d === 'u') === lift ? c : [...c].reverse(), lift ? 'lift' : 'trail', lift ? 56 : 72);
+        });
+        if (r.hi[2] - r.lo[2] >= 20) {
+          const cls = lift ? 'lift' : 'trail';
+          const row = [[[r.hi[0], r.hi[1]], alt(r.hi[2]), `${cls} hi`], [[r.lo[0], r.lo[1]], alt(r.lo[2]), `${cls} lo`]];
+          if (it.key === sel) list.unshift(...row); else list.push(...row);
+        }
+      }
+      labels(list, markLayer, [58, 22]);
+    }
+    function contourMarks() {
+      contourLabels.clearLayers();
+      if (!relief) return;
+      // vue d'ensemble : courbes serrées, donc discrètes ; de près, elles s'espacent et se renforcent
+      map.getPane('contours').style.opacity = Math.min(1, 0.62 + 0.19 * Math.max(0, map.getZoom() - map.getBoundsZoom(home)));
+      labels(relief.cl, contourLabels, [90, 60]);
+    }
+    if (box.dataset.relief && !light) {
+      fetch(box.dataset.relief).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then((J) => {
+        L.imageOverlay(J.img, J.b, { pane: 'relief', interactive: false, className: 'relief' }).addTo(map);
+        const C = L.canvas({ pane: 'contours', padding: 0.3 });
+        J.cl = [];
+        for (const c of J.c) {
+          const main = c.e % (J.iv * 5) === 0;
+          const parts = c.p.map(dec);
+          L.polyline(parts, { renderer: C, interactive: false, color: '#FFFFFF', opacity: main ? 0.3 : 0.14, weight: main ? 1.3 : 1 }).addTo(map);
+          // altitude écrite sur les courbes maîtresses assez longues, vers leur milieu
+          if (main) for (const p of parts) if (p.length > 24) J.cl.push([p[p.length >> 1], c.e.toLocaleString(lang), 'curve']);
+        }
+        view.classList.add('has-relief');
+        map.attributionControl.addAttribution('<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>');
+        relief = J;
+        apply();
+        contourMarks();
+      }).catch(() => {});
+      map.on('zoomend', () => { marks(); contourMarks(); });
     }
 
     function fit(b, pad) {

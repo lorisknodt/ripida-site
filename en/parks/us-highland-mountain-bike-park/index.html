@@ -84,6 +84,24 @@ footer a{display:inline-block;padding:10px 0}
 .rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 .rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
 .rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -174,7 +192,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .x{display:block}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/en/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/en/parks/"},{"@type":"ListItem","position":3,"name":"Highland Mountain Bike Park","item":"https://ripida.com/en/parks/us-highland-mountain-bike-park/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/en/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/en/parks/"},{"@type":"ListItem","position":3,"name":"United States","item":"https://ripida.com/en/parks/united-states/"},{"@type":"ListItem","position":4,"name":"Highland Mountain Bike Park","item":"https://ripida.com/en/parks/us-highland-mountain-bike-park/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/en/parks/us-highland-mountain-bike-park/#page","url":"https://ripida.com/en/parks/us-highland-mountain-bike-park/","name":"Highland Mountain Bike Park: trails, lifts and trail map · Ripida","description":"Highland Mountain Bike Park, United States: 11 official trails (green 3, blue 2, black 4, double black 2) over 11.0 km. Trail map and run timing with Ripida.","inLanguage":"en","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/us-highland-mountain-bike-park-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/us-highland-mountain-bike-park/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/us-highland-mountain-bike-park-trail-map.png","url":"https://ripida.com/maps/us-highland-mountain-bike-park-trail-map.png","contentUrl":"https://ripida.com/maps/us-highland-mountain-bike-park-trail-map.png","width":1200,"height":630,"caption":"Map of the official trails and bike lifts at Highland Mountain Bike Park","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/us-highland-mountain-bike-park/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Highland Mountain Bike Park","geo":{"@type":"GeoCoordinates","latitude":43.405,"longitude":-71.553},"address":{"@type":"PostalAddress","addressCountry":"US"},"image":"https://ripida.com/maps/us-highland-mountain-bike-park-trail-map.png","hasMap":"https://ripida.com/maps/us-highland-mountain-bike-park-trail-map.svg"}]}</script>
 </head>
 <body>
@@ -197,7 +215,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   </div>
 </header>
 <main class="wrap">
-  <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li>Highland Mountain Bike Park</li></ol>
+  <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/united-states/">United States</a></li><li>Highland Mountain Bike Park</li></ol>
   <p class="kicker">Bike park</p>
   <h1>Highland Mountain Bike Park</h1>
   <p class="where">Northfield, New Hampshire, United States</p>

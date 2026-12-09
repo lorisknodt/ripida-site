@@ -84,6 +84,24 @@ footer a{display:inline-block;padding:10px 0}
 .rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 .rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
 .rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -174,7 +192,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .x{display:block}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/en/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/en/parks/"},{"@type":"ListItem","position":3,"name":"Kasina","item":"https://ripida.com/en/parks/pl-kasina/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/en/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/en/parks/"},{"@type":"ListItem","position":3,"name":"Poland","item":"https://ripida.com/en/parks/poland/"},{"@type":"ListItem","position":4,"name":"Kasina","item":"https://ripida.com/en/parks/pl-kasina/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/en/parks/pl-kasina/#page","url":"https://ripida.com/en/parks/pl-kasina/","name":"Kasina bike park: trails, lifts and trail map · Ripida","description":"Kasina bike park, województwo małopolskie, Poland: 4 official trails over 7.2 km. Longest trail: Cooler (2.4 km). Trail map and run timing with Ripida.","inLanguage":"en","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/pl-kasina-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/pl-kasina/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/pl-kasina-trail-map.png","url":"https://ripida.com/maps/pl-kasina-trail-map.png","contentUrl":"https://ripida.com/maps/pl-kasina-trail-map.png","width":1200,"height":630,"caption":"Map of the official trails and bike lifts at Kasina","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/pl-kasina/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Kasina","geo":{"@type":"GeoCoordinates","latitude":49.723,"longitude":20.139},"address":{"@type":"PostalAddress","addressCountry":"PL"},"image":"https://ripida.com/maps/pl-kasina-trail-map.png","hasMap":"https://ripida.com/maps/pl-kasina-trail-map.svg"}]}</script>
 </head>
 <body>
@@ -197,7 +215,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   </div>
 </header>
 <main class="wrap">
-  <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li>Kasina</li></ol>
+  <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/poland/">Poland</a></li><li>Kasina</li></ol>
   <p class="kicker">Bike park</p>
   <h1>Kasina</h1>
   <p class="where">Kasina Wielka, województwo małopolskie, Poland</p>

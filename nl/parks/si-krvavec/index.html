@@ -84,6 +84,24 @@ footer a{display:inline-block;padding:10px 0}
 .rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 .rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
 .rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -174,7 +192,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .x{display:block}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Krvavec","item":"https://ripida.com/nl/parks/si-krvavec/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Slovenië","item":"https://ripida.com/nl/parks/slovenie/"},{"@type":"ListItem","position":4,"name":"Krvavec","item":"https://ripida.com/nl/parks/si-krvavec/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/nl/parks/si-krvavec/#page","url":"https://ripida.com/nl/parks/si-krvavec/","name":"Krvavec: bikepark, trails, liften en kaart · Ripida","description":"Krvavec (Slovenië): 4 officiële trails van samen 5,5 km. Langste trail: Jezerca MTB trail (2,4 km). Trailkaart en tijden van je runs met Ripida.","inLanguage":"nl","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/si-krvavec-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/si-krvavec/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/si-krvavec-trail-map.png","url":"https://ripida.com/maps/si-krvavec-trail-map.png","contentUrl":"https://ripida.com/maps/si-krvavec-trail-map.png","width":1200,"height":630,"caption":"Kaart van de officiële trails en de liften voor fietsen in Krvavec","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/si-krvavec/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Krvavec","geo":{"@type":"GeoCoordinates","latitude":46.29,"longitude":14.535},"address":{"@type":"PostalAddress","addressCountry":"SI"},"image":"https://ripida.com/maps/si-krvavec-trail-map.png","hasMap":"https://ripida.com/maps/si-krvavec-trail-map.svg"}]}</script>
 </head>
 <body>
@@ -197,7 +215,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   </div>
 </header>
 <main class="wrap">
-  <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li>Krvavec</li></ol>
+  <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li><a href="/nl/parks/slovenie/">Slovenië</a></li><li>Krvavec</li></ol>
   <p class="kicker">Bikepark</p>
   <h1>Krvavec</h1>
   <p class="where">Cerklje na Gorenjskem, Gorenjska, Slovenië</p>

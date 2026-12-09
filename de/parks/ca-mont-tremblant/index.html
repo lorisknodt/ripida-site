@@ -84,6 +84,24 @@ footer a{display:inline-block;padding:10px 0}
 .rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
 .rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
 .rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -174,7 +192,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .top.open .menu-btn .x{display:block}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://ripida.com/de/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/de/parks/"},{"@type":"ListItem","position":3,"name":"Mont Tremblant","item":"https://ripida.com/de/parks/ca-mont-tremblant/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://ripida.com/de/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/de/parks/"},{"@type":"ListItem","position":3,"name":"Kanada","item":"https://ripida.com/de/parks/kanada/"},{"@type":"ListItem","position":4,"name":"Mont Tremblant","item":"https://ripida.com/de/parks/ca-mont-tremblant/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/de/parks/ca-mont-tremblant/#page","url":"https://ripida.com/de/parks/ca-mont-tremblant/","name":"Mont Tremblant: Bikepark, Trails, Lifte und Karte · Ripida","description":"Mont Tremblant (Kanada): 49 offizielle Trails (grün 15, blau 14, schwarz 15, doppelschwarz 5) auf 81,0 km. Trail-Karte und Zeiten deiner Runs mit Ripida.","inLanguage":"de","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-04","primaryImageOfPage":{"@id":"https://ripida.com/maps/ca-mont-tremblant-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/ca-mont-tremblant/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/ca-mont-tremblant-trail-map.png","url":"https://ripida.com/maps/ca-mont-tremblant-trail-map.png","contentUrl":"https://ripida.com/maps/ca-mont-tremblant-trail-map.png","width":1200,"height":630,"caption":"Karte der offiziellen Trails und der Lifte mit Bike-Transport in Mont Tremblant","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/ca-mont-tremblant/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Mont Tremblant","geo":{"@type":"GeoCoordinates","latitude":46.21,"longitude":-74.585},"address":{"@type":"PostalAddress","addressCountry":"CA"},"image":"https://ripida.com/maps/ca-mont-tremblant-trail-map.png","hasMap":"https://ripida.com/maps/ca-mont-tremblant-trail-map.svg"}]}</script>
 </head>
 <body>
@@ -197,7 +215,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   </div>
 </header>
 <main class="wrap">
-  <ol class="crumbs"><li><a href="/de/">Start</a></li><li><a href="/de/parks/">Bikeparks</a></li><li>Mont Tremblant</li></ol>
+  <ol class="crumbs"><li><a href="/de/">Start</a></li><li><a href="/de/parks/">Bikeparks</a></li><li><a href="/de/parks/kanada/">Kanada</a></li><li>Mont Tremblant</li></ol>
   <p class="kicker">Bikepark</p>
   <h1>Mont Tremblant</h1>
   <p class="where">Mont-Tremblant, Québec, Kanada</p>

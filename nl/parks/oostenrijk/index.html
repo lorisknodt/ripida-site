@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oostenrijk: bikeparks, trails en liften · Ripida</title>
+<meta name="description" content="Oostenrijk: 34 bikeparks, 336 officiële trails en 90 liften voor fietsen. Voor elk park een trailkaart met kleuren per moeilijkheid.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/nl/parks/oostenrijk/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/autriche/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/austria/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/oesterreich/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/austria/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/oostenrijk/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/austria/">
+<meta property="og:title" content="Oostenrijk: bikeparks, trails en liften · Ripida">
+<meta property="og:description" content="Oostenrijk: 34 bikeparks, 336 officiële trails en 90 liften voor fietsen. Voor elk park een trailkaart met kleuren per moeilijkheid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/nl/parks/oostenrijk/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ripida.com/nl/"},{"@type":"ListItem","position":2,"name":"Bikeparks","item":"https://ripida.com/nl/parks/"},{"@type":"ListItem","position":3,"name":"Oostenrijk","item":"https://ripida.com/nl/parks/oostenrijk/"}]},{"@type":"CollectionPage","@id":"https://ripida.com/nl/parks/oostenrijk/#page","url":"https://ripida.com/nl/parks/oostenrijk/","name":"Oostenrijk: bikeparks, trails en liften · Ripida","description":"Oostenrijk: 34 bikeparks, 336 officiële trails en 90 liften voor fietsen. Voor elk park een trailkaart met kleuren per moeilijkheid.","inLanguage":"nl","isPartOf":{"@id":"https://ripida.com/#site"},"mainEntity":{"@type":"ItemList","numberOfItems":34,"itemListElement":[{"@type":"ListItem","position":1,"name":"Sölden","url":"https://ripida.com/nl/parks/at-solden/"},{"@type":"ListItem","position":2,"name":"Nauders","url":"https://ripida.com/nl/parks/at-nauders/"},{"@type":"ListItem","position":3,"name":"Saalbach-Hinterglemm","url":"https://ripida.com/nl/parks/at-saalbach-hinterglemm/"},{"@type":"ListItem","position":4,"name":"Schladming","url":"https://ripida.com/nl/parks/at-schladming/"},{"@type":"ListItem","position":5,"name":"Leogang","url":"https://ripida.com/nl/parks/at-leogang/"},{"@type":"ListItem","position":6,"name":"St. Radegund bei Graz","url":"https://ripida.com/nl/parks/at-st-radegund-bei-graz/"},{"@type":"ListItem","position":7,"name":"Petzen","url":"https://ripida.com/nl/parks/at-petzen/"},{"@type":"ListItem","position":8,"name":"Bikepark Serfaus-Fiss-Ladis","url":"https://ripida.com/nl/parks/at-bikepark-serfaus-fiss-ladis/"},{"@type":"ListItem","position":9,"name":"Semmering Bikepark","url":"https://ripida.com/nl/parks/at-semmering-bikepark/"},{"@type":"ListItem","position":10,"name":"Bürserberg","url":"https://ripida.com/nl/parks/at-burserberg/"},{"@type":"ListItem","position":11,"name":"St. Corona am Wechsel","url":"https://ripida.com/nl/parks/at-st-corona-am-wechsel/"},{"@type":"ListItem","position":12,"name":"Turracher Höhe","url":"https://ripida.com/nl/parks/at-turracher-hohe/"},{"@type":"ListItem","position":13,"name":"Muttereralm","url":"https://ripida.com/nl/parks/at-muttereralm/"},{"@type":"ListItem","position":14,"name":"Kitzbühel","url":"https://ripida.com/nl/parks/at-kitzbuhel/"},{"@type":"ListItem","position":15,"name":"Galtür","url":"https://ripida.com/nl/parks/at-galtur/"},{"@type":"ListItem","position":16,"name":"Lermoos","url":"https://ripida.com/nl/parks/at-lermoos/"},{"@type":"ListItem","position":17,"name":"Innsbruck","url":"https://ripida.com/nl/parks/at-innsbruck/"},{"@type":"ListItem","position":18,"name":"Fieberbrunn","url":"https://ripida.com/nl/parks/at-fieberbrunn/"},{"@type":"ListItem","position":19,"name":"Bikepark Oberndorf","url":"https://ripida.com/nl/parks/at-bikepark-oberndorf/"},{"@type":"ListItem","position":20,"name":"Gerlos","url":"https://ripida.com/nl/parks/at-gerlos/"},{"@type":"ListItem","position":21,"name":"Nassfeld","url":"https://ripida.com/nl/parks/at-nassfeld/"},{"@type":"ListItem","position":22,"name":"Leutasch","url":"https://ripida.com/nl/parks/at-leutasch/"},{"@type":"ListItem","position":23,"name":"Lienz","url":"https://ripida.com/nl/parks/at-lienz/"},{"@type":"ListItem","position":24,"name":"Kirchberg in Tirol","url":"https://ripida.com/nl/parks/at-kirchberg-in-tirol/"},{"@type":"ListItem","position":25,"name":"Nenzing","url":"https://ripida.com/nl/parks/at-nenzing/"},{"@type":"ListItem","position":26,"name":"Fiss","url":"https://ripida.com/nl/parks/at-fiss/"},{"@type":"ListItem","position":27,"name":"Bad Kleinkirchheim","url":"https://ripida.com/nl/parks/at-bad-kleinkirchheim/"},{"@type":"ListItem","position":28,"name":"Weißensee","url":"https://ripida.com/nl/parks/at-weiensee/"},{"@type":"ListItem","position":29,"name":"Großarl","url":"https://ripida.com/nl/parks/at-groarl/"},{"@type":"ListItem","position":30,"name":"Ehrwald","url":"https://ripida.com/nl/parks/at-ehrwald/"},{"@type":"ListItem","position":31,"name":"Biberwier","url":"https://ripida.com/nl/parks/at-biberwier/"},{"@type":"ListItem","position":32,"name":"Windischgarsten","url":"https://ripida.com/nl/parks/at-windischgarsten/"},{"@type":"ListItem","position":33,"name":"Pfänder","url":"https://ripida.com/nl/parks/at-pfander/"},{"@type":"ListItem","position":34,"name":"Zöblen","url":"https://ripida.com/nl/parks/at-zoblen/"}]}}]}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/nl/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu">
+      <a href="/nl/#fonctionnement">Hoe het werkt</a>
+      <a href="/nl/app/">De app</a>
+      <a href="/nl/crew/">Crew</a>
+      <a href="/nl/parks/" aria-current="page">Bikeparks</a>
+      <a class="nav-cta" href="/nl/#inscription">Hou me op de hoogte</a>
+      <ul class="langs"><li><a href="/fr/parks/autriche/" hreflang="fr" lang="fr">fr</a></li><li><a href="/en/parks/austria/" hreflang="en" lang="en">en</a></li><li><a href="/de/parks/oesterreich/" hreflang="de" lang="de">de</a></li><li><a href="/it/parks/austria/" hreflang="it" lang="it">it</a></li><li><a href="/nl/parks/oostenrijk/" hreflang="nl" lang="nl" aria-current="page">nl</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li>Oostenrijk</li></ol>
+  <p class="kicker">bikeparks</p>
+  <h1>Oostenrijk</h1>
+  <ul class="facts">
+    <li><b>34</b><span>bikeparks</span></li>
+    <li><b>336</b><span>officiële trails</span></li>
+    <li><b>532</b><span>km trails</span></li>
+  </ul>
+  <p class="intro">De grootste bikeparks van het land, naar aantal officiële trails: Sölden (33), Nauders (29), Saalbach-Hinterglemm (22).</p>
+  <div class="map cmap" id="cmap" hidden data-t="{&quot;all&quot;:&quot;Heel het land&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;open&quot;:&quot;Naar het park&quot;,&quot;trails&quot;:&quot;{n} trails&quot;}" data-tiles="{&quot;pm&quot;:&quot;/country-tiles/at.pmtiles&quot;,&quot;z&quot;:[3,7],&quot;b&quot;:[42.6069,8.2235,51.31812,17.5208],&quot;lang&quot;:&quot;nl&quot;}" data-parks="[{&quot;id&quot;:&quot;at-solden&quot;,&quot;n&quot;:&quot;Sölden&quot;,&quot;a&quot;:46.956,&quot;o&quot;:10.9906,&quot;t&quot;:33,&quot;s&quot;:&quot;Bezirk Imst · 63,5 km · 6 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-nauders&quot;,&quot;n&quot;:&quot;Nauders&quot;,&quot;a&quot;:46.8618,&quot;o&quot;:10.5109,&quot;t&quot;:29,&quot;s&quot;:&quot;Bezirk Landeck · 39,2 km · 5 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-saalbach-hinterglemm&quot;,&quot;n&quot;:&quot;Saalbach-Hinterglemm&quot;,&quot;a&quot;:47.3794,&quot;o&quot;:12.6182,&quot;t&quot;:22,&quot;s&quot;:&quot;Bezirk Zell am See · 51,8 km · 11 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-schladming&quot;,&quot;n&quot;:&quot;Schladming&quot;,&quot;a&quot;:47.3774,&quot;o&quot;:13.6604,&quot;t&quot;:21,&quot;s&quot;:&quot;Planai &amp; Hochwurzen, Bezirk Liezen · 38,4 km · 4 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-leogang&quot;,&quot;n&quot;:&quot;Leogang&quot;,&quot;a&quot;:47.4245,&quot;o&quot;:12.7231,&quot;t&quot;:20,&quot;s&quot;:&quot;Bezirk Zell am See · 34,2 km · 4 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-st-radegund-bei-graz&quot;,&quot;n&quot;:&quot;St. Radegund bei Graz&quot;,&quot;a&quot;:47.1922,&quot;o&quot;:15.4768,&quot;t&quot;:17,&quot;s&quot;:&quot;Bezirk Graz-Umgebung · 11,0 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-petzen&quot;,&quot;n&quot;:&quot;Petzen&quot;,&quot;a&quot;:46.5293,&quot;o&quot;:14.7728,&quot;t&quot;:16,&quot;s&quot;:&quot;Bezirk Völkermarkt · 21,4 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-bikepark-serfaus-fiss-ladis&quot;,&quot;n&quot;:&quot;Bikepark Serfaus-Fiss-Ladis&quot;,&quot;a&quot;:47.0493,&quot;o&quot;:10.5795,&quot;t&quot;:15,&quot;s&quot;:&quot;Bezirk Landeck · 38,3 km · 5 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-semmering-bikepark&quot;,&quot;n&quot;:&quot;Semmering Bikepark&quot;,&quot;a&quot;:47.6267,&quot;o&quot;:15.8308,&quot;t&quot;:14,&quot;s&quot;:&quot;Happylift – Semmering, Spital am Semmering, Bezirk Bruck-Mürzzuschlag · 6,7 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-burserberg&quot;,&quot;n&quot;:&quot;Bürserberg&quot;,&quot;a&quot;:47.1409,&quot;o&quot;:9.7516,&quot;t&quot;:13,&quot;s&quot;:&quot;Bezirk Bludenz · 17,6 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-st-corona-am-wechsel&quot;,&quot;n&quot;:&quot;St. Corona am Wechsel&quot;,&quot;a&quot;:47.5751,&quot;o&quot;:16.0069,&quot;t&quot;:13,&quot;s&quot;:&quot;Wexl Arena, Bezirk Neunkirchen · 17,1 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-turracher-hohe&quot;,&quot;n&quot;:&quot;Turracher Höhe&quot;,&quot;a&quot;:46.9191,&quot;o&quot;:13.8628,&quot;t&quot;:12,&quot;s&quot;:&quot;Bezirk Murau · 8,2 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-muttereralm&quot;,&quot;n&quot;:&quot;Muttereralm&quot;,&quot;a&quot;:47.2184,&quot;o&quot;:11.3357,&quot;t&quot;:11,&quot;s&quot;:&quot;Bezirk Innsbruck-Land · 18,1 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-kitzbuhel&quot;,&quot;n&quot;:&quot;Kitzbühel&quot;,&quot;a&quot;:47.4216,&quot;o&quot;:12.3699,&quot;t&quot;:8,&quot;s&quot;:&quot;KitzSki · 17,9 km · 3 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-galtur&quot;,&quot;n&quot;:&quot;Galtür&quot;,&quot;a&quot;:46.9666,&quot;o&quot;:10.153,&quot;t&quot;:8,&quot;s&quot;:&quot;Bezirk Landeck · 9,9 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-lermoos&quot;,&quot;n&quot;:&quot;Lermoos&quot;,&quot;a&quot;:47.3913,&quot;o&quot;:10.8647,&quot;t&quot;:8,&quot;s&quot;:&quot;Bezirk Reutte · 8,5 km · 3 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-innsbruck&quot;,&quot;n&quot;:&quot;Innsbruck&quot;,&quot;a&quot;:47.2892,&quot;o&quot;:11.3904,&quot;t&quot;:7,&quot;s&quot;:&quot;Nordkette, Tirol · 10,6 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-fieberbrunn&quot;,&quot;n&quot;:&quot;Fieberbrunn&quot;,&quot;a&quot;:47.4561,&quot;o&quot;:12.5454,&quot;t&quot;:6,&quot;s&quot;:&quot;Bezirk Kitzbühel · 8,2 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-bikepark-oberndorf&quot;,&quot;n&quot;:&quot;Bikepark Oberndorf&quot;,&quot;a&quot;:47.498,&quot;o&quot;:12.4137,&quot;t&quot;:6,&quot;s&quot;:&quot;St. Johann in Tirol, Sankt Johann in Tirol, Bezirk Kitzbühel · 6,7 km · 3 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-gerlos&quot;,&quot;n&quot;:&quot;Gerlos&quot;,&quot;a&quot;:47.2382,&quot;o&quot;:12.0558,&quot;t&quot;:6,&quot;s&quot;:&quot;Zillertal Arena, Bezirk Schwaz · 5,9 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-nassfeld&quot;,&quot;n&quot;:&quot;Nassfeld&quot;,&quot;a&quot;:46.5831,&quot;o&quot;:13.2728,&quot;t&quot;:6,&quot;s&quot;:&quot;Bezirk Hermagor · 4,9 km · 5 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-leutasch&quot;,&quot;n&quot;:&quot;Leutasch&quot;,&quot;a&quot;:47.3611,&quot;o&quot;:11.1638,&quot;t&quot;:6,&quot;s&quot;:&quot;Bezirk Innsbruck-Land · 4,6 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-lienz&quot;,&quot;n&quot;:&quot;Lienz&quot;,&quot;a&quot;:46.8255,&quot;o&quot;:12.7408,&quot;t&quot;:4,&quot;s&quot;:&quot;Hochstein · 9,1 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-kirchberg-in-tirol&quot;,&quot;n&quot;:&quot;Kirchberg in Tirol&quot;,&quot;a&quot;:47.4358,&quot;o&quot;:12.3274,&quot;t&quot;:4,&quot;s&quot;:&quot;SkiWelt Wilder Kaiser Brixental, Bezirk Kitzbühel · 8,3 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-nenzing&quot;,&quot;n&quot;:&quot;Nenzing&quot;,&quot;a&quot;:47.1179,&quot;o&quot;:9.7374,&quot;t&quot;:4,&quot;s&quot;:&quot;Brandnertal – Brand/​Bürserberg, Bezirk Bludenz · 6,6 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-fiss&quot;,&quot;n&quot;:&quot;Fiss&quot;,&quot;a&quot;:47.0725,&quot;o&quot;:10.603,&quot;t&quot;:3,&quot;s&quot;:&quot;Bezirk Landeck · 19,0 km · 5 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-bad-kleinkirchheim&quot;,&quot;n&quot;:&quot;Bad Kleinkirchheim&quot;,&quot;a&quot;:46.799,&quot;o&quot;:13.8107,&quot;t&quot;:3,&quot;s&quot;:&quot;Bezirk Spittal an der Drau · 16,6 km · 2 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-weiensee&quot;,&quot;n&quot;:&quot;Weißensee&quot;,&quot;a&quot;:46.7052,&quot;o&quot;:13.3009,&quot;t&quot;:3,&quot;s&quot;:&quot;Bergbahn Weissensee, Bezirk Spittal an der Drau · 8,5 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-groarl&quot;,&quot;n&quot;:&quot;Großarl&quot;,&quot;a&quot;:47.2391,&quot;o&quot;:13.1831,&quot;t&quot;:3,&quot;s&quot;:&quot;Salzburg · 6,7 km · 3 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-ehrwald&quot;,&quot;n&quot;:&quot;Ehrwald&quot;,&quot;a&quot;:47.4074,&quot;o&quot;:10.9398,&quot;t&quot;:3,&quot;s&quot;:&quot;Bezirk Reutte · 5,2 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-biberwier&quot;,&quot;n&quot;:&quot;Biberwier&quot;,&quot;a&quot;:47.3645,&quot;o&quot;:10.8903,&quot;t&quot;:3,&quot;s&quot;:&quot;Bezirk Reutte · 4,6 km · 3 liften voor fietsen&quot;},{&quot;id&quot;:&quot;at-windischgarsten&quot;,&quot;n&quot;:&quot;Windischgarsten&quot;,&quot;a&quot;:47.7248,&quot;o&quot;:14.3348,&quot;t&quot;:3,&quot;s&quot;:&quot;Bezirk Kirchdorf · 3,0 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-pfander&quot;,&quot;n&quot;:&quot;Pfänder&quot;,&quot;a&quot;:47.5054,&quot;o&quot;:9.7661,&quot;t&quot;:3,&quot;s&quot;:&quot;Bezirk Bregenz · 1,2 km · 1 lift voor fietsen&quot;},{&quot;id&quot;:&quot;at-zoblen&quot;,&quot;n&quot;:&quot;Zöblen&quot;,&quot;a&quot;:47.5058,&quot;o&quot;:10.471,&quot;t&quot;:3,&quot;s&quot;:&quot;Bezirk Reutte · 1,0 km · 1 lift voor fietsen&quot;}]"><div class="map-stage"><div class="map-view"></div></div></div>
+  <p class="note cmap-note" hidden>Elke stip is een bikepark, groter als het meer trails heeft. Tik op een stip voor de cijfers en de pagina.</p>
+
+  <h2>De parken</h2>
+  <ul class="rows ct"><li data-id="at-solden"><a href="/nl/parks/at-solden/">Sölden</a><span class="v">33 trails</span><small>Bezirk Imst · 63,5 km · 6 liften voor fietsen</small></li><li data-id="at-nauders"><a href="/nl/parks/at-nauders/">Nauders</a><span class="v">29 trails</span><small>Bezirk Landeck · 39,2 km · 5 liften voor fietsen</small></li><li data-id="at-saalbach-hinterglemm"><a href="/nl/parks/at-saalbach-hinterglemm/">Saalbach-Hinterglemm</a><span class="v">22 trails</span><small>Bezirk Zell am See · 51,8 km · 11 liften voor fietsen</small></li><li data-id="at-schladming"><a href="/nl/parks/at-schladming/">Schladming</a><span class="v">21 trails</span><small>Planai &amp; Hochwurzen, Bezirk Liezen · 38,4 km · 4 liften voor fietsen</small></li><li data-id="at-leogang"><a href="/nl/parks/at-leogang/">Leogang</a><span class="v">20 trails</span><small>Bezirk Zell am See · 34,2 km · 4 liften voor fietsen</small></li><li data-id="at-st-radegund-bei-graz"><a href="/nl/parks/at-st-radegund-bei-graz/">St. Radegund bei Graz</a><span class="v">17 trails</span><small>Bezirk Graz-Umgebung · 11,0 km · 1 lift voor fietsen</small></li><li data-id="at-petzen"><a href="/nl/parks/at-petzen/">Petzen</a><span class="v">16 trails</span><small>Bezirk Völkermarkt · 21,4 km · 1 lift voor fietsen</small></li><li data-id="at-bikepark-serfaus-fiss-ladis"><a href="/nl/parks/at-bikepark-serfaus-fiss-ladis/">Bikepark Serfaus-Fiss-Ladis</a><span class="v">15 trails</span><small>Bezirk Landeck · 38,3 km · 5 liften voor fietsen</small></li><li data-id="at-semmering-bikepark"><a href="/nl/parks/at-semmering-bikepark/">Semmering Bikepark</a><span class="v">14 trails</span><small>Happylift – Semmering, Spital am Semmering, Bezirk Bruck-Mürzzuschlag · 6,7 km · 2 liften voor fietsen</small></li><li data-id="at-burserberg"><a href="/nl/parks/at-burserberg/">Bürserberg</a><span class="v">13 trails</span><small>Bezirk Bludenz · 17,6 km · 1 lift voor fietsen</small></li><li data-id="at-st-corona-am-wechsel"><a href="/nl/parks/at-st-corona-am-wechsel/">St. Corona am Wechsel</a><span class="v">13 trails</span><small>Wexl Arena, Bezirk Neunkirchen · 17,1 km · 2 liften voor fietsen</small></li><li data-id="at-turracher-hohe"><a href="/nl/parks/at-turracher-hohe/">Turracher Höhe</a><span class="v">12 trails</span><small>Bezirk Murau · 8,2 km · 1 lift voor fietsen</small></li><li data-id="at-muttereralm"><a href="/nl/parks/at-muttereralm/">Muttereralm</a><span class="v">11 trails</span><small>Bezirk Innsbruck-Land · 18,1 km · 2 liften voor fietsen</small></li><li data-id="at-kitzbuhel"><a href="/nl/parks/at-kitzbuhel/">Kitzbühel</a><span class="v">8 trails</span><small>KitzSki · 17,9 km · 3 liften voor fietsen</small></li><li data-id="at-galtur"><a href="/nl/parks/at-galtur/">Galtür</a><span class="v">8 trails</span><small>Bezirk Landeck · 9,9 km · 1 lift voor fietsen</small></li><li data-id="at-lermoos"><a href="/nl/parks/at-lermoos/">Lermoos</a><span class="v">8 trails</span><small>Bezirk Reutte · 8,5 km · 3 liften voor fietsen</small></li><li data-id="at-innsbruck"><a href="/nl/parks/at-innsbruck/">Innsbruck</a><span class="v">7 trails</span><small>Nordkette, Tirol · 10,6 km · 2 liften voor fietsen</small></li><li data-id="at-fieberbrunn"><a href="/nl/parks/at-fieberbrunn/">Fieberbrunn</a><span class="v">6 trails</span><small>Bezirk Kitzbühel · 8,2 km · 2 liften voor fietsen</small></li><li data-id="at-bikepark-oberndorf"><a href="/nl/parks/at-bikepark-oberndorf/">Bikepark Oberndorf</a><span class="v">6 trails</span><small>St. Johann in Tirol, Sankt Johann in Tirol, Bezirk Kitzbühel · 6,7 km · 3 liften voor fietsen</small></li><li data-id="at-gerlos"><a href="/nl/parks/at-gerlos/">Gerlos</a><span class="v">6 trails</span><small>Zillertal Arena, Bezirk Schwaz · 5,9 km · 1 lift voor fietsen</small></li><li data-id="at-nassfeld"><a href="/nl/parks/at-nassfeld/">Nassfeld</a><span class="v">6 trails</span><small>Bezirk Hermagor · 4,9 km · 5 liften voor fietsen</small></li><li data-id="at-leutasch"><a href="/nl/parks/at-leutasch/">Leutasch</a><span class="v">6 trails</span><small>Bezirk Innsbruck-Land · 4,6 km · 1 lift voor fietsen</small></li><li data-id="at-lienz"><a href="/nl/parks/at-lienz/">Lienz</a><span class="v">4 trails</span><small>Hochstein · 9,1 km · 2 liften voor fietsen</small></li><li data-id="at-kirchberg-in-tirol"><a href="/nl/parks/at-kirchberg-in-tirol/">Kirchberg in Tirol</a><span class="v">4 trails</span><small>SkiWelt Wilder Kaiser Brixental, Bezirk Kitzbühel · 8,3 km · 2 liften voor fietsen</small></li><li data-id="at-nenzing"><a href="/nl/parks/at-nenzing/">Nenzing</a><span class="v">4 trails</span><small>Brandnertal – Brand/​Bürserberg, Bezirk Bludenz · 6,6 km · 2 liften voor fietsen</small></li><li data-id="at-fiss"><a href="/nl/parks/at-fiss/">Fiss</a><span class="v">3 trails</span><small>Bezirk Landeck · 19,0 km · 5 liften voor fietsen</small></li><li data-id="at-bad-kleinkirchheim"><a href="/nl/parks/at-bad-kleinkirchheim/">Bad Kleinkirchheim</a><span class="v">3 trails</span><small>Bezirk Spittal an der Drau · 16,6 km · 2 liften voor fietsen</small></li><li data-id="at-weiensee"><a href="/nl/parks/at-weiensee/">Weißensee</a><span class="v">3 trails</span><small>Bergbahn Weissensee, Bezirk Spittal an der Drau · 8,5 km · 1 lift voor fietsen</small></li><li data-id="at-groarl"><a href="/nl/parks/at-groarl/">Großarl</a><span class="v">3 trails</span><small>Salzburg · 6,7 km · 3 liften voor fietsen</small></li><li data-id="at-ehrwald"><a href="/nl/parks/at-ehrwald/">Ehrwald</a><span class="v">3 trails</span><small>Bezirk Reutte · 5,2 km · 1 lift voor fietsen</small></li><li data-id="at-biberwier"><a href="/nl/parks/at-biberwier/">Biberwier</a><span class="v">3 trails</span><small>Bezirk Reutte · 4,6 km · 3 liften voor fietsen</small></li><li data-id="at-windischgarsten"><a href="/nl/parks/at-windischgarsten/">Windischgarsten</a><span class="v">3 trails</span><small>Bezirk Kirchdorf · 3,0 km · 1 lift voor fietsen</small></li><li data-id="at-pfander"><a href="/nl/parks/at-pfander/">Pfänder</a><span class="v">3 trails</span><small>Bezirk Bregenz · 1,2 km · 1 lift voor fietsen</small></li><li data-id="at-zoblen"><a href="/nl/parks/at-zoblen/">Zöblen</a><span class="v">3 trails</span><small>Bezirk Reutte · 1,0 km · 1 lift voor fietsen</small></li></ul>
+  <p class="note">De grootste eerst, naar aantal officiële trails.</p>
+
+  <section class="app">
+    <h2>Rijden met Ripida</h2>
+    <p>Start de dag op de parkeerplaats en laat je telefoon in je zak. Ripida verdeelt de dag zelf in runs en liften, laat zien op welke trail elke run lag en klokt hem. De kaarten van de parken werken zonder bereik.</p>
+    <a class="btn" href="/nl/?ref=parks#inscription">Mail me als hij uit is</a>
+  </section>
+
+  <h2>Andere landen</h2>
+  <ul class="ctry"><li><a href="/nl/parks/frankrijk/">Frankrijk <span>71</span></a></li><li><a href="/nl/parks/verenigde-staten/">Verenigde Staten <span>50</span></a></li><li><a href="/nl/parks/italie/">Italië <span>34</span></a></li><li><a href="/nl/parks/zwitserland/">Zwitserland <span>24</span></a></li><li><a href="/nl/parks/canada/">Canada <span>17</span></a></li><li><a href="/nl/parks/duitsland/">Duitsland <span>17</span></a></li><li><a href="/nl/parks/zweden/">Zweden <span>10</span></a></li><li><a href="/nl/parks/polen/">Polen <span>9</span></a></li><li><a href="/nl/parks/finland/">Finland <span>6</span></a></li><li><a href="/nl/parks/tsjechie/">Tsjechië <span>6</span></a></li><li><a href="/nl/parks/noorwegen/">Noorwegen <span>5</span></a></li><li><a href="/nl/parks/slowakije/">Slowakije <span>5</span></a></li><li><a href="/nl/parks/slovenie/">Slovenië <span>4</span></a></li><li><a href="/nl/parks/australie/">Australië <span>3</span></a></li></ul>
+
+  <footer>
+    <span>Ripida is een onafhankelijke app en heeft geen band met deze parken. Kaartgegevens © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</span>
+    <span><a href="/nl/parks/">Alle bikeparks</a> · <a href="/legal.html?lang=nl">Juridische info en privacy</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/country-map.js?v=6e33e899"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+</body>
+</html>

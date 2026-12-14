@@ -182,9 +182,12 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .lit .w{color:#2E3137;transition:color .2s}
 .lit .w.on{color:var(--tx)}
 .lit .w.hl.on{color:var(--run)}
+/* téléphone (pas d'épinglage) : moins de vide autour du texte */
+@media (pointer:coarse){.problem{padding:8vh 0 6vh}}
 
 /* ---------- comment ça marche ---------- */
 .how{min-height:100vh;display:flex;align-items:center;padding:8vh 0}
+@media (pointer:coarse){.how{min-height:0}}
 .how .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .profile{width:100%;height:auto;max-height:38vh;overflow:visible}
 .profile .seg{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
@@ -1225,12 +1228,13 @@ footer a{display:inline-block;padding:12px 0}
   // ---------- problème : mots qui s'allument un par un ----------
   const words = gsap.utils.toArray('.lit .w');
   ScrollTrigger.create({
-    trigger: '.problem', start: 'top 70%', end: 'bottom 60%', scrub: true,
+    // téléphone : le texte est haut ; tout est allumé quand son bas arrive au milieu de l'écran
+    trigger: coarse ? '.lit' : '.problem', start: coarse ? 'top 80%' : 'top 70%', end: coarse ? 'bottom 55%' : 'bottom 60%', scrub: true,
     onUpdate: (st) => { const n = Math.round(st.progress * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); },
   });
 
   // ---------- comment ça marche : profil dessiné segment par segment + compteurs ----------
-  const howTl = gsap.timeline({ scrollTrigger: { trigger: '.how', start: coarse ? 'top 60%' : 'top top', end: coarse ? 'bottom 80%' : '+=160%', scrub: 0.5, pin: !coarse, pinType: 'fixed', anticipatePin: 1 } });
+  const howTl = gsap.timeline({ scrollTrigger: { trigger: '.how', start: coarse ? 'top 85%' : 'top top', end: coarse ? 'bottom bottom' : '+=160%', scrub: 0.5, pin: !coarse, pinType: 'fixed', anticipatePin: 1 } });
   gsap.set('.profile .tags text', { opacity: 0, y: 10 });
   gsap.set(segs, { opacity: 0 }); // le bout arrondi d'un trait vide ferait un point
   segs.forEach((p, i) => {

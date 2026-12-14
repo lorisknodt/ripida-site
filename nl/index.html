@@ -472,6 +472,8 @@ footer a{display:inline-block;padding:12px 0}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(1.5deg)}}
 .float-loop{animation:floaty 9s ease-in-out infinite}
 </style>
+<link href="/plus.css?v=6b834f34" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 .prefs{position:relative}
 .nav .prefs{order:2;margin-left:8px}
@@ -530,6 +532,7 @@ footer a{display:inline-block;padding:12px 0}
       <span data-i18n="navMenu">Menu</span>
     </button>
     <nav class="nav" id="menu" aria-label="Menu" data-i18n-attr="aria-label:navMenu">
+      <a class="nav-plus bp940" href="/nl/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
       <a href="#fonctionnement" data-i18n="how">Hoe het werkt</a>
       <a href="/nl/app/" data-page="app" data-i18n="navApp">De app</a>
       <a href="/nl/crew/" data-page="crew">Crew</a>
@@ -812,6 +815,18 @@ footer a{display:inline-block;padding:12px 0}
     </div>
   </div>
 </section>
+<section class="plus-band-sec" aria-labelledby="plus-band-titre">
+  <div class="wrap">
+    <a class="plus-band" href="/nl/plus/" data-page="plus" data-plus-go>
+      <span class="plus-band-mark" aria-hidden="true">RIPIDA<span class="plus-disc"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></span>
+      <span class="plus-band-txt">
+        <strong id="plus-band-titre" data-i18n="plusBandH">En om voor je record te gaan: Ripida+</strong>
+        <span data-i18n="plusBandP">Je verschil aan de finish, je runs vergeleken per sectie, je runs opnieuw afgespeeld en op video.</span>
+      </span>
+      <span class="plus-band-go"><span data-i18n="plusBandGo">Ontdek Ripida+</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+</section>
 
 
 <!-- =================== VIE PRIVÉE : lignes masquées =================== -->
@@ -927,11 +942,12 @@ footer a{display:inline-block;padding:12px 0}
     <a href="/nl/app/" data-page="app" data-i18n="navApp">De app</a>
     <a href="/nl/crew/" data-page="crew">Crew</a>
     <a href="/nl/meehelpen/" data-page="contribute" data-i18n="navContribute">Meehelpen</a>
+    <a href="/nl/plus/" data-page="plus">Ripida+</a>
     <a href="/legal.html?lang=nl" data-i18n="legalLink">Colofon en privacy</a>
   </div>
 </footer>
 
-<script src="/i18n.js?v=9be0ea8d"></script>
+<script src="/i18n.js?v=fcc3c3e1"></script>
 <script>
 // Langue : ?lang=xx, sinon le dernier choix, sinon la langue du navigateur, sinon l'anglais.
 // Le français est déjà dans la page ; les autres langues remplacent les textes marqués data-i18n.
@@ -1334,6 +1350,7 @@ footer a{display:inline-block;padding:12px 0}
     { clipPath: 'inset(0% 0% 0% 0% round 40px)', ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top 85%', end: 'top 30%', scrub: true } });
 })();
 </script>
+<script src="/plus.js?v=a5714ce9"></script>
 <script src="/prefs.js?v=ab6d285f"></script>
 </body>
 </html>

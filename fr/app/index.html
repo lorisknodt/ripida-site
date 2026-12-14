@@ -206,11 +206,13 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
 }
 </style>
+<link href="/plus.css?v=6b834f34" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
-  <a class="brand" href="/fr/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
+  <a class="brand" href="/fr/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
   <div class="top-r">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -218,6 +220,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <span>Menu</span>
     </button>
     <nav class="nav" id="menu" aria-label="Menu">
+      <a class="nav-plus bp1080" href="/fr/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
       <a href="/fr/#fonctionnement">Comment ça marche</a>
       <a href="/fr/app/" aria-current="page">L'app</a>
       <a href="/fr/crew/">Crew</a>
@@ -310,7 +313,7 @@ new IntersectionObserver((entries, io) => {
 <footer class="wrap wide">
   <span>© Ripida · fait par des riders · écrans réels de l'app, journées d'exemple</span>
   <span>Données de carte © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span>
-  <span class="links"><a href="/fr/">Ripida</a><a href="/fr/app/">L'app</a><a href="/fr/crew/">Crew</a><a href="/fr/parks/">Bike parks</a><a href="/fr/contribuer/">Contribuer</a><a href="/legal.html?lang=fr">Mentions légales et confidentialité</a></span>
+  <span class="links"><a href="/fr/">Ripida</a><a href="/fr/app/">L'app</a><a href="/fr/crew/">Crew</a><a href="/fr/parks/">Bike parks</a><a href="/fr/contribuer/">Contribuer</a><a href="/fr/plus/">Ripida+</a><a href="/legal.html?lang=fr">Mentions légales et confidentialité</a></span>
 </footer>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
@@ -327,5 +330,6 @@ new IntersectionObserver((entries, io) => {
 })();
 </script>
 <script src="/prefs.js?v=ab6d285f"></script>
+<script src="/plus.js?v=a5714ce9"></script>
 </body>
 </html>

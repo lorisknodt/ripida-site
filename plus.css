@@ -238,7 +238,7 @@ main .p-end{border:1px solid transparent;background:linear-gradient(var(--p-card
 .p-form input[type=email]{flex:1 1 240px;min-width:0;height:54px;padding:0 22px;border-radius:999px;border:1px solid #ffffff2e;background:#ffffff0d;color:var(--tx);font:600 17px var(--body)}
 .p-form input[type=email]::placeholder{color:var(--mut)}
 .p-form input[type=email]:focus-visible{outline:3px solid #7AA2FF;outline-offset:2px;border-color:transparent}
-.p-form button{height:54px;border:0;cursor:pointer;font:700 17px var(--body);color:#07080C}
+.p-form button{margin:0;height:54px;border:0;cursor:pointer;font:700 17px var(--body);color:#07080C}
 .p-form button[disabled]{opacity:.6;cursor:default}
 .p-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .p-form-msg{margin:12px 0 0;min-height:1.4em;font-size:16px;font-weight:700;color:var(--tx)}

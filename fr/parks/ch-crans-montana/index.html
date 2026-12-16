@@ -50,6 +50,8 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
 .facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
 .facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
@@ -261,7 +263,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <ul class="facts">
     <li><b>5</b><span>trails officiels</span></li>
     <li><b data-m="10253.8" data-u="n1">10,3</b><span data-m="0" data-u="lbl">km de trails</span></li>
-    <li><b>3</b><span>remontées vélo</span></li>
+    <li class="lift-t"><b>Télécabine</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>3 remontées vélo</span></li>
   </ul>
   <p class="intro">Crans-Montana compte 5 trails officiels, soit <span data-m="10253.8" data-u="k1">10,3 km</span>. Le plus long est Freeride Grand Montana (<span data-m="7954.9" data-u="d">8,0 km</span>). 3 remontées prennent les vélos : Crans-Merbé-Cry d'Er, Marolires - Violettes (Violettes Express), Barzettes - Marolires (Violettes Express).</p>
 

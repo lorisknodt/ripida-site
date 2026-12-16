@@ -50,6 +50,8 @@ h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-tr
 .facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
 .facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
 .facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
 h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
 .map{background:var(--s1);border-radius:22px;padding:14px}
@@ -258,9 +260,10 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="kicker">Bike park</p>
   <h1>Góra Żar</h1>
   <p class="where">Międzybrodzie Żywieckie, województwo śląskie, Pologne</p>
-  <ul class="facts two">
+  <ul class="facts">
     <li><b>4</b><span>trails officiels</span></li>
     <li><b data-m="7840.4" data-u="n1">7,8</b><span data-m="0" data-u="lbl">km de trails</span></li>
+    <li class="lift-t"><b>Funiculaire</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 21L22 9"/><path d="M6 16.6V9.6L17 3v7z"/><path d="M6 12.6L17 6"/></svg>pour remonter</span></li>
   </ul>
   <p class="intro">Góra Żar compte 4 trails officiels, soit <span data-m="7840.4" data-u="k1">7,8 km</span>. Le plus long est Easy Line (<span data-m="2846.7" data-u="d">2,8 km</span>). On remonte en funiculaire.</p>
 

@@ -119,6 +119,13 @@
   }
 
   if (world) map.on('zoomend', () => { for (const m of marks.values()) m.setRadius(m.r * zs()); });
+  // liste filtrée (build_park_pages.mjs --list-rich) : seuls les parks visibles gardent leur point
+  document.addEventListener('ripida-filter', (e) => {
+    for (const [id, m] of marks) {
+      const on = !e.detail || e.detail.has(id);
+      if (on && !map.hasLayer(m)) m.addTo(map); else if (!on && map.hasLayer(m)) m.remove();
+    }
+  });
 
   // ---- boutons : zoom et retour à tout le pays ----
   L.control.zoom({ position: 'topright', zoomInTitle: T.zin, zoomOutTitle: T.zout }).addTo(map);

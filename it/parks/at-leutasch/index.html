@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/it/">Home</a></li><li><a href="/it/parks/">Bike park</a></li><li><a href="/it/parks/austria/">Austria</a></li><li>Leutasch</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/at-leutasch-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Leutasch</h1>
   <p class="where">Katzenkopf Leutasch, Bezirk Innsbruck-Land, Austria</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="4281.2" data-u="n1">4,3</b><span data-m="0" data-u="lbl">km di trail</span></li>
     <li class="lift-t"><b>Seggiovia</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>1 impianto aperto alle bici</span></li>
   </ul>
+  </div></section>
   <p class="intro">Leutasch ha 4 trail ufficiali, <span data-m="4281.2" data-u="k1">4,3 km</span> in tutto. Il più lungo è Bikepark Katzenkopf - Kitty Twister (<span data-m="1940.3" data-u="d">1,9 km</span>). Un impianto porta le bici: Katzenkopflift.</p>
   <p class="official">Date di apertura, orari e prezzi: <a href="https://www.katzenkopf-leutasch.at/de/" rel="external noopener">sito ufficiale di Leutasch</a>.</p>
+
+  <h2>Il park in breve</h2>
+  <p class="brief">I trail partono a <span data-m="1360" data-u="w">1360 m</span> di quota e scendono fino a <span data-m="1130" data-u="w">1130 m</span>: <span data-m="230" data-u="w">230 m</span> di dislivello. I chilometri si dividono tra trail facili e tecnici: ce n’è per tutti i livelli. Il trail con più dislivello è Bikepark Katzenkopf - Kitty Twister: <span data-m="230" data-u="w">230 m</span> in <span data-m="1940.3" data-u="d">1,9 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1360" data-u="w">1360 m</span></b><span>in alto</span></li><li><b><span data-m="1130" data-u="w">1130 m</span></b><span>in basso</span></li><li><b><span data-m="230" data-u="w">230 m</span></b><span>di dislivello</span></li></ul>
 
   <h2>Mappa dei trail</h2>
   <div class="map" id="map" data-src="/park-data/at-leutasch.json?v=0f88bd0d" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blu&quot;,&quot;black&quot;:&quot;Nero&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-leutasch.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.35421,11.1446,47.36582,11.18229],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/at-leutasch.json"><div class="chips" role="group" aria-label="Filtra per difficoltà" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tutti · 4</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blu · 2</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/at-leutasch-trail-map.svg" alt="Mappa dei trail ufficiali e degli impianti aperti alle bici di Leutasch" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">I trail sono colorati per difficoltà. Gli impianti aperti alle bici sono in viola.<span class="pick-note"> Scegli un trail sulla mappa o nella lista per vedere dove passa.</span></p>
 
+  <h2>I trail con più dislivello</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Bikepark Katzenkopf - Kitty Twister</span><span class="v"><span data-m="1940.3" data-u="d">1,9 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.3 6.2L6.6 6.5L9.9 7.2L13.2 8.1L16.5 9.3L19.8 10.6L23.1 11.9L26.4 12.8L29.7 13.7L33.0 14.7L36.3 15.4L39.6 16.2L42.9 17.1L46.2 17.9L49.5 18.8L52.8 19.8L56.1 20.5L59.4 21.0L62.7 21.7L66.0 22.0L69.3 22.3L72.6 22.8L75.9 23.4L79.2 23.9L82.5 24.5L85.8 25.2L89.1 26.0L92.4 26.7L95.7 27.5L99.0 28.2L102.3 28.7L105.6 29.3L108.9 29.6L112.2 30.0L115.5 30.6L118.8 31.3L122.1 31.9L125.4 32.5L128.7 33.1L132.0 33.5L135.3 33.9L138.6 34.6L141.9 35.4L145.2 36.2L148.5 37.4L151.8 38.6L155.1 39.6L158.4 40.7L161.6 41.9L164.9 43.1L168.2 44.3L171.5 45.5L174.8 46.6L178.1 47.4L181.4 48.0L184.7 48.6L188.0 49.4L191.3 50.3L194.6 51.3L197.9 52.7L201.2 54.2L204.5 55.6L207.8 56.8L211.1 58.2L214.4 59.5L217.7 60.5L221.0 61.5L224.3 62.9L227.6 64.2L230.9 65.5L234.2 66.9L237.5 68.4L240.8 69.7L244.1 70.9L247.4 72.1L250.7 73.1L254.0 74.0L257.3 74.6L260.6 75.4L263.9 76.2L267.2 76.9L270.5 77.6L273.8 78.4L277.1 79.1L280.4 79.8L283.7 80.6L287.0 81.3L290.3 82.0L293.6 82.8L296.9 83.7L300.2 84.7L303.5 85.9L306.8 87.1L310.1 88.2L313.4 89.2L316.7 89.6L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L3.3 6.2L6.6 6.5L9.9 7.2L13.2 8.1L16.5 9.3L19.8 10.6L23.1 11.9L26.4 12.8L29.7 13.7L33.0 14.7L36.3 15.4L39.6 16.2L42.9 17.1L46.2 17.9L49.5 18.8L52.8 19.8L56.1 20.5L59.4 21.0L62.7 21.7L66.0 22.0L69.3 22.3L72.6 22.8L75.9 23.4L79.2 23.9L82.5 24.5L85.8 25.2L89.1 26.0L92.4 26.7L95.7 27.5L99.0 28.2L102.3 28.7L105.6 29.3L108.9 29.6L112.2 30.0L115.5 30.6L118.8 31.3L122.1 31.9L125.4 32.5L128.7 33.1L132.0 33.5L135.3 33.9L138.6 34.6L141.9 35.4L145.2 36.2L148.5 37.4L151.8 38.6L155.1 39.6L158.4 40.7L161.6 41.9L164.9 43.1L168.2 44.3L171.5 45.5L174.8 46.6L178.1 47.4L181.4 48.0L184.7 48.6L188.0 49.4L191.3 50.3L194.6 51.3L197.9 52.7L201.2 54.2L204.5 55.6L207.8 56.8L211.1 58.2L214.4 59.5L217.7 60.5L221.0 61.5L224.3 62.9L227.6 64.2L230.9 65.5L234.2 66.9L237.5 68.4L240.8 69.7L244.1 70.9L247.4 72.1L250.7 73.1L254.0 74.0L257.3 74.6L260.6 75.4L263.9 76.2L267.2 76.9L270.5 77.6L273.8 78.4L277.1 79.1L280.4 79.8L283.7 80.6L287.0 81.3L290.3 82.0L293.6 82.8L296.9 83.7L300.2 84.7L303.5 85.9L306.8 87.1L310.1 88.2L313.4 89.2L316.7 89.6L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1360" data-u="w">1360 m</span> → <span data-m="1130" data-u="w">1130 m</span> · <span data-m="230" data-u="w">230 m</span> di dislivello</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Bikepark Leutasch - Dirty Dancer - Teil 2</span><span class="v"><span data-m="781.9" data-u="d">780 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L8.2 7.2L16.4 8.6L24.6 11.3L32.8 14.5L41.0 17.5L49.2 20.4L57.4 23.3L65.6 26.0L73.8 28.6L82.1 31.2L90.3 33.6L98.5 35.7L106.7 37.7L114.9 39.6L123.1 41.7L131.3 44.1L139.5 47.2L147.7 50.2L155.9 52.7L164.1 54.8L172.3 57.2L180.5 59.1L188.7 61.6L196.9 64.6L205.1 68.1L213.3 71.2L221.5 73.9L229.7 75.9L237.9 77.6L246.2 78.5L254.4 79.4L262.6 80.4L270.8 81.4L279.0 82.4L287.2 84.0L295.4 85.8L303.6 87.7L311.8 88.6L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L8.2 7.2L16.4 8.6L24.6 11.3L32.8 14.5L41.0 17.5L49.2 20.4L57.4 23.3L65.6 26.0L73.8 28.6L82.1 31.2L90.3 33.6L98.5 35.7L106.7 37.7L114.9 39.6L123.1 41.7L131.3 44.1L139.5 47.2L147.7 50.2L155.9 52.7L164.1 54.8L172.3 57.2L180.5 59.1L188.7 61.6L196.9 64.6L205.1 68.1L213.3 71.2L221.5 73.9L229.7 75.9L237.9 77.6L246.2 78.5L254.4 79.4L262.6 80.4L270.8 81.4L279.0 82.4L287.2 84.0L295.4 85.8L303.6 87.7L311.8 88.6L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1240" data-u="w">1240 m</span> → <span data-m="1130" data-u="w">1130 m</span> · <span data-m="100" data-u="w">100 m</span> di dislivello</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Bikepark Leutasch - Dirty Dancer - Teil 1</span><span class="v"><span data-m="946.8" data-u="d">950 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L6.8 6.7L13.6 7.6L20.4 9.2L27.2 10.5L34.0 11.6L40.9 12.8L47.7 13.8L54.5 15.1L61.3 16.9L68.1 18.9L74.9 20.7L81.7 22.4L88.5 23.8L95.3 25.2L102.1 26.5L108.9 27.9L115.7 29.4L122.6 30.8L129.4 31.8L136.2 33.1L143.0 34.6L149.8 36.3L156.6 38.1L163.4 39.5L170.2 40.5L177.0 42.0L183.8 43.2L190.6 45.3L197.4 47.8L204.3 51.1L211.1 54.0L217.9 56.9L224.7 59.4L231.5 62.2L238.3 65.4L245.1 68.5L251.9 71.4L258.7 74.0L265.5 76.2L272.3 78.1L279.1 79.4L286.0 81.3L292.8 83.4L299.6 85.5L306.4 87.6L313.2 88.9L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L6.8 6.7L13.6 7.6L20.4 9.2L27.2 10.5L34.0 11.6L40.9 12.8L47.7 13.8L54.5 15.1L61.3 16.9L68.1 18.9L74.9 20.7L81.7 22.4L88.5 23.8L95.3 25.2L102.1 26.5L108.9 27.9L115.7 29.4L122.6 30.8L129.4 31.8L136.2 33.1L143.0 34.6L149.8 36.3L156.6 38.1L163.4 39.5L170.2 40.5L177.0 42.0L183.8 43.2L190.6 45.3L197.4 47.8L204.3 51.1L211.1 54.0L217.9 56.9L224.7 59.4L231.5 62.2L238.3 65.4L245.1 68.5L251.9 71.4L258.7 74.0L265.5 76.2L272.3 78.1L279.1 79.4L286.0 81.3L292.8 83.4L299.6 85.5L306.4 87.6L313.2 88.9L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1360" data-u="w">1360 m</span> → <span data-m="1270" data-u="w">1270 m</span> · <span data-m="90" data-u="w">90 m</span> di dislivello</p></li></ul>
+  <p class="note">Quote da un modello del terreno aperto (Terrain Tiles), con un margine di una decina di metri.</p>
+
   <h2>Trail ufficiali</h2>
+  <p class="mix-h">I trail per difficoltà</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.5962;--c:#0A84FF"></span><span class="dark" style="flex:0.4038;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blu</span><span class="v"><span data-m="2552.6" data-u="d">2,6 km</span> · 60 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Nero</span><span class="v"><span data-m="1728.6" data-u="d">1,7 km</span> · 40 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blu · 2 · <span data-m="2552.6" data-u="d">2,6 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Bikepark Katzenkopf - Kitty Twister</span><span class="v" data-m="1940.3" data-u="d">1,9 km</span><small>S1 · Compatto · Senso unico · Larghezza <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t1"><span>Bikepark Katzenkopf - Green Pangea</span><span class="v" data-m="612.3" data-u="d">610 m</span><small>S1 · Compatto · Senso unico · Larghezza <span data-m="1" data-u="w">1 m</span></small></li></ul>
   <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 2 · <span data-m="1728.6" data-u="d">1,7 km</span></p>
@@ -281,7 +316,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
 
   <h2>Impianti aperti alle bici</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Katzenkopflift</span><span class="v">Seggiovia</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Katzenkopflift</span><span class="v">Seggiovia · <span data-m="230" data-u="up">230 m di dislivello</span></span></li></ul>
 
   <section class="help">
     <h2>Manca un trail?</h2>

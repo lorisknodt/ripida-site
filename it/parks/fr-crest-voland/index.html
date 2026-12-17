@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/it/">Home</a></li><li><a href="/it/parks/">Bike park</a></li><li><a href="/it/parks/francia/">Francia</a></li><li>Crest-Voland</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-crest-voland-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Crest-Voland</h1>
   <p class="where">Espace Diamant (Les Saisies), Savoie, Francia</p>
@@ -266,14 +289,22 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="2843.5" data-u="n1">2,8</b><span data-m="0" data-u="lbl">km di trail</span></li>
     <li class="lift-t"><b>Seggiovia</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>2 impianti aperti alle bici</span></li>
   </ul>
+  </div></section>
   <p class="intro">Crest-Voland ha 3 trail ufficiali, <span data-m="2843.5" data-u="k1">2,8 km</span> in tutto. Il più lungo è La Croix de Varoche (<span data-m="1333.9" data-u="d">1,3 km</span>). 2 impianti portano le bici: Cernix, Covetan.</p>
   <p class="official">Date di apertura, orari e prezzi: <a href="https://www.valdarly-montblanc.com/en/our-resort-villages/crest-voland-cohennoz/all-activities/biking/electric-mountain-bike/chairlift-in-summer-at-crest-voland-cohennoz/" rel="external noopener">sito ufficiale di Crest-Voland</a>.</p>
+
+  <h2>Il park in breve</h2>
+  <p class="brief">I trail partono a <span data-m="1540" data-u="w">1540 m</span> di quota e scendono fino a <span data-m="1360" data-u="w">1360 m</span>: <span data-m="170" data-u="w">170 m</span> di dislivello. I chilometri si dividono tra trail facili e tecnici: ce n’è per tutti i livelli.</p>
+  <ul class="facts alts"><li><b><span data-m="1540" data-u="w">1540 m</span></b><span>in alto</span></li><li><b><span data-m="1360" data-u="w">1360 m</span></b><span>in basso</span></li><li><b><span data-m="170" data-u="w">170 m</span></b><span>di dislivello</span></li></ul>
 
   <h2>Mappa dei trail</h2>
   <div class="map" id="map" data-src="/park-data/fr-crest-voland.json?v=934c4b55" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blu&quot;,&quot;red&quot;:&quot;Rosso&quot;,&quot;black&quot;:&quot;Nero&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-crest-voland.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.75926,6.46655,45.80682,6.57531],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/fr-crest-voland.json"><div class="chips" role="group" aria-label="Filtra per difficoltà" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tutti · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blu · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rosso · 1</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-crest-voland-trail-map.svg" alt="Mappa dei trail ufficiali e degli impianti aperti alle bici di Crest-Voland" width="1000" height="1036" decoding="async"></div></div></div>
   <p class="note">I trail sono colorati per difficoltà. Gli impianti aperti alle bici sono in viola. Le linee grigie sono dei park vicini.<span class="pick-note"> Scegli un trail sulla mappa o nella lista per vedere dove passa.</span></p>
 
   <h2>Trail ufficiali</h2>
+  <p class="mix-h">I trail per difficoltà</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.4691;--c:#0A84FF"></span><span class="" style="flex:0.4451;--c:#FF453A"></span><span class="dark" style="flex:0.0858;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blu</span><span class="v"><span data-m="1333.9" data-u="d">1,3 km</span> · 47 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rosso</span><span class="v"><span data-m="1265.7" data-u="d">1,3 km</span> · 45 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Nero</span><span class="v"><span data-m="244" data-u="d">240 m</span> · 9 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blu · 1 · <span data-m="1333.9" data-u="d">1,3 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>La Croix de Varoche</span><span class="v" data-m="1333.9" data-u="d">1,3 km</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rosso · 1 · <span data-m="1265.7" data-u="d">1,3 km</span></p>
@@ -283,7 +314,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
 
   <h2>Impianti aperti alle bici</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Cernix</span><span class="v">Seggiovia</span></li><li data-k="l1"><span>Covetan</span><span class="v">Seggiovia</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Cernix</span><span class="v">Seggiovia · <span data-m="351" data-u="up">351 m di dislivello</span></span></li><li data-k="l1"><span>Covetan</span><span class="v">Seggiovia · <span data-m="332" data-u="up">332 m di dislivello</span></span></li></ul>
 
   <section class="help">
     <h2>Manca un trail?</h2>

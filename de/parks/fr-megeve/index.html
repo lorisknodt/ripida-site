@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/de/">Start</a></li><li><a href="/de/parks/">Bikeparks</a></li><li><a href="/de/parks/frankreich/">Frankreich</a></li><li>Megève</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-megeve-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Megève</h1>
   <p class="where">Megève/Saint-Gervais, Haute-Savoie, Frankreich</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="3828.8" data-u="n1">3,8</b><span data-m="0" data-u="lbl">km Trails</span></li>
     <li class="lift-t"><b>Gondelbahn</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>3 Lifte mit Bike-Transport</span></li>
   </ul>
+  </div></section>
   <p class="intro">Megève hat 5 offizielle Trails mit zusammen <span data-m="3828.8" data-u="k1">3,8 km</span>. Der längste ist Javen (<span data-m="1301.7" data-u="d">1,3 km</span>). 3 Lifte nehmen Bikes mit: Mont d'Arbois, Petite Fontaine, Jaillet.</p>
   <p class="official">Öffnungszeiten, Saison und Preise: <a href="https://forfait.megeve.com/ete/" rel="external noopener">offizielle Website von Megève</a>.</p>
+
+  <h2>Der Park im Überblick</h2>
+  <p class="brief">Die Trails starten auf <span data-m="1820" data-u="w">1.820 m</span> und führen hinunter bis <span data-m="1140" data-u="w">1.140 m</span>, das sind <span data-m="680" data-u="w">680 m</span> Höhenunterschied. 100 % der Kilometer sind rot: eher ein Park für geübte Rider. Der Trail mit den meisten Tiefenmetern ist Jaillet: <span data-m="110" data-u="w">110 m</span> auf <span data-m="716.6" data-u="d">720 m</span>. Mont d'Arbois überwindet <span data-m="520" data-u="w">520 m</span> am Stück.</p>
+  <ul class="facts alts"><li><b><span data-m="1820" data-u="w">1.820 m</span></b><span>oben</span></li><li><b><span data-m="1140" data-u="w">1.140 m</span></b><span>unten</span></li><li><b><span data-m="680" data-u="w">680 m</span></b><span>Tiefenmeter</span></li></ul>
 
   <h2>Trail-Karte</h2>
   <div class="map" id="map" data-src="/park-data/fr-megeve.json?v=2e63b897" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;red&quot;:&quot;Rot&quot;,&quot;&quot;:&quot;Ohne Einstufung&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-megeve.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[45.79769,6.52547,45.88445,6.7533],&quot;lang&quot;:&quot;de&quot;}" data-relief="/park-relief/fr-megeve.json"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 5</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rot · 2</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Ohne Einstufung · 3</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-megeve-trail-map.svg" alt="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Megève" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett. Graue Linien gehören zu Nachbarparks.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
+  <h2>Die meisten Tiefenmeter</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Jaillet</span><span class="v"><span data-m="716.6" data-u="d">720 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L11.0 7.1L22.1 8.7L33.1 12.1L44.1 15.6L55.2 20.0L66.2 25.0L77.2 30.2L88.3 34.7L99.3 38.4L110.3 41.0L121.4 43.3L132.4 45.3L143.4 47.8L154.5 50.5L165.5 53.4L176.6 56.1L187.6 58.8L198.6 61.2L209.7 63.7L220.7 66.5L231.7 69.3L242.8 72.0L253.8 74.9L264.8 77.7L275.9 80.8L286.9 84.1L297.9 86.9L309.0 88.4L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L11.0 7.1L22.1 8.7L33.1 12.1L44.1 15.6L55.2 20.0L66.2 25.0L77.2 30.2L88.3 34.7L99.3 38.4L110.3 41.0L121.4 43.3L132.4 45.3L143.4 47.8L154.5 50.5L165.5 53.4L176.6 56.1L187.6 58.8L198.6 61.2L209.7 63.7L220.7 66.5L231.7 69.3L242.8 72.0L253.8 74.9L264.8 77.7L275.9 80.8L286.9 84.1L297.9 86.9L309.0 88.4L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1240" data-u="w">1.240 m</span> → <span data-m="1140" data-u="w">1.140 m</span> · <span data-m="110" data-u="w">110 m</span> Tiefenmeter</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Javen</span><span class="v"><span data-m="1301.7" data-u="d">1,3 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.9 7.5L9.8 8.8L14.8 11.4L19.7 13.8L24.6 15.9L29.5 18.2L34.5 21.3L39.4 24.5L44.3 27.7L49.2 30.7L54.2 33.0L59.1 34.3L64.0 35.1L68.9 35.8L73.8 36.5L78.8 37.1L83.7 37.7L88.6 38.1L93.5 38.5L98.5 39.5L103.4 40.9L108.3 42.7L113.2 44.7L118.2 47.0L123.1 48.8L128.0 50.2L132.9 51.2L137.8 52.1L142.8 52.9L147.7 53.5L152.6 54.3L157.5 55.4L162.5 56.3L167.4 56.7L172.3 56.9L177.2 56.9L182.2 57.1L187.1 57.6L192.0 58.6L196.9 59.8L201.8 61.1L206.8 62.7L211.7 64.4L216.6 66.0L221.5 67.8L226.5 69.6L231.4 70.8L236.3 71.6L241.2 72.4L246.2 73.0L251.1 73.4L256.0 73.5L260.9 73.5L265.8 73.8L270.8 74.6L275.7 75.8L280.6 77.2L285.5 78.6L290.5 79.9L295.4 81.2L300.3 82.6L305.2 84.5L310.2 87.1L315.1 88.5L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L4.9 7.5L9.8 8.8L14.8 11.4L19.7 13.8L24.6 15.9L29.5 18.2L34.5 21.3L39.4 24.5L44.3 27.7L49.2 30.7L54.2 33.0L59.1 34.3L64.0 35.1L68.9 35.8L73.8 36.5L78.8 37.1L83.7 37.7L88.6 38.1L93.5 38.5L98.5 39.5L103.4 40.9L108.3 42.7L113.2 44.7L118.2 47.0L123.1 48.8L128.0 50.2L132.9 51.2L137.8 52.1L142.8 52.9L147.7 53.5L152.6 54.3L157.5 55.4L162.5 56.3L167.4 56.7L172.3 56.9L177.2 56.9L182.2 57.1L187.1 57.6L192.0 58.6L196.9 59.8L201.8 61.1L206.8 62.7L211.7 64.4L216.6 66.0L221.5 67.8L226.5 69.6L231.4 70.8L236.3 71.6L241.2 72.4L246.2 73.0L251.1 73.4L256.0 73.5L260.9 73.5L265.8 73.8L270.8 74.6L275.7 75.8L280.6 77.2L285.5 78.6L290.5 79.9L295.4 81.2L300.3 82.6L305.2 84.5L310.2 87.1L315.1 88.5L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1740" data-u="w">1.740 m</span> → <span data-m="1650" data-u="w">1.650 m</span> · <span data-m="90" data-u="w">90 m</span> Tiefenmeter</p></li></ul>
+  <p class="note">Höhen aus einem offenen Geländemodell (Terrain Tiles), auf etwa zehn Meter genau.</p>
+
   <h2>Offizielle Trails</h2>
+  <p class="mix-h">Trails nach Schwierigkeit</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.5271;--c:#FF453A"></span><span class="" style="flex:0.4729;--c:#00E5FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#FF453A"></span><span>Rot</span><span class="v"><span data-m="2018.3" data-u="d">2,0 km</span> · 53 %</span></li><li><span class="dot" style="--c:#00E5FF"></span><span>Ohne Einstufung</span><span class="v"><span data-m="1810.5" data-u="d">1,8 km</span> · 47 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rot · 2 · <span data-m="2018.3" data-u="d">2,0 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Javen</span><span class="v" data-m="1301.7" data-u="d">1,3 km</span></li><li data-k="t1"><span>Jaillet</span><span class="v" data-m="716.6" data-u="d">720 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Ohne Einstufung · 3 · <span data-m="1810.5" data-u="d">1,8 km</span></p>
@@ -281,7 +316,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
   <h2>Lifte mit Bike-Transport</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Mont d'Arbois</span><span class="v">Gondelbahn</span></li><li data-k="l1"><span>Petite Fontaine</span><span class="v">Sessellift</span></li><li data-k="l2"><span>Jaillet</span><span class="v">Gondelbahn</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Mont d'Arbois</span><span class="v">Gondelbahn · <span data-m="520" data-u="up">520 Höhenmeter</span></span></li><li data-k="l1"><span>Petite Fontaine</span><span class="v">Sessellift · <span data-m="468" data-u="up">468 Höhenmeter</span></span></li><li data-k="l2"><span>Jaillet</span><span class="v">Gondelbahn · <span data-m="448" data-u="up">448 Höhenmeter</span></span></li></ul>
 
   <section class="help">
     <h2>Fehlt ein Trail?</h2>

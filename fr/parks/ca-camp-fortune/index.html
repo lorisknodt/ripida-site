@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/parks/">Bike parks</a></li><li><a href="/fr/parks/canada/">Canada</a></li><li>Camp Fortune</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/ca-camp-fortune-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Camp Fortune</h1>
   <p class="where">Chelsea, Québec, Canada</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="16157.2" data-u="n1">16,2</b><span data-m="0" data-u="lbl">km de trails</span></li>
     <li class="lift-t"><b>Télésiège</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>1 remontée vélo</span></li>
   </ul>
+  </div></section>
   <p class="intro">Camp Fortune compte 24 trails officiels, soit <span data-m="16157.2" data-u="k1">16,2 km</span>. Le plus long est Sunset (<span data-m="3164" data-u="d">3,2 km</span>). Une remontée prend les vélos : Skyline.</p>
   <p class="official">Dates d’ouverture, horaires et tarifs : <a href="https://campfortune.com/en/mountain-biking/" rel="external noopener">site officiel de Camp Fortune</a>.</p>
+
+  <h2>Le park en bref</h2>
+  <p class="brief">Les trails partent de <span data-m="360" data-u="w">360 m</span> d’altitude et descendent jusqu’à <span data-m="170" data-u="w">170 m</span>, soit <span data-m="180" data-u="w">180 m</span> de dénivelé. Les kilomètres se partagent entre trails faciles et techniques : il y en a pour tous les niveaux. Le trail qui descend le plus est Coupe Québec : <span data-m="160" data-u="w">160 m</span> de dénivelé sur <span data-m="1095.8" data-u="d">1,1 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="360" data-u="w">360 m</span></b><span>en haut</span></li><li><b><span data-m="170" data-u="w">170 m</span></b><span>en bas</span></li><li><b><span data-m="180" data-u="w">180 m</span></b><span>de dénivelé</span></li></ul>
 
   <h2>Plan des trails</h2>
   <div class="map" id="map" data-src="/park-data/ca-camp-fortune.json?v=ebc3f7d4" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Vert&quot;,&quot;blue&quot;:&quot;Bleu&quot;,&quot;black&quot;:&quot;Noir&quot;,&quot;double_black&quot;:&quot;Double noir&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/ca-camp-fortune.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.49605,-75.87272,45.52555,-75.82208],&quot;lang&quot;:&quot;fr&quot;}" data-relief="/park-relief/ca-camp-fortune.json"><div class="chips" role="group" aria-label="Filtrer par difficulté" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tous · 24</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Vert · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Bleu · 8</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 10</button><button type="button" class="chip" data-g="double_black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Double noir · 3</button></div><div class="map-stage"><div class="map-view"><img src="/maps/ca-camp-fortune-trail-map.svg" alt="Plan des trails officiels et des remontées vélo de Camp Fortune" width="1000" height="781" decoding="async"></div></div></div>
   <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
+  <h2>Les trails qui descendent le plus</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Coupe Québec</span><span class="v"><span data-m="1095.8" data-u="d">1,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L5.9 6.6L11.9 7.3L17.8 8.6L23.7 10.1L29.6 11.5L35.6 12.7L41.5 13.5L47.4 14.3L53.3 15.0L59.3 15.8L65.2 16.8L71.1 18.4L77.0 20.3L83.0 22.1L88.9 24.1L94.8 25.9L100.7 27.1L106.7 27.8L112.6 28.4L118.5 28.9L124.4 29.4L130.4 30.3L136.3 31.5L142.2 32.9L148.1 34.5L154.1 36.4L160.0 38.4L165.9 40.6L171.9 43.0L177.8 45.5L183.7 48.2L189.6 50.7L195.6 53.0L201.5 55.2L207.4 57.2L213.3 59.3L219.3 61.6L225.2 64.1L231.1 66.7L237.0 69.3L243.0 71.7L248.9 73.8L254.8 75.6L260.7 77.2L266.7 78.6L272.6 79.7L278.5 80.5L284.4 81.5L290.4 82.8L296.3 84.4L302.2 86.1L308.1 88.0L314.1 89.0L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L5.9 6.6L11.9 7.3L17.8 8.6L23.7 10.1L29.6 11.5L35.6 12.7L41.5 13.5L47.4 14.3L53.3 15.0L59.3 15.8L65.2 16.8L71.1 18.4L77.0 20.3L83.0 22.1L88.9 24.1L94.8 25.9L100.7 27.1L106.7 27.8L112.6 28.4L118.5 28.9L124.4 29.4L130.4 30.3L136.3 31.5L142.2 32.9L148.1 34.5L154.1 36.4L160.0 38.4L165.9 40.6L171.9 43.0L177.8 45.5L183.7 48.2L189.6 50.7L195.6 53.0L201.5 55.2L207.4 57.2L213.3 59.3L219.3 61.6L225.2 64.1L231.1 66.7L237.0 69.3L243.0 71.7L248.9 73.8L254.8 75.6L260.7 77.2L266.7 78.6L272.6 79.7L278.5 80.5L284.4 81.5L290.4 82.8L296.3 84.4L302.2 86.1L308.1 88.0L314.1 89.0L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="340" data-u="w">340 m</span> → <span data-m="180" data-u="w">180 m</span> · <span data-m="160" data-u="w">160 m</span> de dénivelé</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Oz</span><span class="v"><span data-m="913.9" data-u="d">910 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L7.1 6.4L14.2 7.0L21.3 8.1L28.4 9.5L35.6 11.2L42.7 13.1L49.8 14.9L56.9 17.0L64.0 19.2L71.1 21.4L78.2 23.7L85.3 26.2L92.4 28.7L99.6 31.5L106.7 34.5L113.8 37.6L120.9 40.5L128.0 43.6L135.1 46.6L142.2 49.2L149.3 52.1L156.4 55.1L163.6 57.9L170.7 60.5L177.8 62.8L184.9 64.5L192.0 65.8L199.1 66.8L206.2 67.9L213.3 69.3L220.4 71.0L227.6 72.8L234.7 74.7L241.8 76.5L248.9 78.1L256.0 79.9L263.1 82.1L270.2 84.1L277.3 85.8L284.4 87.1L291.6 88.1L298.7 88.6L305.8 89.1L312.9 89.5L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L7.1 6.4L14.2 7.0L21.3 8.1L28.4 9.5L35.6 11.2L42.7 13.1L49.8 14.9L56.9 17.0L64.0 19.2L71.1 21.4L78.2 23.7L85.3 26.2L92.4 28.7L99.6 31.5L106.7 34.5L113.8 37.6L120.9 40.5L128.0 43.6L135.1 46.6L142.2 49.2L149.3 52.1L156.4 55.1L163.6 57.9L170.7 60.5L177.8 62.8L184.9 64.5L192.0 65.8L199.1 66.8L206.2 67.9L213.3 69.3L220.4 71.0L227.6 72.8L234.7 74.7L241.8 76.5L248.9 78.1L256.0 79.9L263.1 82.1L270.2 84.1L277.3 85.8L284.4 87.1L291.6 88.1L298.7 88.6L305.8 89.1L312.9 89.5L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="320" data-u="w">320 m</span> → <span data-m="180" data-u="w">180 m</span> · <span data-m="140" data-u="w">140 m</span> de dénivelé</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Dirty Little Secret</span><span class="v"><span data-m="687.8" data-u="d">690 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L9.4 6.0L18.8 6.1L28.2 6.5L37.6 7.2L47.1 8.5L56.5 10.3L65.9 12.6L75.3 15.0L84.7 17.4L94.1 19.8L103.5 22.3L112.9 24.9L122.4 27.7L131.8 30.7L141.2 34.0L150.6 37.3L160.0 40.5L169.4 43.9L178.8 47.4L188.2 50.9L197.6 53.8L207.1 56.1L216.5 57.8L225.9 59.4L235.3 61.4L244.7 64.2L254.1 67.9L263.5 72.0L272.9 76.1L282.4 79.8L291.8 83.3L301.2 86.7L310.6 88.4L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L9.4 6.0L18.8 6.1L28.2 6.5L37.6 7.2L47.1 8.5L56.5 10.3L65.9 12.6L75.3 15.0L84.7 17.4L94.1 19.8L103.5 22.3L112.9 24.9L122.4 27.7L131.8 30.7L141.2 34.0L150.6 37.3L160.0 40.5L169.4 43.9L178.8 47.4L188.2 50.9L197.6 53.8L207.1 56.1L216.5 57.8L225.9 59.4L235.3 61.4L244.7 64.2L254.1 67.9L263.5 72.0L272.9 76.1L282.4 79.8L291.8 83.3L301.2 86.7L310.6 88.4L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="340" data-u="w">340 m</span> → <span data-m="210" data-u="w">210 m</span> · <span data-m="130" data-u="w">130 m</span> de dénivelé</p></li></ul>
+  <p class="note">Altitudes tirées d’un modèle de terrain ouvert (Terrain Tiles), à une dizaine de mètres près.</p>
+
   <h2>Trails officiels</h2>
+  <p class="mix-h">Les trails par difficulté</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.1734;--c:#30D158"></span><span class="" style="flex:0.4151;--c:#0A84FF"></span><span class="dark" style="flex:0.3206;--c:#0B0B0C"></span><span class="dark" style="flex:0.0909;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Vert</span><span class="v"><span data-m="2801.5" data-u="d">2,8 km</span> · 17 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Bleu</span><span class="v"><span data-m="6706.8" data-u="d">6,7 km</span> · 42 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Noir</span><span class="v"><span data-m="5179.4" data-u="d">5,2 km</span> · 32 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Double noir</span><span class="v"><span data-m="1469.4" data-u="d">1,5 km</span> · 9 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Vert · 3 · <span data-m="2801.5" data-u="d">2,8 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Junior</span><span class="v" data-m="2177.8" data-u="d">2,2 km</span><small>IMBA 1 · Terre</small></li><li data-k="t1"><span>Lesser Evil</span><span class="v" data-m="517.6" data-u="d">520 m</span><small>IMBA 1 · Terre</small></li><li data-k="t2"><span>Sunset to Salamander connector</span><span class="v" data-m="106.1" data-u="d">110 m</span><small>IMBA 1 · Terre</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 8 · <span data-m="6706.8" data-u="d">6,7 km</span></p>
@@ -285,7 +320,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Skyline</span><span class="v">Télésiège</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Skyline</span><span class="v">Télésiège · <span data-m="165" data-u="up">165 m de dénivelé</span></span></li></ul>
 
   <section class="help">
     <h2>Il manque un trail ?</h2>

@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li><a href="/nl/parks/frankrijk/">Frankrijk</a></li><li>Semnoz</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-semnoz-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Semnoz</h1>
   <p class="where">Quintal, Haute-Savoie, Frankrijk</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="6119.9" data-u="n1">6,1</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li class="lift-t"><b>Gondel</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>1 lift voor fietsen</span></li>
   </ul>
+  </div></section>
   <p class="intro">Semnoz heeft 5 officiële trails, samen <span data-m="6119.9" data-u="k1">6,1 km</span>. De langste is piste rouge (<span data-m="2027.5" data-u="d">2,0 km</span>). Eén lift neemt fietsen mee: Belvédère.</p>
   <p class="official">Openingsdata, openingstijden en prijzen: <a href="https://www.semnoz.fr/vtt/" rel="external noopener">officiële website van Semnoz</a>.</p>
+
+  <h2>Het park in het kort</h2>
+  <p class="brief">De trails beginnen op <span data-m="1680" data-u="w">1.680 m</span> en gaan omlaag tot <span data-m="1470" data-u="w">1.470 m</span>: <span data-m="200" data-u="w">200 m</span> hoogteverschil. De kilometers zijn verdeeld over makkelijke en technische trails: er is iets voor elk niveau. De trail met het grootste hoogteverschil is piste rouge: <span data-m="200" data-u="w">200 m</span> over <span data-m="2027.5" data-u="d">2,0 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1680" data-u="w">1.680 m</span></b><span>boven</span></li><li><b><span data-m="1470" data-u="w">1.470 m</span></b><span>beneden</span></li><li><b><span data-m="200" data-u="w">200 m</span></b><span>hoogtemeters</span></li></ul>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/fr-semnoz.json?v=717027c5" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Groen&quot;,&quot;blue&quot;:&quot;Blauw&quot;,&quot;red&quot;:&quot;Rood&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-semnoz.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.78981,6.07132,45.81174,6.13247],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/fr-semnoz.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 5</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Groen · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rood · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-semnoz-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Semnoz" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
+  <h2>Het grootste hoogteverschil</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">piste rouge</span><span class="v"><span data-m="2027.5" data-u="d">2,0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.2 6.3L6.3 6.7L9.5 7.5L12.7 8.2L15.8 9.2L19.0 10.1L22.2 11.1L25.3 12.0L28.5 12.6L31.7 13.1L34.9 13.3L38.0 13.4L41.2 13.6L44.4 14.0L47.5 14.5L50.7 15.0L53.9 15.6L57.0 16.2L60.2 16.8L63.4 17.5L66.5 18.3L69.7 19.1L72.9 19.8L76.0 20.3L79.2 20.7L82.4 21.1L85.5 21.4L88.7 21.8L91.9 22.3L95.0 22.9L98.2 23.7L101.4 24.6L104.6 25.7L107.7 26.7L110.9 27.7L114.1 28.5L117.2 29.0L120.4 29.5L123.6 29.9L126.7 30.3L129.9 30.7L133.1 31.2L136.2 31.6L139.4 32.0L142.6 32.6L145.7 33.3L148.9 34.2L152.1 35.2L155.2 36.3L158.4 37.4L161.6 38.5L164.8 39.7L167.9 40.9L171.1 42.1L174.3 43.6L177.4 45.2L180.6 47.0L183.8 48.9L186.9 50.7L190.1 52.3L193.3 53.5L196.4 54.4L199.6 55.4L202.8 56.5L205.9 57.6L209.1 59.1L212.3 60.5L215.4 61.7L218.6 62.9L221.8 64.1L225.0 65.5L228.1 67.1L231.3 68.9L234.5 70.8L237.6 72.5L240.8 74.0L244.0 75.4L247.1 76.4L250.3 77.4L253.5 78.3L256.6 79.0L259.8 79.4L263.0 79.8L266.1 79.8L269.3 79.8L272.5 79.8L275.6 80.0L278.8 80.0L282.0 80.3L285.1 80.6L288.3 81.2L291.5 81.8L294.7 82.7L297.8 83.8L301.0 85.0L304.2 86.2L307.3 87.3L310.5 88.4L313.7 89.2L316.8 89.6L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L3.2 6.3L6.3 6.7L9.5 7.5L12.7 8.2L15.8 9.2L19.0 10.1L22.2 11.1L25.3 12.0L28.5 12.6L31.7 13.1L34.9 13.3L38.0 13.4L41.2 13.6L44.4 14.0L47.5 14.5L50.7 15.0L53.9 15.6L57.0 16.2L60.2 16.8L63.4 17.5L66.5 18.3L69.7 19.1L72.9 19.8L76.0 20.3L79.2 20.7L82.4 21.1L85.5 21.4L88.7 21.8L91.9 22.3L95.0 22.9L98.2 23.7L101.4 24.6L104.6 25.7L107.7 26.7L110.9 27.7L114.1 28.5L117.2 29.0L120.4 29.5L123.6 29.9L126.7 30.3L129.9 30.7L133.1 31.2L136.2 31.6L139.4 32.0L142.6 32.6L145.7 33.3L148.9 34.2L152.1 35.2L155.2 36.3L158.4 37.4L161.6 38.5L164.8 39.7L167.9 40.9L171.1 42.1L174.3 43.6L177.4 45.2L180.6 47.0L183.8 48.9L186.9 50.7L190.1 52.3L193.3 53.5L196.4 54.4L199.6 55.4L202.8 56.5L205.9 57.6L209.1 59.1L212.3 60.5L215.4 61.7L218.6 62.9L221.8 64.1L225.0 65.5L228.1 67.1L231.3 68.9L234.5 70.8L237.6 72.5L240.8 74.0L244.0 75.4L247.1 76.4L250.3 77.4L253.5 78.3L256.6 79.0L259.8 79.4L263.0 79.8L266.1 79.8L269.3 79.8L272.5 79.8L275.6 80.0L278.8 80.0L282.0 80.3L285.1 80.6L288.3 81.2L291.5 81.8L294.7 82.7L297.8 83.8L301.0 85.0L304.2 86.2L307.3 87.3L310.5 88.4L313.7 89.2L316.8 89.6L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1680" data-u="w">1.680 m</span> → <span data-m="1470" data-u="w">1.470 m</span> · <span data-m="200" data-u="w">200 m</span> hoogteverschil</p></li><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Piste verte</span><span class="v"><span data-m="746.5" data-u="d">750 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L8.6 8.1L17.3 10.1L25.9 14.4L34.6 18.3L43.2 22.2L51.9 26.2L60.5 30.3L69.2 34.7L77.8 38.8L86.5 42.4L95.1 45.2L103.8 47.2L112.4 48.3L121.1 49.2L129.7 49.6L138.4 49.9L147.0 50.6L155.7 51.5L164.3 52.8L173.0 54.6L181.6 56.9L190.3 59.1L198.9 61.4L207.6 63.6L216.2 65.8L224.9 68.0L233.5 70.5L242.2 73.3L250.8 76.3L259.5 79.5L268.1 82.8L276.8 85.8L285.4 88.0L294.1 89.3L302.7 89.8L311.4 90.0L320.0 89.8L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.0L8.6 8.1L17.3 10.1L25.9 14.4L34.6 18.3L43.2 22.2L51.9 26.2L60.5 30.3L69.2 34.7L77.8 38.8L86.5 42.4L95.1 45.2L103.8 47.2L112.4 48.3L121.1 49.2L129.7 49.6L138.4 49.9L147.0 50.6L155.7 51.5L164.3 52.8L173.0 54.6L181.6 56.9L190.3 59.1L198.9 61.4L207.6 63.6L216.2 65.8L224.9 68.0L233.5 70.5L242.2 73.3L250.8 76.3L259.5 79.5L268.1 82.8L276.8 85.8L285.4 88.0L294.1 89.3L302.7 89.8L311.4 90.0L320.0 89.8" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1560" data-u="w">1.560 m</span> → <span data-m="1480" data-u="w">1.480 m</span> · <span data-m="80" data-u="w">80 m</span> hoogteverschil</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Piste rouge</span><span class="v"><span data-m="1117" data-u="d">1,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L9.4 7.4L18.8 8.8L28.2 11.3L37.6 13.7L47.1 15.7L56.5 17.4L65.9 19.1L75.3 20.8L84.7 22.7L94.1 24.9L103.5 27.3L112.9 30.0L122.4 33.0L131.8 36.4L141.2 40.2L150.6 44.3L160.0 48.4L169.4 52.6L178.8 56.5L188.2 59.9L197.6 62.8L207.1 65.4L216.5 67.7L225.9 70.0L235.3 72.4L244.7 74.8L254.1 77.2L263.5 79.5L272.9 81.7L282.4 83.9L291.8 86.0L301.2 87.9L310.6 88.9L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L9.4 7.4L18.8 8.8L28.2 11.3L37.6 13.7L47.1 15.7L56.5 17.4L65.9 19.1L75.3 20.8L84.7 22.7L94.1 24.9L103.5 27.3L112.9 30.0L122.4 33.0L131.8 36.4L141.2 40.2L150.6 44.3L160.0 48.4L169.4 52.6L178.8 56.5L188.2 59.9L197.6 62.8L207.1 65.4L216.5 67.7L225.9 70.0L235.3 72.4L244.7 74.8L254.1 77.2L263.5 79.5L272.9 81.7L282.4 83.9L291.8 86.0L301.2 87.9L310.6 88.9L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1580" data-u="w">1.580 m</span> → <span data-m="1500" data-u="w">1.500 m</span> · <span data-m="80" data-u="w">80 m</span> hoogteverschil</p></li></ul>
+  <p class="note">Hoogtes uit een open terreinmodel (Terrain Tiles), op ongeveer tien meter nauwkeurig.</p>
+
   <h2>Officiële trails</h2>
+  <p class="mix-h">Trails per moeilijkheid</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.3585;--c:#30D158"></span><span class="" style="flex:0.1825;--c:#0A84FF"></span><span class="" style="flex:0.4590;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Groen</span><span class="v"><span data-m="2193.8" data-u="d">2,2 km</span> · 36%</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blauw</span><span class="v"><span data-m="1117" data-u="d">1,1 km</span> · 18%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rood</span><span class="v"><span data-m="2809.1" data-u="d">2,8 km</span> · 46%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 2 · <span data-m="2193.8" data-u="d">2,2 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Piste bleue</span><span class="v" data-m="1447.2" data-u="d">1,4 km</span><small>S0 · Eenrichting</small></li><li data-k="t1"><span>Piste verte</span><span class="v" data-m="746.5" data-u="d">750 m</span><small>Aarde · Eenrichting</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1 · <span data-m="1117" data-u="d">1,1 km</span></p>
@@ -283,7 +318,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Belvédère</span><span class="v">Combilift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Belvédère</span><span class="v">Combilift · <span data-m="203" data-u="up">203 hoogtemeters</span></span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>

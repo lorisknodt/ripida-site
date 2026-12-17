@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/australia/">Australia</a></li><li>Maydena Bike Park</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/au-maydena-bike-park-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Maydena Bike Park</h1>
   <p class="where">Maydena, Tasmania, Australia</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="7102.6" data-u="n1">7.1</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>Shuttle</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 16V8a2 2 0 0 1 2-2h11l5 5v5z"/><path d="M15 6v5h5"/><path d="M2 11h13"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>to get back up</span></li>
   </ul>
+  </div></section>
   <p class="intro">Maydena Bike Park has 12 official trails, <span data-m="7102.6" data-u="k1">7.1 km</span> in total. The longest is Marriotts (<span data-m="1110.9" data-u="d">1.1 km</span>). You get back up by shuttle.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://www.maydenabikepark.com/pass-options/" rel="external noopener">Maydena Bike Park official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="1030" data-u="w">1,030 m</span> and run down to <span data-m="280" data-u="w">280 m</span>, a <span data-m="750" data-u="w">750 m</span> drop. 68% of the kilometres are green or blue: a good park to progress. The trail with the biggest drop is Billy Bob: <span data-m="180" data-u="w">180 m</span> over <span data-m="567.1" data-u="d">570 m</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1030" data-u="w">1,030 m</span></b><span>at the top</span></li><li><b><span data-m="280" data-u="w">280 m</span></b><span>at the bottom</span></li><li><b><span data-m="750" data-u="w">750 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/au-maydena-bike-park.json?v=59907c06" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Green&quot;,&quot;blue&quot;:&quot;Blue&quot;,&quot;black&quot;:&quot;Black&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/au-maydena-bike-park.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[-42.78295,146.60122,-42.74717,146.68055],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/au-maydena-bike-park.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 12</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Green · 1</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 7</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Black · 4</button></div><div class="map-stage"><div class="map-view"><img src="/maps/au-maydena-bike-park-trail-map.svg" alt="Map of the official trails and bike lifts at Maydena Bike Park" width="1000" height="1057" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Billy Bob</span><span class="v"><span data-m="567.1" data-u="d">570 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L11.4 7.6L22.9 9.2L34.3 12.4L45.7 15.9L57.1 19.6L68.6 23.5L80.0 28.0L91.4 33.1L102.9 38.3L114.3 43.4L125.7 48.4L137.1 52.4L148.6 55.7L160.0 58.3L171.4 60.4L182.9 62.5L194.3 65.2L205.7 67.9L217.1 70.9L228.6 74.2L240.0 77.3L251.4 79.8L262.9 82.3L274.3 84.5L285.7 86.4L297.1 88.2L308.6 89.2L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L11.4 7.6L22.9 9.2L34.3 12.4L45.7 15.9L57.1 19.6L68.6 23.5L80.0 28.0L91.4 33.1L102.9 38.3L114.3 43.4L125.7 48.4L137.1 52.4L148.6 55.7L160.0 58.3L171.4 60.4L182.9 62.5L194.3 65.2L205.7 67.9L217.1 70.9L228.6 74.2L240.0 77.3L251.4 79.8L262.9 82.3L274.3 84.5L285.7 86.4L297.1 88.2L308.6 89.2L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="670" data-u="w">670 m</span> → <span data-m="490" data-u="w">490 m</span> · <span data-m="180" data-u="w">180 m</span> drop</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">King Brown</span><span class="v"><span data-m="577.4" data-u="d">580 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L10.7 7.4L21.3 8.9L32.0 11.7L42.7 14.4L53.3 17.4L64.0 20.5L74.7 23.5L85.3 26.5L96.0 29.5L106.7 32.5L117.3 35.4L128.0 38.8L138.7 42.8L149.3 47.1L160.0 51.0L170.7 54.5L181.3 57.5L192.0 60.2L202.7 62.5L213.3 64.9L224.0 67.8L234.7 70.4L245.3 72.8L256.0 75.2L266.7 78.0L277.3 81.1L288.0 84.3L298.7 86.8L309.3 88.5L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L10.7 7.4L21.3 8.9L32.0 11.7L42.7 14.4L53.3 17.4L64.0 20.5L74.7 23.5L85.3 26.5L96.0 29.5L106.7 32.5L117.3 35.4L128.0 38.8L138.7 42.8L149.3 47.1L160.0 51.0L170.7 54.5L181.3 57.5L192.0 60.2L202.7 62.5L213.3 64.9L224.0 67.8L234.7 70.4L245.3 72.8L256.0 75.2L266.7 78.0L277.3 81.1L288.0 84.3L298.7 86.8L309.3 88.5L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="890" data-u="w">890 m</span> → <span data-m="710" data-u="w">710 m</span> · <span data-m="180" data-u="w">180 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Marriotts</span><span class="v"><span data-m="1110.9" data-u="d">1.1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L5.8 6.4L11.6 7.0L17.5 8.0L23.3 9.1L29.1 10.3L34.9 11.6L40.7 13.1L46.5 15.0L52.4 17.6L58.2 20.5L64.0 23.6L69.8 26.8L75.6 29.4L81.5 31.7L87.3 33.5L93.1 35.0L98.9 36.5L104.7 38.1L110.5 39.5L116.4 40.9L122.2 42.2L128.0 43.5L133.8 44.8L139.6 46.2L145.5 47.9L151.3 50.1L157.1 52.2L162.9 54.7L168.7 57.1L174.5 59.7L180.4 62.0L186.2 63.8L192.0 65.6L197.8 66.8L203.6 67.6L209.5 68.4L215.3 69.4L221.1 70.2L226.9 71.3L232.7 71.9L238.5 72.2L244.4 72.3L250.2 72.2L256.0 72.2L261.8 72.9L267.6 74.5L273.5 76.2L279.3 78.1L285.1 80.5L290.9 83.0L296.7 84.8L302.5 86.5L308.4 88.6L314.2 89.4L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L5.8 6.4L11.6 7.0L17.5 8.0L23.3 9.1L29.1 10.3L34.9 11.6L40.7 13.1L46.5 15.0L52.4 17.6L58.2 20.5L64.0 23.6L69.8 26.8L75.6 29.4L81.5 31.7L87.3 33.5L93.1 35.0L98.9 36.5L104.7 38.1L110.5 39.5L116.4 40.9L122.2 42.2L128.0 43.5L133.8 44.8L139.6 46.2L145.5 47.9L151.3 50.1L157.1 52.2L162.9 54.7L168.7 57.1L174.5 59.7L180.4 62.0L186.2 63.8L192.0 65.6L197.8 66.8L203.6 67.6L209.5 68.4L215.3 69.4L221.1 70.2L226.9 71.3L232.7 71.9L238.5 72.2L244.4 72.3L250.2 72.2L256.0 72.2L261.8 72.9L267.6 74.5L273.5 76.2L279.3 78.1L285.1 80.5L290.9 83.0L296.7 84.8L302.5 86.5L308.4 88.6L314.2 89.4L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="890" data-u="w">890 m</span> → <span data-m="720" data-u="w">720 m</span> · <span data-m="170" data-u="w">170 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.0476;--c:#30D158"></span><span class="" style="flex:0.6315;--c:#0A84FF"></span><span class="dark" style="flex:0.3209;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Green</span><span class="v"><span data-m="338" data-u="d">340 m</span> · 5%</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blue</span><span class="v"><span data-m="4485.3" data-u="d">4.5 km</span> · 63%</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Black</span><span class="v"><span data-m="2279.2" data-u="d">2.3 km</span> · 32%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Green · 1 · <span data-m="338" data-u="d">340 m</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Homeward</span><span class="v" data-m="338" data-u="d">340 m</span><small>IMBA 1</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 7 · <span data-m="4485.3" data-u="d">4.5 km</span></p>

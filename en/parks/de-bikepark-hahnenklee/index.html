@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/germany/">Germany</a></li><li>Bikepark Hahnenklee</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/de-bikepark-hahnenklee-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Bikepark Hahnenklee</h1>
   <p class="where">ErlebnisBocksBerg Hahnenklee, Goslar, Landkreis Goslar, Germany</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="4120.9" data-u="n1">4.1</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>chairlift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>1 lift that takes bikes</span></li>
   </ul>
+  </div></section>
   <p class="intro">Bikepark Hahnenklee has 4 official trails, <span data-m="4120.9" data-u="k1">4.1 km</span> in total. The longest is Downhill-Trail-Hahnenklee (<span data-m="1171.5" data-u="d">1.2 km</span>). One lift takes bikes: Sessellift Bocksberg.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://www.hahnenklee.de/aktiv-erleben/downhill-bikepark-hahnenklee" rel="external noopener">Bikepark Hahnenklee official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="720" data-u="w">720 m</span> and run down to <span data-m="560" data-u="w">560 m</span>, a <span data-m="160" data-u="w">160 m</span> drop. More than half of the kilometres have no grade in OpenStreetMap: on site, follow the signs. The trail with the biggest drop is Downhill-Trail-Hahnenklee: <span data-m="160" data-u="w">160 m</span> over <span data-m="1171.5" data-u="d">1.2 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="720" data-u="w">720 m</span></b><span>at the top</span></li><li><b><span data-m="560" data-u="w">560 m</span></b><span>at the bottom</span></li><li><b><span data-m="160" data-u="w">160 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/de-bikepark-hahnenklee.json?v=96bb107c" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;red&quot;:&quot;Red&quot;,&quot;&quot;:&quot;Not graded&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/de-bikepark-hahnenklee.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[51.8488,10.33909,51.86499,10.36178],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/de-bikepark-hahnenklee.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 4</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 1</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Not graded · 3</button></div><div class="map-stage"><div class="map-view"><img src="/maps/de-bikepark-hahnenklee-trail-map.svg" alt="Map of the official trails and bike lifts at Bikepark Hahnenklee" width="1000" height="562" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Downhill-Trail-Hahnenklee</span><span class="v"><span data-m="1171.5" data-u="d">1.2 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L5.4 6.7L10.8 7.5L16.3 8.9L21.7 10.6L27.1 12.4L32.5 14.1L38.0 15.9L43.4 17.7L48.8 19.3L54.2 21.1L59.7 23.2L65.1 25.4L70.5 27.6L75.9 29.7L81.4 31.3L86.8 32.7L92.2 33.7L97.6 34.8L103.1 36.0L108.5 37.2L113.9 38.5L119.3 39.9L124.7 41.5L130.2 43.3L135.6 45.3L141.0 47.6L146.4 49.8L151.9 51.9L157.3 53.8L162.7 55.4L168.1 56.8L173.6 58.1L179.0 59.3L184.4 60.6L189.8 61.9L195.3 63.0L200.7 63.9L206.1 64.7L211.5 65.6L216.9 66.3L222.4 67.3L227.8 68.4L233.2 69.6L238.6 70.9L244.1 72.3L249.5 73.8L254.9 75.3L260.3 76.7L265.8 78.1L271.2 79.5L276.6 81.0L282.0 82.4L287.5 83.8L292.9 85.3L298.3 86.7L303.7 87.9L309.2 89.0L314.6 89.5L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L5.4 6.7L10.8 7.5L16.3 8.9L21.7 10.6L27.1 12.4L32.5 14.1L38.0 15.9L43.4 17.7L48.8 19.3L54.2 21.1L59.7 23.2L65.1 25.4L70.5 27.6L75.9 29.7L81.4 31.3L86.8 32.7L92.2 33.7L97.6 34.8L103.1 36.0L108.5 37.2L113.9 38.5L119.3 39.9L124.7 41.5L130.2 43.3L135.6 45.3L141.0 47.6L146.4 49.8L151.9 51.9L157.3 53.8L162.7 55.4L168.1 56.8L173.6 58.1L179.0 59.3L184.4 60.6L189.8 61.9L195.3 63.0L200.7 63.9L206.1 64.7L211.5 65.6L216.9 66.3L222.4 67.3L227.8 68.4L233.2 69.6L238.6 70.9L244.1 72.3L249.5 73.8L254.9 75.3L260.3 76.7L265.8 78.1L271.2 79.5L276.6 81.0L282.0 82.4L287.5 83.8L292.9 85.3L298.3 86.7L303.7 87.9L309.2 89.0L314.6 89.5L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="720" data-u="w">720 m</span> → <span data-m="560" data-u="w">560 m</span> · <span data-m="160" data-u="w">160 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#00E5FF"></span><span class="nm">Flow-Trail-Hahnenklee</span><span class="v"><span data-m="1123.4" data-u="d">1.1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L5.7 6.4L11.4 6.8L17.1 7.7L22.9 8.6L28.6 9.7L34.3 11.0L40.0 12.6L45.7 14.3L51.4 16.1L57.1 17.9L62.9 19.5L68.6 21.0L74.3 22.5L80.0 23.9L85.7 25.4L91.4 26.8L97.1 28.2L102.9 29.6L108.6 31.0L114.3 32.4L120.0 34.2L125.7 36.2L131.4 38.5L137.1 40.8L142.9 43.0L148.6 45.1L154.3 47.1L160.0 49.1L165.7 51.4L171.4 53.6L177.1 56.0L182.9 58.5L188.6 60.9L194.3 63.0L200.0 65.0L205.7 66.8L211.4 68.1L217.1 69.2L222.9 70.3L228.6 71.3L234.3 72.5L240.0 73.8L245.7 75.1L251.4 76.4L257.1 77.8L262.9 78.9L268.6 80.1L274.3 81.3L280.0 82.3L285.7 83.3L291.4 84.6L297.1 85.9L302.9 87.1L308.6 88.7L314.3 89.3L320.0 90.0L320 96L0 96Z" fill="#00E5FF" fill-opacity=".16"/><path d="M0.0 6.0L5.7 6.4L11.4 6.8L17.1 7.7L22.9 8.6L28.6 9.7L34.3 11.0L40.0 12.6L45.7 14.3L51.4 16.1L57.1 17.9L62.9 19.5L68.6 21.0L74.3 22.5L80.0 23.9L85.7 25.4L91.4 26.8L97.1 28.2L102.9 29.6L108.6 31.0L114.3 32.4L120.0 34.2L125.7 36.2L131.4 38.5L137.1 40.8L142.9 43.0L148.6 45.1L154.3 47.1L160.0 49.1L165.7 51.4L171.4 53.6L177.1 56.0L182.9 58.5L188.6 60.9L194.3 63.0L200.0 65.0L205.7 66.8L211.4 68.1L217.1 69.2L222.9 70.3L228.6 71.3L234.3 72.5L240.0 73.8L245.7 75.1L251.4 76.4L257.1 77.8L262.9 78.9L268.6 80.1L274.3 81.3L280.0 82.3L285.7 83.3L291.4 84.6L297.1 85.9L302.9 87.1L308.6 88.7L314.3 89.3L320.0 90.0" fill="none" stroke="#00E5FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="720" data-u="w">720 m</span> → <span data-m="600" data-u="w">600 m</span> · <span data-m="120" data-u="w">120 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#00E5FF"></span><span class="nm">A-Line</span><span class="v"><span data-m="1034.1" data-u="d">1.0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L6.3 6.9L12.5 7.8L18.8 9.8L25.1 11.8L31.4 13.8L37.6 15.9L43.9 18.2L50.2 20.7L56.5 23.5L62.7 26.1L69.0 28.4L75.3 30.2L81.6 31.4L87.8 32.0L94.1 32.7L100.4 33.8L106.7 35.3L112.9 37.1L119.2 39.1L125.5 41.1L131.8 43.1L138.0 45.0L144.3 46.7L150.6 48.4L156.9 50.1L163.1 51.7L169.4 53.3L175.7 55.0L182.0 56.5L188.2 58.1L194.5 60.0L200.8 62.1L207.1 63.9L213.3 65.9L219.6 67.9L225.9 69.5L232.2 70.9L238.4 72.3L244.7 73.4L251.0 74.3L257.3 75.4L263.5 76.7L269.8 78.2L276.1 79.9L282.4 81.7L288.6 83.4L294.9 85.1L301.2 86.8L307.5 88.3L313.7 89.1L320.0 90.0L320 96L0 96Z" fill="#00E5FF" fill-opacity=".16"/><path d="M0.0 6.0L6.3 6.9L12.5 7.8L18.8 9.8L25.1 11.8L31.4 13.8L37.6 15.9L43.9 18.2L50.2 20.7L56.5 23.5L62.7 26.1L69.0 28.4L75.3 30.2L81.6 31.4L87.8 32.0L94.1 32.7L100.4 33.8L106.7 35.3L112.9 37.1L119.2 39.1L125.5 41.1L131.8 43.1L138.0 45.0L144.3 46.7L150.6 48.4L156.9 50.1L163.1 51.7L169.4 53.3L175.7 55.0L182.0 56.5L188.2 58.1L194.5 60.0L200.8 62.1L207.1 63.9L213.3 65.9L219.6 67.9L225.9 69.5L232.2 70.9L238.4 72.3L244.7 73.4L251.0 74.3L257.3 75.4L263.5 76.7L269.8 78.2L276.1 79.9L282.4 81.7L288.6 83.4L294.9 85.1L301.2 86.8L307.5 88.3L313.7 89.1L320.0 90.0" fill="none" stroke="#00E5FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="720" data-u="w">720 m</span> → <span data-m="610" data-u="w">610 m</span> · <span data-m="110" data-u="w">110 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.2843;--c:#FF453A"></span><span class="" style="flex:0.7157;--c:#00E5FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#FF453A"></span><span>Red</span><span class="v"><span data-m="1171.5" data-u="d">1.2 km</span> · 28%</span></li><li><span class="dot" style="--c:#00E5FF"></span><span>Not graded</span><span class="v"><span data-m="2949.4" data-u="d">2.9 km</span> · 72%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 1 · <span data-m="1171.5" data-u="d">1.2 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Downhill-Trail-Hahnenklee</span><span class="v" data-m="1171.5" data-u="d">1.2 km</span><small>S2 · Dirt</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Not graded · 3 · <span data-m="2949.4" data-u="d">2.9 km</span></p>
@@ -281,7 +316,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Sessellift Bocksberg</span><span class="v">Chairlift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Sessellift Bocksberg</span><span class="v">Chairlift · <span data-m="162" data-u="up">162 m vertical</span></span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>

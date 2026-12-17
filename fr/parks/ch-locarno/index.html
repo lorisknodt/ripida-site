@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/parks/">Bike parks</a></li><li><a href="/fr/parks/suisse/">Suisse</a></li><li>Cardada</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/ch-locarno-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Cardada</h1>
   <p class="where">Distretto di Locarno, Suisse</p>
@@ -266,20 +289,32 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="4988.4" data-u="n1">5,0</b><span data-m="0" data-u="lbl">km de trails</span></li>
     <li class="lift-t"><b class="long">Téléphérique</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V7"/><path d="M5 7h14l-1.5 13h-11z"/><path d="M5.6 12h12.8"/></svg><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>2 remontées vélo</span></li>
   </ul>
+  </div></section>
   <p class="intro">Cardada compte 3 trails officiels, soit <span data-m="4988.4" data-u="k1">5,0 km</span>. Le plus long est Cardada-Trail 397 (<span data-m="4782.7" data-u="d">4,8 km</span>). 2 remontées prennent les vélos : Funivia Orselina - Cardada, Seggiovia Cardada - Cimetta.</p>
   <p class="official">Dates d’ouverture, horaires et tarifs : <a href="https://www.cardada.ch/en/activities/mountain-bike" rel="external noopener">site officiel de Cardada</a>.</p>
+
+  <h2>Le park en bref</h2>
+  <p class="brief">Les trails partent de <span data-m="1470" data-u="w">1 470 m</span> d’altitude et descendent jusqu’à <span data-m="540" data-u="w">540 m</span>, soit <span data-m="930" data-u="w">930 m</span> de dénivelé. 100 % des kilomètres sont en bleu : un bon park pour progresser. Le trail qui descend le plus est Cardada-Trail 397 : <span data-m="640" data-u="w">640 m</span> de dénivelé sur <span data-m="4782.7" data-u="d">4,8 km</span>. Funivia Orselina - Cardada monte <span data-m="930" data-u="w">930 m</span> d’un coup.</p>
+  <ul class="facts alts"><li><b><span data-m="1470" data-u="w">1 470 m</span></b><span>en haut</span></li><li><b><span data-m="540" data-u="w">540 m</span></b><span>en bas</span></li><li><b><span data-m="930" data-u="w">930 m</span></b><span>de dénivelé</span></li></ul>
 
   <h2>Plan des trails</h2>
   <div class="map" id="map" data-src="/park-data/ch-locarno.json?v=12d08655" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Bleu&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/ch-locarno.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.16962,8.7525,46.20999,8.85062],&quot;lang&quot;:&quot;fr&quot;}" data-relief="/park-relief/ch-locarno.json"><div class="map-stage"><div class="map-view"><img src="/maps/ch-locarno-trail-map.svg" alt="Plan des trails officiels et des remontées vélo de Cardada" width="1000" height="1093" decoding="async"></div></div></div>
   <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
+  <h2>Les trails qui descendent le plus</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Cardada-Trail 397</span><span class="v"><span data-m="4782.7" data-u="d">4,8 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.8L1.3 6.6L2.7 6.5L4.0 6.2L5.4 6.1L6.7 6.0L8.0 6.1L9.4 6.3L10.7 6.5L12.1 6.8L13.4 7.0L14.7 7.2L16.1 7.5L17.4 7.8L18.7 8.1L20.1 8.3L21.4 8.7L22.8 8.9L24.1 9.1L25.4 9.3L26.8 9.6L28.1 9.8L29.5 10.0L30.8 10.4L32.1 10.9L33.5 11.5L34.8 12.1L36.2 12.8L37.5 13.4L38.8 14.0L40.2 14.5L41.5 14.8L42.8 15.1L44.2 15.3L45.5 15.4L46.9 15.5L48.2 15.8L49.5 16.2L50.9 16.6L52.2 17.1L53.6 17.6L54.9 18.0L56.2 18.3L57.6 18.5L58.9 18.8L60.3 19.1L61.6 19.4L62.9 19.7L64.3 20.1L65.6 20.6L66.9 21.0L68.3 21.5L69.6 21.9L71.0 22.4L72.3 23.0L73.6 23.6L75.0 24.2L76.3 24.7L77.7 25.2L79.0 25.6L80.3 25.9L81.7 26.1L83.0 26.2L84.4 26.5L85.7 26.6L87.0 26.8L88.4 27.2L89.7 27.6L91.0 28.1L92.4 28.6L93.7 29.1L95.1 29.7L96.4 30.4L97.7 30.7L99.1 30.8L100.4 30.7L101.8 30.3L103.1 30.0L104.4 29.9L105.8 30.0L107.1 30.4L108.5 30.8L109.8 31.3L111.1 31.7L112.5 32.3L113.8 33.0L115.1 33.5L116.5 33.9L117.8 34.2L119.2 34.5L120.5 34.7L121.8 34.8L123.2 34.9L124.5 35.1L125.9 35.4L127.2 35.7L128.5 36.3L129.9 36.9L131.2 37.5L132.6 38.0L133.9 38.6L135.2 39.1L136.6 39.8L137.9 40.5L139.2 41.1L140.6 41.7L141.9 42.0L143.3 42.3L144.6 42.6L145.9 42.9L147.3 43.3L148.6 43.9L150.0 44.6L151.3 45.1L152.6 45.8L154.0 46.5L155.3 47.2L156.7 47.7L158.0 48.1L159.3 48.2L160.7 48.1L162.0 48.2L163.3 48.3L164.7 48.6L166.0 49.0L167.4 49.5L168.7 49.8L170.0 50.1L171.4 50.4L172.7 50.7L174.1 50.9L175.4 51.2L176.7 51.6L178.1 51.8L179.4 52.1L180.8 52.4L182.1 52.7L183.4 53.1L184.8 53.6L186.1 54.2L187.4 54.8L188.8 55.3L190.1 55.8L191.5 56.3L192.8 56.6L194.1 56.8L195.5 57.0L196.8 56.9L198.2 56.9L199.5 57.1L200.8 57.6L202.2 58.3L203.5 59.0L204.9 59.6L206.2 60.2L207.5 60.6L208.9 60.9L210.2 61.0L211.5 61.3L212.9 61.6L214.2 62.1L215.6 62.7L216.9 63.4L218.2 63.9L219.6 64.2L220.9 64.3L222.3 64.2L223.6 64.3L224.9 64.4L226.3 64.4L227.6 64.6L229.0 64.8L230.3 65.1L231.6 65.4L233.0 65.8L234.3 66.3L235.6 66.8L237.0 67.3L238.3 67.8L239.7 68.2L241.0 68.6L242.3 68.9L243.7 69.1L245.0 69.3L246.4 69.4L247.7 69.6L249.0 69.9L250.4 70.3L251.7 70.8L253.1 71.3L254.4 71.8L255.7 72.4L257.1 73.0L258.4 73.5L259.7 74.1L261.1 74.5L262.4 74.8L263.8 75.0L265.1 75.1L266.4 75.1L267.8 75.2L269.1 75.4L270.5 75.7L271.8 76.2L273.1 76.6L274.5 76.9L275.8 77.1L277.2 77.2L278.5 77.3L279.8 77.6L281.2 78.1L282.5 78.7L283.8 79.3L285.2 79.9L286.5 80.3L287.9 80.5L289.2 80.8L290.5 81.2L291.9 81.5L293.2 81.7L294.6 82.1L295.9 82.6L297.2 83.0L298.6 83.4L299.9 84.1L301.3 84.7L302.6 84.8L303.9 85.1L305.3 85.5L306.6 85.7L307.9 86.0L309.3 86.5L310.6 87.0L312.0 87.3L313.3 87.8L314.6 88.3L316.0 88.8L317.3 89.4L318.7 89.7L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.8L1.3 6.6L2.7 6.5L4.0 6.2L5.4 6.1L6.7 6.0L8.0 6.1L9.4 6.3L10.7 6.5L12.1 6.8L13.4 7.0L14.7 7.2L16.1 7.5L17.4 7.8L18.7 8.1L20.1 8.3L21.4 8.7L22.8 8.9L24.1 9.1L25.4 9.3L26.8 9.6L28.1 9.8L29.5 10.0L30.8 10.4L32.1 10.9L33.5 11.5L34.8 12.1L36.2 12.8L37.5 13.4L38.8 14.0L40.2 14.5L41.5 14.8L42.8 15.1L44.2 15.3L45.5 15.4L46.9 15.5L48.2 15.8L49.5 16.2L50.9 16.6L52.2 17.1L53.6 17.6L54.9 18.0L56.2 18.3L57.6 18.5L58.9 18.8L60.3 19.1L61.6 19.4L62.9 19.7L64.3 20.1L65.6 20.6L66.9 21.0L68.3 21.5L69.6 21.9L71.0 22.4L72.3 23.0L73.6 23.6L75.0 24.2L76.3 24.7L77.7 25.2L79.0 25.6L80.3 25.9L81.7 26.1L83.0 26.2L84.4 26.5L85.7 26.6L87.0 26.8L88.4 27.2L89.7 27.6L91.0 28.1L92.4 28.6L93.7 29.1L95.1 29.7L96.4 30.4L97.7 30.7L99.1 30.8L100.4 30.7L101.8 30.3L103.1 30.0L104.4 29.9L105.8 30.0L107.1 30.4L108.5 30.8L109.8 31.3L111.1 31.7L112.5 32.3L113.8 33.0L115.1 33.5L116.5 33.9L117.8 34.2L119.2 34.5L120.5 34.7L121.8 34.8L123.2 34.9L124.5 35.1L125.9 35.4L127.2 35.7L128.5 36.3L129.9 36.9L131.2 37.5L132.6 38.0L133.9 38.6L135.2 39.1L136.6 39.8L137.9 40.5L139.2 41.1L140.6 41.7L141.9 42.0L143.3 42.3L144.6 42.6L145.9 42.9L147.3 43.3L148.6 43.9L150.0 44.6L151.3 45.1L152.6 45.8L154.0 46.5L155.3 47.2L156.7 47.7L158.0 48.1L159.3 48.2L160.7 48.1L162.0 48.2L163.3 48.3L164.7 48.6L166.0 49.0L167.4 49.5L168.7 49.8L170.0 50.1L171.4 50.4L172.7 50.7L174.1 50.9L175.4 51.2L176.7 51.6L178.1 51.8L179.4 52.1L180.8 52.4L182.1 52.7L183.4 53.1L184.8 53.6L186.1 54.2L187.4 54.8L188.8 55.3L190.1 55.8L191.5 56.3L192.8 56.6L194.1 56.8L195.5 57.0L196.8 56.9L198.2 56.9L199.5 57.1L200.8 57.6L202.2 58.3L203.5 59.0L204.9 59.6L206.2 60.2L207.5 60.6L208.9 60.9L210.2 61.0L211.5 61.3L212.9 61.6L214.2 62.1L215.6 62.7L216.9 63.4L218.2 63.9L219.6 64.2L220.9 64.3L222.3 64.2L223.6 64.3L224.9 64.4L226.3 64.4L227.6 64.6L229.0 64.8L230.3 65.1L231.6 65.4L233.0 65.8L234.3 66.3L235.6 66.8L237.0 67.3L238.3 67.8L239.7 68.2L241.0 68.6L242.3 68.9L243.7 69.1L245.0 69.3L246.4 69.4L247.7 69.6L249.0 69.9L250.4 70.3L251.7 70.8L253.1 71.3L254.4 71.8L255.7 72.4L257.1 73.0L258.4 73.5L259.7 74.1L261.1 74.5L262.4 74.8L263.8 75.0L265.1 75.1L266.4 75.1L267.8 75.2L269.1 75.4L270.5 75.7L271.8 76.2L273.1 76.6L274.5 76.9L275.8 77.1L277.2 77.2L278.5 77.3L279.8 77.6L281.2 78.1L282.5 78.7L283.8 79.3L285.2 79.9L286.5 80.3L287.9 80.5L289.2 80.8L290.5 81.2L291.9 81.5L293.2 81.7L294.6 82.1L295.9 82.6L297.2 83.0L298.6 83.4L299.9 84.1L301.3 84.7L302.6 84.8L303.9 85.1L305.3 85.5L306.6 85.7L307.9 86.0L309.3 86.5L310.6 87.0L312.0 87.3L313.3 87.8L314.6 88.3L316.0 88.8L317.3 89.4L318.7 89.7L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1470" data-u="w">1 470 m</span> → <span data-m="820" data-u="w">820 m</span> · <span data-m="640" data-u="w">640 m</span> de dénivelé</p></li></ul>
+  <p class="note">Altitudes tirées d’un modèle de terrain ouvert (Terrain Tiles), à une dizaine de mètres près.</p>
+
   <h2>Trails officiels</h2>
+  <p class="mix-h">Les trails par difficulté</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:1.0000;--c:#0A84FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Bleu</span><span class="v"><span data-m="4988.4" data-u="d">5,0 km</span> · 100 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Bleu · 3 · <span data-m="4988.4" data-u="d">5,0 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Cardada-Trail 397</span><span class="v" data-m="4782.7" data-u="d">4,8 km</span><small>IMBA 2 · Terre · Largeur <span data-m="0.7" data-u="w">0,7 m</span></small></li><li data-k="t1"><span>Cardada-Trail</span><span class="v" data-m="138.8" data-u="d">140 m</span><small>IMBA 2 · Terre · Largeur <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t2"><span>Carcada-Trail</span><span class="v" data-m="66.9" data-u="d">70 m</span><small>IMBA 2 · Terre · Largeur <span data-m="1" data-u="w">1 m</span></small></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Funivia Orselina - Cardada</span><span class="v">Téléphérique · <span data-m="934" data-u="up">934 m de dénivelé</span></span></li><li data-k="l1"><span>Seggiovia Cardada - Cimetta</span><span class="v">Télésiège</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Funivia Orselina - Cardada</span><span class="v">Téléphérique · <span data-m="934" data-u="up">934 m de dénivelé</span></span></li><li data-k="l1"><span>Seggiovia Cardada - Cimetta</span><span class="v">Télésiège · <span data-m="308" data-u="up">308 m de dénivelé</span></span></li></ul>
 
   <section class="help">
     <h2>Il manque un trail ?</h2>

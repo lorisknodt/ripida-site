@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/de/">Start</a></li><li><a href="/de/parks/">Bikeparks</a></li><li><a href="/de/parks/frankreich/">Frankreich</a></li><li>Saint-Jean-d'Arves</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-saint-jean-d-arves-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Saint-Jean-d'Arves</h1>
   <p class="where">Les Sybelles, Savoie, Frankreich</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="6374.9" data-u="n1">6,4</b><span data-m="0" data-u="lbl">km Trails</span></li>
     <li class="lift-t"><b>Sessellift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>2 Lifte mit Bike-Transport</span></li>
   </ul>
+  </div></section>
   <p class="intro">Saint-Jean-d'Arves hat 3 offizielle Trails mit zusammen <span data-m="6374.9" data-u="k1">6,4 km</span>. Der längste ist Saute Mouton (<span data-m="3176.1" data-u="d">3,2 km</span>). 2 Lifte nehmen Bikes mit: Sybelles Express, Charvin Express.</p>
   <p class="official">Öffnungszeiten, Saison und Preise: <a href="https://www.sybelles.ski/" rel="external noopener">offizielle Website von Saint-Jean-d'Arves</a>.</p>
+
+  <h2>Der Park im Überblick</h2>
+  <p class="brief">Die Trails starten auf <span data-m="1870" data-u="w">1.870 m</span> und führen hinunter bis <span data-m="1160" data-u="w">1.160 m</span>, das sind <span data-m="710" data-u="w">710 m</span> Höhenunterschied. Die Kilometer verteilen sich auf leichte und technische Trails: Für jedes Niveau ist etwas dabei. Sybelles Express überwindet <span data-m="650" data-u="w">650 m</span> am Stück.</p>
+  <ul class="facts alts"><li><b><span data-m="1870" data-u="w">1.870 m</span></b><span>oben</span></li><li><b><span data-m="1160" data-u="w">1.160 m</span></b><span>unten</span></li><li><b><span data-m="710" data-u="w">710 m</span></b><span>Tiefenmeter</span></li></ul>
 
   <h2>Trail-Karte</h2>
   <div class="map" id="map" data-src="/park-data/fr-saint-jean-d-arves.json?v=cccbf682" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blau&quot;,&quot;red&quot;:&quot;Rot&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-saint-jean-d-arves.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.19644,6.20618,45.26295,6.32429],&quot;lang&quot;:&quot;de&quot;}" data-relief="/park-relief/fr-saint-jean-d-arves.json"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blau · 2</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rot · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-saint-jean-d-arves-trail-map.svg" alt="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Saint-Jean-d'Arves" width="1000" height="812" decoding="async"></div></div></div>
   <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett. Graue Linien gehören zu Nachbarparks.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
+  <h2>Die meisten Tiefenmeter</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Charvin Express B</span><span class="v"><span data-m="612.7" data-u="d">610 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L10.7 8.1L21.3 10.2L32.0 13.4L42.7 17.2L53.3 20.3L64.0 22.9L74.7 25.5L85.3 28.5L96.0 32.0L106.7 36.1L117.3 40.3L128.0 44.1L138.7 47.3L149.3 49.7L160.0 51.2L170.7 52.2L181.3 53.7L192.0 55.9L202.7 59.0L213.3 62.9L224.0 67.3L234.7 70.9L245.3 73.5L256.0 75.7L266.7 77.8L277.3 80.0L288.0 82.7L298.7 86.4L309.3 88.1L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L10.7 8.1L21.3 10.2L32.0 13.4L42.7 17.2L53.3 20.3L64.0 22.9L74.7 25.5L85.3 28.5L96.0 32.0L106.7 36.1L117.3 40.3L128.0 44.1L138.7 47.3L149.3 49.7L160.0 51.2L170.7 52.2L181.3 53.7L192.0 55.9L202.7 59.0L213.3 62.9L224.0 67.3L234.7 70.9L245.3 73.5L256.0 75.7L266.7 77.8L277.3 80.0L288.0 82.7L298.7 86.4L309.3 88.1L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1700" data-u="w">1.700 m</span> → <span data-m="1630" data-u="w">1.630 m</span> · <span data-m="70" data-u="w">70 m</span> Tiefenmeter</p></li></ul>
+  <p class="note">Höhen aus einem offenen Geländemodell (Terrain Tiles), auf etwa zehn Meter genau.</p>
+
   <h2>Offizielle Trails</h2>
+  <p class="mix-h">Trails nach Schwierigkeit</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.5943;--c:#0A84FF"></span><span class="" style="flex:0.4057;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blau</span><span class="v"><span data-m="3788.8" data-u="d">3,8 km</span> · 59 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rot</span><span class="v"><span data-m="2586.1" data-u="d">2,6 km</span> · 41 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blau · 2 · <span data-m="3788.8" data-u="d">3,8 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Saute Mouton</span><span class="v" data-m="3176.1" data-u="d">3,2 km</span><small>Schotter</small></li><li data-k="t1"><span>Charvin Express B</span><span class="v" data-m="612.7" data-u="d">610 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rot · 1 · <span data-m="2586.1" data-u="d">2,6 km</span></p>
@@ -281,7 +316,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
   <h2>Lifte mit Bike-Transport</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Sybelles Express</span><span class="v">Sessellift</span></li><li data-k="l1"><span>Charvin Express</span><span class="v">Sessellift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Sybelles Express</span><span class="v">Sessellift · <span data-m="648" data-u="up">648 Höhenmeter</span></span></li><li data-k="l1"><span>Charvin Express</span><span class="v">Sessellift · <span data-m="358" data-u="up">358 Höhenmeter</span></span></li></ul>
 
   <section class="help">
     <h2>Fehlt ein Trail?</h2>

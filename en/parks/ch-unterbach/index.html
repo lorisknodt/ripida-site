@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/switzerland/">Switzerland</a></li><li>Unterbäch</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/ch-unterbach-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Unterbäch</h1>
   <p class="where">Westlich Raron, Switzerland</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="2196.3" data-u="n1">2.2</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>cable car</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V7"/><path d="M5 7h14l-1.5 13h-11z"/><path d="M5.6 12h12.8"/></svg>2 lifts that take bikes</span></li>
   </ul>
+  </div></section>
   <p class="intro">Unterbäch has 6 official trails, <span data-m="2196.3" data-u="k1">2.2 km</span> in total. The longest is Teelwaldweg / Lufu-Trail (<span data-m="950.2" data-u="d">1.0 km</span>). 2 lifts take bikes: Luftseilbahn Raron - Unterbäch, Luftseilbahn Raron – Eischoll.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://unterbaech.ch/en/sports-lifts/summer-timetable/" rel="external noopener">Unterbäch official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="1200" data-u="w">1,200 m</span> and run down to <span data-m="640" data-u="w">640 m</span>, a <span data-m="560" data-u="w">560 m</span> drop. 100% of the kilometres are blue: a good park to progress. The trail with the biggest drop is Teelwaldweg / Lufu-Trail: <span data-m="210" data-u="w">210 m</span> over <span data-m="950.2" data-u="d">1.0 km</span>. Luftseilbahn Raron - Unterbäch climbs <span data-m="590" data-u="w">590 m</span> in one go.</p>
+  <ul class="facts alts"><li><b><span data-m="1200" data-u="w">1,200 m</span></b><span>at the top</span></li><li><b><span data-m="640" data-u="w">640 m</span></b><span>at the bottom</span></li><li><b><span data-m="560" data-u="w">560 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/ch-unterbach.json?v=cc4bc1d7" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/ch-unterbach.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.28311,7.76328,46.30741,7.82082],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/ch-unterbach.json"><div class="map-stage"><div class="map-view"><img src="/maps/ch-unterbach-trail-map.svg" alt="Map of the official trails and bike lifts at Unterbäch" width="1000" height="1062" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Teelwaldweg / Lufu-Trail</span><span class="v"><span data-m="950.2" data-u="d">1.0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L6.8 7.7L13.6 9.4L20.4 12.6L27.2 16.0L34.0 18.9L40.9 21.8L47.7 24.2L54.5 26.1L61.3 27.9L68.1 29.8L74.9 31.4L81.7 32.9L88.5 34.4L95.3 35.8L102.1 37.2L108.9 38.8L115.7 40.5L122.6 42.5L129.4 44.5L136.2 46.5L143.0 48.1L149.8 49.9L156.6 51.4L163.4 52.9L170.2 54.5L177.0 56.3L183.8 58.1L190.6 59.5L197.4 60.8L204.3 62.3L211.1 63.9L217.9 65.3L224.7 67.1L231.5 69.6L238.3 71.9L245.1 74.3L251.9 77.2L258.7 80.1L265.5 82.5L272.3 85.0L279.1 87.1L286.0 88.4L292.8 88.9L299.6 89.4L306.4 89.9L313.2 89.8L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L6.8 7.7L13.6 9.4L20.4 12.6L27.2 16.0L34.0 18.9L40.9 21.8L47.7 24.2L54.5 26.1L61.3 27.9L68.1 29.8L74.9 31.4L81.7 32.9L88.5 34.4L95.3 35.8L102.1 37.2L108.9 38.8L115.7 40.5L122.6 42.5L129.4 44.5L136.2 46.5L143.0 48.1L149.8 49.9L156.6 51.4L163.4 52.9L170.2 54.5L177.0 56.3L183.8 58.1L190.6 59.5L197.4 60.8L204.3 62.3L211.1 63.9L217.9 65.3L224.7 67.1L231.5 69.6L238.3 71.9L245.1 74.3L251.9 77.2L258.7 80.1L265.5 82.5L272.3 85.0L279.1 87.1L286.0 88.4L292.8 88.9L299.6 89.4L306.4 89.9L313.2 89.8L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="960" data-u="w">960 m</span> → <span data-m="750" data-u="w">750 m</span> · <span data-m="210" data-u="w">210 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Lufu Trail</span><span class="v"><span data-m="603.6" data-u="d">600 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L17.8 7.3L35.6 9.0L53.3 12.7L71.1 17.1L88.9 22.3L106.7 28.4L124.4 35.0L142.2 42.1L160.0 49.6L177.8 56.4L195.6 62.0L213.3 67.0L231.1 71.8L248.9 76.2L266.7 80.5L284.4 85.3L302.2 87.9L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L17.8 7.3L35.6 9.0L53.3 12.7L71.1 17.1L88.9 22.3L106.7 28.4L124.4 35.0L142.2 42.1L160.0 49.6L177.8 56.4L195.6 62.0L213.3 67.0L231.1 71.8L248.9 76.2L266.7 80.5L284.4 85.3L302.2 87.9L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1200" data-u="w">1,200 m</span> → <span data-m="1090" data-u="w">1,090 m</span> · <span data-m="110" data-u="w">110 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Nässilbodeweg / Lufu-Trail</span><span class="v"><span data-m="318.1" data-u="d">320 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L21.3 9.4L42.7 13.1L64.0 20.4L85.3 28.3L106.7 36.6L128.0 45.0L149.3 53.3L170.7 60.4L192.0 67.3L213.3 73.0L234.7 78.2L256.0 82.3L277.3 86.3L298.7 88.1L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L21.3 9.4L42.7 13.1L64.0 20.4L85.3 28.3L106.7 36.6L128.0 45.0L149.3 53.3L170.7 60.4L192.0 67.3L213.3 73.0L234.7 78.2L256.0 82.3L277.3 86.3L298.7 88.1L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="720" data-u="w">720 m</span> → <span data-m="640" data-u="w">640 m</span> · <span data-m="80" data-u="w">80 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:1.0000;--c:#0A84FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blue</span><span class="v"><span data-m="2196.3" data-u="d">2.2 km</span> · 100%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 6 · <span data-m="2196.3" data-u="d">2.2 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Teelwaldweg / Lufu-Trail</span><span class="v" data-m="950.2" data-u="d">1.0 km</span><small>IMBA 2 · Unpaved · Width <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t1"><span>Lufu Trail</span><span class="v" data-m="603.6" data-u="d">600 m</span><small>IMBA 2 · Unpaved · Width <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t2"><span>Nässilbodeweg / Lufu-Trail</span><span class="v" data-m="318.1" data-u="d">320 m</span><small>IMBA 2 · Unpaved · Width <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t3"><span>Teel / Lufu-Trail</span><span class="v" data-m="134.5" data-u="d">130 m</span><small>IMBA 2 · Unpaved · Width <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t4"><span>Nässilbodeweg</span><span class="v" data-m="98.1" data-u="d">100 m</span><small>IMBA 2 · Unpaved · Width <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t5"><span>Oberlufu</span><span class="v" data-m="91.9" data-u="d">90 m</span><small>IMBA 2 · Unpaved · Width <span data-m="1" data-u="w">1 m</span></small></li></ul>
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>

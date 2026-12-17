@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li><a href="/nl/parks/italie/">Italië</a></li><li>Vermiglio</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/it-vermiglio-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Vermiglio</h1>
   <p class="where">Ponte di Legno - Passo Tonale, Provincia di Trento, Italië</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="3494.3" data-u="n1">3,5</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li class="lift-t"><b>Gondel</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>1 lift voor fietsen</span></li>
   </ul>
+  </div></section>
   <p class="intro">Vermiglio heeft 3 officiële trails, samen <span data-m="3494.3" data-u="k1">3,5 km</span>. De langste is Upperway - Pista rossa Bike Park (<span data-m="1651.7" data-u="d">1,7 km</span>). Eén lift neemt fietsen mee: Valbiolo.</p>
   <p class="official">Openingsdata, openingstijden en prijzen: <a href="https://www.pontedilegnotonale.com/" rel="external noopener">officiële website van Vermiglio</a>.</p>
+
+  <h2>Het park in het kort</h2>
+  <p class="brief">De trails beginnen op <span data-m="2220" data-u="w">2.220 m</span> en gaan omlaag tot <span data-m="2010" data-u="w">2.010 m</span>: <span data-m="210" data-u="w">210 m</span> hoogteverschil. De kilometers zijn verdeeld over makkelijke en technische trails: er is iets voor elk niveau. De trail met het grootste hoogteverschil is Upperway - Pista rossa Bike Park: <span data-m="190" data-u="w">190 m</span> over <span data-m="1651.7" data-u="d">1,7 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="2220" data-u="w">2.220 m</span></b><span>boven</span></li><li><b><span data-m="2010" data-u="w">2.010 m</span></b><span>beneden</span></li><li><b><span data-m="210" data-u="w">210 m</span></b><span>hoogtemeters</span></li></ul>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/it-vermiglio.json?v=eab033ee" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Groen&quot;,&quot;blue&quot;:&quot;Blauw&quot;,&quot;red&quot;:&quot;Rood&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-vermiglio.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.26449,10.55481,46.28289,10.61339],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/it-vermiglio.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 3</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Groen · 1</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rood · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/it-vermiglio-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Vermiglio" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars. Grijze lijnen horen bij parken in de buurt.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
+  <h2>Het grootste hoogteverschil</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Upperway - Pista rossa Bike Park</span><span class="v"><span data-m="1651.7" data-u="d">1,7 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.9 6.0L7.8 6.3L11.7 6.6L15.6 7.4L19.5 8.9L23.4 10.5L27.3 12.0L31.2 13.9L35.1 15.4L39.0 16.8L42.9 18.2L46.8 19.4L50.7 20.3L54.6 21.0L58.5 21.4L62.4 21.9L66.3 22.1L70.2 21.9L74.1 21.3L78.0 21.1L82.0 20.7L85.9 20.9L89.8 21.5L93.7 22.7L97.6 24.3L101.5 26.5L105.4 28.8L109.3 31.4L113.2 34.4L117.1 36.8L121.0 38.8L124.9 40.7L128.8 42.6L132.7 44.3L136.6 45.9L140.5 47.3L144.4 48.3L148.3 48.8L152.2 48.7L156.1 48.5L160.0 48.5L163.9 48.4L167.8 48.6L171.7 48.9L175.6 49.1L179.5 49.2L183.4 49.3L187.3 49.5L191.2 49.9L195.1 50.6L199.0 51.6L202.9 52.9L206.8 54.3L210.7 55.9L214.6 57.4L218.5 58.9L222.4 60.3L226.3 61.6L230.2 62.9L234.1 64.0L238.0 65.1L242.0 66.0L245.9 67.0L249.8 68.1L253.7 69.5L257.6 70.9L261.5 72.5L265.4 73.8L269.3 74.7L273.2 75.7L277.1 76.7L281.0 77.8L284.9 79.2L288.8 81.0L292.7 82.8L296.6 84.8L300.5 86.7L304.4 88.3L308.3 89.4L312.2 89.7L316.1 90.0L320.0 89.8L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L3.9 6.0L7.8 6.3L11.7 6.6L15.6 7.4L19.5 8.9L23.4 10.5L27.3 12.0L31.2 13.9L35.1 15.4L39.0 16.8L42.9 18.2L46.8 19.4L50.7 20.3L54.6 21.0L58.5 21.4L62.4 21.9L66.3 22.1L70.2 21.9L74.1 21.3L78.0 21.1L82.0 20.7L85.9 20.9L89.8 21.5L93.7 22.7L97.6 24.3L101.5 26.5L105.4 28.8L109.3 31.4L113.2 34.4L117.1 36.8L121.0 38.8L124.9 40.7L128.8 42.6L132.7 44.3L136.6 45.9L140.5 47.3L144.4 48.3L148.3 48.8L152.2 48.7L156.1 48.5L160.0 48.5L163.9 48.4L167.8 48.6L171.7 48.9L175.6 49.1L179.5 49.2L183.4 49.3L187.3 49.5L191.2 49.9L195.1 50.6L199.0 51.6L202.9 52.9L206.8 54.3L210.7 55.9L214.6 57.4L218.5 58.9L222.4 60.3L226.3 61.6L230.2 62.9L234.1 64.0L238.0 65.1L242.0 66.0L245.9 67.0L249.8 68.1L253.7 69.5L257.6 70.9L261.5 72.5L265.4 73.8L269.3 74.7L273.2 75.7L277.1 76.7L281.0 77.8L284.9 79.2L288.8 81.0L292.7 82.8L296.6 84.8L300.5 86.7L304.4 88.3L308.3 89.4L312.2 89.7L316.1 90.0L320.0 89.8" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2210" data-u="w">2.210 m</span> → <span data-m="2010" data-u="w">2.010 m</span> · <span data-m="190" data-u="w">190 m</span> hoogteverschil</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Race line - Pista nera Bike Park</span><span class="v"><span data-m="1403.2" data-u="d">1,4 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.6 6.9L9.1 7.2L13.7 8.2L18.3 9.1L22.9 9.9L27.4 10.3L32.0 10.7L36.6 11.0L41.1 11.7L45.7 12.6L50.3 13.3L54.9 14.0L59.4 14.7L64.0 14.7L68.6 14.4L73.1 14.5L77.7 15.4L82.3 16.8L86.9 18.1L91.4 19.4L96.0 20.8L100.6 21.7L105.1 22.5L109.7 23.9L114.3 25.7L118.9 27.7L123.4 30.0L128.0 32.2L132.6 34.4L137.1 36.5L141.7 38.3L146.3 39.9L150.9 41.3L155.4 42.4L160.0 43.3L164.6 43.7L169.1 43.8L173.7 43.7L178.3 43.6L182.9 43.7L187.4 44.1L192.0 45.0L196.6 46.7L201.1 48.5L205.7 50.9L210.3 53.7L214.9 56.5L219.4 58.9L224.0 61.4L228.6 63.5L233.1 65.5L237.7 67.2L242.3 68.9L246.9 70.6L251.4 72.2L256.0 73.7L260.6 75.1L265.1 76.5L269.7 77.8L274.3 79.0L278.9 80.2L283.4 81.5L288.0 82.7L292.6 84.0L297.1 85.3L301.7 86.6L306.3 87.8L310.9 88.9L315.4 89.4L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L4.6 6.9L9.1 7.2L13.7 8.2L18.3 9.1L22.9 9.9L27.4 10.3L32.0 10.7L36.6 11.0L41.1 11.7L45.7 12.6L50.3 13.3L54.9 14.0L59.4 14.7L64.0 14.7L68.6 14.4L73.1 14.5L77.7 15.4L82.3 16.8L86.9 18.1L91.4 19.4L96.0 20.8L100.6 21.7L105.1 22.5L109.7 23.9L114.3 25.7L118.9 27.7L123.4 30.0L128.0 32.2L132.6 34.4L137.1 36.5L141.7 38.3L146.3 39.9L150.9 41.3L155.4 42.4L160.0 43.3L164.6 43.7L169.1 43.8L173.7 43.7L178.3 43.6L182.9 43.7L187.4 44.1L192.0 45.0L196.6 46.7L201.1 48.5L205.7 50.9L210.3 53.7L214.9 56.5L219.4 58.9L224.0 61.4L228.6 63.5L233.1 65.5L237.7 67.2L242.3 68.9L246.9 70.6L251.4 72.2L256.0 73.7L260.6 75.1L265.1 76.5L269.7 77.8L274.3 79.0L278.9 80.2L283.4 81.5L288.0 82.7L292.6 84.0L297.1 85.3L301.7 86.6L306.3 87.8L310.9 88.9L315.4 89.4L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2220" data-u="w">2.220 m</span> → <span data-m="2060" data-u="w">2.060 m</span> · <span data-m="160" data-u="w">160 m</span> hoogteverschil</p></li></ul>
+  <p class="note">Hoogtes uit een open terreinmodel (Terrain Tiles), op ongeveer tien meter nauwkeurig.</p>
+
   <h2>Officiële trails</h2>
+  <p class="mix-h">Trails per moeilijkheid</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.1258;--c:#30D158"></span><span class="" style="flex:0.4727;--c:#0A84FF"></span><span class="" style="flex:0.4016;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Groen</span><span class="v"><span data-m="439.4" data-u="d">440 m</span> · 13%</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blauw</span><span class="v"><span data-m="1651.7" data-u="d">1,7 km</span> · 47%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rood</span><span class="v"><span data-m="1403.2" data-u="d">1,4 km</span> · 40%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 1 · <span data-m="439.4" data-u="d">440 m</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Easy rider - Pista blu Bike Park</span><span class="v" data-m="439.4" data-u="d">440 m</span><small>S0 · Eenrichting</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1 · <span data-m="1651.7" data-u="d">1,7 km</span></p>

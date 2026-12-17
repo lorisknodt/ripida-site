@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/italy/">Italy</a></li><li>Sand in Taufers</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/it-sand-in-taufers-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Sand in Taufers</h1>
   <p class="where">Speikboden, Bolzano - Bozen, Italy</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="2321.2" data-u="n1">2.3</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>gondola</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>1 lift that takes bikes</span></li>
   </ul>
+  </div></section>
   <p class="intro">Sand in Taufers has 3 official trails, <span data-m="2321.2" data-u="k1">2.3 km</span> in total. The longest is Kellerbauer Weg Chemnitzer Hütte - Speikboden (<span data-m="1360.3" data-u="d">1.4 km</span>). One lift takes bikes: Speikboden - Monte Spico.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://www.skiworldahrntal.it/en/summer/mountain-activities/mountain-biking/" rel="external noopener">Sand in Taufers official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="2470" data-u="w">2,470 m</span> and run down to <span data-m="2010" data-u="w">2,010 m</span>, a <span data-m="460" data-u="w">460 m</span> drop. 81% of the kilometres are red: a park for confident riders. The trail with the biggest drop is Kellerbauer Weg Chemnitzer Hütte - Speikboden: <span data-m="280" data-u="w">280 m</span> over <span data-m="1360.3" data-u="d">1.4 km</span>. Speikboden - Monte Spico climbs <span data-m="1030" data-u="w">1,030 m</span> in one go.</p>
+  <ul class="facts alts"><li><b><span data-m="2470" data-u="w">2,470 m</span></b><span>at the top</span></li><li><b><span data-m="2010" data-u="w">2,010 m</span></b><span>at the bottom</span></li><li><b><span data-m="460" data-u="w">460 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/it-sand-in-taufers.json?v=ef7bd188" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;,&quot;red&quot;:&quot;Red&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-sand-in-taufers.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.88988,11.86503,46.95739,11.94755],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/it-sand-in-taufers.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/it-sand-in-taufers-trail-map.svg" alt="Map of the official trails and bike lifts at Sand in Taufers" width="1000" height="542" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Kellerbauer Weg Chemnitzer Hütte - Speikboden</span><span class="v"><span data-m="1360.3" data-u="d">1.4 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.7 6.6L9.4 7.3L14.1 8.4L18.8 9.6L23.5 10.6L28.2 11.4L32.9 12.3L37.6 13.4L42.4 14.6L47.1 15.8L51.8 17.1L56.5 18.0L61.2 18.6L65.9 19.0L70.6 19.4L75.3 19.8L80.0 20.2L84.7 21.0L89.4 21.6L94.1 22.5L98.8 23.7L103.5 25.2L108.2 26.9L112.9 29.1L117.6 31.6L122.4 33.6L127.1 34.9L131.8 35.7L136.5 35.9L141.2 35.3L145.9 34.6L150.6 34.4L155.3 34.7L160.0 35.2L164.7 36.3L169.4 37.9L174.1 39.6L178.8 41.5L183.5 43.6L188.2 45.6L192.9 47.3L197.6 48.6L202.4 49.8L207.1 51.0L211.8 52.4L216.5 54.2L221.2 56.4L225.9 58.7L230.6 61.1L235.3 63.4L240.0 65.5L244.7 67.5L249.4 69.5L254.1 71.4L258.8 73.3L263.5 75.2L268.2 77.1L272.9 78.9L277.6 80.6L282.4 82.3L287.1 83.8L291.8 85.2L296.5 86.5L301.2 87.6L305.9 88.5L310.6 89.3L315.3 89.6L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L4.7 6.6L9.4 7.3L14.1 8.4L18.8 9.6L23.5 10.6L28.2 11.4L32.9 12.3L37.6 13.4L42.4 14.6L47.1 15.8L51.8 17.1L56.5 18.0L61.2 18.6L65.9 19.0L70.6 19.4L75.3 19.8L80.0 20.2L84.7 21.0L89.4 21.6L94.1 22.5L98.8 23.7L103.5 25.2L108.2 26.9L112.9 29.1L117.6 31.6L122.4 33.6L127.1 34.9L131.8 35.7L136.5 35.9L141.2 35.3L145.9 34.6L150.6 34.4L155.3 34.7L160.0 35.2L164.7 36.3L169.4 37.9L174.1 39.6L178.8 41.5L183.5 43.6L188.2 45.6L192.9 47.3L197.6 48.6L202.4 49.8L207.1 51.0L211.8 52.4L216.5 54.2L221.2 56.4L225.9 58.7L230.6 61.1L235.3 63.4L240.0 65.5L244.7 67.5L249.4 69.5L254.1 71.4L258.8 73.3L263.5 75.2L268.2 77.1L272.9 78.9L277.6 80.6L282.4 82.3L287.1 83.8L291.8 85.2L296.5 86.5L301.2 87.6L305.9 88.5L310.6 89.3L315.3 89.6L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2290" data-u="w">2,290 m</span> → <span data-m="2010" data-u="w">2,010 m</span> · <span data-m="280" data-u="w">280 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Kellerbauer Weg Chemnitzer Hütte - Speikboden - Alta Via Kellerbauer Rifugio Porro - Monte Spico</span><span class="v"><span data-m="432.5" data-u="d">430 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L15.2 7.4L30.5 9.3L45.7 12.5L61.0 16.6L76.2 21.4L91.4 26.2L106.7 31.0L121.9 35.7L137.1 40.5L152.4 45.5L167.6 50.7L182.9 56.1L198.1 61.7L213.3 67.3L228.6 72.5L243.8 77.0L259.0 80.9L274.3 84.3L289.5 87.4L304.8 88.7L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L15.2 7.4L30.5 9.3L45.7 12.5L61.0 16.6L76.2 21.4L91.4 26.2L106.7 31.0L121.9 35.7L137.1 40.5L152.4 45.5L167.6 50.7L182.9 56.1L198.1 61.7L213.3 67.3L228.6 72.5L243.8 77.0L259.0 80.9L274.3 84.3L289.5 87.4L304.8 88.7L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2470" data-u="w">2,470 m</span> → <span data-m="2350" data-u="w">2,350 m</span> · <span data-m="130" data-u="w">130 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Kellerbauer Weg Chemnitzer Hütte - Speikboden  -  Alta Via Kellerbauer Rifugio Porro - Monte Spico</span><span class="v"><span data-m="528.4" data-u="d">530 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L12.3 6.2L24.6 6.3L36.9 6.4L49.2 6.6L61.5 7.1L73.8 9.2L86.2 13.4L98.5 19.6L110.8 27.4L123.1 36.0L135.4 43.6L147.7 49.9L160.0 54.8L172.3 58.7L184.6 61.5L196.9 63.4L209.2 65.7L221.5 68.1L233.8 70.8L246.2 74.2L258.5 78.3L270.8 81.5L283.1 84.2L295.4 87.4L307.7 88.9L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L12.3 6.2L24.6 6.3L36.9 6.4L49.2 6.6L61.5 7.1L73.8 9.2L86.2 13.4L98.5 19.6L110.8 27.4L123.1 36.0L135.4 43.6L147.7 49.9L160.0 54.8L172.3 58.7L184.6 61.5L196.9 63.4L209.2 65.7L221.5 68.1L233.8 70.8L246.2 74.2L258.5 78.3L270.8 81.5L283.1 84.2L295.4 87.4L307.7 88.9L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2370" data-u="w">2,370 m</span> → <span data-m="2300" data-u="w">2,300 m</span> · <span data-m="70" data-u="w">70 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.1863;--c:#0A84FF"></span><span class="" style="flex:0.8137;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blue</span><span class="v"><span data-m="432.5" data-u="d">430 m</span> · 19%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Red</span><span class="v"><span data-m="1888.7" data-u="d">1.9 km</span> · 81%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 1 · <span data-m="432.5" data-u="d">430 m</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Kellerbauer Weg Chemnitzer Hütte - Speikboden - Alta Via Kellerbauer Rifugio Porro - Monte Spico</span><span class="v" data-m="432.5" data-u="d">430 m</span><small>IMBA 2</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 2 · <span data-m="1888.7" data-u="d">1.9 km</span></p>
@@ -281,7 +316,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Speikboden - Monte Spico</span><span class="v">Gondola</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Speikboden - Monte Spico</span><span class="v">Gondola · <span data-m="1025" data-u="up">1,025 m vertical</span></span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>

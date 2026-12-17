@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li><a href="/nl/parks/frankrijk/">Frankrijk</a></li><li>Saint-Gervais-les-Bains</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-saint-gervais-les-bains-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Saint-Gervais-les-Bains</h1>
   <p class="where">Megève/Saint-Gervais, Haute-Savoie, Frankrijk</p>
@@ -266,14 +289,22 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="8918.3" data-u="n1">8,9</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li class="lift-t"><b>Gondel</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>3 liften voor fietsen</span></li>
   </ul>
+  </div></section>
   <p class="intro">Saint-Gervais-les-Bains heeft 6 officiële trails, samen <span data-m="8918.3" data-u="k1">8,9 km</span>. De langste is La Wizz (<span data-m="3005.8" data-u="d">3,0 km</span>). 3 liften nemen fietsen mee: Bettex - Arbois, L'Alpin, Le Valléen.</p>
   <p class="official">Openingsdata, openingstijden en prijzen: <a href="https://www.ski-saintgervais.com/" rel="external noopener">officiële website van Saint-Gervais-les-Bains</a>.</p>
+
+  <h2>Het park in het kort</h2>
+  <p class="brief">De trails beginnen op <span data-m="1640" data-u="w">1.640 m</span> en gaan omlaag tot <span data-m="560" data-u="w">560 m</span>: <span data-m="1080" data-u="w">1.080 m</span> hoogteverschil. 64% van de kilometers is groen of blauw: een goed park om beter te worden. L'Alpin gaat in één keer <span data-m="600" data-u="w">600 m</span> omhoog.</p>
+  <ul class="facts alts"><li><b><span data-m="1640" data-u="w">1.640 m</span></b><span>boven</span></li><li><b><span data-m="560" data-u="w">560 m</span></b><span>beneden</span></li><li><b><span data-m="1080" data-u="w">1.080 m</span></b><span>hoogtemeters</span></li></ul>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/fr-saint-gervais-les-bains.json?v=59eb3851" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Groen&quot;,&quot;blue&quot;:&quot;Blauw&quot;,&quot;red&quot;:&quot;Rood&quot;,&quot;black&quot;:&quot;Zwart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-saint-gervais-les-bains.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[45.84825,6.56121,45.92895,6.81628],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/fr-saint-gervais-les-bains.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 6</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Groen · 1</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 2</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rood · 2</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-saint-gervais-les-bains-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Saint-Gervais-les-Bains" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars. Grijze lijnen horen bij parken in de buurt.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
   <h2>Officiële trails</h2>
+  <p class="mix-h">Trails per moeilijkheid</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.2056;--c:#30D158"></span><span class="" style="flex:0.4367;--c:#0A84FF"></span><span class="" style="flex:0.3324;--c:#FF453A"></span><span class="dark" style="flex:0.0253;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Groen</span><span class="v"><span data-m="1833.4" data-u="d">1,8 km</span> · 21%</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blauw</span><span class="v"><span data-m="3894.7" data-u="d">3,9 km</span> · 44%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rood</span><span class="v"><span data-m="2964.5" data-u="d">3,0 km</span> · 33%</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Zwart</span><span class="v"><span data-m="225.7" data-u="d">230 m</span> · 3%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 1 · <span data-m="1833.4" data-u="d">1,8 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Bords de l'Arve et Lac de Passy</span><span class="v" data-m="1833.4" data-u="d">1,8 km</span><small>Onverhard</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 2 · <span data-m="3894.7" data-u="d">3,9 km</span></p>
@@ -285,7 +316,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Bettex - Arbois</span><span class="v">Gondel</span></li><li data-k="l1"><span>L'Alpin</span><span class="v">Gondel</span></li><li data-k="l2"><span>Le Valléen</span><span class="v">Gondel</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Bettex - Arbois</span><span class="v">Gondel · <span data-m="416" data-u="up">416 hoogtemeters</span></span></li><li data-k="l1"><span>L'Alpin</span><span class="v">Gondel · <span data-m="595" data-u="up">595 hoogtemeters</span></span></li><li data-k="l2"><span>Le Valléen</span><span class="v">Gondel · <span data-m="216" data-u="up">216 hoogtemeters</span></span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>

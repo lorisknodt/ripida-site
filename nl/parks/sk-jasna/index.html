@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li><a href="/nl/parks/slowakije/">Slowakije</a></li><li>Jasná</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/sk-jasna-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Jasná</h1>
   <p class="where">Demänovská Dolina, Liptovský Mikuláš, Slowakije</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="3379.9" data-u="n1">3,4</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li class="lift-t"><b>Gondel</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>1 lift voor fietsen</span></li>
   </ul>
+  </div></section>
   <p class="intro">Jasná heeft 3 officiële trails, samen <span data-m="3379.9" data-u="k1">3,4 km</span>. De langste is Flow trail (<span data-m="1517.9" data-u="d">1,5 km</span>). Eén lift neemt fietsen mee: Biela Púť - Priehyba.</p>
   <p class="official">Openingsdata, openingstijden en prijzen: <a href="https://www.jasna.sk/en/activities/summer-activities/bike-park" rel="external noopener">officiële website van Jasná</a>.</p>
+
+  <h2>Het park in het kort</h2>
+  <p class="brief">De trails beginnen op <span data-m="1330" data-u="w">1.330 m</span> en gaan omlaag tot <span data-m="1120" data-u="w">1.120 m</span>: <span data-m="210" data-u="w">210 m</span> hoogteverschil. De kilometers zijn verdeeld over makkelijke en technische trails: er is iets voor elk niveau. De trail met het grootste hoogteverschil is Sport trail: <span data-m="170" data-u="w">170 m</span> over <span data-m="1313" data-u="d">1,3 km</span>. Naar kilometers trails is het het 5e grootste park van het land op Ripida.</p>
+  <ul class="facts alts"><li><b><span data-m="1330" data-u="w">1.330 m</span></b><span>boven</span></li><li><b><span data-m="1120" data-u="w">1.120 m</span></b><span>beneden</span></li><li><b><span data-m="210" data-u="w">210 m</span></b><span>hoogtemeters</span></li></ul>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/sk-jasna.json?v=d93b828f" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blauw&quot;,&quot;red&quot;:&quot;Rood&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/sk-jasna.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[48.96011,19.56635,48.97301,19.60584],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/sk-jasna.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rood · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/sk-jasna-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Jasná" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
+  <h2>Het grootste hoogteverschil</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Sport trail</span><span class="v"><span data-m="1313" data-u="d">1,3 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L7.0 7.2L13.9 8.4L20.9 10.6L27.8 12.7L34.8 14.7L41.7 16.7L48.7 18.7L55.7 20.8L62.6 22.9L69.6 24.9L76.5 26.8L83.5 28.7L90.4 30.4L97.4 32.0L104.3 33.0L111.3 33.4L118.3 33.8L125.2 34.3L132.2 35.1L139.1 36.5L146.1 38.5L153.0 40.4L160.0 42.1L167.0 43.8L173.9 45.6L180.9 47.4L187.8 49.7L194.8 52.5L201.7 55.9L208.7 59.8L215.7 63.9L222.6 67.7L229.6 70.9L236.5 73.5L243.5 75.4L250.4 77.1L257.4 78.9L264.3 80.8L271.3 82.8L278.3 84.7L285.2 86.2L292.2 87.4L299.1 88.4L306.1 89.3L313.0 89.6L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L7.0 7.2L13.9 8.4L20.9 10.6L27.8 12.7L34.8 14.7L41.7 16.7L48.7 18.7L55.7 20.8L62.6 22.9L69.6 24.9L76.5 26.8L83.5 28.7L90.4 30.4L97.4 32.0L104.3 33.0L111.3 33.4L118.3 33.8L125.2 34.3L132.2 35.1L139.1 36.5L146.1 38.5L153.0 40.4L160.0 42.1L167.0 43.8L173.9 45.6L180.9 47.4L187.8 49.7L194.8 52.5L201.7 55.9L208.7 59.8L215.7 63.9L222.6 67.7L229.6 70.9L236.5 73.5L243.5 75.4L250.4 77.1L257.4 78.9L264.3 80.8L271.3 82.8L278.3 84.7L285.2 86.2L292.2 87.4L299.1 88.4L306.1 89.3L313.0 89.6L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1330" data-u="w">1.330 m</span> → <span data-m="1160" data-u="w">1.160 m</span> · <span data-m="170" data-u="w">170 m</span> hoogteverschil</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Flow trail</span><span class="v"><span data-m="1517.9" data-u="d">1,5 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.5L6.3 6.1L12.5 6.0L18.8 6.6L25.1 7.8L31.4 9.2L37.6 11.1L43.9 12.8L50.2 14.8L56.5 17.4L62.7 19.6L69.0 21.3L75.3 22.8L81.6 24.0L87.8 25.3L94.1 28.1L100.4 32.1L106.7 37.3L112.9 42.8L119.2 47.1L125.5 50.1L131.8 52.3L138.0 53.8L144.3 54.1L150.6 53.7L156.9 53.0L163.1 52.3L169.4 51.6L175.7 51.4L182.0 51.8L188.2 52.9L194.5 54.5L200.8 57.0L207.1 60.1L213.3 63.4L219.6 66.7L225.9 70.3L232.2 73.4L238.4 76.4L244.7 79.4L251.0 82.1L257.3 84.4L263.5 86.4L269.8 87.8L276.1 88.8L282.4 89.7L288.6 90.0L294.9 89.9L301.2 89.7L307.5 89.6L313.7 89.5L320.0 89.5L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.5L6.3 6.1L12.5 6.0L18.8 6.6L25.1 7.8L31.4 9.2L37.6 11.1L43.9 12.8L50.2 14.8L56.5 17.4L62.7 19.6L69.0 21.3L75.3 22.8L81.6 24.0L87.8 25.3L94.1 28.1L100.4 32.1L106.7 37.3L112.9 42.8L119.2 47.1L125.5 50.1L131.8 52.3L138.0 53.8L144.3 54.1L150.6 53.7L156.9 53.0L163.1 52.3L169.4 51.6L175.7 51.4L182.0 51.8L188.2 52.9L194.5 54.5L200.8 57.0L207.1 60.1L213.3 63.4L219.6 66.7L225.9 70.3L232.2 73.4L238.4 76.4L244.7 79.4L251.0 82.1L257.3 84.4L263.5 86.4L269.8 87.8L276.1 88.8L282.4 89.7L288.6 90.0L294.9 89.9L301.2 89.7L307.5 89.6L313.7 89.5L320.0 89.5" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1250" data-u="w">1.250 m</span> → <span data-m="1140" data-u="w">1.140 m</span> · <span data-m="110" data-u="w">110 m</span> hoogteverschil</p></li></ul>
+  <p class="note">Hoogtes uit een open terreinmodel (Terrain Tiles), op ongeveer tien meter nauwkeurig.</p>
+
   <h2>Officiële trails</h2>
+  <p class="mix-h">Trails per moeilijkheid</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.4491;--c:#0A84FF"></span><span class="" style="flex:0.5509;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blauw</span><span class="v"><span data-m="1517.9" data-u="d">1,5 km</span> · 45%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rood</span><span class="v"><span data-m="1862" data-u="d">1,9 km</span> · 55%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 1 · <span data-m="1517.9" data-u="d">1,5 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Flow trail</span><span class="v" data-m="1517.9" data-u="d">1,5 km</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rood · 2 · <span data-m="1862" data-u="d">1,9 km</span></p>

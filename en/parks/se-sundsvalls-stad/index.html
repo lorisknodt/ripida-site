@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/sweden/">Sweden</a></li><li>Södra Berget</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/se-sundsvalls-stad-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Södra Berget</h1>
   <p class="where">Västernorrlands län, Sweden</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="2134.6" data-u="n1">2.1</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>drag lift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V18"/><path d="M7 18h10"/></svg>1 lift that takes bikes</span></li>
   </ul>
+  </div></section>
   <p class="intro">Södra Berget has 4 official trails, <span data-m="2134.6" data-u="k1">2.1 km</span> in total. The longest is Önderbar (<span data-m="709.1" data-u="d">710 m</span>). One lift takes bikes.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://sundsvall.se/kommun/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/friluftsanlaggningar/friluftscentrum-----------sodra-berget" rel="external noopener">Södra Berget official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="260" data-u="w">260 m</span> and run down to <span data-m="130" data-u="w">130 m</span>, a <span data-m="130" data-u="w">130 m</span> drop. 70% of the kilometres are red or black: a park for confident riders.</p>
+  <ul class="facts alts"><li><b><span data-m="260" data-u="w">260 m</span></b><span>at the top</span></li><li><b><span data-m="130" data-u="w">130 m</span></b><span>at the bottom</span></li><li><b><span data-m="130" data-u="w">130 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/se-sundsvalls-stad.json?v=69b760de" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blue&quot;,&quot;red&quot;:&quot;Red&quot;,&quot;black&quot;:&quot;Black&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/se-sundsvalls-stad.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[62.35739,17.29552,62.38351,17.33496],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/se-sundsvalls-stad.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 4</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 2</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Black · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/se-sundsvalls-stad-trail-map.svg" alt="Map of the official trails and bike lifts at Södra Berget" width="1000" height="444" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Önderbar</span><span class="v"><span data-m="709.1" data-u="d">710 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L9.1 7.2L18.3 8.5L27.4 10.9L36.6 13.6L45.7 16.7L54.9 19.9L64.0 22.5L73.1 25.6L82.3 28.3L91.4 30.7L100.6 32.5L109.7 34.7L118.9 36.9L128.0 39.4L137.1 42.0L146.3 44.9L155.4 47.5L164.6 50.1L173.7 52.4L182.9 55.0L192.0 57.0L201.1 59.2L210.3 60.9L219.4 62.5L228.6 63.7L237.7 65.7L246.9 68.3L256.0 71.5L265.1 74.0L274.3 76.3L283.4 79.3L292.6 82.3L301.7 85.4L310.9 87.1L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L9.1 7.2L18.3 8.5L27.4 10.9L36.6 13.6L45.7 16.7L54.9 19.9L64.0 22.5L73.1 25.6L82.3 28.3L91.4 30.7L100.6 32.5L109.7 34.7L118.9 36.9L128.0 39.4L137.1 42.0L146.3 44.9L155.4 47.5L164.6 50.1L173.7 52.4L182.9 55.0L192.0 57.0L201.1 59.2L210.3 60.9L219.4 62.5L228.6 63.7L237.7 65.7L246.9 68.3L256.0 71.5L265.1 74.0L274.3 76.3L283.4 79.3L292.6 82.3L301.7 85.4L310.9 87.1L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="260" data-u="w">260 m</span> → <span data-m="190" data-u="w">190 m</span> · <span data-m="70" data-u="w">70 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Ögglan</span><span class="v"><span data-m="649.1" data-u="d">650 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 23.5L10.0 25.4L20.0 26.8L30.0 29.8L40.0 32.6L50.0 35.1L60.0 37.5L70.0 40.1L80.0 42.4L90.0 44.9L100.0 47.1L110.0 49.3L120.0 51.8L130.0 53.8L140.0 56.1L150.0 58.4L160.0 60.0L170.0 61.2L180.0 63.0L190.0 64.5L200.0 66.1L210.0 68.5L220.0 70.5L230.0 72.2L240.0 73.5L250.0 75.3L260.0 77.5L270.0 79.9L280.0 82.6L290.0 85.6L300.0 88.1L310.0 89.0L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 23.5L10.0 25.4L20.0 26.8L30.0 29.8L40.0 32.6L50.0 35.1L60.0 37.5L70.0 40.1L80.0 42.4L90.0 44.9L100.0 47.1L110.0 49.3L120.0 51.8L130.0 53.8L140.0 56.1L150.0 58.4L160.0 60.0L170.0 61.2L180.0 63.0L190.0 64.5L200.0 66.1L210.0 68.5L220.0 70.5L230.0 72.2L240.0 73.5L250.0 75.3L260.0 77.5L270.0 79.9L280.0 82.6L290.0 85.6L300.0 88.1L310.0 89.0L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="180" data-u="w">180 m</span> → <span data-m="130" data-u="w">130 m</span> · <span data-m="50" data-u="w">50 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.3041;--c:#0A84FF"></span><span class="" style="flex:0.6039;--c:#FF453A"></span><span class="dark" style="flex:0.0920;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blue</span><span class="v"><span data-m="649.1" data-u="d">650 m</span> · 30%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Red</span><span class="v"><span data-m="1289" data-u="d">1.3 km</span> · 60%</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Black</span><span class="v"><span data-m="196.4" data-u="d">200 m</span> · 9%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 1 · <span data-m="649.1" data-u="d">650 m</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Ögglan</span><span class="v" data-m="649.1" data-u="d">650 m</span><small>Downhill · S1</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 2 · <span data-m="1289" data-u="d">1.3 km</span></p>
@@ -283,7 +318,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Unnamed drag lift</span><span class="v">Drag lift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Unnamed drag lift</span><span class="v">Drag lift · <span data-m="143" data-u="up">143 m vertical</span></span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>

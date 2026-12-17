@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/france/">France</a></li><li>Bernex</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-bernex-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Bernex</h1>
   <p class="where">Haute-Savoie, France</p>
@@ -266,20 +289,32 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="3926.5" data-u="n1">3.9</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>chairlift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>1 lift that takes bikes</span></li>
   </ul>
+  </div></section>
   <p class="intro">Bernex has 5 official trails, <span data-m="3926.5" data-u="k1">3.9 km</span> in total. The longest is Bern'land (<span data-m="1499.2" data-u="d">1.5 km</span>). One lift takes bikes: Télésiège du Pré Richard.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://www.leman-mountains-explore.com/en/experiences/cycling-mountain-biking/mountain-bike/want-to-ride-at-the-bernex-bike-park/" rel="external noopener">Bernex official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="1340" data-u="w">1,340 m</span> and run down to <span data-m="1060" data-u="w">1,060 m</span>, a <span data-m="280" data-u="w">280 m</span> drop. More than half of the kilometres have no grade in OpenStreetMap: on site, follow the signs. The trail with the biggest drop is Bern'land: <span data-m="280" data-u="w">280 m</span> over <span data-m="1499.2" data-u="d">1.5 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1340" data-u="w">1,340 m</span></b><span>at the top</span></li><li><b><span data-m="1060" data-u="w">1,060 m</span></b><span>at the bottom</span></li><li><b><span data-m="280" data-u="w">280 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/fr-bernex.json?v=7c986681" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;&quot;:&quot;Not graded&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-bernex.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.33971,6.68045,46.35994,6.71713],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/fr-bernex.json"><div class="map-stage"><div class="map-view"><img src="/maps/fr-bernex-trail-map.svg" alt="Map of the official trails and bike lifts at Bernex" width="1000" height="813" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#00E5FF"></span><span class="nm">Bern'land</span><span class="v"><span data-m="1499.2" data-u="d">1.5 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.3 6.3L8.6 6.8L13.0 7.5L17.3 8.4L21.6 9.3L25.9 10.0L30.3 10.5L34.6 10.9L38.9 11.1L43.2 11.2L47.6 11.4L51.9 11.6L56.2 12.2L60.5 12.9L64.9 13.8L69.2 14.7L73.5 15.7L77.8 16.6L82.2 17.4L86.5 18.1L90.8 18.9L95.1 19.7L99.5 20.7L103.8 22.0L108.1 23.6L112.4 25.1L116.8 26.7L121.1 28.5L125.4 30.2L129.7 32.0L134.1 33.6L138.4 35.3L142.7 36.7L147.0 38.1L151.4 39.6L155.7 41.3L160.0 43.1L164.3 44.8L168.6 46.3L173.0 47.9L177.3 49.5L181.6 51.2L185.9 53.2L190.3 55.1L194.6 56.9L198.9 58.4L203.2 59.7L207.6 60.7L211.9 61.5L216.2 62.2L220.5 62.7L224.9 63.2L229.2 63.8L233.5 64.7L237.8 65.7L242.2 66.8L246.5 67.9L250.8 69.0L255.1 70.4L259.5 71.9L263.8 73.5L268.1 75.3L272.4 77.2L276.8 78.9L281.1 80.6L285.4 82.1L289.7 83.4L294.1 84.4L298.4 85.4L302.7 86.3L307.0 87.4L311.4 88.7L315.7 89.4L320.0 90.0L320 96L0 96Z" fill="#00E5FF" fill-opacity=".16"/><path d="M0.0 6.0L4.3 6.3L8.6 6.8L13.0 7.5L17.3 8.4L21.6 9.3L25.9 10.0L30.3 10.5L34.6 10.9L38.9 11.1L43.2 11.2L47.6 11.4L51.9 11.6L56.2 12.2L60.5 12.9L64.9 13.8L69.2 14.7L73.5 15.7L77.8 16.6L82.2 17.4L86.5 18.1L90.8 18.9L95.1 19.7L99.5 20.7L103.8 22.0L108.1 23.6L112.4 25.1L116.8 26.7L121.1 28.5L125.4 30.2L129.7 32.0L134.1 33.6L138.4 35.3L142.7 36.7L147.0 38.1L151.4 39.6L155.7 41.3L160.0 43.1L164.3 44.8L168.6 46.3L173.0 47.9L177.3 49.5L181.6 51.2L185.9 53.2L190.3 55.1L194.6 56.9L198.9 58.4L203.2 59.7L207.6 60.7L211.9 61.5L216.2 62.2L220.5 62.7L224.9 63.2L229.2 63.8L233.5 64.7L237.8 65.7L242.2 66.8L246.5 67.9L250.8 69.0L255.1 70.4L259.5 71.9L263.8 73.5L268.1 75.3L272.4 77.2L276.8 78.9L281.1 80.6L285.4 82.1L289.7 83.4L294.1 84.4L298.4 85.4L302.7 86.3L307.0 87.4L311.4 88.7L315.7 89.4L320.0 90.0" fill="none" stroke="#00E5FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1340" data-u="w">1,340 m</span> → <span data-m="1060" data-u="w">1,060 m</span> · <span data-m="280" data-u="w">280 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#00E5FF"></span><span class="nm">Chill Trail</span><span class="v"><span data-m="1160" data-u="d">1.2 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L5.5 6.2L11.0 6.2L16.6 6.2L22.1 6.3L27.6 6.5L33.1 6.7L38.6 7.2L44.1 7.7L49.7 8.4L55.2 9.1L60.7 9.8L66.2 10.4L71.7 11.4L77.2 12.5L82.8 13.5L88.3 15.3L93.8 17.6L99.3 19.9L104.8 22.2L110.3 24.8L115.9 27.6L121.4 30.3L126.9 33.2L132.4 36.6L137.9 39.4L143.4 41.5L149.0 43.4L154.5 45.1L160.0 46.6L165.5 48.5L171.0 50.7L176.6 52.7L182.1 54.4L187.6 56.1L193.1 57.5L198.6 58.8L204.1 60.0L209.7 61.1L215.2 61.9L220.7 62.5L226.2 63.3L231.7 64.0L237.2 64.7L242.8 65.5L248.3 66.3L253.8 66.7L259.3 67.3L264.8 68.4L270.3 70.0L275.9 71.8L281.4 73.8L286.9 76.0L292.4 78.3L297.9 80.8L303.4 83.8L309.0 86.7L314.5 88.4L320.0 90.0L320 96L0 96Z" fill="#00E5FF" fill-opacity=".16"/><path d="M0.0 6.0L5.5 6.2L11.0 6.2L16.6 6.2L22.1 6.3L27.6 6.5L33.1 6.7L38.6 7.2L44.1 7.7L49.7 8.4L55.2 9.1L60.7 9.8L66.2 10.4L71.7 11.4L77.2 12.5L82.8 13.5L88.3 15.3L93.8 17.6L99.3 19.9L104.8 22.2L110.3 24.8L115.9 27.6L121.4 30.3L126.9 33.2L132.4 36.6L137.9 39.4L143.4 41.5L149.0 43.4L154.5 45.1L160.0 46.6L165.5 48.5L171.0 50.7L176.6 52.7L182.1 54.4L187.6 56.1L193.1 57.5L198.6 58.8L204.1 60.0L209.7 61.1L215.2 61.9L220.7 62.5L226.2 63.3L231.7 64.0L237.2 64.7L242.8 65.5L248.3 66.3L253.8 66.7L259.3 67.3L264.8 68.4L270.3 70.0L275.9 71.8L281.4 73.8L286.9 76.0L292.4 78.3L297.9 80.8L303.4 83.8L309.0 86.7L314.5 88.4L320.0 90.0" fill="none" stroke="#00E5FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1310" data-u="w">1,310 m</span> → <span data-m="1160" data-u="w">1,160 m</span> · <span data-m="150" data-u="w">150 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#00E5FF"></span><span class="nm">River Creek</span><span class="v"><span data-m="383" data-u="d">380 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L16.8 7.7L33.7 9.7L50.5 13.9L67.4 18.9L84.2 24.1L101.1 29.7L117.9 34.9L134.7 39.7L151.6 44.1L168.4 48.5L185.3 53.1L202.1 58.1L218.9 63.5L235.8 69.2L252.6 75.0L269.5 80.7L286.3 85.2L303.2 87.8L320.0 90.0L320 96L0 96Z" fill="#00E5FF" fill-opacity=".16"/><path d="M0.0 6.0L16.8 7.7L33.7 9.7L50.5 13.9L67.4 18.9L84.2 24.1L101.1 29.7L117.9 34.9L134.7 39.7L151.6 44.1L168.4 48.5L185.3 53.1L202.1 58.1L218.9 63.5L235.8 69.2L252.6 75.0L269.5 80.7L286.3 85.2L303.2 87.8L320.0 90.0" fill="none" stroke="#00E5FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1290" data-u="w">1,290 m</span> → <span data-m="1180" data-u="w">1,180 m</span> · <span data-m="110" data-u="w">110 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:1.0000;--c:#00E5FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#00E5FF"></span><span>Not graded</span><span class="v"><span data-m="3926.5" data-u="d">3.9 km</span> · 100%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Not graded · 5 · <span data-m="3926.5" data-u="d">3.9 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Bern'land</span><span class="v" data-m="1499.2" data-u="d">1.5 km</span><small>Dirt</small></li><li data-k="t1"><span>Chill Trail</span><span class="v" data-m="1160" data-u="d">1.2 km</span></li><li data-k="t2"><span>La Verte</span><span class="v" data-m="752.7" data-u="d">750 m</span></li><li data-k="t3"><span>River Creek</span><span class="v" data-m="383" data-u="d">380 m</span></li><li data-k="t4"><span>Wood Roots</span><span class="v" data-m="131.6" data-u="d">130 m</span></li></ul>
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Télésiège du Pré Richard</span><span class="v">Chairlift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Télésiège du Pré Richard</span><span class="v">Chairlift · <span data-m="346" data-u="up">346 m vertical</span></span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>

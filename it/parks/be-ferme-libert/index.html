@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/it/">Home</a></li><li><a href="/it/parks/">Bike park</a></li><li>Ferme Libert</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/be-ferme-libert-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Ferme Libert</h1>
   <p class="where">Malmedy, Verviers, Belgio</p>
@@ -266,13 +289,24 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="1901.2" data-u="n1">1,9</b><span data-m="0" data-u="lbl">km di trail</span></li>
     <li class="lift-t"><b>Skilift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V18"/><path d="M7 18h10"/></svg>1 impianto aperto alle bici</span></li>
   </ul>
+  </div></section>
   <p class="intro">Ferme Libert ha 4 trail ufficiali, <span data-m="1901.2" data-u="k1">1,9 km</span> in tutto. Il più lungo è ~red 1 (<span data-m="707.9" data-u="d">710 m</span>). Un impianto porta le bici.</p>
+
+  <h2>Il park in breve</h2>
+  <p class="brief">Il 71 % dei chilometri è rosso o nero: un park per rider esperti.</p>
 
   <h2>Mappa dei trail</h2>
   <div class="map" id="map" data-src="/park-data/be-ferme-libert.json?v=d13c0d01" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blu&quot;,&quot;red&quot;:&quot;Rosso&quot;,&quot;black&quot;:&quot;Nero&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/be-ferme-libert.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[50.44258,6.02262,50.44718,6.03738],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/be-ferme-libert.json"><div class="chips" role="group" aria-label="Filtra per difficoltà" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Tutti · 4</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blu · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rosso · 2</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Nero · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/be-ferme-libert-trail-map.svg" alt="Mappa dei trail ufficiali e degli impianti aperti alle bici di Ferme Libert" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">I trail sono colorati per difficoltà. Gli impianti aperti alle bici sono in viola.<span class="pick-note"> Scegli un trail sulla mappa o nella lista per vedere dove passa.</span></p>
 
+  <h2>I trail con più dislivello</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">~black 1</span><span class="v"><span data-m="404" data-u="d">400 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L13.3 8.8L26.7 12.0L40.0 18.3L53.3 24.8L66.7 31.2L80.0 36.8L93.3 41.4L106.7 44.7L120.0 47.1L133.3 48.9L146.7 50.6L160.0 52.5L173.3 54.8L186.7 57.6L200.0 60.9L213.3 64.6L226.7 68.4L240.0 72.1L253.3 75.8L266.7 79.3L280.0 82.8L293.3 86.4L306.7 88.2L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L13.3 8.8L26.7 12.0L40.0 18.3L53.3 24.8L66.7 31.2L80.0 36.8L93.3 41.4L106.7 44.7L120.0 47.1L133.3 48.9L146.7 50.6L160.0 52.5L173.3 54.8L186.7 57.6L200.0 60.9L213.3 64.6L226.7 68.4L240.0 72.1L253.3 75.8L266.7 79.3L280.0 82.8L293.3 86.4L306.7 88.2L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="490" data-u="w">490 m</span> → <span data-m="420" data-u="w">420 m</span> · <span data-m="70" data-u="w">70 m</span> di dislivello</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">~red 1</span><span class="v"><span data-m="707.9" data-u="d">710 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L13.9 8.4L27.8 9.9L41.7 14.4L55.7 19.1L69.6 22.6L83.5 26.6L97.4 31.9L111.3 36.7L125.2 41.3L139.1 46.4L153.0 50.6L167.0 53.7L180.9 57.1L194.8 60.2L208.7 63.5L222.6 67.5L236.5 71.8L250.4 75.8L264.3 79.5L278.3 83.1L292.2 86.7L306.1 88.3L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L13.9 8.4L27.8 9.9L41.7 14.4L55.7 19.1L69.6 22.6L83.5 26.6L97.4 31.9L111.3 36.7L125.2 41.3L139.1 46.4L153.0 50.6L167.0 53.7L180.9 57.1L194.8 60.2L208.7 63.5L222.6 67.5L236.5 71.8L250.4 75.8L264.3 79.5L278.3 83.1L292.2 86.7L306.1 88.3L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="500" data-u="w">500 m</span> → <span data-m="440" data-u="w">440 m</span> · <span data-m="60" data-u="w">60 m</span> di dislivello</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">~blue 1</span><span class="v"><span data-m="543.7" data-u="d">540 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L11.0 6.9L22.1 7.9L33.1 9.7L44.1 11.5L55.2 13.5L66.2 15.9L77.2 19.0L88.3 23.0L99.3 27.8L110.3 33.1L121.4 38.3L132.4 43.7L143.4 48.9L154.5 53.7L165.5 58.3L176.6 62.5L187.6 65.7L198.6 68.8L209.7 72.2L220.7 75.9L231.7 80.0L242.8 84.3L253.8 87.9L264.8 89.9L275.9 90.0L286.9 88.3L297.9 84.9L309.0 83.0L320.0 80.6L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L11.0 6.9L22.1 7.9L33.1 9.7L44.1 11.5L55.2 13.5L66.2 15.9L77.2 19.0L88.3 23.0L99.3 27.8L110.3 33.1L121.4 38.3L132.4 43.7L143.4 48.9L154.5 53.7L165.5 58.3L176.6 62.5L187.6 65.7L198.6 68.8L209.7 72.2L220.7 75.9L231.7 80.0L242.8 84.3L253.8 87.9L264.8 89.9L275.9 90.0L286.9 88.3L297.9 84.9L309.0 83.0L320.0 80.6" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="500" data-u="w">500 m</span> → <span data-m="450" data-u="w">450 m</span> · <span data-m="60" data-u="w">60 m</span> di dislivello</p></li></ul>
+  <p class="note">Quote da un modello del terreno aperto (Terrain Tiles), con un margine di una decina di metri.</p>
+
   <h2>Trail ufficiali</h2>
+  <p class="mix-h">I trail per difficoltà</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.2860;--c:#0A84FF"></span><span class="" style="flex:0.5015;--c:#FF453A"></span><span class="dark" style="flex:0.2125;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blu</span><span class="v"><span data-m="543.7" data-u="d">540 m</span> · 29 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rosso</span><span class="v"><span data-m="953.5" data-u="d">1,0 km</span> · 50 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Nero</span><span class="v"><span data-m="404" data-u="d">400 m</span> · 21 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blu · 1 · <span data-m="543.7" data-u="d">540 m</span></p>
   <ul class="rows tr"><li data-k="t0"><span>~blue 1</span><span class="v" data-m="543.7" data-u="d">540 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rosso · 2 · <span data-m="953.5" data-u="d">1,0 km</span></p>
@@ -282,7 +316,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
 
   <h2>Impianti aperti alle bici</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Skilift senza nome</span><span class="v">Skilift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Skilift senza nome</span><span class="v">Skilift · <span data-m="95" data-u="up">95 m di dislivello</span></span></li></ul>
 
   <section class="help">
     <h2>Manca un trail?</h2>

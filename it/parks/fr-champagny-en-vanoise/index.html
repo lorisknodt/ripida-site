@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/it/">Home</a></li><li><a href="/it/parks/">Bike park</a></li><li><a href="/it/parks/francia/">Francia</a></li><li>Champagny-en-Vanoise</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-champagny-en-vanoise-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Champagny-en-Vanoise</h1>
   <p class="where">La Plagne, Savoie, Francia</p>
@@ -266,20 +289,32 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="4696" data-u="n1">4,7</b><span data-m="0" data-u="lbl">km di trail</span></li>
     <li class="lift-t"><b>Cabinovia</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>1 impianto aperto alle bici</span></li>
   </ul>
+  </div></section>
   <p class="intro">Champagny-en-Vanoise ha 3 trail ufficiali, <span data-m="4696" data-u="k1">4,7 km</span> in tutto. Il più lungo è Forêt du Miollet (<span data-m="3389" data-u="d">3,4 km</span>). Un impianto porta le bici: Champagny.</p>
   <p class="official">Date di apertura, orari e prezzi: <a href="https://www.la-plagne.com/champagny-en-vanoise" rel="external noopener">sito ufficiale di Champagny-en-Vanoise</a>.</p>
+
+  <h2>Il park in breve</h2>
+  <p class="brief">I trail partono a <span data-m="2070" data-u="w">2070 m</span> di quota e scendono fino a <span data-m="1260" data-u="w">1260 m</span>: <span data-m="810" data-u="w">810 m</span> di dislivello. Il 100 % dei chilometri è rosso: un park per rider esperti. Il trail con più dislivello è Forêt du Miollet: <span data-m="380" data-u="w">380 m</span> in <span data-m="3389" data-u="d">3,4 km</span>. Champagny sale di <span data-m="700" data-u="w">700 m</span> in un colpo.</p>
+  <ul class="facts alts"><li><b><span data-m="2070" data-u="w">2070 m</span></b><span>in alto</span></li><li><b><span data-m="1260" data-u="w">1260 m</span></b><span>in basso</span></li><li><b><span data-m="810" data-u="w">810 m</span></b><span>di dislivello</span></li></ul>
 
   <h2>Mappa dei trail</h2>
   <div class="map" id="map" data-src="/park-data/fr-champagny-en-vanoise.json?v=cfe84f47" data-t="{&quot;all&quot;:&quot;Tutto il park&quot;,&quot;hint&quot;:&quot;Usa due dita per spostare la mappa&quot;,&quot;zin&quot;:&quot;Ingrandisci&quot;,&quot;zout&quot;:&quot;Riduci&quot;,&quot;show&quot;:&quot;Mostra {name} sulla mappa&quot;,&quot;g&quot;:{&quot;red&quot;:&quot;Rosso&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-champagny-en-vanoise.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[45.44867,6.64705,45.48016,6.71868],&quot;lang&quot;:&quot;it&quot;}" data-relief="/park-relief/fr-champagny-en-vanoise.json"><div class="map-stage"><div class="map-view"><img src="/maps/fr-champagny-en-vanoise-trail-map.svg" alt="Mappa dei trail ufficiali e degli impianti aperti alle bici di Champagny-en-Vanoise" width="1000" height="1036" decoding="async"></div></div></div>
   <p class="note">I trail sono colorati per difficoltà. Gli impianti aperti alle bici sono in viola. Le linee grigie sono dei park vicini.<span class="pick-note"> Scegli un trail sulla mappa o nella lista per vedere dove passa.</span></p>
 
+  <h2>I trail con più dislivello</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Forêt du Miollet</span><span class="v"><span data-m="3389" data-u="d">3,4 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.1 6.7L6.2 7.5L9.3 9.2L12.4 10.7L15.5 12.3L18.6 14.0L21.7 15.3L24.9 16.1L28.0 16.5L31.1 16.6L34.2 16.2L37.3 15.8L40.4 15.2L43.5 14.9L46.6 14.7L49.7 14.9L52.8 15.3L55.9 15.8L59.0 16.5L62.1 17.2L65.2 17.5L68.3 18.0L71.5 18.9L74.6 20.1L77.7 21.5L80.8 23.4L83.9 25.1L87.0 25.9L90.1 25.9L93.2 25.4L96.3 24.7L99.4 24.4L102.5 24.6L105.6 25.4L108.7 26.6L111.8 27.7L115.0 28.5L118.1 29.4L121.2 30.6L124.3 31.5L127.4 32.5L130.5 33.8L133.6 35.0L136.7 35.9L139.8 36.5L142.9 36.8L146.0 37.4L149.1 38.0L152.2 38.4L155.3 39.2L158.4 40.3L161.6 41.3L164.7 42.0L167.8 42.5L170.9 42.9L174.0 43.6L177.1 44.4L180.2 45.4L183.3 46.9L186.4 48.4L189.5 49.4L192.6 50.0L195.7 50.7L198.8 51.3L201.9 52.2L205.0 53.5L208.2 54.3L211.3 54.7L214.4 54.9L217.5 54.8L220.6 54.7L223.7 54.8L226.8 55.2L229.9 55.8L233.0 56.5L236.1 57.4L239.2 58.4L242.3 59.8L245.4 61.2L248.5 62.3L251.7 63.7L254.8 65.1L257.9 66.3L261.0 67.7L264.1 69.4L267.2 70.5L270.3 71.1L273.4 72.0L276.5 73.0L279.6 73.9L282.7 75.2L285.8 76.7L288.9 78.2L292.0 79.6L295.1 81.0L298.3 82.3L301.4 83.8L304.5 85.1L307.6 86.4L310.7 87.6L313.8 88.8L316.9 89.4L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L3.1 6.7L6.2 7.5L9.3 9.2L12.4 10.7L15.5 12.3L18.6 14.0L21.7 15.3L24.9 16.1L28.0 16.5L31.1 16.6L34.2 16.2L37.3 15.8L40.4 15.2L43.5 14.9L46.6 14.7L49.7 14.9L52.8 15.3L55.9 15.8L59.0 16.5L62.1 17.2L65.2 17.5L68.3 18.0L71.5 18.9L74.6 20.1L77.7 21.5L80.8 23.4L83.9 25.1L87.0 25.9L90.1 25.9L93.2 25.4L96.3 24.7L99.4 24.4L102.5 24.6L105.6 25.4L108.7 26.6L111.8 27.7L115.0 28.5L118.1 29.4L121.2 30.6L124.3 31.5L127.4 32.5L130.5 33.8L133.6 35.0L136.7 35.9L139.8 36.5L142.9 36.8L146.0 37.4L149.1 38.0L152.2 38.4L155.3 39.2L158.4 40.3L161.6 41.3L164.7 42.0L167.8 42.5L170.9 42.9L174.0 43.6L177.1 44.4L180.2 45.4L183.3 46.9L186.4 48.4L189.5 49.4L192.6 50.0L195.7 50.7L198.8 51.3L201.9 52.2L205.0 53.5L208.2 54.3L211.3 54.7L214.4 54.9L217.5 54.8L220.6 54.7L223.7 54.8L226.8 55.2L229.9 55.8L233.0 56.5L236.1 57.4L239.2 58.4L242.3 59.8L245.4 61.2L248.5 62.3L251.7 63.7L254.8 65.1L257.9 66.3L261.0 67.7L264.1 69.4L267.2 70.5L270.3 71.1L273.4 72.0L276.5 73.0L279.6 73.9L282.7 75.2L285.8 76.7L288.9 78.2L292.0 79.6L295.1 81.0L298.3 82.3L301.4 83.8L304.5 85.1L307.6 86.4L310.7 87.6L313.8 88.8L316.9 89.4L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1630" data-u="w">1630 m</span> → <span data-m="1260" data-u="w">1260 m</span> · <span data-m="380" data-u="w">380 m</span> di dislivello</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Mont de la Guerre</span><span class="v"><span data-m="797.1" data-u="d">800 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L8.2 6.5L16.4 7.2L24.6 8.8L32.8 11.2L41.0 14.2L49.2 17.7L57.4 21.1L65.6 23.8L73.8 25.9L82.1 27.4L90.3 28.1L98.5 28.9L106.7 30.1L114.9 31.8L123.1 33.9L131.3 36.5L139.5 39.3L147.7 42.1L155.9 44.3L164.1 46.3L172.3 48.0L180.5 49.7L188.7 51.9L196.9 54.7L205.1 58.1L213.3 62.1L221.5 66.1L229.7 69.9L237.9 73.0L246.2 76.2L254.4 78.6L262.6 80.4L270.8 81.6L279.0 82.8L287.2 83.9L295.4 85.4L303.6 87.3L311.8 88.5L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L8.2 6.5L16.4 7.2L24.6 8.8L32.8 11.2L41.0 14.2L49.2 17.7L57.4 21.1L65.6 23.8L73.8 25.9L82.1 27.4L90.3 28.1L98.5 28.9L106.7 30.1L114.9 31.8L123.1 33.9L131.3 36.5L139.5 39.3L147.7 42.1L155.9 44.3L164.1 46.3L172.3 48.0L180.5 49.7L188.7 51.9L196.9 54.7L205.1 58.1L213.3 62.1L221.5 66.1L229.7 69.9L237.9 73.0L246.2 76.2L254.4 78.6L262.6 80.4L270.8 81.6L279.0 82.8L287.2 83.9L295.4 85.4L303.6 87.3L311.8 88.5L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1840" data-u="w">1840 m</span> → <span data-m="1660" data-u="w">1660 m</span> · <span data-m="180" data-u="w">180 m</span> di dislivello</p></li></ul>
+  <p class="note">Quote da un modello del terreno aperto (Terrain Tiles), con un margine di una decina di metri.</p>
+
   <h2>Trail ufficiali</h2>
+  <p class="mix-h">I trail per difficoltà</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:1.0000;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#FF453A"></span><span>Rosso</span><span class="v"><span data-m="4696" data-u="d">4,7 km</span> · 100 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rosso · 3 · <span data-m="4696" data-u="d">4,7 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Forêt du Miollet</span><span class="v" data-m="3389" data-u="d">3,4 km</span><small>Sterrato</small></li><li data-k="t1"><span>Mont de la Guerre</span><span class="v" data-m="797.1" data-u="d">800 m</span></li><li data-k="t2"><span>Liaison Mont de la Guerre</span><span class="v" data-m="509.9" data-u="d">510 m</span></li></ul>
   <p class="note">Le difficoltà vengono da OpenStreetMap e possono non coincidere con i cartelli. Sul posto, segui i cartelli.</p>
 
   <h2>Impianti aperti alle bici</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Champagny</span><span class="v">Cabinovia</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Champagny</span><span class="v">Cabinovia · <span data-m="700" data-u="up">700 m di dislivello</span></span></li></ul>
 
   <section class="help">
     <h2>Manca un trail?</h2>

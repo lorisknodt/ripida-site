@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/slovenia/">Slovenia</a></li><li>Kranjska Gora</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/si-kranjska-gora-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Kranjska Gora</h1>
   <p class="where">Slovenia</p>
@@ -266,13 +289,25 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="2721.9" data-u="n1">2.7</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>chairlift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V18"/><path d="M7 18h10"/></svg>2 lifts that take bikes</span></li>
   </ul>
+  </div></section>
   <p class="intro">Kranjska Gora has 6 official trails, <span data-m="2721.9" data-u="k1">2.7 km</span> in total. The longest is North Shore (<span data-m="700.7" data-u="d">700 m</span>). 2 lifts take bikes: Vitranc 1, Brsnina.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="1100" data-u="w">1,100 m</span> and run down to <span data-m="810" data-u="w">810 m</span>, a <span data-m="280" data-u="w">280 m</span> drop. 100% of the kilometres are red or black: a park for confident riders. The trail with the biggest drop is Funky Jazz: <span data-m="110" data-u="w">110 m</span> over <span data-m="502.4" data-u="d">500 m</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1100" data-u="w">1,100 m</span></b><span>at the top</span></li><li><b><span data-m="810" data-u="w">810 m</span></b><span>at the bottom</span></li><li><b><span data-m="280" data-u="w">280 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/si-kranjska-gora.json?v=23f37f4a" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;red&quot;:&quot;Red&quot;,&quot;black&quot;:&quot;Black&quot;,&quot;&quot;:&quot;Not graded&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/si-kranjska-gora.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.47398,13.75695,46.496,13.77935],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/si-kranjska-gora.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 6</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 4</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Black · 1</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Not graded · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/si-kranjska-gora-trail-map.svg" alt="Map of the official trails and bike lifts at Kranjska Gora" width="1000" height="420" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Funky Jazz</span><span class="v"><span data-m="502.4" data-u="d">500 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.4L12.8 6.0L25.6 6.6L38.4 8.9L51.2 12.0L64.0 15.7L76.8 19.8L89.6 23.3L102.4 26.4L115.2 28.4L128.0 30.2L140.8 33.1L153.6 36.9L166.4 41.2L179.2 46.3L192.0 52.3L204.8 58.7L217.6 65.1L230.4 71.4L243.2 77.0L256.0 81.6L268.8 84.9L281.6 87.4L294.4 89.0L307.2 89.6L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.4L12.8 6.0L25.6 6.6L38.4 8.9L51.2 12.0L64.0 15.7L76.8 19.8L89.6 23.3L102.4 26.4L115.2 28.4L128.0 30.2L140.8 33.1L153.6 36.9L166.4 41.2L179.2 46.3L192.0 52.3L204.8 58.7L217.6 65.1L230.4 71.4L243.2 77.0L256.0 81.6L268.8 84.9L281.6 87.4L294.4 89.0L307.2 89.6L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1100" data-u="w">1,100 m</span> → <span data-m="980" data-u="w">980 m</span> · <span data-m="110" data-u="w">110 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">North Shore</span><span class="v"><span data-m="700.7" data-u="d">700 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L9.1 8.2L18.3 10.2L27.4 13.8L36.6 17.1L45.7 19.9L54.9 22.5L64.0 25.0L73.1 27.6L82.3 30.4L91.4 33.3L100.6 36.2L109.7 39.3L118.9 42.4L128.0 45.1L137.1 47.6L146.3 49.8L155.4 52.0L164.6 54.0L173.7 56.2L182.9 58.8L192.0 61.4L201.1 64.3L210.3 67.3L219.4 70.3L228.6 73.1L237.7 75.5L246.9 77.6L256.0 79.4L265.1 81.2L274.3 83.1L283.4 85.3L292.6 87.1L301.7 88.5L310.9 89.3L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L9.1 8.2L18.3 10.2L27.4 13.8L36.6 17.1L45.7 19.9L54.9 22.5L64.0 25.0L73.1 27.6L82.3 30.4L91.4 33.3L100.6 36.2L109.7 39.3L118.9 42.4L128.0 45.1L137.1 47.6L146.3 49.8L155.4 52.0L164.6 54.0L173.7 56.2L182.9 58.8L192.0 61.4L201.1 64.3L210.3 67.3L219.4 70.3L228.6 73.1L237.7 75.5L246.9 77.6L256.0 79.4L265.1 81.2L274.3 83.1L283.4 85.3L292.6 87.1L301.7 88.5L310.9 89.3L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="910" data-u="w">910 m</span> → <span data-m="810" data-u="w">810 m</span> · <span data-m="100" data-u="w">100 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Morning Wood</span><span class="v"><span data-m="610.6" data-u="d">610 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L10.7 7.0L21.3 8.0L32.0 10.3L42.7 12.3L53.3 15.1L64.0 18.9L74.7 23.2L85.3 27.8L96.0 32.7L106.7 37.6L117.3 41.9L128.0 46.3L138.7 50.7L149.3 55.4L160.0 59.2L170.7 62.8L181.3 65.9L192.0 68.3L202.7 70.0L213.3 72.0L224.0 74.1L234.7 76.2L245.3 78.6L256.0 80.7L266.7 82.7L277.3 84.5L288.0 86.4L298.7 88.0L309.3 89.1L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L10.7 7.0L21.3 8.0L32.0 10.3L42.7 12.3L53.3 15.1L64.0 18.9L74.7 23.2L85.3 27.8L96.0 32.7L106.7 37.6L117.3 41.9L128.0 46.3L138.7 50.7L149.3 55.4L160.0 59.2L170.7 62.8L181.3 65.9L192.0 68.3L202.7 70.0L213.3 72.0L224.0 74.1L234.7 76.2L245.3 78.6L256.0 80.7L266.7 82.7L277.3 84.5L288.0 86.4L298.7 88.0L309.3 89.1L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1080" data-u="w">1,080 m</span> → <span data-m="1000" data-u="w">1,000 m</span> · <span data-m="80" data-u="w">80 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.7555;--c:#FF453A"></span><span class="dark" style="flex:0.1846;--c:#0B0B0C"></span><span class="" style="flex:0.0599;--c:#00E5FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#FF453A"></span><span>Red</span><span class="v"><span data-m="2056.5" data-u="d">2.1 km</span> · 76%</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Black</span><span class="v"><span data-m="502.4" data-u="d">500 m</span> · 18%</span></li><li><span class="dot" style="--c:#00E5FF"></span><span>Not graded</span><span class="v"><span data-m="163" data-u="d">160 m</span> · 6%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 4 · <span data-m="2056.5" data-u="d">2.1 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>North Shore</span><span class="v" data-m="700.7" data-u="d">700 m</span><small>S2 · Dirt · One way · Width <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t1"><span>Morning Wood</span><span class="v" data-m="610.6" data-u="d">610 m</span><small>S2 · Dirt · One way · Width <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t2"><span>Middle Berms MTB Trail</span><span class="v" data-m="431.3" data-u="d">430 m</span><small>S2 · Hardpack · One way · Width <span data-m="2" data-u="w">2 m</span></small></li><li data-k="t3"><span>Sand Box</span><span class="v" data-m="313.9" data-u="d">310 m</span><small>S2 · Hardpack · One way · Width <span data-m="2" data-u="w">2 m</span></small></li></ul>
   <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Black · 1 · <span data-m="502.4" data-u="d">500 m</span></p>
@@ -282,7 +317,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Vitranc 1</span><span class="v">Chairlift</span></li><li data-k="l1"><span>Brsnina</span><span class="v">Drag lift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Vitranc 1</span><span class="v">Chairlift · <span data-m="284" data-u="up">284 m vertical</span></span></li><li data-k="l1"><span>Brsnina</span><span class="v">Drag lift · <span data-m="98" data-u="up">98 m vertical</span></span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>

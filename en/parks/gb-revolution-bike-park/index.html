@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/united-kingdom/">United Kingdom</a></li><li>Revolution Bike Park</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/gb-revolution-bike-park-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Revolution Bike Park</h1>
   <p class="where">Llangynog, Powys, United Kingdom</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="3239" data-u="n1">3.2</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>Shuttle</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 16V8a2 2 0 0 1 2-2h11l5 5v5z"/><path d="M15 6v5h5"/><path d="M2 11h13"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>to get back up</span></li>
   </ul>
+  </div></section>
   <p class="intro">Revolution Bike Park has 5 official trails, <span data-m="3239" data-u="k1">3.2 km</span> in total. The longest is Freeride (<span data-m="1386.9" data-u="d">1.4 km</span>). You get back up by shuttle.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://www.revolutionbikepark.co.uk/trails" rel="external noopener">Revolution Bike Park official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="450" data-u="w">450 m</span> and run down to <span data-m="190" data-u="w">190 m</span>, a <span data-m="270" data-u="w">270 m</span> drop. 100% of the kilometres are red: a park for confident riders. The trail with the biggest drop is Freeride: <span data-m="200" data-u="w">200 m</span> over <span data-m="1386.9" data-u="d">1.4 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="450" data-u="w">450 m</span></b><span>at the top</span></li><li><b><span data-m="190" data-u="w">190 m</span></b><span>at the bottom</span></li><li><b><span data-m="270" data-u="w">270 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/gb-revolution-bike-park.json?v=0a482c74" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;red&quot;:&quot;Red&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/gb-revolution-bike-park.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[52.80917,-3.43161,52.82161,-3.38635],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/gb-revolution-bike-park.json"><div class="map-stage"><div class="map-view"><img src="/maps/gb-revolution-bike-park-trail-map.svg" alt="Map of the official trails and bike lifts at Revolution Bike Park" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Freeride</span><span class="v"><span data-m="1386.9" data-u="d">1.4 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.6 6.5L9.1 7.0L13.7 7.9L18.3 9.1L22.9 10.5L27.4 12.0L32.0 13.7L36.6 15.5L41.1 17.5L45.7 19.5L50.3 21.5L54.9 23.5L59.4 25.5L64.0 27.3L68.6 29.0L73.1 30.5L77.7 31.8L82.3 32.9L86.9 34.0L91.4 35.1L96.0 36.2L100.6 37.3L105.1 38.5L109.7 39.8L114.3 40.9L118.9 42.0L123.4 42.8L128.0 43.7L132.6 44.2L137.1 45.0L141.7 45.7L146.3 46.5L150.9 47.0L155.4 47.7L160.0 48.4L164.6 49.4L169.1 50.6L173.7 52.4L178.3 54.2L182.9 55.4L187.4 56.7L192.0 58.3L196.6 59.6L201.1 61.1L205.7 63.2L210.3 65.2L214.9 66.7L219.4 68.4L224.0 70.0L228.6 71.5L233.1 72.9L237.7 74.3L242.3 75.6L246.9 76.6L251.4 77.6L256.0 78.6L260.6 79.4L265.1 80.4L269.7 81.6L274.3 82.8L278.9 84.1L283.4 85.2L288.0 86.3L292.6 87.3L297.1 88.1L301.7 88.8L306.3 89.3L310.9 89.8L315.4 89.9L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L4.6 6.5L9.1 7.0L13.7 7.9L18.3 9.1L22.9 10.5L27.4 12.0L32.0 13.7L36.6 15.5L41.1 17.5L45.7 19.5L50.3 21.5L54.9 23.5L59.4 25.5L64.0 27.3L68.6 29.0L73.1 30.5L77.7 31.8L82.3 32.9L86.9 34.0L91.4 35.1L96.0 36.2L100.6 37.3L105.1 38.5L109.7 39.8L114.3 40.9L118.9 42.0L123.4 42.8L128.0 43.7L132.6 44.2L137.1 45.0L141.7 45.7L146.3 46.5L150.9 47.0L155.4 47.7L160.0 48.4L164.6 49.4L169.1 50.6L173.7 52.4L178.3 54.2L182.9 55.4L187.4 56.7L192.0 58.3L196.6 59.6L201.1 61.1L205.7 63.2L210.3 65.2L214.9 66.7L219.4 68.4L224.0 70.0L228.6 71.5L233.1 72.9L237.7 74.3L242.3 75.6L246.9 76.6L251.4 77.6L256.0 78.6L260.6 79.4L265.1 80.4L269.7 81.6L274.3 82.8L278.9 84.1L283.4 85.2L288.0 86.3L292.6 87.3L297.1 88.1L301.7 88.8L306.3 89.3L310.9 89.8L315.4 89.9L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="390" data-u="w">390 m</span> → <span data-m="190" data-u="w">190 m</span> · <span data-m="200" data-u="w">200 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Reddy McRedface</span><span class="v"><span data-m="633.8" data-u="d">630 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L10.3 7.4L20.6 9.0L31.0 12.0L41.3 15.2L51.6 19.1L61.9 23.4L72.3 27.1L82.6 31.0L92.9 34.7L103.2 38.2L113.5 41.6L123.9 45.3L134.2 48.6L144.5 52.0L154.8 54.8L165.2 57.5L175.5 60.1L185.8 62.7L196.1 64.9L206.5 67.3L216.8 69.9L227.1 72.5L237.4 75.4L247.7 78.6L258.1 81.5L268.4 83.9L278.7 86.0L289.0 87.6L299.4 88.9L309.7 89.4L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L10.3 7.4L20.6 9.0L31.0 12.0L41.3 15.2L51.6 19.1L61.9 23.4L72.3 27.1L82.6 31.0L92.9 34.7L103.2 38.2L113.5 41.6L123.9 45.3L134.2 48.6L144.5 52.0L154.8 54.8L165.2 57.5L175.5 60.1L185.8 62.7L196.1 64.9L206.5 67.3L216.8 69.9L227.1 72.5L237.4 75.4L247.7 78.6L258.1 81.5L268.4 83.9L278.7 86.0L289.0 87.6L299.4 88.9L309.7 89.4L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="280" data-u="w">280 m</span> → <span data-m="190" data-u="w">190 m</span> · <span data-m="100" data-u="w">100 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Continental</span><span class="v"><span data-m="681.3" data-u="d">680 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L9.1 7.1L18.3 7.8L27.4 9.2L36.6 10.7L45.7 12.1L54.9 13.5L64.0 15.6L73.1 18.3L82.3 21.5L91.4 24.5L100.6 27.3L109.7 29.5L118.9 30.8L128.0 32.0L137.1 33.7L146.3 36.2L155.4 39.7L164.6 44.3L173.7 49.5L182.9 54.1L192.0 58.1L201.1 61.6L210.3 65.0L219.4 67.9L228.6 71.2L237.7 74.6L246.9 77.5L256.0 79.9L265.1 81.6L274.3 82.7L283.4 84.2L292.6 85.9L301.7 87.6L310.9 88.6L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L9.1 7.1L18.3 7.8L27.4 9.2L36.6 10.7L45.7 12.1L54.9 13.5L64.0 15.6L73.1 18.3L82.3 21.5L91.4 24.5L100.6 27.3L109.7 29.5L118.9 30.8L128.0 32.0L137.1 33.7L146.3 36.2L155.4 39.7L164.6 44.3L173.7 49.5L182.9 54.1L192.0 58.1L201.1 61.6L210.3 65.0L219.4 67.9L228.6 71.2L237.7 74.6L246.9 77.5L256.0 79.9L265.1 81.6L274.3 82.7L283.4 84.2L292.6 85.9L301.7 87.6L310.9 88.6L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="390" data-u="w">390 m</span> → <span data-m="300" data-u="w">300 m</span> · <span data-m="90" data-u="w">90 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:1.0000;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#FF453A"></span><span>Red</span><span class="v"><span data-m="3239" data-u="d">3.2 km</span> · 100%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Red · 5 · <span data-m="3239" data-u="d">3.2 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Freeride</span><span class="v" data-m="1386.9" data-u="d">1.4 km</span><small>Dirt · One way</small></li><li data-k="t1"><span>Continental</span><span class="v" data-m="681.3" data-u="d">680 m</span><small>Dirt · One way</small></li><li data-k="t2"><span>Reddy McRedface</span><span class="v" data-m="633.8" data-u="d">630 m</span><small>Dirt · One way</small></li><li data-k="t3"><span>Red Downhill</span><span class="v" data-m="456.7" data-u="d">460 m</span><small>Dirt · One way</small></li><li data-k="t4"><span>Red Downhill - Continental Link</span><span class="v" data-m="80.2" data-u="d">80 m</span><small>Dirt · One way</small></li></ul>
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>

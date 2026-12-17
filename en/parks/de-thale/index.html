@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/germany/">Germany</a></li><li>Thale</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/de-thale-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Thale</h1>
   <p class="where">Landkreis Harz, Germany</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="7153" data-u="n1">7.2</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>chairlift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>1 lift that takes bikes</span></li>
   </ul>
+  </div></section>
   <p class="intro">Thale has 5 official trails, <span data-m="7153" data-u="k1">7.2 km</span> in total. The longest is Brunhildenritt (<span data-m="2499.5" data-u="d">2.5 km</span>). One lift takes bikes: Sessellift Rosstrappe.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://www.seilbahnen-thale.de/" rel="external noopener">Thale official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">Trails start at <span data-m="430" data-u="w">430 m</span> and run down to <span data-m="190" data-u="w">190 m</span>, a <span data-m="240" data-u="w">240 m</span> drop. 74% of the kilometres are green or blue: a good park to progress. The trail with the biggest drop is Rosstrappen-Downhill: <span data-m="230" data-u="w">230 m</span> over <span data-m="1835.9" data-u="d">1.8 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="430" data-u="w">430 m</span></b><span>at the top</span></li><li><b><span data-m="190" data-u="w">190 m</span></b><span>at the bottom</span></li><li><b><span data-m="240" data-u="w">240 m</span></b><span>drop</span></li></ul>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/de-thale.json?v=19e2c510" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Green&quot;,&quot;blue&quot;:&quot;Blue&quot;,&quot;black&quot;:&quot;Black&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/de-thale.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[51.73542,10.99733,51.75606,11.03673],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/de-thale.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 5</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Green · 1</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 3</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Black · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/de-thale-trail-map.svg" alt="Map of the official trails and bike lifts at Thale" width="1000" height="767" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
+  <h2>The biggest drops</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Rosstrappen-Downhill</span><span class="v"><span data-m="1835.9" data-u="d">1.8 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.5 6.4L7.0 6.8L10.5 7.5L14.1 8.1L17.6 8.7L21.1 9.3L24.6 9.9L28.1 10.5L31.6 11.3L35.2 12.2L38.7 13.1L42.2 13.9L45.7 14.5L49.2 15.0L52.7 15.4L56.3 15.7L59.8 16.0L63.3 16.2L66.8 16.4L70.3 16.6L73.8 16.9L77.4 17.4L80.9 18.0L84.4 18.7L87.9 19.4L91.4 20.3L94.9 21.2L98.5 22.1L102.0 22.9L105.5 24.0L109.0 25.1L112.5 26.2L116.0 27.4L119.6 28.3L123.1 29.2L126.6 30.0L130.1 30.8L133.6 31.8L137.1 33.0L140.7 34.2L144.2 35.3L147.7 36.3L151.2 37.3L154.7 38.3L158.2 39.4L161.8 40.4L165.3 41.5L168.8 42.6L172.3 43.7L175.8 44.7L179.3 45.7L182.9 46.7L186.4 47.6L189.9 48.5L193.4 49.4L196.9 50.3L200.4 51.1L204.0 51.9L207.5 52.8L211.0 53.8L214.5 54.9L218.0 56.1L221.5 57.2L225.1 58.2L228.6 58.9L232.1 59.3L235.6 59.8L239.1 60.4L242.6 61.1L246.2 62.1L249.7 63.2L253.2 64.4L256.7 65.8L260.2 67.5L263.7 69.3L267.3 71.3L270.8 73.5L274.3 75.5L277.8 77.4L281.3 79.1L284.8 80.5L288.4 81.3L291.9 82.3L295.4 83.6L298.9 84.7L302.4 85.9L305.9 87.3L309.5 88.4L313.0 89.2L316.5 89.5L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L3.5 6.4L7.0 6.8L10.5 7.5L14.1 8.1L17.6 8.7L21.1 9.3L24.6 9.9L28.1 10.5L31.6 11.3L35.2 12.2L38.7 13.1L42.2 13.9L45.7 14.5L49.2 15.0L52.7 15.4L56.3 15.7L59.8 16.0L63.3 16.2L66.8 16.4L70.3 16.6L73.8 16.9L77.4 17.4L80.9 18.0L84.4 18.7L87.9 19.4L91.4 20.3L94.9 21.2L98.5 22.1L102.0 22.9L105.5 24.0L109.0 25.1L112.5 26.2L116.0 27.4L119.6 28.3L123.1 29.2L126.6 30.0L130.1 30.8L133.6 31.8L137.1 33.0L140.7 34.2L144.2 35.3L147.7 36.3L151.2 37.3L154.7 38.3L158.2 39.4L161.8 40.4L165.3 41.5L168.8 42.6L172.3 43.7L175.8 44.7L179.3 45.7L182.9 46.7L186.4 47.6L189.9 48.5L193.4 49.4L196.9 50.3L200.4 51.1L204.0 51.9L207.5 52.8L211.0 53.8L214.5 54.9L218.0 56.1L221.5 57.2L225.1 58.2L228.6 58.9L232.1 59.3L235.6 59.8L239.1 60.4L242.6 61.1L246.2 62.1L249.7 63.2L253.2 64.4L256.7 65.8L260.2 67.5L263.7 69.3L267.3 71.3L270.8 73.5L274.3 75.5L277.8 77.4L281.3 79.1L284.8 80.5L288.4 81.3L291.9 82.3L295.4 83.6L298.9 84.7L302.4 85.9L305.9 87.3L309.5 88.4L313.0 89.2L316.5 89.5L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="430" data-u="w">430 m</span> → <span data-m="200" data-u="w">200 m</span> · <span data-m="230" data-u="w">230 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Brunhildenritt</span><span class="v"><span data-m="2499.5" data-u="d">2.5 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.2L4.2 6.1L8.3 6.1L12.5 6.0L16.6 6.1L20.8 6.3L24.9 6.7L29.1 7.3L33.2 8.1L37.4 9.1L41.6 10.1L45.7 11.0L49.9 12.1L54.0 13.5L58.2 15.0L62.3 16.6L66.5 18.4L70.6 20.2L74.8 22.0L79.0 23.7L83.1 25.4L87.3 27.2L91.4 29.2L95.6 31.2L99.7 33.3L103.9 35.4L108.1 37.4L112.2 39.4L116.4 41.3L120.5 43.1L124.7 45.0L128.8 46.8L133.0 48.6L137.1 50.3L141.3 52.0L145.5 53.5L149.6 54.9L153.8 56.2L157.9 57.5L162.1 58.9L166.2 60.2L170.4 61.7L174.5 63.2L178.7 64.8L182.9 66.6L187.0 68.5L191.2 70.4L195.3 72.2L199.5 73.6L203.6 74.7L207.8 75.3L211.9 75.8L216.1 76.2L220.3 76.8L224.4 77.6L228.6 78.7L232.7 79.8L236.9 81.0L241.0 82.2L245.2 83.2L249.4 84.2L253.5 85.4L257.7 86.7L261.8 87.9L266.0 89.0L270.1 89.7L274.3 90.0L278.4 89.9L282.6 89.3L286.8 88.4L290.9 87.8L295.1 87.5L299.2 87.3L303.4 87.6L307.5 88.1L311.7 88.1L315.8 88.3L320.0 88.3L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.2L4.2 6.1L8.3 6.1L12.5 6.0L16.6 6.1L20.8 6.3L24.9 6.7L29.1 7.3L33.2 8.1L37.4 9.1L41.6 10.1L45.7 11.0L49.9 12.1L54.0 13.5L58.2 15.0L62.3 16.6L66.5 18.4L70.6 20.2L74.8 22.0L79.0 23.7L83.1 25.4L87.3 27.2L91.4 29.2L95.6 31.2L99.7 33.3L103.9 35.4L108.1 37.4L112.2 39.4L116.4 41.3L120.5 43.1L124.7 45.0L128.8 46.8L133.0 48.6L137.1 50.3L141.3 52.0L145.5 53.5L149.6 54.9L153.8 56.2L157.9 57.5L162.1 58.9L166.2 60.2L170.4 61.7L174.5 63.2L178.7 64.8L182.9 66.6L187.0 68.5L191.2 70.4L195.3 72.2L199.5 73.6L203.6 74.7L207.8 75.3L211.9 75.8L216.1 76.2L220.3 76.8L224.4 77.6L228.6 78.7L232.7 79.8L236.9 81.0L241.0 82.2L245.2 83.2L249.4 84.2L253.5 85.4L257.7 86.7L261.8 87.9L266.0 89.0L270.1 89.7L274.3 90.0L278.4 89.9L282.6 89.3L286.8 88.4L290.9 87.8L295.1 87.5L299.2 87.3L303.4 87.6L307.5 88.1L311.7 88.1L315.8 88.3L320.0 88.3" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="400" data-u="w">400 m</span> → <span data-m="290" data-u="w">290 m</span> · <span data-m="110" data-u="w">110 m</span> drop</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Bodopass</span><span class="v"><span data-m="613.5" data-u="d">610 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 23.9L10.7 25.5L21.3 27.1L32.0 30.4L42.7 33.4L53.3 36.1L64.0 38.7L74.7 41.3L85.3 44.0L96.0 46.7L106.7 48.9L117.3 50.8L128.0 52.5L138.7 54.1L149.3 55.3L160.0 57.1L170.7 59.3L181.3 60.8L192.0 62.6L202.7 64.5L213.3 66.5L224.0 68.5L234.7 70.9L245.3 73.3L256.0 75.9L266.7 78.2L277.3 80.5L288.0 83.7L298.7 86.7L309.3 88.2L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 23.9L10.7 25.5L21.3 27.1L32.0 30.4L42.7 33.4L53.3 36.1L64.0 38.7L74.7 41.3L85.3 44.0L96.0 46.7L106.7 48.9L117.3 50.8L128.0 52.5L138.7 54.1L149.3 55.3L160.0 57.1L170.7 59.3L181.3 60.8L192.0 62.6L202.7 64.5L213.3 66.5L224.0 68.5L234.7 70.9L245.3 73.3L256.0 75.9L266.7 78.2L277.3 80.5L288.0 83.7L298.7 86.7L309.3 88.2L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="340" data-u="w">340 m</span> → <span data-m="300" data-u="w">300 m</span> · <span data-m="50" data-u="w">50 m</span> drop</p></li></ul>
+  <p class="note">Altitudes from an open terrain model (Terrain Tiles), accurate to about ten metres.</p>
+
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.0527;--c:#30D158"></span><span class="" style="flex:0.6907;--c:#0A84FF"></span><span class="dark" style="flex:0.2567;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Green</span><span class="v"><span data-m="376.7" data-u="d">380 m</span> · 5%</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blue</span><span class="v"><span data-m="4940.3" data-u="d">4.9 km</span> · 69%</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Black</span><span class="v"><span data-m="1835.9" data-u="d">1.8 km</span> · 26%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Green · 1 · <span data-m="376.7" data-u="d">380 m</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Zufahrt Lift</span><span class="v" data-m="376.7" data-u="d">380 m</span><small>IMBA 1 · Dirt</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 3 · <span data-m="4940.3" data-u="d">4.9 km</span></p>
@@ -283,7 +318,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Sessellift Rosstrappe</span><span class="v">Chairlift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Sessellift Rosstrappe</span><span class="v">Chairlift · <span data-m="240" data-u="up">240 m vertical</span></span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>

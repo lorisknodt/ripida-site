@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/de/">Start</a></li><li><a href="/de/parks/">Bikeparks</a></li><li><a href="/de/parks/deutschland/">Deutschland</a></li><li>Black Mountain Elstra</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/de-black-mountain-elstra-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Black Mountain Elstra</h1>
   <p class="where">Elstra, Landkreis Bautzen, Deutschland</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="4835.6" data-u="n1">4,8</b><span data-m="0" data-u="lbl">km Trails</span></li>
     <li class="lift-t"><b>Schlepplift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V18"/><path d="M7 18h10"/></svg>1 Lift mit Bike-Transport</span></li>
   </ul>
+  </div></section>
   <p class="intro">Black Mountain Elstra hat 5 offizielle Trails mit zusammen <span data-m="4835.6" data-u="k1">4,8 km</span>. Der längste ist Flowline (<span data-m="1528.1" data-u="d">1,5 km</span>). Ein Lift nimmt Bikes mit: Skilift am Schwarzenberg.</p>
   <p class="official">Öffnungszeiten, Saison und Preise: <a href="https://www.black-mountain-bikepark.de/" rel="external noopener">offizielle Website von Black Mountain Elstra</a>.</p>
+
+  <h2>Der Park im Überblick</h2>
+  <p class="brief">Die Trails starten auf <span data-m="420" data-u="w">420 m</span> und führen hinunter bis <span data-m="300" data-u="w">300 m</span>, das sind <span data-m="120" data-u="w">120 m</span> Höhenunterschied. 66 % der Kilometer sind grün oder blau: ein guter Park, um besser zu werden. Der Trail mit den meisten Tiefenmetern ist Flowline: <span data-m="120" data-u="w">120 m</span> auf <span data-m="1528.1" data-u="d">1,5 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="420" data-u="w">420 m</span></b><span>oben</span></li><li><b><span data-m="300" data-u="w">300 m</span></b><span>unten</span></li><li><b><span data-m="120" data-u="w">120 m</span></b><span>Tiefenmeter</span></li></ul>
 
   <h2>Trail-Karte</h2>
   <div class="map" id="map" data-src="/park-data/de-black-mountain-elstra.json?v=742ad688" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Grün&quot;,&quot;blue&quot;:&quot;Blau&quot;,&quot;black&quot;:&quot;Schwarz&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/de-black-mountain-elstra.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[51.20993,14.09943,51.22178,14.12013],&quot;lang&quot;:&quot;de&quot;}" data-relief="/park-relief/de-black-mountain-elstra.json"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 5</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Grün · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blau · 1</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Schwarz · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/de-black-mountain-elstra-trail-map.svg" alt="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Black Mountain Elstra" width="1000" height="710" decoding="async"></div></div></div>
   <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
+  <h2>Die meisten Tiefenmeter</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Flowline</span><span class="v"><span data-m="1528.1" data-u="d">1,5 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.2 6.0L8.4 6.2L12.6 6.4L16.8 6.9L21.1 7.2L25.3 7.9L29.5 8.6L33.7 9.4L37.9 10.3L42.1 11.5L46.3 12.6L50.5 13.9L54.7 15.1L58.9 16.4L63.2 18.0L67.4 19.7L71.6 21.6L75.8 23.6L80.0 25.4L84.2 26.8L88.4 27.8L92.6 28.1L96.8 28.5L101.1 29.0L105.3 29.4L109.5 30.2L113.7 31.3L117.9 32.1L122.1 32.8L126.3 33.5L130.5 34.1L134.7 35.2L138.9 36.6L143.2 38.4L147.4 40.4L151.6 42.5L155.8 44.5L160.0 46.2L164.2 47.8L168.4 49.5L172.6 51.2L176.8 52.8L181.1 54.6L185.3 56.0L189.5 56.9L193.7 57.0L197.9 57.0L202.1 57.1L206.3 57.1L210.5 57.3L214.7 58.3L218.9 59.6L223.2 60.7L227.4 61.9L231.6 63.7L235.8 65.3L240.0 66.7L244.2 67.9L248.4 69.1L252.6 69.7L256.8 70.2L261.1 70.5L265.3 71.0L269.5 71.7L273.7 72.5L277.9 73.4L282.1 74.7L286.3 76.0L290.5 77.4L294.7 79.3L298.9 81.3L303.2 83.4L307.4 85.4L311.6 87.7L315.8 88.9L320.0 90.0L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.0L4.2 6.0L8.4 6.2L12.6 6.4L16.8 6.9L21.1 7.2L25.3 7.9L29.5 8.6L33.7 9.4L37.9 10.3L42.1 11.5L46.3 12.6L50.5 13.9L54.7 15.1L58.9 16.4L63.2 18.0L67.4 19.7L71.6 21.6L75.8 23.6L80.0 25.4L84.2 26.8L88.4 27.8L92.6 28.1L96.8 28.5L101.1 29.0L105.3 29.4L109.5 30.2L113.7 31.3L117.9 32.1L122.1 32.8L126.3 33.5L130.5 34.1L134.7 35.2L138.9 36.6L143.2 38.4L147.4 40.4L151.6 42.5L155.8 44.5L160.0 46.2L164.2 47.8L168.4 49.5L172.6 51.2L176.8 52.8L181.1 54.6L185.3 56.0L189.5 56.9L193.7 57.0L197.9 57.0L202.1 57.1L206.3 57.1L210.5 57.3L214.7 58.3L218.9 59.6L223.2 60.7L227.4 61.9L231.6 63.7L235.8 65.3L240.0 66.7L244.2 67.9L248.4 69.1L252.6 69.7L256.8 70.2L261.1 70.5L265.3 71.0L269.5 71.7L273.7 72.5L277.9 73.4L282.1 74.7L286.3 76.0L290.5 77.4L294.7 79.3L298.9 81.3L303.2 83.4L307.4 85.4L311.6 87.7L315.8 88.9L320.0 90.0" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="420" data-u="w">420 m</span> → <span data-m="300" data-u="w">300 m</span> · <span data-m="120" data-u="w">120 m</span> Tiefenmeter</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Proline</span><span class="v"><span data-m="869.1" data-u="d">870 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L7.4 6.3L14.9 6.7L22.3 7.4L29.8 8.2L37.2 9.2L44.7 10.2L52.1 11.4L59.5 12.7L67.0 14.2L74.4 15.8L81.9 17.5L89.3 19.1L96.7 20.9L104.2 22.8L111.6 25.0L119.1 27.5L126.5 30.1L134.0 32.6L141.4 34.7L148.8 36.7L156.3 38.7L163.7 40.6L171.2 42.3L178.6 44.1L186.0 45.6L193.5 47.0L200.9 48.6L208.4 50.5L215.8 53.1L223.3 56.2L230.7 59.8L238.1 63.7L245.6 67.7L253.0 71.0L260.5 73.8L267.9 76.2L275.3 78.3L282.8 80.2L290.2 82.5L297.7 85.0L305.1 87.5L312.6 88.8L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L7.4 6.3L14.9 6.7L22.3 7.4L29.8 8.2L37.2 9.2L44.7 10.2L52.1 11.4L59.5 12.7L67.0 14.2L74.4 15.8L81.9 17.5L89.3 19.1L96.7 20.9L104.2 22.8L111.6 25.0L119.1 27.5L126.5 30.1L134.0 32.6L141.4 34.7L148.8 36.7L156.3 38.7L163.7 40.6L171.2 42.3L178.6 44.1L186.0 45.6L193.5 47.0L200.9 48.6L208.4 50.5L215.8 53.1L223.3 56.2L230.7 59.8L238.1 63.7L245.6 67.7L253.0 71.0L260.5 73.8L267.9 76.2L275.3 78.3L282.8 80.2L290.2 82.5L297.7 85.0L305.1 87.5L312.6 88.8L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="410" data-u="w">410 m</span> → <span data-m="300" data-u="w">300 m</span> · <span data-m="110" data-u="w">110 m</span> Tiefenmeter</p></li><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Jumpline</span><span class="v"><span data-m="996.3" data-u="d">1,0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L6.5 6.3L13.1 6.8L19.6 7.5L26.1 8.1L32.7 8.6L39.2 8.7L45.7 8.7L52.2 8.8L58.8 9.1L65.3 9.8L71.8 11.3L78.4 13.0L84.9 14.8L91.4 16.6L98.0 18.6L104.5 20.2L111.0 21.7L117.6 23.2L124.1 24.9L130.6 26.5L137.1 28.3L143.7 30.5L150.2 33.2L156.7 36.0L163.3 38.9L169.8 41.8L176.3 44.1L182.9 46.2L189.4 48.0L195.9 49.9L202.4 52.0L209.0 54.4L215.5 56.9L222.0 59.5L228.6 61.9L235.1 64.0L241.6 65.9L248.2 67.5L254.7 69.1L261.2 70.7L267.8 72.6L274.3 74.6L280.8 77.0L287.3 79.5L293.9 82.1L300.4 84.8L306.9 87.4L313.5 88.7L320.0 90.0L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.0L6.5 6.3L13.1 6.8L19.6 7.5L26.1 8.1L32.7 8.6L39.2 8.7L45.7 8.7L52.2 8.8L58.8 9.1L65.3 9.8L71.8 11.3L78.4 13.0L84.9 14.8L91.4 16.6L98.0 18.6L104.5 20.2L111.0 21.7L117.6 23.2L124.1 24.9L130.6 26.5L137.1 28.3L143.7 30.5L150.2 33.2L156.7 36.0L163.3 38.9L169.8 41.8L176.3 44.1L182.9 46.2L189.4 48.0L195.9 49.9L202.4 52.0L209.0 54.4L215.5 56.9L222.0 59.5L228.6 61.9L235.1 64.0L241.6 65.9L248.2 67.5L254.7 69.1L261.2 70.7L267.8 72.6L274.3 74.6L280.8 77.0L287.3 79.5L293.9 82.1L300.4 84.8L306.9 87.4L313.5 88.7L320.0 90.0" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="410" data-u="w">410 m</span> → <span data-m="300" data-u="w">300 m</span> · <span data-m="110" data-u="w">110 m</span> Tiefenmeter</p></li></ul>
+  <p class="note">Höhen aus einem offenen Geländemodell (Terrain Tiles), auf etwa zehn Meter genau.</p>
+
   <h2>Offizielle Trails</h2>
+  <p class="mix-h">Trails nach Schwierigkeit</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.5220;--c:#30D158"></span><span class="" style="flex:0.1348;--c:#0A84FF"></span><span class="dark" style="flex:0.3431;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Grün</span><span class="v"><span data-m="2524.3" data-u="d">2,5 km</span> · 52 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blau</span><span class="v"><span data-m="651.9" data-u="d">650 m</span> · 13 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Schwarz</span><span class="v"><span data-m="1659.3" data-u="d">1,7 km</span> · 34 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Grün · 2 · <span data-m="2524.3" data-u="d">2,5 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Flowline</span><span class="v" data-m="1528.1" data-u="d">1,5 km</span><small>IMBA 0 · Verdichtet · Einbahn</small></li><li data-k="t1"><span>Jumpline</span><span class="v" data-m="996.3" data-u="d">1,0 km</span><small>IMBA 1 · Verdichtet · Einbahn</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blau · 1 · <span data-m="651.9" data-u="d">650 m</span></p>
@@ -283,7 +318,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
   <h2>Lifte mit Bike-Transport</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Skilift am Schwarzenberg</span><span class="v">Schlepplift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Skilift am Schwarzenberg</span><span class="v">Schlepplift · <span data-m="117" data-u="up">117 Höhenmeter</span></span></li></ul>
 
   <section class="help">
     <h2>Fehlt ein Trail?</h2>

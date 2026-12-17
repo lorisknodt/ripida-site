@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/parks/">Bike parks</a></li><li><a href="/en/parks/finland/">Finland</a></li><li>Saariselkä Bike Park</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fi-saariselka-bike-park-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Saariselkä Bike Park</h1>
   <p class="where">Ski Saariselkä, Inari, Lappi, Finland</p>
@@ -266,14 +289,21 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="1670.6" data-u="n1">1.7</b><span data-m="0" data-u="lbl">km of trails</span></li>
     <li class="lift-t"><b>drag lift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V18"/><path d="M7 18h10"/></svg>1 lift that takes bikes</span></li>
   </ul>
+  </div></section>
   <p class="intro">Saariselkä Bike Park has 8 official trails, <span data-m="1670.6" data-u="k1">1.7 km</span> in total. The longest is Mountain cart (<span data-m="384.8" data-u="d">380 m</span>). One lift takes bikes.</p>
   <p class="official">Opening dates, hours and prices: <a href="https://skisaariselka.com/bikepark/" rel="external noopener">Saariselkä Bike Park official website</a>.</p>
+
+  <h2>The park at a glance</h2>
+  <p class="brief">94% of the kilometres are green or blue: a good park to progress.</p>
 
   <h2>Trail map</h2>
   <div class="map" id="map" data-src="/park-data/fi-saariselka-bike-park.json?v=c81521a0" data-t="{&quot;all&quot;:&quot;Whole park&quot;,&quot;hint&quot;:&quot;Use two fingers to move the map&quot;,&quot;zin&quot;:&quot;Zoom in&quot;,&quot;zout&quot;:&quot;Zoom out&quot;,&quot;show&quot;:&quot;Show {name} on the map&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Green&quot;,&quot;blue&quot;:&quot;Blue&quot;,&quot;red&quot;:&quot;Red&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fi-saariselka-bike-park.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[68.42204,27.44366,68.4262,27.46793],&quot;lang&quot;:&quot;en&quot;}" data-relief="/park-relief/fi-saariselka-bike-park.json"><div class="chips" role="group" aria-label="Filter by difficulty" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">All · 8</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Green · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blue · 4</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Red · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fi-saariselka-bike-park-trail-map.svg" alt="Map of the official trails and bike lifts at Saariselkä Bike Park" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">Trails are coloured by difficulty. Lifts that take bikes are purple.<span class="pick-note"> Pick a trail on the map or in the list to see where it runs.</span></p>
 
   <h2>Official trails</h2>
+  <p class="mix-h">Trails by difficulty</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.3082;--c:#30D158"></span><span class="" style="flex:0.6331;--c:#0A84FF"></span><span class="" style="flex:0.0586;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Green</span><span class="v"><span data-m="514.9" data-u="d">510 m</span> · 31%</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blue</span><span class="v"><span data-m="1057.7" data-u="d">1.1 km</span> · 63%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Red</span><span class="v"><span data-m="98" data-u="d">100 m</span> · 6%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Green · 3 · <span data-m="514.9" data-u="d">510 m</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Ajoreitti ylös</span><span class="v" data-m="360.1" data-u="d">360 m</span><small>S0 · One way</small></li><li data-k="t1"><span>StoneHenge</span><span class="v" data-m="97.1" data-u="d">100 m</span><small>S0 · Hardpack · One way</small></li><li data-k="t2"><span>Minikummut</span><span class="v" data-m="57.8" data-u="d">60 m</span><small>S0 · Hardpack · One way</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blue · 4 · <span data-m="1057.7" data-u="d">1.1 km</span></p>
@@ -283,7 +313,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Difficulty comes from OpenStreetMap and can differ from the signs on site. On the hill, go by the signs.</p>
 
   <h2>Lifts that take bikes</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Unnamed drag lift</span><span class="v">Drag lift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Unnamed drag lift</span><span class="v">Drag lift · <span data-m="94" data-u="up">94 m vertical</span></span></li></ul>
 
   <section class="help">
     <h2>Missing a trail?</h2>

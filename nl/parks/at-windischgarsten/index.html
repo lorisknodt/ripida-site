@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li><a href="/nl/parks/oostenrijk/">Oostenrijk</a></li><li>Windischgarsten</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/at-windischgarsten-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Windischgarsten</h1>
   <p class="where">Bezirk Kirchdorf, Oostenrijk</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="3034.5" data-u="n1">3,0</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li class="lift-t"><b class="long">Stoeltjeslift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>1 lift voor fietsen</span></li>
   </ul>
+  </div></section>
   <p class="intro">Windischgarsten heeft 3 officiële trails, samen <span data-m="3034.5" data-u="k1">3,0 km</span>. De langste is Blue Lollipop (<span data-m="1139.6" data-u="d">1,1 km</span>). Eén lift neemt fietsen mee: Wurbauerkogel.</p>
   <p class="official">Openingsdata, openingstijden en prijzen: <a href="https://www.360alpenland.com/en/oesterreich-poi/detail/430028212/bike-park-wurbauerkogel.html" rel="external noopener">officiële website van Windischgarsten</a>.</p>
+
+  <h2>Het park in het kort</h2>
+  <p class="brief">De trails beginnen op <span data-m="850" data-u="w">850 m</span> en gaan omlaag tot <span data-m="620" data-u="w">620 m</span>: <span data-m="230" data-u="w">230 m</span> hoogteverschil. 74% van de kilometers is blauw: een goed park om beter te worden. De trail met het grootste hoogteverschil is Black Widow: <span data-m="220" data-u="w">220 m</span> over <span data-m="1119.6" data-u="d">1,1 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="850" data-u="w">850 m</span></b><span>boven</span></li><li><b><span data-m="620" data-u="w">620 m</span></b><span>beneden</span></li><li><b><span data-m="230" data-u="w">230 m</span></b><span>hoogtemeters</span></li></ul>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/at-windischgarsten.json?v=86d1d731" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blauw&quot;,&quot;red&quot;:&quot;Rood&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-windischgarsten.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.71831,14.32542,47.73219,14.34441],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/at-windischgarsten.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 2</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rood · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/at-windischgarsten-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Windischgarsten" width="1000" height="598" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
+  <h2>Het grootste hoogteverschil</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Black Widow</span><span class="v"><span data-m="1119.6" data-u="d">1,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L5.8 7.5L11.6 8.6L17.5 10.9L23.3 13.2L29.1 15.5L34.9 17.7L40.7 20.0L46.5 22.5L52.4 24.8L58.2 27.0L64.0 29.3L69.8 31.4L75.6 33.6L81.5 35.9L87.3 37.8L93.1 39.2L98.9 40.8L104.7 42.8L110.5 45.0L116.4 47.6L122.2 50.6L128.0 53.7L133.8 56.4L139.6 58.5L145.5 60.4L151.3 62.1L157.1 63.5L162.9 64.6L168.7 65.8L174.5 66.7L180.4 67.6L186.2 68.4L192.0 69.3L197.8 70.4L203.6 71.5L209.5 72.6L215.3 73.8L221.1 75.1L226.9 76.1L232.7 77.2L238.5 78.2L244.4 79.1L250.2 79.8L256.0 80.7L261.8 81.5L267.6 82.3L273.5 83.1L279.3 84.1L285.1 85.1L290.9 86.3L296.7 87.5L302.5 88.6L308.4 89.3L314.2 89.7L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L5.8 7.5L11.6 8.6L17.5 10.9L23.3 13.2L29.1 15.5L34.9 17.7L40.7 20.0L46.5 22.5L52.4 24.8L58.2 27.0L64.0 29.3L69.8 31.4L75.6 33.6L81.5 35.9L87.3 37.8L93.1 39.2L98.9 40.8L104.7 42.8L110.5 45.0L116.4 47.6L122.2 50.6L128.0 53.7L133.8 56.4L139.6 58.5L145.5 60.4L151.3 62.1L157.1 63.5L162.9 64.6L168.7 65.8L174.5 66.7L180.4 67.6L186.2 68.4L192.0 69.3L197.8 70.4L203.6 71.5L209.5 72.6L215.3 73.8L221.1 75.1L226.9 76.1L232.7 77.2L238.5 78.2L244.4 79.1L250.2 79.8L256.0 80.7L261.8 81.5L267.6 82.3L273.5 83.1L279.3 84.1L285.1 85.1L290.9 86.3L296.7 87.5L302.5 88.6L308.4 89.3L314.2 89.7L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="840" data-u="w">840 m</span> → <span data-m="620" data-u="w">620 m</span> · <span data-m="220" data-u="w">220 m</span> hoogteverschil</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Blue Lollipop</span><span class="v"><span data-m="1139.6" data-u="d">1,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L5.7 6.5L11.4 7.0L17.1 8.1L22.9 9.6L28.6 11.0L34.3 12.8L40.0 14.8L45.7 16.5L51.4 18.0L57.1 19.5L62.9 20.5L68.6 21.6L74.3 23.2L80.0 24.6L85.7 26.1L91.4 28.0L97.1 29.8L102.9 31.3L108.6 33.0L114.3 34.8L120.0 36.6L125.7 38.6L131.4 40.7L137.1 42.4L142.9 44.1L148.6 45.7L154.3 47.2L160.0 48.7L165.7 50.6L171.4 52.4L177.1 54.2L182.9 55.6L188.6 56.9L194.3 58.3L200.0 59.7L205.7 60.9L211.4 62.4L217.1 64.0L222.9 65.6L228.6 67.1L234.3 68.6L240.0 70.0L245.7 71.4L251.4 72.9L257.1 74.2L262.9 75.9L268.6 77.6L274.3 79.2L280.0 80.7L285.7 82.3L291.4 83.7L297.1 85.1L302.9 86.6L308.6 88.3L314.3 89.1L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L5.7 6.5L11.4 7.0L17.1 8.1L22.9 9.6L28.6 11.0L34.3 12.8L40.0 14.8L45.7 16.5L51.4 18.0L57.1 19.5L62.9 20.5L68.6 21.6L74.3 23.2L80.0 24.6L85.7 26.1L91.4 28.0L97.1 29.8L102.9 31.3L108.6 33.0L114.3 34.8L120.0 36.6L125.7 38.6L131.4 40.7L137.1 42.4L142.9 44.1L148.6 45.7L154.3 47.2L160.0 48.7L165.7 50.6L171.4 52.4L177.1 54.2L182.9 55.6L188.6 56.9L194.3 58.3L200.0 59.7L205.7 60.9L211.4 62.4L217.1 64.0L222.9 65.6L228.6 67.1L234.3 68.6L240.0 70.0L245.7 71.4L251.4 72.9L257.1 74.2L262.9 75.9L268.6 77.6L274.3 79.2L280.0 80.7L285.7 82.3L291.4 83.7L297.1 85.1L302.9 86.6L308.6 88.3L314.3 89.1L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="850" data-u="w">850 m</span> → <span data-m="700" data-u="w">700 m</span> · <span data-m="150" data-u="w">150 m</span> hoogteverschil</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Big Red</span><span class="v"><span data-m="775.3" data-u="d">780 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L8.2 7.2L16.4 8.5L24.6 11.4L32.8 13.2L41.0 14.6L49.2 16.2L57.4 17.4L65.6 17.9L73.8 19.4L82.1 21.4L90.3 23.1L98.5 24.9L106.7 26.9L114.9 28.4L123.1 30.0L131.3 31.6L139.5 33.5L147.7 35.5L155.9 38.1L164.1 40.9L172.3 43.9L180.5 46.9L188.7 50.2L196.9 53.3L205.1 55.3L213.3 57.2L221.5 58.9L229.7 60.6L237.9 62.5L246.2 64.9L254.4 67.5L262.6 70.2L270.8 73.0L279.0 75.7L287.2 78.9L295.4 82.3L303.6 86.2L311.8 88.0L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L8.2 7.2L16.4 8.5L24.6 11.4L32.8 13.2L41.0 14.6L49.2 16.2L57.4 17.4L65.6 17.9L73.8 19.4L82.1 21.4L90.3 23.1L98.5 24.9L106.7 26.9L114.9 28.4L123.1 30.0L131.3 31.6L139.5 33.5L147.7 35.5L155.9 38.1L164.1 40.9L172.3 43.9L180.5 46.9L188.7 50.2L196.9 53.3L205.1 55.3L213.3 57.2L221.5 58.9L229.7 60.6L237.9 62.5L246.2 64.9L254.4 67.5L262.6 70.2L270.8 73.0L279.0 75.7L287.2 78.9L295.4 82.3L303.6 86.2L311.8 88.0L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="850" data-u="w">850 m</span> → <span data-m="730" data-u="w">730 m</span> · <span data-m="120" data-u="w">120 m</span> hoogteverschil</p></li></ul>
+  <p class="note">Hoogtes uit een open terreinmodel (Terrain Tiles), op ongeveer tien meter nauwkeurig.</p>
+
   <h2>Officiële trails</h2>
+  <p class="mix-h">Trails per moeilijkheid</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.7445;--c:#0A84FF"></span><span class="" style="flex:0.2555;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blauw</span><span class="v"><span data-m="2259.2" data-u="d">2,3 km</span> · 74%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rood</span><span class="v"><span data-m="775.3" data-u="d">780 m</span> · 26%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 2 · <span data-m="2259.2" data-u="d">2,3 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Blue Lollipop</span><span class="v" data-m="1139.6" data-u="d">1,1 km</span><small>S1 · Grind</small></li><li data-k="t1"><span>Black Widow</span><span class="v" data-m="1119.6" data-u="d">1,1 km</span><small>S1</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rood · 1 · <span data-m="775.3" data-u="d">780 m</span></p>
@@ -281,7 +316,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Wurbauerkogel</span><span class="v">Stoeltjeslift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Wurbauerkogel</span><span class="v">Stoeltjeslift · <span data-m="236" data-u="up">236 hoogtemeters</span></span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>

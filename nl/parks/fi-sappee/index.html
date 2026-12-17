@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/nl/">Home</a></li><li><a href="/nl/parks/">Bikeparks</a></li><li><a href="/nl/parks/finland/">Finland</a></li><li>Sappee</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fi-sappee-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Sappee</h1>
   <p class="where">Pälkäne, Pirkanmaa, Finland</p>
@@ -266,14 +289,26 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="9599.9" data-u="n1">9,6</b><span data-m="0" data-u="lbl">km trails</span></li>
     <li class="lift-t"><b>Sleeplift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V18"/><path d="M7 18h10"/></svg>2 liften voor fietsen</span></li>
   </ul>
+  </div></section>
   <p class="intro">Sappee heeft 20 officiële trails, samen <span data-m="9599.9" data-u="k1">9,6 km</span>. De langste is Fresh Cut (<span data-m="1025" data-u="d">1,0 km</span>). 2 liften nemen fietsen mee.</p>
   <p class="official">Openingsdata, openingstijden en prijzen: <a href="https://www.sappee.fi/sappee-bike-park/esittely/" rel="external noopener">officiële website van Sappee</a>.</p>
+
+  <h2>Het park in het kort</h2>
+  <p class="brief">De trails beginnen op <span data-m="220" data-u="w">220 m</span> en gaan omlaag tot <span data-m="120" data-u="w">120 m</span>: <span data-m="100" data-u="w">100 m</span> hoogteverschil. 64% van de kilometers is rood of zwart: eerder een park voor geoefende riders. De trail met het grootste hoogteverschil is Lemminkäinen: <span data-m="100" data-u="w">100 m</span> over <span data-m="661.9" data-u="d">660 m</span>. Naar kilometers trails is het het 4e grootste park van het land op Ripida.</p>
+  <ul class="facts alts"><li><b><span data-m="220" data-u="w">220 m</span></b><span>boven</span></li><li><b><span data-m="120" data-u="w">120 m</span></b><span>beneden</span></li><li><b><span data-m="100" data-u="w">100 m</span></b><span>hoogtemeters</span></li></ul>
 
   <h2>Trailkaart</h2>
   <div class="map" id="map" data-src="/park-data/fi-sappee.json?v=d4be592c" data-t="{&quot;all&quot;:&quot;Hele park&quot;,&quot;hint&quot;:&quot;Gebruik twee vingers om de kaart te verplaatsen&quot;,&quot;zin&quot;:&quot;Inzoomen&quot;,&quot;zout&quot;:&quot;Uitzoomen&quot;,&quot;show&quot;:&quot;{name} op de kaart tonen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Groen&quot;,&quot;blue&quot;:&quot;Blauw&quot;,&quot;red&quot;:&quot;Rood&quot;,&quot;black&quot;:&quot;Zwart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fi-sappee.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[61.38259,24.48945,61.39819,24.52969],&quot;lang&quot;:&quot;nl&quot;}" data-relief="/park-relief/fi-sappee.json"><div class="chips" role="group" aria-label="Filteren op moeilijkheid" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 20</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Groen · 4</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blauw · 4</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rood · 9</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Zwart · 3</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fi-sappee-trail-map.svg" alt="Kaart van de officiële trails en de liften voor fietsen in Sappee" width="1000" height="802" decoding="async"></div></div></div>
   <p class="note">De trails zijn gekleurd per moeilijkheid. Liften die fietsen meenemen zijn paars.<span class="pick-note"> Kies een trail op de kaart of in de lijst om te zien waar hij loopt.</span></p>
 
+  <h2>Het grootste hoogteverschil</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Lemminkäinen</span><span class="v"><span data-m="661.9" data-u="d">660 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L9.7 7.2L19.4 8.4L29.1 10.8L38.8 13.1L48.5 15.5L58.2 18.0L67.9 20.5L77.6 22.9L87.3 25.5L97.0 28.1L106.7 30.3L116.4 32.8L126.1 35.7L135.8 38.8L145.5 41.7L155.2 44.9L164.8 47.8L174.5 50.9L184.2 54.5L193.9 58.2L203.6 61.3L213.3 64.4L223.0 66.9L232.7 68.7L242.4 70.5L252.1 73.0L261.8 75.8L271.5 79.0L281.2 82.3L290.9 85.3L300.6 87.8L310.3 89.2L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L9.7 7.2L19.4 8.4L29.1 10.8L38.8 13.1L48.5 15.5L58.2 18.0L67.9 20.5L77.6 22.9L87.3 25.5L97.0 28.1L106.7 30.3L116.4 32.8L126.1 35.7L135.8 38.8L145.5 41.7L155.2 44.9L164.8 47.8L174.5 50.9L184.2 54.5L193.9 58.2L203.6 61.3L213.3 64.4L223.0 66.9L232.7 68.7L242.4 70.5L252.1 73.0L261.8 75.8L271.5 79.0L281.2 82.3L290.9 85.3L300.6 87.8L310.3 89.2L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="220" data-u="w">220 m</span> → <span data-m="120" data-u="w">120 m</span> · <span data-m="100" data-u="w">100 m</span> hoogteverschil</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Safari</span><span class="v"><span data-m="560.2" data-u="d">560 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L11.4 7.6L22.9 9.4L34.3 12.5L45.7 15.9L57.1 19.6L68.6 23.3L80.0 26.9L91.4 30.6L102.9 34.5L114.3 38.1L125.7 41.4L137.1 44.3L148.6 47.2L160.0 50.4L171.4 53.8L182.9 57.5L194.3 61.4L205.7 65.0L217.1 68.1L228.6 70.8L240.0 73.5L251.4 76.5L262.9 79.7L274.3 82.9L285.7 85.7L297.1 88.0L308.6 89.2L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L11.4 7.6L22.9 9.4L34.3 12.5L45.7 15.9L57.1 19.6L68.6 23.3L80.0 26.9L91.4 30.6L102.9 34.5L114.3 38.1L125.7 41.4L137.1 44.3L148.6 47.2L160.0 50.4L171.4 53.8L182.9 57.5L194.3 61.4L205.7 65.0L217.1 68.1L228.6 70.8L240.0 73.5L251.4 76.5L262.9 79.7L274.3 82.9L285.7 85.7L297.1 88.0L308.6 89.2L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="220" data-u="w">220 m</span> → <span data-m="120" data-u="w">120 m</span> · <span data-m="100" data-u="w">100 m</span> hoogteverschil</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Supersonic</span><span class="v"><span data-m="644.8" data-u="d">640 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L10.0 7.1L20.0 8.6L30.0 11.5L40.0 14.3L50.0 17.1L60.0 20.0L70.0 22.7L80.0 25.4L90.0 28.4L100.0 31.5L110.0 34.6L120.0 37.7L130.0 40.6L140.0 43.4L150.0 46.1L160.0 48.6L170.0 51.1L180.0 53.7L190.0 56.5L200.0 59.5L210.0 62.7L220.0 66.0L230.0 69.4L240.0 72.6L250.0 75.5L260.0 78.5L270.0 81.4L280.0 84.0L290.0 86.2L300.0 88.1L310.0 89.2L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L10.0 7.1L20.0 8.6L30.0 11.5L40.0 14.3L50.0 17.1L60.0 20.0L70.0 22.7L80.0 25.4L90.0 28.4L100.0 31.5L110.0 34.6L120.0 37.7L130.0 40.6L140.0 43.4L150.0 46.1L160.0 48.6L170.0 51.1L180.0 53.7L190.0 56.5L200.0 59.5L210.0 62.7L220.0 66.0L230.0 69.4L240.0 72.6L250.0 75.5L260.0 78.5L270.0 81.4L280.0 84.0L290.0 86.2L300.0 88.1L310.0 89.2L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="220" data-u="w">220 m</span> → <span data-m="120" data-u="w">120 m</span> · <span data-m="100" data-u="w">100 m</span> hoogteverschil</p></li></ul>
+  <p class="note">Hoogtes uit een open terreinmodel (Terrain Tiles), op ongeveer tien meter nauwkeurig.</p>
+
   <h2>Officiële trails</h2>
+  <p class="mix-h">Trails per moeilijkheid</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.1481;--c:#30D158"></span><span class="" style="flex:0.2121;--c:#0A84FF"></span><span class="" style="flex:0.5467;--c:#FF453A"></span><span class="dark" style="flex:0.0931;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Groen</span><span class="v"><span data-m="1421.8" data-u="d">1,4 km</span> · 15%</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blauw</span><span class="v"><span data-m="2036.2" data-u="d">2,0 km</span> · 21%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rood</span><span class="v"><span data-m="5247.9" data-u="d">5,2 km</span> · 55%</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Zwart</span><span class="v"><span data-m="894" data-u="d">890 m</span> · 9%</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Groen · 4 · <span data-m="1421.8" data-u="d">1,4 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Icebreaker</span><span class="v" data-m="920.7" data-u="d">920 m</span><small>IMBA 1</small></li><li data-k="t1"><span>Snake run</span><span class="v" data-m="205.9" data-u="d">210 m</span><small>IMBA 1</small></li><li data-k="t2"><span>Jumper</span><span class="v" data-m="159.1" data-u="d">160 m</span><small>IMBA 1</small></li><li data-k="t3"><span>Drifter</span><span class="v" data-m="136" data-u="d">140 m</span><small>IMBA 1</small></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blauw · 4 · <span data-m="2036.2" data-u="d">2,0 km</span></p>
@@ -285,7 +320,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">De moeilijkheid komt uit OpenStreetMap en kan afwijken van de borden. Ter plaatse gelden de borden.</p>
 
   <h2>Liften die fietsen meenemen</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Sleeplift zonder naam</span><span class="v">Sleeplift</span></li><li data-k="l1"><span>Sleeplift zonder naam</span><span class="v">Sleeplift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Sleeplift zonder naam</span><span class="v">Sleeplift · <span data-m="97" data-u="up">97 hoogtemeters</span></span></li><li data-k="l1"><span>Sleeplift zonder naam</span><span class="v">Sleeplift · <span data-m="97" data-u="up">97 hoogtemeters</span></span></li></ul>
 
   <section class="help">
     <h2>Ontbreekt er een trail?</h2>

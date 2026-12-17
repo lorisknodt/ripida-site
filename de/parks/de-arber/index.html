@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/de/">Start</a></li><li><a href="/de/parks/">Bikeparks</a></li><li><a href="/de/parks/deutschland/">Deutschland</a></li><li>Arber</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/de-arber-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bikepark</p>
   <h1>Arber</h1>
   <p class="where">Großer Arber, Landkreis Regen, Deutschland</p>
@@ -266,14 +289,25 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="4442.5" data-u="n1">4,4</b><span data-m="0" data-u="lbl">km Trails</span></li>
     <li class="lift-t"><b>Schlepplift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V18"/><path d="M7 18h10"/></svg>2 Lifte mit Bike-Transport</span></li>
   </ul>
+  </div></section>
   <p class="intro">Arber hat 5 offizielle Trails mit zusammen <span data-m="4442.5" data-u="k1">4,4 km</span>. Der längste ist Flow trail (<span data-m="1385.7" data-u="d">1,4 km</span>). 2 Lifte nehmen Bikes mit: Thurnhofhanglifte II, Thurnhofhanglifte I.</p>
   <p class="official">Öffnungszeiten, Saison und Preise: <a href="https://www.arber.de/" rel="external noopener">offizielle Website von Arber</a>.</p>
+
+  <h2>Der Park im Überblick</h2>
+  <p class="brief">100 % der Kilometer sind grün oder blau: ein guter Park, um besser zu werden.</p>
 
   <h2>Trail-Karte</h2>
   <div class="map" id="map" data-src="/park-data/de-arber.json?v=b9882eee" data-t="{&quot;all&quot;:&quot;Ganzer Park&quot;,&quot;hint&quot;:&quot;Verschiebe die Karte mit zwei Fingern&quot;,&quot;zin&quot;:&quot;Vergrößern&quot;,&quot;zout&quot;:&quot;Verkleinern&quot;,&quot;show&quot;:&quot;{name} auf der Karte zeigen&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Grün&quot;,&quot;blue&quot;:&quot;Blau&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/de-arber.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[49.12295,13.12404,49.13138,13.15241],&quot;lang&quot;:&quot;de&quot;}" data-relief="/park-relief/de-arber.json"><div class="chips" role="group" aria-label="Nach Schwierigkeit filtern" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 5</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Grün · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blau · 3</button></div><div class="map-stage"><div class="map-view"><img src="/maps/de-arber-trail-map.svg" alt="Karte der offiziellen Trails und der Lifte mit Bike-Transport in Arber" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">Die Trails sind nach Schwierigkeit eingefärbt. Lifte mit Bike-Transport sind violett.<span class="pick-note"> Wähle einen Trail auf der Karte oder in der Liste, um zu sehen, wo er verläuft.</span></p>
 
+  <h2>Die meisten Tiefenmeter</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Flow trail</span><span class="v"><span data-m="1385.7" data-u="d">1,4 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.6 6.5L9.3 7.1L13.9 8.0L18.6 8.9L23.2 9.7L27.8 10.3L32.5 10.5L37.1 10.4L41.7 10.9L46.4 11.6L51.0 12.8L55.7 13.8L60.3 15.5L64.9 16.6L69.6 17.9L74.2 19.0L78.8 21.0L83.5 22.8L88.1 25.2L92.8 27.5L97.4 30.6L102.0 33.2L106.7 35.6L111.3 37.7L115.9 39.8L120.6 41.2L125.2 43.0L129.9 45.0L134.5 47.0L139.1 48.5L143.8 49.4L148.4 50.0L153.0 50.2L157.7 50.4L162.3 51.2L167.0 52.7L171.6 54.4L176.2 56.7L180.9 59.6L185.5 62.6L190.1 65.4L194.8 68.4L199.4 71.3L204.1 73.4L208.7 75.1L213.3 76.3L218.0 76.8L222.6 76.7L227.2 76.6L231.9 76.5L236.5 76.8L241.2 77.5L245.8 79.2L250.4 81.4L255.1 83.3L259.7 84.9L264.3 86.5L269.0 87.3L273.6 88.2L278.3 89.1L282.9 89.9L287.5 89.8L292.2 89.3L296.8 88.3L301.4 87.5L306.1 87.5L310.7 88.5L315.4 89.1L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L4.6 6.5L9.3 7.1L13.9 8.0L18.6 8.9L23.2 9.7L27.8 10.3L32.5 10.5L37.1 10.4L41.7 10.9L46.4 11.6L51.0 12.8L55.7 13.8L60.3 15.5L64.9 16.6L69.6 17.9L74.2 19.0L78.8 21.0L83.5 22.8L88.1 25.2L92.8 27.5L97.4 30.6L102.0 33.2L106.7 35.6L111.3 37.7L115.9 39.8L120.6 41.2L125.2 43.0L129.9 45.0L134.5 47.0L139.1 48.5L143.8 49.4L148.4 50.0L153.0 50.2L157.7 50.4L162.3 51.2L167.0 52.7L171.6 54.4L176.2 56.7L180.9 59.6L185.5 62.6L190.1 65.4L194.8 68.4L199.4 71.3L204.1 73.4L208.7 75.1L213.3 76.3L218.0 76.8L222.6 76.7L227.2 76.6L231.9 76.5L236.5 76.8L241.2 77.5L245.8 79.2L250.4 81.4L255.1 83.3L259.7 84.9L264.3 86.5L269.0 87.3L273.6 88.2L278.3 89.1L282.9 89.9L287.5 89.8L292.2 89.3L296.8 88.3L301.4 87.5L306.1 87.5L310.7 88.5L315.4 89.1L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1140" data-u="w">1.140 m</span> → <span data-m="1070" data-u="w">1.070 m</span> · <span data-m="70" data-u="w">70 m</span> Tiefenmeter</p></li><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Single trail</span><span class="v"><span data-m="766.6" data-u="d">770 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L8.0 6.9L16.0 7.8L24.0 9.7L32.0 11.3L40.0 13.0L48.0 14.3L56.0 15.8L64.0 17.2L72.0 18.6L80.0 19.9L88.0 21.6L96.0 23.9L104.0 26.9L112.0 30.5L120.0 34.3L128.0 38.0L136.0 41.4L144.0 44.7L152.0 47.6L160.0 50.7L168.0 54.0L176.0 56.8L184.0 58.7L192.0 60.5L200.0 61.6L208.0 62.4L216.0 63.4L224.0 64.8L232.0 66.3L240.0 68.5L248.0 70.8L256.0 73.2L264.0 75.8L272.0 78.4L280.0 80.5L288.0 82.9L296.0 85.4L304.0 87.5L312.0 88.6L320.0 90.0L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.0L8.0 6.9L16.0 7.8L24.0 9.7L32.0 11.3L40.0 13.0L48.0 14.3L56.0 15.8L64.0 17.2L72.0 18.6L80.0 19.9L88.0 21.6L96.0 23.9L104.0 26.9L112.0 30.5L120.0 34.3L128.0 38.0L136.0 41.4L144.0 44.7L152.0 47.6L160.0 50.7L168.0 54.0L176.0 56.8L184.0 58.7L192.0 60.5L200.0 61.6L208.0 62.4L216.0 63.4L224.0 64.8L232.0 66.3L240.0 68.5L248.0 70.8L256.0 73.2L264.0 75.8L272.0 78.4L280.0 80.5L288.0 82.9L296.0 85.4L304.0 87.5L312.0 88.6L320.0 90.0" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1140" data-u="w">1.140 m</span> → <span data-m="1070" data-u="w">1.070 m</span> · <span data-m="70" data-u="w">70 m</span> Tiefenmeter</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Single trail links</span><span class="v"><span data-m="541.1" data-u="d">540 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 7.9L11.9 9.5L23.7 10.8L35.6 13.1L47.4 15.8L59.3 18.1L71.1 20.2L83.0 22.7L94.8 25.1L106.7 27.9L118.5 31.2L130.4 35.0L142.2 39.0L154.1 43.7L165.9 48.4L177.8 53.2L189.6 57.6L201.5 61.9L213.3 65.6L225.2 69.2L237.0 72.5L248.9 75.9L260.7 79.2L272.6 82.6L284.4 85.6L296.3 87.8L308.1 89.2L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 7.9L11.9 9.5L23.7 10.8L35.6 13.1L47.4 15.8L59.3 18.1L71.1 20.2L83.0 22.7L94.8 25.1L106.7 27.9L118.5 31.2L130.4 35.0L142.2 39.0L154.1 43.7L165.9 48.4L177.8 53.2L189.6 57.6L201.5 61.9L213.3 65.6L225.2 69.2L237.0 72.5L248.9 75.9L260.7 79.2L272.6 82.6L284.4 85.6L296.3 87.8L308.1 89.2L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1140" data-u="w">1.140 m</span> → <span data-m="1080" data-u="w">1.080 m</span> · <span data-m="60" data-u="w">60 m</span> Tiefenmeter</p></li></ul>
+  <p class="note">Höhen aus einem offenen Geländemodell (Terrain Tiles), auf etwa zehn Meter genau.</p>
+
   <h2>Offizielle Trails</h2>
+  <p class="mix-h">Trails nach Schwierigkeit</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.2662;--c:#30D158"></span><span class="" style="flex:0.7338;--c:#0A84FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Grün</span><span class="v"><span data-m="1182.8" data-u="d">1,2 km</span> · 27 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blau</span><span class="v"><span data-m="3259.7" data-u="d">3,3 km</span> · 73 %</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#30D158"></span>Grün · 2 · <span data-m="1182.8" data-u="d">1,2 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Single trail</span><span class="v" data-m="766.6" data-u="d">770 m</span><small>Einbahn</small></li><li data-k="t1"><span>Familien trail</span><span class="v" data-m="416.2" data-u="d">420 m</span></li></ul>
   <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blau · 3 · <span data-m="3259.7" data-u="d">3,3 km</span></p>
@@ -281,7 +315,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
   <p class="note">Die Schwierigkeiten stammen aus OpenStreetMap und können von der Beschilderung abweichen. Vor Ort gilt die Beschilderung.</p>
 
   <h2>Lifte mit Bike-Transport</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Thurnhofhanglifte II</span><span class="v">Schlepplift</span></li><li data-k="l1"><span>Thurnhofhanglifte I</span><span class="v">Schlepplift</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Thurnhofhanglifte II</span><span class="v">Schlepplift · <span data-m="75" data-u="up">75 Höhenmeter</span></span></li><li data-k="l1"><span>Thurnhofhanglifte I</span><span class="v">Schlepplift · <span data-m="76" data-u="up">76 Höhenmeter</span></span></li></ul>
 
   <section class="help">
     <h2>Fehlt ein Trail?</h2>

@@ -107,6 +107,28 @@ footer a{display:inline-block;padding:10px 0}
 .cols h2 a:hover{color:var(--run)}
 .cols li.hov a{color:var(--run)}
 .cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -258,6 +280,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </header>
 <main class="wrap">
   <ol class="crumbs"><li><a href="/fr/">Accueil</a></li><li><a href="/fr/parks/">Bike parks</a></li><li><a href="/fr/parks/france/">France</a></li><li>Col du Rousset</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-col-du-rousset-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
   <p class="kicker">Bike park</p>
   <h1>Col du Rousset</h1>
   <p class="where">Chamaloc, Drôme, France</p>
@@ -266,20 +289,32 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <li><b data-m="2065.7" data-u="n1">2,1</b><span data-m="0" data-u="lbl">km de trails</span></li>
     <li class="lift-t"><b>Télésiège</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>1 remontée vélo</span></li>
   </ul>
+  </div></section>
   <p class="intro">Col du Rousset compte 3 trails officiels, soit <span data-m="2065.7" data-u="k1">2,1 km</span>. Le plus long est Belzébrute (<span data-m="820.4" data-u="d">820 m</span>). Une remontée prend les vélos : Rousset Express.</p>
   <p class="official">Dates d’ouverture, horaires et tarifs : <a href="https://en.vercors-drome.com/Vercors-vacation-stay/4712786_bike-park-col-de-rousset/" rel="external noopener">site officiel de Col du Rousset</a>.</p>
+
+  <h2>Le park en bref</h2>
+  <p class="brief">Les trails partent de <span data-m="1480" data-u="w">1 480 m</span> d’altitude et descendent jusqu’à <span data-m="1280" data-u="w">1 280 m</span>, soit <span data-m="190" data-u="w">190 m</span> de dénivelé. 100 % des kilomètres sont en noir : un park plutôt pour riders confirmés. Le trail qui descend le plus est Belzébrute : <span data-m="190" data-u="w">190 m</span> de dénivelé sur <span data-m="820.4" data-u="d">820 m</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1480" data-u="w">1 480 m</span></b><span>en haut</span></li><li><b><span data-m="1280" data-u="w">1 280 m</span></b><span>en bas</span></li><li><b><span data-m="190" data-u="w">190 m</span></b><span>de dénivelé</span></li></ul>
 
   <h2>Plan des trails</h2>
   <div class="map" id="map" data-src="/park-data/fr-col-du-rousset.json?v=08578c9a" data-t="{&quot;all&quot;:&quot;Tout le park&quot;,&quot;hint&quot;:&quot;Utilise deux doigts pour déplacer la carte&quot;,&quot;zin&quot;:&quot;Zoomer&quot;,&quot;zout&quot;:&quot;Dézoomer&quot;,&quot;show&quot;:&quot;Voir {name} sur la carte&quot;,&quot;g&quot;:{&quot;black&quot;:&quot;Noir&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-col-du-rousset.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[44.8325,5.39812,44.83949,5.41983],&quot;lang&quot;:&quot;fr&quot;}" data-relief="/park-relief/fr-col-du-rousset.json"><div class="map-stage"><div class="map-view"><img src="/maps/fr-col-du-rousset-trail-map.svg" alt="Plan des trails officiels et des remontées vélo de Col du Rousset" width="1000" height="1100" decoding="async"></div></div></div>
   <p class="note">Les trails sont colorés par difficulté. Les remontées ouvertes aux vélos sont en violet.<span class="pick-note"> Choisis un trail sur la carte ou dans la liste pour voir où il passe.</span></p>
 
+  <h2>Les trails qui descendent le plus</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Belzébrute</span><span class="v"><span data-m="820.4" data-u="d">820 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L7.8 6.8L15.6 7.7L23.4 9.4L31.2 11.1L39.0 12.9L46.8 14.7L54.6 16.6L62.4 18.6L70.2 20.5L78.0 22.6L85.9 24.7L93.7 27.1L101.5 29.5L109.3 32.2L117.1 35.0L124.9 37.5L132.7 39.6L140.5 42.0L148.3 44.3L156.1 46.6L163.9 49.5L171.7 52.8L179.5 55.9L187.3 59.2L195.1 62.3L202.9 65.3L210.7 68.1L218.5 70.9L226.3 73.5L234.1 75.9L242.0 78.2L249.8 80.3L257.6 81.8L265.4 83.3L273.2 84.8L281.0 86.1L288.8 87.2L296.6 88.4L304.4 89.3L312.2 89.7L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L7.8 6.8L15.6 7.7L23.4 9.4L31.2 11.1L39.0 12.9L46.8 14.7L54.6 16.6L62.4 18.6L70.2 20.5L78.0 22.6L85.9 24.7L93.7 27.1L101.5 29.5L109.3 32.2L117.1 35.0L124.9 37.5L132.7 39.6L140.5 42.0L148.3 44.3L156.1 46.6L163.9 49.5L171.7 52.8L179.5 55.9L187.3 59.2L195.1 62.3L202.9 65.3L210.7 68.1L218.5 70.9L226.3 73.5L234.1 75.9L242.0 78.2L249.8 80.3L257.6 81.8L265.4 83.3L273.2 84.8L281.0 86.1L288.8 87.2L296.6 88.4L304.4 89.3L312.2 89.7L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1480" data-u="w">1 480 m</span> → <span data-m="1280" data-u="w">1 280 m</span> · <span data-m="190" data-u="w">190 m</span> de dénivelé</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Noir c'est noir</span><span class="v"><span data-m="683.4" data-u="d">680 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L9.4 6.5L18.8 7.2L28.2 8.6L37.6 10.0L47.1 11.5L56.5 13.2L65.9 15.5L75.3 17.8L84.7 20.7L94.1 24.2L103.5 27.9L112.9 31.3L122.4 35.0L131.8 38.4L141.2 41.8L150.6 45.0L160.0 48.1L169.4 51.2L178.8 54.2L188.2 56.9L197.6 59.2L207.1 61.5L216.5 63.7L225.9 66.1L235.3 68.8L244.7 71.8L254.1 75.1L263.5 78.5L272.9 81.5L282.4 84.1L291.8 86.5L301.2 88.4L310.6 89.3L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L9.4 6.5L18.8 7.2L28.2 8.6L37.6 10.0L47.1 11.5L56.5 13.2L65.9 15.5L75.3 17.8L84.7 20.7L94.1 24.2L103.5 27.9L112.9 31.3L122.4 35.0L131.8 38.4L141.2 41.8L150.6 45.0L160.0 48.1L169.4 51.2L178.8 54.2L188.2 56.9L197.6 59.2L207.1 61.5L216.5 63.7L225.9 66.1L235.3 68.8L244.7 71.8L254.1 75.1L263.5 78.5L272.9 81.5L282.4 84.1L291.8 86.5L301.2 88.4L310.6 89.3L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1470" data-u="w">1 470 m</span> → <span data-m="1310" data-u="w">1 310 m</span> · <span data-m="170" data-u="w">170 m</span> de dénivelé</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">DH Expresso</span><span class="v"><span data-m="561.9" data-u="d">560 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L11.4 6.9L22.9 7.8L34.3 9.9L45.7 12.1L57.1 14.4L68.6 17.0L80.0 20.1L91.4 23.8L102.9 27.8L114.3 32.5L125.7 38.1L137.1 44.1L148.6 49.6L160.0 54.4L171.4 58.7L182.9 61.8L194.3 63.9L205.7 65.7L217.1 68.3L228.6 71.4L240.0 74.7L251.4 78.4L262.9 82.0L274.3 84.8L285.7 86.9L297.1 88.6L308.6 89.3L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L11.4 6.9L22.9 7.8L34.3 9.9L45.7 12.1L57.1 14.4L68.6 17.0L80.0 20.1L91.4 23.8L102.9 27.8L114.3 32.5L125.7 38.1L137.1 44.1L148.6 49.6L160.0 54.4L171.4 58.7L182.9 61.8L194.3 63.9L205.7 65.7L217.1 68.3L228.6 71.4L240.0 74.7L251.4 78.4L262.9 82.0L274.3 84.8L285.7 86.9L297.1 88.6L308.6 89.3L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1470" data-u="w">1 470 m</span> → <span data-m="1300" data-u="w">1 300 m</span> · <span data-m="170" data-u="w">170 m</span> de dénivelé</p></li></ul>
+  <p class="note">Altitudes tirées d’un modèle de terrain ouvert (Terrain Tiles), à une dizaine de mètres près.</p>
+
   <h2>Trails officiels</h2>
+  <p class="mix-h">Les trails par difficulté</p>
+  <div class="mix" aria-hidden="true"><span class="dark" style="flex:1.0000;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Noir</span><span class="v"><span data-m="2065.7" data-u="d">2,1 km</span> · 100 %</span></li></ul>
   <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Noir · 3 · <span data-m="2065.7" data-u="d">2,1 km</span></p>
   <ul class="rows tr"><li data-k="t0"><span>Belzébrute</span><span class="v" data-m="820.4" data-u="d">820 m</span><small>Downhill · IMBA 4 · Sens unique</small></li><li data-k="t1"><span>Noir c'est noir</span><span class="v" data-m="683.4" data-u="d">680 m</span><small>Downhill · IMBA 4 · Sens unique</small></li><li data-k="t2"><span>DH Expresso</span><span class="v" data-m="561.9" data-u="d">560 m</span><small>Downhill · IMBA 4 · Sens unique</small></li></ul>
   <p class="note">Les difficultés viennent d’OpenStreetMap et peuvent différer des panneaux. Sur place, fie-toi aux panneaux.</p>
 
   <h2>Remontées ouvertes aux vélos</h2>
-  <ul class="rows lf"><li data-k="l0"><span>Rousset Express</span><span class="v">Télésiège</span></li></ul>
+  <ul class="rows lf"><li data-k="l0"><span>Rousset Express</span><span class="v">Télésiège · <span data-m="214" data-u="up">214 m de dénivelé</span></span></li></ul>
 
   <section class="help">
     <h2>Il manque un trail ?</h2>

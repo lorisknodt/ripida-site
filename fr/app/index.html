@@ -278,32 +278,108 @@ main > .vhero{margin-top:0}
 </script>
 
 
-<div class="phones" tabindex="0" data-i18n-attr="aria-label:screensAria" aria-label="Écrans de l'app, défilement horizontal">
-  <figure>
-    <div class="shot"><img src="/shots/v2/pret.jpg" width="600" height="1304" data-i18n-attr="alt:pretAlt" alt="Écran d'accueil : « Ready to ride? », le prochain séjour, la carte du park et le bouton pour démarrer la journée"></div>
-    <figcaption><b data-i18n="g1b">Un bouton</b><span data-i18n="g1">Et le téléphone retourne dans la poche.</span></figcaption>
-  </figure>
-  <figure>
-    <div class="shot"><img src="/shots/v2/en-direct.jpg" width="600" height="1304" data-i18n-attr="alt:heroAlt" alt="L'app Ripida pendant une descente à Mont Ripide : statut « Run », chrono du run 4 et 70 m déjà descendus, puis 4 runs, 2 444 m de dénivelé et la journée en couleurs"></div>
-    <figcaption><b data-i18n="appLiveB">En direct</b><span data-i18n="appLive">Le run en cours, son chrono, ta journée.</span></figcaption>
-  </figure>
-  <figure>
-    <div class="shot"><img src="/shots/v2/journee.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:journeeAlt" alt="Bilan d'une journée à Mont Ripide : carte des runs aux couleurs des trails, 8 runs, 6 223 m de dénivelé et déroulé en couleurs"></div>
-    <figcaption><b data-i18n="g2b">Bilan de la journée</b><span data-i18n="g2">La carte, le déroulé, chaque run.</span></figcaption>
-  </figure>
-  <figure>
-    <div class="shot"><img src="/shots/v2/run.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:runAlt" alt="Détail d'un run sur le trail Ligne du Col : trace sur la carte, 12:46, 935 m de dénivelé, 29 km/h max et une note à écrire"></div>
-    <figcaption><b data-i18n="g3b">Chaque run</b><span data-i18n="g3">Trace, profil, trail, vitesses.</span></figcaption>
-  </figure>
-  <figure>
-    <div class="shot"><img src="/shots/v2/parc.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:appParkAlt" alt="Carte du park Mont Ripide : trails colorés par difficulté, filtre vert, bleu, rouge, noir, 6 trails officiels sur 19 km et 2 remontées"></div>
-    <figcaption><b data-i18n="appParkB">La carte du park</b><span data-i18n="appPark">Chaque trail, coloré par difficulté.</span></figcaption>
-  </figure>
-  <figure>
-    <div class="shot"><img src="/shots/v2/saison.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:saisonAlt" alt="Page Saison 2026 : carte des 5 parks roulés dans 4 pays, 59 108 m descendus en run, 75 runs, 12 journées et dénivelé par semaine"></div>
-    <figcaption><b data-i18n="appSeasonB">Ta saison</b><span data-i18n="appSeason">Dénivelé descendu, parks, meilleurs temps.</span></figcaption>
-  </figure>
-</div>
+<section class="wrap wide day" id="day">
+  <div class="day-phone" aria-hidden="true">
+    <div class="shot day-stack">
+      <img src="/shots/v2/pret.jpg" width="600" height="1304" alt="" class="on">
+      <img src="/shots/v2/en-direct.jpg" width="600" height="1304" alt="" loading="lazy">
+      <img src="/shots/v2/run.jpg" width="600" height="1304" alt="" loading="lazy">
+      <img src="/shots/v2/parc.jpg" width="600" height="1304" alt="" loading="lazy">
+      <img src="/shots/v2/journee.jpg" width="600" height="1304" alt="" loading="lazy">
+      <img src="/shots/v2/saison.jpg" width="600" height="1304" alt="" loading="lazy">
+    </div>
+    <ol class="day-dots"><li class="on"></li><li></li><li></li><li></li><li></li><li></li></ol>
+  </div>
+  <ol class="day-steps">
+    <li class="day-step on">
+      <p class="day-t"><b>08:45</b> <span data-i18n="dayT1">Au parking</span></p>
+      <h2 data-i18n="g1b">Un bouton</h2>
+      <p data-i18n="dayP1">Tu démarres la journée et le téléphone retourne dans la poche. Ripida sait déjà où tu es et charge la carte du park.</p>
+      <div class="shot day-own"><img src="/shots/v2/pret.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:pretAlt" alt="Écran d'accueil : « Ready to ride? », le prochain séjour, la carte du park et le bouton pour démarrer la journée"></div>
+    </li>
+    <li class="day-step">
+      <p class="day-t"><b>10:12</b> <span data-i18n="dayT2">Sur la remontée</span></p>
+      <h2 data-i18n="appLiveB">En direct</h2>
+      <p class="day-n" data-i18n="dayN2">Run 4 · 1:30</p>
+      <p data-i18n="dayP2">Pendant le run, rien à toucher. Sur la remontée, un coup d'œil suffit : le chrono du run, le dénivelé déjà descendu, ta journée en couleurs.</p>
+      <div class="shot day-own"><img src="/shots/v2/en-direct.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:heroAlt" alt="L'app Ripida pendant une descente à Mont Ripide : statut « Run », chrono du run 4 et 70 m déjà descendus, puis 4 runs, 2 444 m de dénivelé et la journée en couleurs"></div>
+    </li>
+    <li class="day-step">
+      <p class="day-t"><b>11:30</b> <span data-i18n="dayT3">En bas du trail</span></p>
+      <h2 data-i18n="g3b">Chaque run</h2>
+      <p class="day-n" data-i18n="dayN3">12:46 · 935 m</p>
+      <p data-i18n="dayP3">Le trail est reconnu tout seul, avec son chrono, son dénivelé, ta vitesse max et sa trace sur la carte. Tu peux y noter tes réglages pendant que tu remontes.</p>
+      <div class="shot day-own"><img src="/shots/v2/run.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:runAlt" alt="Détail d'un run sur le trail Ligne du Col : trace sur la carte, 12:46, 935 m de dénivelé, 29 km/h max et une note à écrire"></div>
+    </li>
+    <li class="day-step">
+      <p class="day-t"><b>13:15</b> <span data-i18n="dayT4">Pause de midi</span></p>
+      <h2 data-i18n="appParkB">La carte du park</h2>
+      <p class="day-n" data-i18n="dayN4">6 trails · 19 km</p>
+      <p data-i18n="dayP4">Chaque trail coloré par difficulté, les remontées vélo, et tout ça sans réseau : la carte est sur ton téléphone avant même d'arriver.</p>
+      <div class="shot day-own"><img src="/shots/v2/parc.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:appParkAlt" alt="Carte du park Mont Ripide : trails colorés par difficulté, filtre vert, bleu, rouge, noir, 6 trails officiels sur 19 km et 2 remontées"></div>
+    </li>
+    <li class="day-step">
+      <p class="day-t"><b>17:30</b> <span data-i18n="dayT5">Dernier run</span></p>
+      <h2 data-i18n="g2b">Bilan de la journée</h2>
+      <p class="day-n" data-i18n="dayN5">8 runs · 6 223 m</p>
+      <p data-i18n="dayP5">Le soir, ta journée en entier : la carte de tes runs aux couleurs des trails, le déroulé heure par heure. Les remontées restent hors des totaux.</p>
+      <div class="shot day-own"><img src="/shots/v2/journee.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:journeeAlt" alt="Bilan d'une journée à Mont Ripide : carte des runs aux couleurs des trails, 8 runs, 6 223 m de dénivelé et déroulé en couleurs"></div>
+    </li>
+    <li class="day-step">
+      <p class="day-t"><b>2026</b> <span data-i18n="dayT6">Et toute la saison</span></p>
+      <h2 data-i18n="appSeasonB">Ta saison</h2>
+      <p class="day-n" data-i18n="dayN6">59 108 m · 5 parks</p>
+      <p data-i18n="dayP6">Le dénivelé descendu semaine après semaine, tes parks sur une carte du monde, et tes meilleurs temps sur chaque trail.</p>
+      <div class="shot day-own"><img src="/shots/v2/saison.jpg" width="600" height="1304" loading="lazy" data-i18n-attr="alt:saisonAlt" alt="Page Saison 2026 : carte des 5 parks roulés dans 4 pays, 59 108 m descendus en run, 75 runs, 12 journées et dénivelé par semaine"></div>
+    </li>
+  </ol>
+</section>
+<style>
+.day{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(48px,8vw,120px);margin-top:clamp(56px,8vw,96px)}
+.day-phone{position:sticky;top:max(84px,calc(50vh - var(--phone) * 1.087 + 30px));align-self:start;display:flex;align-items:center;gap:22px;padding-left:clamp(0px,4vw,60px)}
+.day-stack img{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+.day-stack img.on{opacity:1}
+.day-stack img:first-child{position:relative}
+.day-dots{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.day-dots li{width:8px;height:8px;border-radius:50%;background:#2C2F35;transition:background .3s,transform .3s}
+.day-dots li.on{background:#00E5FF;transform:scale(1.35)}
+.day-steps{list-style:none;margin:0;padding:0}
+.day-step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;max-width:46ch;opacity:.32;transition:opacity .4s}
+.day-step.on{opacity:1}
+.day-step:first-child{min-height:72vh}
+.day-step:last-child{min-height:72vh}
+.day-t{margin:0;color:var(--mut);font-size:16px;font-weight:600;letter-spacing:.02em}
+.day-t b{color:#00E5FF;font:800 italic 20px/1 var(--cond);margin-right:6px}
+.day-step h2{margin:10px 0 0;font:800 clamp(38px,5vw,60px)/.98 var(--cond);text-transform:uppercase;font-style:italic}
+.day-n{margin:14px 0 0;color:var(--tx);font:800 clamp(26px,3vw,36px)/1 var(--cond);font-variant-numeric:tabular-nums}
+.day-step p:not(.day-t):not(.day-n){margin:16px 0 0;color:var(--tx2);font-size:18px;line-height:1.55}
+.day-own{display:none}
+.js .day-step h2,.js .day-step .day-n{transform:translateY(10px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.js .day-step.on h2,.js .day-step.on .day-n{transform:none}
+html:not(.js) .day{display:block}html:not(.js) .day-phone{display:none}html:not(.js) .day-step{opacity:1;min-height:0;margin-bottom:56px}html:not(.js) .day-own{display:block;margin-top:24px}
+@media (max-width:860px){
+  .day{display:block}
+  .day-phone{display:none}
+  .day-step{min-height:0;opacity:1;max-width:none;margin-bottom:64px}
+  .day-step:first-child{min-height:0;padding-top:0}
+  .day-own{display:block;margin:28px auto 0}
+  .js .day-step h2,.js .day-step .day-n{transform:none}
+}
+@media (prefers-reduced-motion:reduce){.day-stack img,.day-step,.day-dots li,.js .day-step h2,.js .day-step .day-n{transition:none}}
+</style>
+<script>
+(() => {
+  const day = document.getElementById('day');
+  if (!day || !('IntersectionObserver' in window)) return;
+  const steps = [...day.querySelectorAll('.day-step')], imgs = [...day.querySelectorAll('.day-stack img')], dots = [...day.querySelectorAll('.day-dots li')];
+  const set = (i) => [steps, imgs, dots].forEach((l) => l.forEach((x, j) => x.classList.toggle('on', j === i)));
+  // l'étape au milieu de l'écran change l'écran du téléphone
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) set(steps.indexOf(e.target)); }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => io.observe(s));
+  // images suivantes chargées tôt, pour que l'écran change sans attendre
+  setTimeout(() => imgs.forEach((im) => { im.loading = 'eager'; }), 1500);
+})();
+</script>
 <p class="wrap wide note" data-i18n="appNote">Écrans réels de l'app, avec un park et des journées inventés.</p>
 
 <section class="watch-sec" aria-labelledby="montre-titre">

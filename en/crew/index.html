@@ -252,7 +252,16 @@ main > .vhero{margin-top:0}
 .vhero-b svg{width:16px;height:16px}.vhero-b .i-play{display:none}
 .vhero-b[aria-pressed="true"] .i-play{display:block}.vhero-b[aria-pressed="true"] .i-pause{display:none}
 .vhero-b:hover{border-color:#00E5FF}.vhero-b:focus-visible{outline:2px solid #00E5FF;outline-offset:2px}
-@media (max-width:700px){.vhero{min-height:min(78vh,560px)}.vhero-v{opacity:.5}}
+/* téléphone : la vidéo en bandeau en haut (moins voilée), le texte en dessous */
+@media (max-width:700px){
+  .vhero{display:block;min-height:0;padding-bottom:0}
+  .vhero-v{position:relative;display:block;height:auto;aspect-ratio:16/11;opacity:.9}
+  .vhero::before{inset:auto 0;top:0;height:calc(100vw * 11 / 16 + 2px);background:linear-gradient(0deg,#0E0F11 0%,rgba(14,15,17,0) 42%),linear-gradient(180deg,rgba(14,15,17,.35) 0%,rgba(14,15,17,0) 30%)}
+  .vhero .intro{margin-top:-28px;position:relative}
+  .vhero .intro .kicker{margin-top:0}
+  .vhero .intro h1,.vhero .intro .lede{text-shadow:none}
+  .vhero-b{top:12px;right:12px;width:40px;height:40px}
+}
 </style>
 <script>
 (() => {

@@ -126,6 +126,18 @@ footer a{display:inline-block;padding:10px 0}
 .profs svg{display:block;width:100%;height:96px}
 .profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
 @media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
 @media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
 
@@ -310,7 +322,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </main>
 <script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
-<script defer src="/country-map.js?v=b8bfeedb"></script>
+<script defer src="/country-map.js?v=c0684190"></script>
 <script>
 // menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
 (() => {

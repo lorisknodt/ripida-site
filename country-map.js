@@ -83,7 +83,7 @@
   // ---- parks : un point par park, plus gros quand il a plus de trails ; les plus petits au-dessus ----
   const max = Math.max(...parks.map((x) => x.t));
   const k = view.clientWidth < 520 ? 0.7 : 1; // points plus petits sur un téléphone
-  const rows = new Map([...document.querySelectorAll('.rows.ct li[data-id], .cols li[data-id]')].map((li) => [li.dataset.id, li]));
+  const rows = new Map([...document.querySelectorAll('.rows.ct li[data-id], .pcards li[data-id], .cols li[data-id]')].map((li) => [li.dataset.id, li]));
   const style = (on) => ({ color: on ? '#F4F4F2' : '#0E0F11', weight: on ? 3 : 2, fillColor: '#00E5FF', fillOpacity: on ? 1 : 0.85 });
   const marks = new Map();
   // carte du monde : points plus petits tant qu'on regarde de loin (sinon l'Europe n'est qu'une tache)

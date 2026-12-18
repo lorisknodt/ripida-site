@@ -680,7 +680,7 @@ footer a{display:inline-block;padding:12px 0}
         <div><span class="num">02</span><h3 data-i18n="c2t">Ripida kent de officiële trails.</h3><p data-i18n="c2p">Elke trail van het bikepark op de kaart, gekleurd op moeilijkheid, met een eigen infokaart: lengte, type, ondergrond. Je runs worden aan de trails gekoppeld, met je tijd per trail. In de video zie je de echte kaart van Sölden.</p></div>
         <div class="vis">
           <div class="vid">
-          <div class="shot"><video src="/shots/v2/soelden.mp4" poster="/shots/v2/soelden-poster.jpg" muted loop playsinline autoplay preload="metadata" data-i18n-attr="aria-label:videoAria" aria-label="Kaart van het bikepark van Sölden in de app: 32 officiële trails gekleurd naar moeilijkheid, daarna de info van de Teäre Line, rood, 5,1 km"></video></div>
+          <div class="shot"><video src="/shots/v2/soelden.mp4" poster="/shots/v2/soelden-poster.jpg" muted loop playsinline preload="none" data-i18n-attr="aria-label:videoAria" aria-label="Kaart van het bikepark van Sölden in de app: 32 officiële trails gekleurd naar moeilijkheid, daarna de info van de Teäre Line, rood, 5,1 km"></video></div>
           <div class="vbar">
             <button class="vplay" type="button" aria-label="Mettre la vidéo en pause">
               <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
@@ -1145,7 +1145,10 @@ footer a{display:inline-block;padding:12px 0}
   const heroPhone = document.querySelector('.hero-phone');
   const wCanvas = document.querySelector('.watch3d');
   let heroMode = 'fallback';
-  const heroReady = import('/phone3d.js?v=7112b6f4').then((m) => new Promise((res) => {
+  // téléphone (écran étroit ou tactile) : la page s'affiche tout de suite avec la capture du téléphone,
+  // la 3D se prépare après l'entrée (sinon 4 à 5 s d'écran de chargement sur un téléphone moyen)
+  const small = coarse || window.matchMedia('(max-width: 700px)').matches;
+  const startHero = () => import('/phone3d.js?v=7112b6f4').then((m) => new Promise((res) => {
     phone3d = m.mountHeroPhone(heroPhone.querySelector('.phone3d'), { screen: '/shots/v2/en-direct.jpg', reduce,
       onReady: () => {
         heroMode = 'ready';
@@ -1155,6 +1158,7 @@ footer a{display:inline-block;padding:12px 0}
       } });
     phone3d.setProgress(heroP);
   })).catch(() => {});
+  const heroReady = small ? Promise.resolve() : startHero();
   // pas de montre sur l'accueil quand elle est sur la page « L'app » : rien à préparer
   const watchReady = !wCanvas ? Promise.resolve() : import('/watch3d.js?v=5f8fd0a7').then((m) => new Promise((res) => {
     watch3d = m.mountWatch(wCanvas, { screen: '/shots/v2/montre.png', anchor: document.querySelector('.stage'), reduce: reduce || !window.gsap,
@@ -1184,8 +1188,9 @@ footer a{display:inline-block;padding:12px 0}
     if (window.ScrollTrigger) ScrollTrigger.refresh(); // la barre de défilement revient
     if (intro) intro();
     goToHash();
+    if (small) setTimeout(startHero, reduce ? 0 : 2200); // après l'entrée du haut de page
   }
-  Promise.race([Promise.all([heroReady, watchReady]), new Promise((r) => setTimeout(r, 5000))]).then(finishLoading);
+  Promise.race([Promise.all([heroReady, watchReady]), new Promise((r) => setTimeout(r, small ? 300 : 5000))]).then(finishLoading);
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return; // page statique complète
   gsap.registerPlugin(ScrollTrigger);

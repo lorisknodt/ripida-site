@@ -67,7 +67,9 @@
   map.on('layeradd', (e) => { const el = e.layer.getElement && e.layer.getElement(); if (el) el.setAttribute('tabindex', '-1'); });
   // place à droite pour les boutons : aucun park caché dessous
   const FIT = { maxZoom: 9, paddingTopLeft: [10, 10], paddingBottomRight: [58, 10] };
-  map.fitBounds(home, FIT);
+  // carte du monde : vue de départ sur les parks d'Europe (e: 1), le bouton montre ensuite le monde entier
+  const eur = world ? parks.filter((x) => x.e) : [];
+  map.fitBounds(eur.length ? L.latLngBounds(eur.map((x) => [x.a, x.o])).pad(0.04) : home, FIT);
   const [s, w, n, e] = pm.b;
   map.setMinZoom(world ? 1 : Math.max(pm.z[0] + 0.5, map.getZoom() - 1));
   map.setMaxZoom(pm.z[1] + 3);

@@ -16,16 +16,18 @@
 .nav > a.nav-plus:hover .plus-disc,.nav > a.nav-plus:focus-visible .plus-disc{transform:rotate(180deg);box-shadow:0 0 18px 2px #00E5FF66;animation:none}
 .nav > a.nav-plus[aria-current]{display:none}
 @keyframes plus-breathe{0%,100%{box-shadow:0 0 0 0 #00E5FF00}50%{box-shadow:0 0 14px 1px #7AA2FF59}}
-/* menu du téléphone : une ligne « Ripida+ », le « + » à droite, sous « Comment ça marche » */
+/* menu du téléphone : une ligne « Ripida+ », le « + » à droite, en dernier des liens (au-dessus de « Préviens-moi ») */
 @media (max-width:940px){
   .nav > a.nav-plus.bp940{padding:0;justify-content:space-between}
-  .nav > a.nav-plus.bp940 + a{order:-1}
+  .nav > a.nav-plus.bp940{order:1}
+  .nav > a.nav-plus.bp940 ~ a.nav-cta{order:2}
   .nav > a.nav-plus.bp940 .nav-plus-t{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;font-style:italic;font-weight:800;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:26px;letter-spacing:.02em}
   .nav > a.nav-plus.bp940[aria-current]{display:inline-flex}
 }
 @media (max-width:1080px){
   .nav > a.nav-plus.bp1080{padding:0;justify-content:space-between}
-  .nav > a.nav-plus.bp1080 + a{order:-1}
+  .nav > a.nav-plus.bp1080{order:1}
+  .nav > a.nav-plus.bp1080 ~ a.nav-cta{order:2}
   .nav > a.nav-plus.bp1080 .nav-plus-t{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;font-style:italic;font-weight:800;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:26px;letter-spacing:.02em}
   .nav > a.nav-plus.bp1080[aria-current]{display:inline-flex}
 }

@@ -226,7 +226,7 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .vis svg{width:100%;height:auto;max-height:420px}
 /* carte 1 : statut qui change */
 .ticker{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
-.ticker .st{border-radius:24px;padding:clamp(16px,2.4vw,28px);color:var(--bg);display:flex;flex-direction:column;gap:2px;transition:background-color .5s}
+.ticker .st{border-radius:24px;padding:clamp(16px,2.4vw,28px);color:var(--bg);display:flex;flex-direction:column;gap:2px;transition:background-color .5s,color .5s}
 .ticker small{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .ticker strong{font-family:var(--cond);font-style:italic;font-weight:800;font-size:clamp(40px,min(6vw,9vh),84px);line-height:.95}
 .ticker em{font-style:normal;font-weight:600}
@@ -260,7 +260,7 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 .rp-play{justify-content:center;padding:0 !important;width:44px}
 .rp-play svg{width:14px;height:14px}.rp-play .i-play,.rp-play.paused .i-pause{display:none}.rp-play.paused .i-play{display:block}
 .rp-app{display:flex;flex-direction:column;gap:14px;min-width:0}
-.rp-st{border-radius:24px;padding:20px 24px;color:#0E0F11;background:var(--lift);transition:background-color .4s}
+.rp-st{border-radius:24px;padding:20px 24px;color:#0E0F11;background:var(--lift);transition:background-color .4s,color .4s}
 .rp-st small,.rp-h{display:block;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
 .rp-st strong{display:block;font-family:var(--cond);font-style:italic;font-weight:800;font-size:clamp(44px,min(5vw,8vh),64px);line-height:1;white-space:nowrap}
 .rp-st strong.flip{animation:rpFlip .45s cubic-bezier(.2,.8,.2,1)}
@@ -1000,7 +1000,7 @@ footer a{display:inline-block;padding:12px 0}
   }
 })();
 </script>
-<script src="/replay.js?v=e002065e"></script>
+<script src="/replay.js?v=cb424f0b"></script>
 <script src="/vendor/gsap-3.12.5/gsap.min.js"></script>
 <script src="/vendor/gsap-3.12.5/ScrollTrigger.min.js"></script>
 <script src="/vendor/gsap-3.12.5/ScrollToPlugin.min.js"></script>
@@ -1290,6 +1290,7 @@ footer a{display:inline-block;padding:12px 0}
   const tkShow = () => {
     const s = STATES[tkI];
     tk.querySelector('.st').style.backgroundColor = s.bg;
+    tk.querySelector('.st').style.color = tkI === 2 ? '#F4F4F2' : ''; // texte clair sur le gris de la pause (sombre : 3,85:1)
     gsap.fromTo(tk.querySelector('strong'), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' });
     tk.querySelector('strong').textContent = s.label;
     tk.querySelector('em').textContent = s.sub;

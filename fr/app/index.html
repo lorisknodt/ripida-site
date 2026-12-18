@@ -344,8 +344,10 @@ main > .vhero{margin-top:0}
 .day-dots li{width:8px;height:8px;border-radius:50%;background:#2C2F35;transition:background .3s,transform .3s}
 .day-dots li.on{background:#00E5FF;transform:scale(1.35)}
 .day-steps{list-style:none;margin:0;padding:0}
-.day-step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;max-width:46ch;opacity:.32;transition:opacity .4s}
-.day-step.on{opacity:1}
+.day-step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;max-width:46ch}
+/* étape pas encore lue : texte gris mais lisible (5,1:1 ; une opacité de 32 % donnait 2,2:1) */
+@media (min-width:861px){.js .day-step:not(.on) :is(.day-t,.day-t b,h2,.day-n,p){color:#80858D}}
+.js .day-t,.js .day-t b,.js .day-step p{transition:color .4s}
 .day-step:first-child{min-height:72vh}
 .day-step:last-child{min-height:72vh}
 .day-t{margin:0;color:var(--mut);font-size:16px;font-weight:600;letter-spacing:.02em}
@@ -354,13 +356,13 @@ main > .vhero{margin-top:0}
 .day-n{margin:14px 0 0;color:var(--tx);font:800 clamp(26px,3vw,36px)/1 var(--cond);font-variant-numeric:tabular-nums}
 .day-step p:not(.day-t):not(.day-n){margin:16px 0 0;color:var(--tx2);font-size:18px;line-height:1.55}
 .day-own{display:none}
-.js .day-step h2,.js .day-step .day-n{transform:translateY(10px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.js .day-step h2,.js .day-step .day-n{transform:translateY(10px);transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s}
 .js .day-step.on h2,.js .day-step.on .day-n{transform:none}
-html:not(.js) .day{display:block}html:not(.js) .day-phone{display:none}html:not(.js) .day-step{opacity:1;min-height:0;margin-bottom:56px}html:not(.js) .day-own{display:block;margin-top:24px}
+html:not(.js) .day{display:block}html:not(.js) .day-phone{display:none}html:not(.js) .day-step{min-height:0;margin-bottom:56px}html:not(.js) .day-own{display:block;margin-top:24px}
 @media (max-width:860px){
   .day{display:block}
   .day-phone{display:none}
-  .day-step{min-height:0;opacity:1;max-width:none;margin-bottom:64px}
+  .day-step{min-height:0;max-width:none;margin-bottom:64px}
   .day-step:first-child{min-height:0;padding-top:0}
   .day-own{display:block;margin:28px auto 0}
   .js .day-step h2,.js .day-step .day-n{transform:none}

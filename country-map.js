@@ -62,6 +62,9 @@
   const fitH = () => { view.style.height = `${Math.round(Math.max(320, Math.min(innerHeight * 0.62, 640, view.clientWidth * ratio * 1.15 + 40)))}px`; };
   fitH();
   const map = L.map(view, { zoomControl: false, scrollWheelZoom: false, dragging: !L.Browser.mobile, zoomSnap: 0.25, zoomDelta: 0.5, maxBoundsViscosity: 0.7 });
+  // tracés et points de la carte hors de l'ordre du clavier : sans contour visible, ils faisaient des
+  // dizaines d'arrêts invisibles avant la liste, qui donne les mêmes liens (contrôle du 2026-12-18)
+  map.on('layeradd', (e) => { const el = e.layer.getElement && e.layer.getElement(); if (el) el.setAttribute('tabindex', '-1'); });
   // place à droite pour les boutons : aucun park caché dessous
   const FIT = { maxZoom: 9, paddingTopLeft: [10, 10], paddingBottomRight: [58, 10] };
   map.fitBounds(home, FIT);

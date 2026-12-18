@@ -122,6 +122,7 @@
     // statut
     if (i !== curI) {
       st.style.backgroundColor = COL[s.type];
+      st.style.color = s.type === 'flat' ? '#F4F4F2' : ''; // texte clair sur le gris de la pause (sombre : 3,85:1)
       stLabel.textContent = W[s.type];
       stLabel.classList.remove('flip'); void stLabel.offsetWidth; stLabel.classList.add('flip');
       curI = i;

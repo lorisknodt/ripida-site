@@ -88,6 +88,9 @@
       zoomControl: false, scrollWheelZoom: false, dragging: !L.Browser.mobile,
       zoomSnap: tiles ? 0.5 : 0.25, zoomDelta: 0.5, maxBoundsViscosity: 0.7,
     });
+    // tracés et points de la carte hors de l'ordre du clavier : sans contour visible, ils faisaient des
+    // dizaines d'arrêts invisibles avant la liste, qui donne les mêmes liens (contrôle du 2026-12-18)
+    map.on('layeradd', (e) => { const el = e.layer.getElement && e.layer.getElement(); if (el) el.setAttribute('tabindex', '-1'); });
     map.fitBounds(home);
     if (pm) {
       // le fichier du park ne couvre que ses environs et ses zooms : pas plus loin, pas plus large

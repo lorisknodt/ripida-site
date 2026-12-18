@@ -10,7 +10,8 @@
 <!--
   Page d'erreur 404 : GitHub Pages la sert pour toute adresse inconnue de ripida.com, dans n'importe
   quel dossier (d'où les chemins absolus). Sans JavaScript : anglais. Sinon la langue de l'adresse
-  demandée (/de/…), puis le dernier choix fait sur le site, puis celle du navigateur.
+  demandée (/de/…) ou ?lang=xx, puis le dernier choix fait sur le site, puis celle du navigateur.
+  Le menu des langues du site (prefs.js), posé par scripts/build_site.py, la change sur place.
   Aucun script tiers. Le lien vers les parks est retiré par scripts/build_site.py quand les pages
   des parks ne sont pas publiées (PARK_PAGES).
 -->
@@ -29,8 +30,45 @@ a.more{display:inline-block;min-height:44px;line-height:44px;padding:0 16px;bord
 a.more:hover{text-decoration:underline}
 a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
 </style>
-<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style><style>
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:0px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+.solo-prefs{position:absolute;top:16px;right:16px;z-index:40}
+</style>
+</head>
 <body>
+<div class="solo-prefs"><details class="prefs" data-inplace data-labels="{&quot;fr&quot;: &quot;Langue&quot;, &quot;en&quot;: &quot;Language&quot;, &quot;de&quot;: &quot;Sprache&quot;, &quot;it&quot;: &quot;Lingua&quot;, &quot;nl&quot;: &quot;Taal&quot;}"><summary aria-label="Language · English"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>EN</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Language</p><ul class="prefs-langs"><li><a href="?lang=fr" hreflang="fr" lang="fr">Français</a></li><li><a href="?lang=en" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></li><li><a href="?lang=it" hreflang="it" lang="it">Italiano</a></li><li><a href="?lang=nl" hreflang="nl" lang="nl">Nederlands</a></li></ul></div></details></div>
 <main>
   <a class="brand" id="brand" href="/"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
   <div class="num">404</div>
@@ -42,6 +80,7 @@ a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
 <script>
 (function () {
   var T = {
+    en: { tab: 'Ripida · Page not found', title: 'This page doesn’t exist', body: 'The link may be old, or the address mistyped.', home: 'Back to the home page', parks: 'See the bike parks' },
     fr: { tab: 'Ripida · Page introuvable', title: 'Cette page n’existe pas', body: 'Le lien est peut-être ancien, ou l’adresse mal recopiée.', home: 'Retour à l’accueil', parks: 'Voir les bike parks' },
     de: { tab: 'Ripida · Seite nicht gefunden', title: 'Diese Seite gibt es nicht', body: 'Vielleicht ist der Link veraltet oder die Adresse falsch abgetippt.', home: 'Zur Startseite', parks: 'Zu den Bikeparks' },
     it: { tab: 'Ripida · Pagina non trovata', title: 'Questa pagina non esiste', body: 'Forse il link è vecchio o l’indirizzo è scritto male.', home: 'Torna alla home', parks: 'Vedi i bike park' },
@@ -53,18 +92,22 @@ a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
   try { saved = localStorage.getItem('ripida-lang'); } catch (e) {}
   var inPath = location.pathname.match(/^\/([a-z]{2})\//);
   var nav = navigator.languages || [navigator.language || ''];
-  var lang = pick(inPath && inPath[1]) || pick(saved);
+  var q = location.search.match(/[?&]lang=([a-z]{2})/);
+  var lang = pick(q && q[1]) || pick(inPath && inPath[1]) || pick(saved);
   for (var i = 0; !lang && i < nav.length; i++) lang = pick(nav[i]);
   lang = lang || 'en';
-  document.getElementById('brand').href = document.getElementById('home').href = '/' + lang + '/';
-  var parks = document.getElementById('parks');
-  if (parks) parks.href = '/' + lang + '/parks/';
-  if (lang !== 'en') {
-    document.documentElement.lang = lang;
-    document.title = T[lang].tab;
-    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[lang][el.getAttribute('data-t')]; });
-  }
+  var apply = function (l) {
+    document.getElementById('brand').href = document.getElementById('home').href = '/' + l + '/';
+    var parks = document.getElementById('parks');
+    if (parks) parks.href = '/' + l + '/parks/';
+    document.documentElement.lang = l;
+    document.title = T[l].tab;
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T[l][el.getAttribute('data-t')]; });
+  };
+  apply(lang);
+  window.addEventListener('ripida-lang', function (e) { if (pick(e.detail)) apply(e.detail); });
 })();
 </script>
+<script src="/prefs.js?v=1803315e"></script>
 </body>
 </html>

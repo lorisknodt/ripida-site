@@ -79,9 +79,33 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { e.stopPropagation(); close(true); } }, true);
     document.addEventListener('click', (e) => { if (!box.contains(e.target)) close(false); });
     box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) close(false); });
+    // page à une seule adresse (page légale, 404, invitation : data-inplace) : la langue change sur
+    // place ; la page l'applique à l'évènement « ripida-lang », le menu se met à jour ici
+    const inplace = box.hasAttribute('data-inplace');
+    let labels = {};
+    try { labels = JSON.parse(box.dataset.labels || '{}'); } catch (e) {}
+    const show = (l) => {
+      const cur = box.querySelector(`.prefs-langs a[hreflang="${l}"]`);
+      if (!cur) return;
+      for (const a of box.querySelectorAll('.prefs-langs a')) {
+        if (a === cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      }
+      sum.querySelector('span').textContent = l.toUpperCase();
+      sum.setAttribute('aria-label', `${labels[l] || ''} · ${cur.textContent}`);
+      box.querySelector('.prefs-h').textContent = labels[l] || '';
+    };
+    if (inplace) show(lang);
     for (const a of box.querySelectorAll('.prefs-langs a')) {
-      a.addEventListener('click', () => {
+      a.addEventListener('click', (e) => {
         try { localStorage.setItem('ripida-lang', a.hreflang); } catch (e) {}
+        if (inplace) {
+          e.preventDefault();
+          show(a.hreflang);
+          history.replaceState(null, '', `?lang=${a.hreflang}${location.hash}`);
+          close(true);
+          window.dispatchEvent(new CustomEvent('ripida-lang', { detail: a.hreflang }));
+          return;
+        }
         if (window.RIPIDA_REF && /^\/[a-z]{2}\/$/.test(a.getAttribute('href'))) a.href = `${a.getAttribute('href')}?ref=${window.RIPIDA_REF}`;
       });
     }

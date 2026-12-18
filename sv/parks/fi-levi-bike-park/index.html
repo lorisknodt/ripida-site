@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levi Bike Park: trails, liftar och trailkarta · Ripida</title>
+<meta name="description" content="Levi Bike Park, Finland: 17 officiella trails (grön 6, blå 3, röd 5, svart 3) och 2 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/sv/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/fi-levi-bike-park/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/fi-levi-bike-park/">
+<meta property="og:title" content="Levi Bike Park: trails, liftar och trailkarta · Ripida">
+<meta property="og:description" content="Levi Bike Park, Finland: 17 officiella trails (grön 6, blå 3, röd 5, svart 3) och 2 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/sv/parks/fi-levi-bike-park/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/fi-levi-bike-park-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karta över officiella trails och liftar som tar cyklar i Levi Bike Park">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://ripida.com/sv/"},{"@type":"ListItem","position":2,"name":"Bikeparker","item":"https://ripida.com/sv/parks/"},{"@type":"ListItem","position":3,"name":"Finland","item":"https://ripida.com/sv/parks/finland/"},{"@type":"ListItem","position":4,"name":"Levi Bike Park","item":"https://ripida.com/sv/parks/fi-levi-bike-park/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/sv/parks/fi-levi-bike-park/#page","url":"https://ripida.com/sv/parks/fi-levi-bike-park/","name":"Levi Bike Park: trails, liftar och trailkarta · Ripida","description":"Levi Bike Park, Finland: 17 officiella trails (grön 6, blå 3, röd 5, svart 3) och 2 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.","inLanguage":"sv","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/fi-levi-bike-park-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/fi-levi-bike-park/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/fi-levi-bike-park-trail-map.png","url":"https://ripida.com/maps/fi-levi-bike-park-trail-map.png","contentUrl":"https://ripida.com/maps/fi-levi-bike-park-trail-map.png","width":1200,"height":630,"caption":"Karta över officiella trails och liftar som tar cyklar i Levi Bike Park","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/fi-levi-bike-park/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Levi Bike Park","geo":{"@type":"GeoCoordinates","latitude":67.7912,"longitude":24.8297},"address":{"@type":"PostalAddress","addressCountry":"FI"},"image":"https://ripida.com/maps/fi-levi-bike-park-trail-map.png","hasMap":"https://ripida.com/maps/fi-levi-bike-park-trail-map.svg","sameAs":"https://www.levi.fi/en/biking/bike-park/"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/sv/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Meny</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Meny">
+      <a class="nav-plus bp1080" href="/sv/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/sv/#fonctionnement">Så funkar det</a>
+      <a href="/sv/app/">Appen</a>
+      <a href="/sv/crew/">Crew</a>
+      <a href="/sv/parks/" aria-current="page">Bikeparker</a>
+      <a class="nav-cta" href="/sv/#inscription">Meddela mig</a>
+      <details class="prefs"><summary aria-label="Språk och enheter · Svenska"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>SV</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Språk</p><ul class="prefs-langs"><li><a href="/fr/parks/fi-levi-bike-park/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/fi-levi-bike-park/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/fi-levi-bike-park/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/fi-levi-bike-park/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/fi-levi-bike-park/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/fi-levi-bike-park/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/parks/fi-levi-bike-park/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/fi-levi-bike-park/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/fi-levi-bike-park/" hreflang="sv" lang="sv" aria-current="page">Svenska</a></li><li><a href="/nb/parks/fi-levi-bike-park/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/fi-levi-bike-park/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Enheter</p><div class="prefs-seg" role="group" aria-label="Enheter"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/sv/">Start</a></li><li><a href="/sv/parks/">Bikeparker</a></li><li><a href="/sv/parks/finland/">Finland</a></li><li>Levi Bike Park</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fi-levi-bike-park-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bikepark</p>
+  <h1>Levi Bike Park</h1>
+  <p class="where">Levin hiihtokeskus, Kittilä, Lappi, Finland</p>
+  <ul class="facts">
+    <li><b>17</b><span>officiella trails</span></li>
+    <li><b data-m="24181.4" data-u="n1">24,2</b><span data-m="0" data-u="lbl">km trails</span></li>
+    <li class="lift-t"><b>Gondol</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>2 liftar som tar cyklar</span></li>
+  </ul>
+  </div></section>
+  <h2>Trailkarta</h2>
+  <div class="map" id="map" data-src="/park-data/fi-levi-bike-park.json?v=ee4d7b3e" data-t="{&quot;all&quot;:&quot;Hela parken&quot;,&quot;hint&quot;:&quot;Använd två fingrar för att flytta kartan&quot;,&quot;zin&quot;:&quot;Zooma in&quot;,&quot;zout&quot;:&quot;Zooma ut&quot;,&quot;show&quot;:&quot;Visa {name} på kartan&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Grön&quot;,&quot;blue&quot;:&quot;Blå&quot;,&quot;red&quot;:&quot;Röd&quot;,&quot;black&quot;:&quot;Svart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fi-levi-bike-park.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[67.7629,24.71324,67.81481,24.97646],&quot;lang&quot;:&quot;sv&quot;}" data-relief="/park-relief/fi-levi-bike-park.json"><div class="chips" role="group" aria-label="Filtrera efter svårighet" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alla · 17</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Grön · 6</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blå · 3</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Röd · 5</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Svart · 3</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fi-levi-bike-park-trail-map.svg" alt="Karta över officiella trails och liftar som tar cyklar i Levi Bike Park" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Trails är färgade efter svårighet. Liftar som tar cyklar är lila.<span class="pick-note"> Välj en trail på kartan eller i listan för att se var den går.</span></p>
+  <p class="intro">Levi Bike Park har 17 officiella trails, totalt <span data-m="24181.4" data-u="k1">24,2 km</span>. Den längsta är Northern Flow (<span data-m="3118.7" data-u="d">3,1 km</span>). 2 liftar tar cyklar: Gondoli 2000, Express gondoli.</p>
+  <p class="official">Öppningsdatum, öppettider och priser: <a href="https://www.levi.fi/en/biking/bike-park/" rel="external noopener">officiell webbplats för Levi Bike Park</a>.</p>
+
+  <h2>Parken i korthet</h2>
+  <p class="brief">Trails startar på <span data-m="540" data-u="w">540 m</span> och går ner till <span data-m="230" data-u="w">230 m</span>, <span data-m="320" data-u="w">320 m</span> fallhöjd. 64 % av kilometrarna har färgen grön eller blå: en bra park att utvecklas i. Trailen med störst fallhöjd är Blue Groove: <span data-m="280" data-u="w">280 m</span> på <span data-m="3050.7" data-u="d">3,1 km</span>. Det är parken i landet med flest kilometer trails på Ripida.</p>
+  <ul class="facts alts"><li><b><span data-m="540" data-u="w">540 m</span></b><span>på toppen</span></li><li><b><span data-m="230" data-u="w">230 m</span></b><span>i botten</span></li><li><b><span data-m="320" data-u="w">320 m</span></b><span>fallhöjd</span></li></ul>
+
+  <h2>Störst fallhöjd</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Blue Groove</span><span class="v"><span data-m="3050.7" data-u="d">3,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.1 6.3L4.3 6.6L6.4 7.3L8.6 8.0L10.7 8.8L12.9 9.5L15.0 10.2L17.2 10.9L19.3 11.4L21.5 12.0L23.6 12.5L25.8 12.9L27.9 13.3L30.1 13.7L32.2 14.1L34.4 14.5L36.5 14.9L38.7 15.5L40.8 16.0L43.0 16.5L45.1 17.2L47.2 17.7L49.4 18.3L51.5 19.1L53.7 19.6L55.8 20.1L58.0 20.9L60.1 21.6L62.3 22.3L64.4 23.2L66.6 24.2L68.7 25.2L70.9 26.0L73.0 27.0L75.2 28.0L77.3 29.0L79.5 29.9L81.6 30.8L83.8 31.6L85.9 32.5L88.1 33.4L90.2 34.2L92.3 35.2L94.5 36.1L96.6 36.9L98.8 37.5L100.9 38.2L103.1 38.8L105.2 39.3L107.4 39.9L109.5 40.5L111.7 41.1L113.8 41.6L116.0 42.1L118.1 42.5L120.3 42.9L122.4 43.3L124.6 43.8L126.7 44.2L128.9 44.6L131.0 45.1L133.2 45.7L135.3 46.2L137.4 46.8L139.6 47.4L141.7 48.0L143.9 48.5L146.0 49.1L148.2 49.6L150.3 50.2L152.5 50.7L154.6 51.1L156.8 51.5L158.9 51.9L161.1 52.2L163.2 52.5L165.4 53.0L167.5 53.7L169.7 54.4L171.8 55.3L174.0 56.3L176.1 57.2L178.3 58.1L180.4 58.7L182.6 59.2L184.7 59.6L186.8 59.9L189.0 60.1L191.1 60.2L193.3 60.4L195.4 60.7L197.6 61.1L199.7 61.5L201.9 62.0L204.0 62.5L206.2 63.0L208.3 63.3L210.5 63.7L212.6 64.1L214.8 64.6L216.9 65.1L219.1 65.8L221.2 66.3L223.4 66.9L225.5 67.5L227.7 68.2L229.8 68.6L231.9 69.2L234.1 69.8L236.2 70.3L238.4 70.7L240.5 71.3L242.7 71.9L244.8 72.5L247.0 73.2L249.1 74.2L251.3 75.2L253.4 76.3L255.6 77.4L257.7 78.6L259.9 79.7L262.0 80.6L264.2 81.3L266.3 81.6L268.5 81.8L270.6 81.8L272.8 81.8L274.9 81.9L277.0 82.3L279.2 82.7L281.3 83.2L283.5 83.8L285.6 84.3L287.8 84.8L289.9 85.2L292.1 85.7L294.2 86.1L296.4 86.4L298.5 86.6L300.7 86.8L302.8 87.0L305.0 87.2L307.1 87.6L309.3 88.0L311.4 88.4L313.6 88.9L315.7 89.5L317.9 89.7L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L2.1 6.3L4.3 6.6L6.4 7.3L8.6 8.0L10.7 8.8L12.9 9.5L15.0 10.2L17.2 10.9L19.3 11.4L21.5 12.0L23.6 12.5L25.8 12.9L27.9 13.3L30.1 13.7L32.2 14.1L34.4 14.5L36.5 14.9L38.7 15.5L40.8 16.0L43.0 16.5L45.1 17.2L47.2 17.7L49.4 18.3L51.5 19.1L53.7 19.6L55.8 20.1L58.0 20.9L60.1 21.6L62.3 22.3L64.4 23.2L66.6 24.2L68.7 25.2L70.9 26.0L73.0 27.0L75.2 28.0L77.3 29.0L79.5 29.9L81.6 30.8L83.8 31.6L85.9 32.5L88.1 33.4L90.2 34.2L92.3 35.2L94.5 36.1L96.6 36.9L98.8 37.5L100.9 38.2L103.1 38.8L105.2 39.3L107.4 39.9L109.5 40.5L111.7 41.1L113.8 41.6L116.0 42.1L118.1 42.5L120.3 42.9L122.4 43.3L124.6 43.8L126.7 44.2L128.9 44.6L131.0 45.1L133.2 45.7L135.3 46.2L137.4 46.8L139.6 47.4L141.7 48.0L143.9 48.5L146.0 49.1L148.2 49.6L150.3 50.2L152.5 50.7L154.6 51.1L156.8 51.5L158.9 51.9L161.1 52.2L163.2 52.5L165.4 53.0L167.5 53.7L169.7 54.4L171.8 55.3L174.0 56.3L176.1 57.2L178.3 58.1L180.4 58.7L182.6 59.2L184.7 59.6L186.8 59.9L189.0 60.1L191.1 60.2L193.3 60.4L195.4 60.7L197.6 61.1L199.7 61.5L201.9 62.0L204.0 62.5L206.2 63.0L208.3 63.3L210.5 63.7L212.6 64.1L214.8 64.6L216.9 65.1L219.1 65.8L221.2 66.3L223.4 66.9L225.5 67.5L227.7 68.2L229.8 68.6L231.9 69.2L234.1 69.8L236.2 70.3L238.4 70.7L240.5 71.3L242.7 71.9L244.8 72.5L247.0 73.2L249.1 74.2L251.3 75.2L253.4 76.3L255.6 77.4L257.7 78.6L259.9 79.7L262.0 80.6L264.2 81.3L266.3 81.6L268.5 81.8L270.6 81.8L272.8 81.8L274.9 81.9L277.0 82.3L279.2 82.7L281.3 83.2L283.5 83.8L285.6 84.3L287.8 84.8L289.9 85.2L292.1 85.7L294.2 86.1L296.4 86.4L298.5 86.6L300.7 86.8L302.8 87.0L305.0 87.2L307.1 87.6L309.3 88.0L311.4 88.4L313.6 88.9L315.7 89.5L317.9 89.7L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="540" data-u="w">540 m</span> → <span data-m="260" data-u="w">260 m</span> · <span data-m="280" data-u="w">280 m</span> fallhöjd</p></li><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">South Route</span><span class="v"><span data-m="2004.8" data-u="d">2,0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.2 6.4L6.4 6.9L9.6 7.9L12.8 8.8L16.0 9.8L19.2 11.0L22.4 12.3L25.6 13.5L28.8 14.8L32.0 16.0L35.2 17.1L38.4 18.2L41.6 19.3L44.8 20.4L48.0 21.7L51.2 23.1L54.4 24.5L57.6 25.7L60.8 26.8L64.0 27.6L67.2 28.2L70.4 28.7L73.6 29.2L76.8 29.8L80.0 30.5L83.2 31.3L86.4 32.2L89.6 32.9L92.8 33.5L96.0 33.9L99.2 34.4L102.4 34.8L105.6 35.3L108.8 35.9L112.0 36.6L115.2 37.4L118.4 38.2L121.6 38.8L124.8 39.5L128.0 40.1L131.2 40.7L134.4 41.3L137.6 42.2L140.8 43.0L144.0 43.9L147.2 44.7L150.4 45.5L153.6 46.2L156.8 46.9L160.0 47.8L163.2 48.5L166.4 49.2L169.6 50.1L172.8 51.2L176.0 52.3L179.2 53.9L182.4 55.7L185.6 57.5L188.8 58.9L192.0 60.3L195.2 61.3L198.4 62.0L201.6 62.7L204.8 63.4L208.0 64.2L211.2 65.1L214.4 66.0L217.6 66.9L220.8 67.6L224.0 68.3L227.2 69.1L230.4 69.9L233.6 70.9L236.8 72.0L240.0 72.9L243.2 73.7L246.4 74.4L249.6 75.0L252.8 75.7L256.0 76.4L259.2 77.1L262.4 77.7L265.6 78.2L268.8 78.6L272.0 79.2L275.2 80.1L278.4 81.0L281.6 81.9L284.8 82.9L288.0 83.8L291.2 84.6L294.4 85.4L297.6 86.2L300.8 87.0L304.0 87.8L307.2 88.5L310.4 89.1L313.6 89.6L316.8 89.8L320.0 90.0L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.0L3.2 6.4L6.4 6.9L9.6 7.9L12.8 8.8L16.0 9.8L19.2 11.0L22.4 12.3L25.6 13.5L28.8 14.8L32.0 16.0L35.2 17.1L38.4 18.2L41.6 19.3L44.8 20.4L48.0 21.7L51.2 23.1L54.4 24.5L57.6 25.7L60.8 26.8L64.0 27.6L67.2 28.2L70.4 28.7L73.6 29.2L76.8 29.8L80.0 30.5L83.2 31.3L86.4 32.2L89.6 32.9L92.8 33.5L96.0 33.9L99.2 34.4L102.4 34.8L105.6 35.3L108.8 35.9L112.0 36.6L115.2 37.4L118.4 38.2L121.6 38.8L124.8 39.5L128.0 40.1L131.2 40.7L134.4 41.3L137.6 42.2L140.8 43.0L144.0 43.9L147.2 44.7L150.4 45.5L153.6 46.2L156.8 46.9L160.0 47.8L163.2 48.5L166.4 49.2L169.6 50.1L172.8 51.2L176.0 52.3L179.2 53.9L182.4 55.7L185.6 57.5L188.8 58.9L192.0 60.3L195.2 61.3L198.4 62.0L201.6 62.7L204.8 63.4L208.0 64.2L211.2 65.1L214.4 66.0L217.6 66.9L220.8 67.6L224.0 68.3L227.2 69.1L230.4 69.9L233.6 70.9L236.8 72.0L240.0 72.9L243.2 73.7L246.4 74.4L249.6 75.0L252.8 75.7L256.0 76.4L259.2 77.1L262.4 77.7L265.6 78.2L268.8 78.6L272.0 79.2L275.2 80.1L278.4 81.0L281.6 81.9L284.8 82.9L288.0 83.8L291.2 84.6L294.4 85.4L297.6 86.2L300.8 87.0L304.0 87.8L307.2 88.5L310.4 89.1L313.6 89.6L316.8 89.8L320.0 90.0" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="490" data-u="w">490 m</span> → <span data-m="230" data-u="w">230 m</span> · <span data-m="260" data-u="w">260 m</span> fallhöjd</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Sunny South</span><span class="v"><span data-m="3118.2" data-u="d">3,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.1 6.2L4.1 6.3L6.2 6.4L8.3 6.4L10.3 6.6L12.4 6.8L14.5 7.2L16.5 7.9L18.6 8.8L20.6 9.6L22.7 10.4L24.8 11.1L26.8 11.7L28.9 12.0L31.0 12.2L33.0 12.7L35.1 13.1L37.2 13.5L39.2 14.1L41.3 14.9L43.4 15.4L45.4 15.9L47.5 16.5L49.5 17.0L51.6 17.6L53.7 18.2L55.7 18.8L57.8 19.4L59.9 20.3L61.9 21.1L64.0 21.8L66.1 22.5L68.1 23.1L70.2 23.6L72.3 24.2L74.3 24.7L76.4 25.2L78.5 25.7L80.5 26.1L82.6 26.5L84.6 27.0L86.7 27.6L88.8 28.2L90.8 28.7L92.9 29.3L95.0 29.7L97.0 30.2L99.1 30.7L101.2 31.3L103.2 31.9L105.3 32.5L107.4 33.1L109.4 33.7L111.5 34.3L113.5 34.8L115.6 35.3L117.7 35.7L119.7 36.2L121.8 36.8L123.9 37.5L125.9 38.1L128.0 38.7L130.1 39.3L132.1 40.0L134.2 40.7L136.3 41.6L138.3 42.6L140.4 43.5L142.5 44.3L144.5 45.0L146.6 45.6L148.6 46.2L150.7 46.6L152.8 47.0L154.8 47.2L156.9 47.3L159.0 47.5L161.0 47.8L163.1 48.2L165.2 48.7L167.2 49.2L169.3 49.7L171.4 50.1L173.4 50.7L175.5 51.4L177.5 52.0L179.6 52.6L181.7 53.3L183.7 53.9L185.8 54.4L187.9 54.9L189.9 55.3L192.0 55.6L194.1 55.8L196.1 56.0L198.2 56.3L200.3 56.6L202.3 57.0L204.4 57.4L206.5 57.8L208.5 58.2L210.6 58.6L212.6 59.0L214.7 59.4L216.8 59.9L218.8 60.4L220.9 60.8L223.0 61.3L225.0 61.8L227.1 62.0L229.2 62.0L231.2 62.0L233.3 62.0L235.4 62.3L237.4 62.8L239.5 63.5L241.5 64.2L243.6 64.9L245.7 65.5L247.7 66.0L249.8 66.7L251.9 67.3L253.9 67.9L256.0 68.6L258.1 69.4L260.1 70.2L262.2 71.1L264.3 72.0L266.3 72.9L268.4 73.6L270.5 74.3L272.5 74.9L274.6 75.5L276.6 76.1L278.7 76.6L280.8 77.1L282.8 77.7L284.9 78.3L287.0 79.0L289.0 79.6L291.1 80.1L293.2 80.7L295.2 81.2L297.3 81.7L299.4 82.3L301.4 83.0L303.5 83.7L305.5 84.6L307.6 85.4L309.7 86.3L311.7 87.3L313.8 88.2L315.9 89.1L317.9 89.6L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L2.1 6.2L4.1 6.3L6.2 6.4L8.3 6.4L10.3 6.6L12.4 6.8L14.5 7.2L16.5 7.9L18.6 8.8L20.6 9.6L22.7 10.4L24.8 11.1L26.8 11.7L28.9 12.0L31.0 12.2L33.0 12.7L35.1 13.1L37.2 13.5L39.2 14.1L41.3 14.9L43.4 15.4L45.4 15.9L47.5 16.5L49.5 17.0L51.6 17.6L53.7 18.2L55.7 18.8L57.8 19.4L59.9 20.3L61.9 21.1L64.0 21.8L66.1 22.5L68.1 23.1L70.2 23.6L72.3 24.2L74.3 24.7L76.4 25.2L78.5 25.7L80.5 26.1L82.6 26.5L84.6 27.0L86.7 27.6L88.8 28.2L90.8 28.7L92.9 29.3L95.0 29.7L97.0 30.2L99.1 30.7L101.2 31.3L103.2 31.9L105.3 32.5L107.4 33.1L109.4 33.7L111.5 34.3L113.5 34.8L115.6 35.3L117.7 35.7L119.7 36.2L121.8 36.8L123.9 37.5L125.9 38.1L128.0 38.7L130.1 39.3L132.1 40.0L134.2 40.7L136.3 41.6L138.3 42.6L140.4 43.5L142.5 44.3L144.5 45.0L146.6 45.6L148.6 46.2L150.7 46.6L152.8 47.0L154.8 47.2L156.9 47.3L159.0 47.5L161.0 47.8L163.1 48.2L165.2 48.7L167.2 49.2L169.3 49.7L171.4 50.1L173.4 50.7L175.5 51.4L177.5 52.0L179.6 52.6L181.7 53.3L183.7 53.9L185.8 54.4L187.9 54.9L189.9 55.3L192.0 55.6L194.1 55.8L196.1 56.0L198.2 56.3L200.3 56.6L202.3 57.0L204.4 57.4L206.5 57.8L208.5 58.2L210.6 58.6L212.6 59.0L214.7 59.4L216.8 59.9L218.8 60.4L220.9 60.8L223.0 61.3L225.0 61.8L227.1 62.0L229.2 62.0L231.2 62.0L233.3 62.0L235.4 62.3L237.4 62.8L239.5 63.5L241.5 64.2L243.6 64.9L245.7 65.5L247.7 66.0L249.8 66.7L251.9 67.3L253.9 67.9L256.0 68.6L258.1 69.4L260.1 70.2L262.2 71.1L264.3 72.0L266.3 72.9L268.4 73.6L270.5 74.3L272.5 74.9L274.6 75.5L276.6 76.1L278.7 76.6L280.8 77.1L282.8 77.7L284.9 78.3L287.0 79.0L289.0 79.6L291.1 80.1L293.2 80.7L295.2 81.2L297.3 81.7L299.4 82.3L301.4 83.0L303.5 83.7L305.5 84.6L307.6 85.4L309.7 86.3L311.7 87.3L313.8 88.2L315.9 89.1L317.9 89.6L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="520" data-u="w">520 m</span> → <span data-m="300" data-u="w">300 m</span> · <span data-m="220" data-u="w">220 m</span> fallhöjd</p></li></ul>
+  <p class="note">Höjder från en öppen terrängmodell (Terrain Tiles), med ungefär tio meters noggrannhet.</p>
+
+  <h2>Officiella trails</h2>
+  <p class="mix-h">Trails efter svårighet</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.3194;--c:#30D158"></span><span class="" style="flex:0.3200;--c:#0A84FF"></span><span class="" style="flex:0.2995;--c:#FF453A"></span><span class="dark" style="flex:0.0611;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Grön</span><span class="v"><span data-m="7724.4" data-u="d">7,7 km</span> · 32 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blå</span><span class="v"><span data-m="7739.1" data-u="d">7,7 km</span> · 32 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Röd</span><span class="v"><span data-m="7241.1" data-u="d">7,2 km</span> · 30 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Svart</span><span class="v"><span data-m="1476.7" data-u="d">1,5 km</span> · 6 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Grön · 6 · <span data-m="7724.4" data-u="d">7,7 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Northern Flow</span><span class="v" data-m="3118.7" data-u="d">3,1 km</span><small>IMBA 0</small></li><li data-k="t1"><span>South Route</span><span class="v" data-m="2004.8" data-u="d">2,0 km</span><small>IMBA 1 · Bredd <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t2"><span>Rakkavaaran Mustikkametsä MTB</span><span class="v" data-m="1988.2" data-u="d">2,0 km</span><small>Grus · Bredd <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t3"><span>Speedy Wolverine</span><span class="v" data-m="371.1" data-u="d">370 m</span><small>IMBA 0</small></li><li data-k="t4"><span>Green Avenue</span><span class="v" data-m="231.3" data-u="d">230 m</span><small>IMBA 1</small></li><li data-k="t5"><span>Village Trail</span><span class="v" data-m="10.3" data-u="d">10 m</span><small>IMBA 0 · Sand</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blå · 3 · <span data-m="7739.1" data-u="d">7,7 km</span></p>
+  <ul class="rows tr"><li data-k="t6"><span>Sunny South</span><span class="v" data-m="3118.2" data-u="d">3,1 km</span><small>Packat</small></li><li data-k="t7"><span>Blue Groove</span><span class="v" data-m="3050.7" data-u="d">3,1 km</span></li><li data-k="t8"><span>Draivi Trail</span><span class="v" data-m="1570.3" data-u="d">1,6 km</span><small>IMBA 2</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Röd · 5 · <span data-m="7241.1" data-u="d">7,2 km</span></p>
+  <ul class="rows tr"><li data-k="t9"><span>World Cup Red</span><span class="v" data-m="2133.4" data-u="d">2,1 km</span></li><li data-k="t10"><span>Puolukkarinne MTB</span><span class="v" data-m="1544.2" data-u="d">1,5 km</span><small>S2 · Bredd <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t11"><span>Santa's Cabin</span><span class="v" data-m="1500" data-u="d">1,5 km</span></li><li data-k="t12"><span>Rocky Road</span><span class="v" data-m="1089.6" data-u="d">1,1 km</span></li><li data-k="t13"><span>Offgämber</span><span class="v" data-m="974" data-u="d">1,0 km</span></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Svart · 3 · <span data-m="1476.7" data-u="d">1,5 km</span></p>
+  <ul class="rows tr"><li data-k="t14"><span>Express Black</span><span class="v" data-m="548.7" data-u="d">550 m</span><small>IMBA 3</small></li><li data-k="t15"><span>World Cup Black</span><span class="v" data-m="524" data-u="d">520 m</span><small>IMBA 3</small></li><li data-k="t16"><span>Kuru</span><span class="v" data-m="404" data-u="d">400 m</span><small>IMBA 3</small></li></ul>
+  <p class="note">Svårighetsgraderna kommer från OpenStreetMap och kan skilja sig från skyltarna på plats. I backen är det skyltarna som gäller.</p>
+
+  <h2>Liftar som tar cyklar</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Gondoli 2000</span><span class="v">Gondol · <span data-m="297" data-u="up">297 m höjdskillnad</span></span></li><li data-k="l1"><span>Express gondoli</span><span class="v">Gondol · <span data-m="117" data-u="up">117 m höjdskillnad</span></span></li></ul>
+
+  <section class="help">
+    <h2>Saknas en trail?</h2>
+    <p>Kartan kommer från OpenStreetMap, en öppen karta som frivilliga håller uppdaterad för hand. Därför kan den vara ofullständig: en trail som öppnat den här säsongen, eller ett namn eller en färg som ändrats, kanske inte finns med än.</p>
+    <p>Du kan hjälpa till att fylla i den med Ripida. När du åker en trail som inte finns på kartan föreslår appen att du namnger den och skickar oss spåret, och vi lägger in den i OpenStreetMap för alla riders. Det funkar i vilken park som helst. Du kan också rätta kartan själv på <a href="https://www.openstreetmap.org/#map=14/67.7912/24.8297">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Åk i Levi Bike Park med Ripida</h2>
+    <p>Starta dagen på parkeringen och låt mobilen ligga i fickan. Ripida delar själv upp dagen i runs och liftar, visar vilken trail varje run gick på och tar tid på det. Kartan över Levi Bike Park funkar utan täckning.</p>
+    <a class="btn" href="/sv/?ref=parks#inscription">Mejla mig när den släpps</a>
+  </section>
+
+
+  <footer>
+    <span>Ripida är en fristående app utan koppling till Levi Bike Park. Kartdata © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, per 16 december 2026.</span>
+    <span><a href="/sv/parks/">Alla bikeparker</a> · <a href="/legal.html?lang=sv">Juridisk information och integritet</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

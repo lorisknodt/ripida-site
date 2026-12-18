@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tignes bikepark: trails, liftar och trailkarta · Ripida</title>
+<meta name="description" content="Tignes bikepark, Frankrike: 31 officiella trails (grön 2, blå 13, röd 7, svart 9) och 5 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/sv/parks/fr-tignes/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/fr-tignes/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/fr-tignes/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/fr-tignes/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/fr-tignes/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/fr-tignes/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/fr-tignes/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/fr-tignes/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/fr-tignes/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/fr-tignes/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/fr-tignes/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/fr-tignes/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/fr-tignes/">
+<meta property="og:title" content="Tignes bikepark: trails, liftar och trailkarta · Ripida">
+<meta property="og:description" content="Tignes bikepark, Frankrike: 31 officiella trails (grön 2, blå 13, röd 7, svart 9) och 5 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/sv/parks/fr-tignes/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/fr-tignes-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karta över officiella trails och liftar som tar cyklar i Tignes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://ripida.com/sv/"},{"@type":"ListItem","position":2,"name":"Bikeparker","item":"https://ripida.com/sv/parks/"},{"@type":"ListItem","position":3,"name":"Frankrike","item":"https://ripida.com/sv/parks/frankrike/"},{"@type":"ListItem","position":4,"name":"Tignes","item":"https://ripida.com/sv/parks/fr-tignes/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/sv/parks/fr-tignes/#page","url":"https://ripida.com/sv/parks/fr-tignes/","name":"Tignes bikepark: trails, liftar och trailkarta · Ripida","description":"Tignes bikepark, Frankrike: 31 officiella trails (grön 2, blå 13, röd 7, svart 9) och 5 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.","inLanguage":"sv","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/fr-tignes-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/fr-tignes/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/fr-tignes-trail-map.png","url":"https://ripida.com/maps/fr-tignes-trail-map.png","contentUrl":"https://ripida.com/maps/fr-tignes-trail-map.png","width":1200,"height":630,"caption":"Karta över officiella trails och liftar som tar cyklar i Tignes","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/fr-tignes/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Tignes","geo":{"@type":"GeoCoordinates","latitude":45.4569,"longitude":6.916},"address":{"@type":"PostalAddress","addressCountry":"FR"},"image":"https://ripida.com/maps/fr-tignes-trail-map.png","hasMap":"https://ripida.com/maps/fr-tignes-trail-map.svg","sameAs":"https://www.valdisere.com/en/val-disere-in-summer/mountain-bike-and-atv/bike-park/"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/sv/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Meny</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Meny">
+      <a class="nav-plus bp1080" href="/sv/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/sv/#fonctionnement">Så funkar det</a>
+      <a href="/sv/app/">Appen</a>
+      <a href="/sv/crew/">Crew</a>
+      <a href="/sv/parks/" aria-current="page">Bikeparker</a>
+      <a class="nav-cta" href="/sv/#inscription">Meddela mig</a>
+      <details class="prefs"><summary aria-label="Språk och enheter · Svenska"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>SV</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Språk</p><ul class="prefs-langs"><li><a href="/fr/parks/fr-tignes/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/fr-tignes/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/fr-tignes/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/fr-tignes/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/fr-tignes/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/fr-tignes/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/parks/fr-tignes/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/fr-tignes/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/fr-tignes/" hreflang="sv" lang="sv" aria-current="page">Svenska</a></li><li><a href="/nb/parks/fr-tignes/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/fr-tignes/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Enheter</p><div class="prefs-seg" role="group" aria-label="Enheter"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/sv/">Start</a></li><li><a href="/sv/parks/">Bikeparker</a></li><li><a href="/sv/parks/frankrike/">Frankrike</a></li><li>Tignes</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-tignes-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bikepark</p>
+  <h1>Tignes</h1>
+  <p class="where">Tignes - Val d'Isère, Savoie, Frankrike</p>
+  <ul class="facts">
+    <li><b>31</b><span>officiella trails</span></li>
+    <li><b data-m="71325.6" data-u="n1">71,3</b><span data-m="0" data-u="lbl">km trails</span></li>
+    <li class="lift-t"><b>Stollift</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>5 liftar som tar cyklar</span></li>
+  </ul>
+  </div></section>
+  <h2>Trailkarta</h2>
+  <div class="map" id="map" data-src="/park-data/fr-tignes.json?v=58d05512" data-t="{&quot;all&quot;:&quot;Hela parken&quot;,&quot;hint&quot;:&quot;Använd två fingrar för att flytta kartan&quot;,&quot;zin&quot;:&quot;Zooma in&quot;,&quot;zout&quot;:&quot;Zooma ut&quot;,&quot;show&quot;:&quot;Visa {name} på kartan&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Grön&quot;,&quot;blue&quot;:&quot;Blå&quot;,&quot;red&quot;:&quot;Röd&quot;,&quot;black&quot;:&quot;Svart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-tignes.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[45.41239,6.81073,45.51397,7.0181],&quot;lang&quot;:&quot;sv&quot;}" data-relief="/park-relief/fr-tignes.json"><div class="chips" role="group" aria-label="Filtrera efter svårighet" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alla · 31</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Grön · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blå · 13</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Röd · 7</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Svart · 9</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-tignes-trail-map.svg" alt="Karta över officiella trails och liftar som tar cyklar i Tignes" width="1000" height="930" decoding="async"></div></div></div>
+  <p class="note">Trails är färgade efter svårighet. Liftar som tar cyklar är lila. Grå linjer hör till parker i närheten.<span class="pick-note"> Välj en trail på kartan eller i listan för att se var den går.</span></p>
+  <p class="intro">Tignes har 31 officiella trails, totalt <span data-m="71325.6" data-u="k1">71,3 km</span>. Den längsta är Fée Magique (<span data-m="7124.8" data-u="d">7,1 km</span>). 5 liftar tar cyklar: Borsat, Fresse, Paquis, Tufs…</p>
+  <p class="official">Öppningsdatum, öppettider och priser: <a href="https://www.valdisere.com/en/val-disere-in-summer/mountain-bike-and-atv/bike-park/" rel="external noopener">officiell webbplats för Tignes</a>.</p>
+
+  <h2>Parken i korthet</h2>
+  <p class="brief">Trails startar på <span data-m="2770" data-u="w">2 770 m</span> och går ner till <span data-m="1870" data-u="w">1 870 m</span>, <span data-m="900" data-u="w">900 m</span> fallhöjd. 63 % av kilometrarna har färgen grön eller blå: en bra park att utvecklas i. Trailen med störst fallhöjd är Rocky Trail: <span data-m="520" data-u="w">520 m</span> på <span data-m="3818.9" data-u="d">3,8 km</span>. Det är parken i landet med flest kilometer trails på Ripida. Tufs tar dig <span data-m="530" data-u="w">530 m</span> uppåt i ett svep.</p>
+  <ul class="facts alts"><li><b><span data-m="2770" data-u="w">2 770 m</span></b><span>på toppen</span></li><li><b><span data-m="1870" data-u="w">1 870 m</span></b><span>i botten</span></li><li><b><span data-m="900" data-u="w">900 m</span></b><span>fallhöjd</span></li></ul>
+
+  <h2>Störst fallhöjd</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Rocky Trail</span><span class="v"><span data-m="3818.9" data-u="d">3,8 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L1.7 6.0L3.4 6.1L5.1 6.2L6.7 6.2L8.4 6.3L10.1 6.4L11.8 6.6L13.5 6.9L15.2 7.3L16.8 7.6L18.5 7.9L20.2 8.2L21.9 8.3L23.6 8.3L25.3 8.3L26.9 8.3L28.6 8.3L30.3 8.4L32.0 8.3L33.7 8.2L35.4 7.9L37.1 7.6L38.7 7.2L40.4 6.9L42.1 6.6L43.8 6.4L45.5 6.3L47.2 6.3L48.8 6.5L50.5 6.9L52.2 7.5L53.9 8.3L55.6 9.1L57.3 9.8L58.9 10.3L60.6 10.7L62.3 11.1L64.0 11.7L65.7 12.6L67.4 13.6L69.1 14.7L70.7 15.7L72.4 16.6L74.1 17.2L75.8 17.7L77.5 18.1L79.2 18.5L80.8 18.8L82.5 19.1L84.2 19.4L85.9 19.8L87.6 20.2L89.3 20.7L90.9 21.2L92.6 21.8L94.3 22.4L96.0 22.9L97.7 23.4L99.4 23.9L101.1 24.4L102.7 25.1L104.4 25.8L106.1 26.5L107.8 27.2L109.5 27.9L111.2 28.6L112.8 29.1L114.5 29.5L116.2 29.8L117.9 29.8L119.6 29.9L121.3 30.1L122.9 30.4L124.6 30.8L126.3 31.4L128.0 32.0L129.7 32.5L131.4 33.1L133.1 33.8L134.7 34.5L136.4 35.3L138.1 36.1L139.8 36.9L141.5 37.7L143.2 38.4L144.8 39.1L146.5 39.7L148.2 40.3L149.9 41.0L151.6 41.8L153.3 42.7L154.9 43.7L156.6 44.8L158.3 45.8L160.0 46.8L161.7 47.6L163.4 48.4L165.1 49.0L166.7 49.5L168.4 49.9L170.1 50.2L171.8 50.5L173.5 50.8L175.2 51.3L176.8 51.9L178.5 52.5L180.2 53.1L181.9 53.6L183.6 54.1L185.3 54.7L186.9 55.4L188.6 56.1L190.3 56.8L192.0 57.6L193.7 58.4L195.4 58.9L197.1 59.4L198.7 59.8L200.4 60.2L202.1 60.6L203.8 61.0L205.5 61.4L207.2 61.8L208.8 62.3L210.5 62.7L212.2 63.1L213.9 63.7L215.6 64.2L217.3 64.6L218.9 64.9L220.6 65.1L222.3 65.1L224.0 64.9L225.7 64.5L227.4 64.0L229.1 63.6L230.7 63.4L232.4 63.4L234.1 63.6L235.8 64.1L237.5 64.5L239.2 64.8L240.8 65.1L242.5 65.3L244.2 65.4L245.9 65.5L247.6 65.7L249.3 65.9L250.9 66.2L252.6 66.5L254.3 66.8L256.0 67.1L257.7 67.4L259.4 67.5L261.1 67.7L262.7 67.8L264.4 68.1L266.1 68.3L267.8 68.7L269.5 69.2L271.2 69.7L272.8 70.3L274.5 71.0L276.2 71.9L277.9 72.7L279.6 73.6L281.3 74.5L282.9 75.5L284.6 76.6L286.3 77.9L288.0 79.3L289.7 80.6L291.4 81.9L293.1 82.9L294.7 83.6L296.4 84.0L298.1 84.5L299.8 85.0L301.5 85.5L303.2 86.1L304.8 86.4L306.5 86.7L308.2 87.0L309.9 87.4L311.6 88.0L313.3 88.8L314.9 89.4L316.6 89.8L318.3 90.0L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L1.7 6.0L3.4 6.1L5.1 6.2L6.7 6.2L8.4 6.3L10.1 6.4L11.8 6.6L13.5 6.9L15.2 7.3L16.8 7.6L18.5 7.9L20.2 8.2L21.9 8.3L23.6 8.3L25.3 8.3L26.9 8.3L28.6 8.3L30.3 8.4L32.0 8.3L33.7 8.2L35.4 7.9L37.1 7.6L38.7 7.2L40.4 6.9L42.1 6.6L43.8 6.4L45.5 6.3L47.2 6.3L48.8 6.5L50.5 6.9L52.2 7.5L53.9 8.3L55.6 9.1L57.3 9.8L58.9 10.3L60.6 10.7L62.3 11.1L64.0 11.7L65.7 12.6L67.4 13.6L69.1 14.7L70.7 15.7L72.4 16.6L74.1 17.2L75.8 17.7L77.5 18.1L79.2 18.5L80.8 18.8L82.5 19.1L84.2 19.4L85.9 19.8L87.6 20.2L89.3 20.7L90.9 21.2L92.6 21.8L94.3 22.4L96.0 22.9L97.7 23.4L99.4 23.9L101.1 24.4L102.7 25.1L104.4 25.8L106.1 26.5L107.8 27.2L109.5 27.9L111.2 28.6L112.8 29.1L114.5 29.5L116.2 29.8L117.9 29.8L119.6 29.9L121.3 30.1L122.9 30.4L124.6 30.8L126.3 31.4L128.0 32.0L129.7 32.5L131.4 33.1L133.1 33.8L134.7 34.5L136.4 35.3L138.1 36.1L139.8 36.9L141.5 37.7L143.2 38.4L144.8 39.1L146.5 39.7L148.2 40.3L149.9 41.0L151.6 41.8L153.3 42.7L154.9 43.7L156.6 44.8L158.3 45.8L160.0 46.8L161.7 47.6L163.4 48.4L165.1 49.0L166.7 49.5L168.4 49.9L170.1 50.2L171.8 50.5L173.5 50.8L175.2 51.3L176.8 51.9L178.5 52.5L180.2 53.1L181.9 53.6L183.6 54.1L185.3 54.7L186.9 55.4L188.6 56.1L190.3 56.8L192.0 57.6L193.7 58.4L195.4 58.9L197.1 59.4L198.7 59.8L200.4 60.2L202.1 60.6L203.8 61.0L205.5 61.4L207.2 61.8L208.8 62.3L210.5 62.7L212.2 63.1L213.9 63.7L215.6 64.2L217.3 64.6L218.9 64.9L220.6 65.1L222.3 65.1L224.0 64.9L225.7 64.5L227.4 64.0L229.1 63.6L230.7 63.4L232.4 63.4L234.1 63.6L235.8 64.1L237.5 64.5L239.2 64.8L240.8 65.1L242.5 65.3L244.2 65.4L245.9 65.5L247.6 65.7L249.3 65.9L250.9 66.2L252.6 66.5L254.3 66.8L256.0 67.1L257.7 67.4L259.4 67.5L261.1 67.7L262.7 67.8L264.4 68.1L266.1 68.3L267.8 68.7L269.5 69.2L271.2 69.7L272.8 70.3L274.5 71.0L276.2 71.9L277.9 72.7L279.6 73.6L281.3 74.5L282.9 75.5L284.6 76.6L286.3 77.9L288.0 79.3L289.7 80.6L291.4 81.9L293.1 82.9L294.7 83.6L296.4 84.0L298.1 84.5L299.8 85.0L301.5 85.5L303.2 86.1L304.8 86.4L306.5 86.7L308.2 87.0L309.9 87.4L311.6 88.0L313.3 88.8L314.9 89.4L316.6 89.8L318.3 90.0L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2550" data-u="w">2 550 m</span> → <span data-m="2020" data-u="w">2 020 m</span> · <span data-m="520" data-u="w">520 m</span> fallhöjd</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Gunpowder</span><span class="v"><span data-m="3869.1" data-u="d">3,9 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L1.6 6.2L3.3 6.4L4.9 6.7L6.5 7.1L8.2 7.4L9.8 7.8L11.4 8.0L13.1 8.3L14.7 8.6L16.3 9.1L18.0 9.6L19.6 10.2L21.2 10.8L22.9 11.5L24.5 12.3L26.1 13.2L27.8 14.1L29.4 15.0L31.0 15.9L32.7 16.7L34.3 17.3L35.9 17.9L37.6 18.3L39.2 18.7L40.8 18.9L42.4 19.1L44.1 19.3L45.7 19.5L47.3 19.7L49.0 19.9L50.6 20.2L52.2 20.5L53.9 20.9L55.5 21.3L57.1 22.0L58.8 22.8L60.4 23.4L62.0 23.9L63.7 24.2L65.3 24.3L66.9 24.3L68.6 24.5L70.2 24.9L71.8 25.4L73.5 25.9L75.1 26.2L76.7 26.6L78.4 27.0L80.0 27.2L81.6 27.6L83.3 28.3L84.9 28.7L86.5 29.0L88.2 29.3L89.8 29.7L91.4 29.9L93.1 30.3L94.7 30.8L96.3 31.4L98.0 32.1L99.6 32.8L101.2 33.3L102.9 33.8L104.5 34.1L106.1 34.2L107.8 34.3L109.4 34.4L111.0 34.6L112.7 34.9L114.3 35.3L115.9 35.8L117.6 36.4L119.2 36.9L120.8 37.4L122.4 37.8L124.1 38.1L125.7 38.3L127.3 38.6L129.0 38.9L130.6 39.2L132.2 39.4L133.9 39.5L135.5 39.7L137.1 39.8L138.8 40.0L140.4 40.3L142.0 40.8L143.7 41.4L145.3 41.9L146.9 42.2L148.6 42.7L150.2 43.2L151.8 43.6L153.5 44.2L155.1 45.1L156.7 46.0L158.4 46.8L160.0 47.6L161.6 48.2L163.3 48.8L164.9 49.2L166.5 49.8L168.2 50.3L169.8 50.9L171.4 51.5L173.1 52.0L174.7 52.6L176.3 53.2L178.0 53.8L179.6 54.4L181.2 55.0L182.9 55.6L184.5 56.1L186.1 56.5L187.8 57.0L189.4 57.4L191.0 57.7L192.7 57.9L194.3 57.8L195.9 57.8L197.6 57.8L199.2 58.0L200.8 58.5L202.4 59.2L204.1 59.8L205.7 60.4L207.3 60.9L209.0 61.0L210.6 61.2L212.2 61.6L213.9 61.9L215.5 62.2L217.1 62.8L218.8 63.4L220.4 63.7L222.0 64.2L223.7 64.7L225.3 65.0L226.9 65.5L228.6 65.9L230.2 66.4L231.8 66.8L233.5 67.1L235.1 67.5L236.7 67.8L238.4 68.1L240.0 68.3L241.6 68.6L243.3 69.0L244.9 69.4L246.5 69.8L248.2 70.3L249.8 70.7L251.4 71.0L253.1 71.3L254.7 71.6L256.3 71.9L258.0 72.3L259.6 72.8L261.2 73.2L262.9 73.6L264.5 74.0L266.1 74.3L267.8 74.4L269.4 74.8L271.0 75.3L272.7 75.9L274.3 76.5L275.9 77.3L277.6 78.0L279.2 78.5L280.8 79.1L282.4 79.8L284.1 80.2L285.7 80.7L287.3 81.3L289.0 81.6L290.6 81.9L292.2 82.4L293.9 82.8L295.5 83.1L297.1 83.6L298.8 84.2L300.4 84.8L302.0 85.3L303.7 85.7L305.3 85.8L306.9 85.9L308.6 86.1L310.2 86.4L311.8 87.1L313.5 88.0L315.1 88.7L316.7 89.4L318.4 89.8L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L1.6 6.2L3.3 6.4L4.9 6.7L6.5 7.1L8.2 7.4L9.8 7.8L11.4 8.0L13.1 8.3L14.7 8.6L16.3 9.1L18.0 9.6L19.6 10.2L21.2 10.8L22.9 11.5L24.5 12.3L26.1 13.2L27.8 14.1L29.4 15.0L31.0 15.9L32.7 16.7L34.3 17.3L35.9 17.9L37.6 18.3L39.2 18.7L40.8 18.9L42.4 19.1L44.1 19.3L45.7 19.5L47.3 19.7L49.0 19.9L50.6 20.2L52.2 20.5L53.9 20.9L55.5 21.3L57.1 22.0L58.8 22.8L60.4 23.4L62.0 23.9L63.7 24.2L65.3 24.3L66.9 24.3L68.6 24.5L70.2 24.9L71.8 25.4L73.5 25.9L75.1 26.2L76.7 26.6L78.4 27.0L80.0 27.2L81.6 27.6L83.3 28.3L84.9 28.7L86.5 29.0L88.2 29.3L89.8 29.7L91.4 29.9L93.1 30.3L94.7 30.8L96.3 31.4L98.0 32.1L99.6 32.8L101.2 33.3L102.9 33.8L104.5 34.1L106.1 34.2L107.8 34.3L109.4 34.4L111.0 34.6L112.7 34.9L114.3 35.3L115.9 35.8L117.6 36.4L119.2 36.9L120.8 37.4L122.4 37.8L124.1 38.1L125.7 38.3L127.3 38.6L129.0 38.9L130.6 39.2L132.2 39.4L133.9 39.5L135.5 39.7L137.1 39.8L138.8 40.0L140.4 40.3L142.0 40.8L143.7 41.4L145.3 41.9L146.9 42.2L148.6 42.7L150.2 43.2L151.8 43.6L153.5 44.2L155.1 45.1L156.7 46.0L158.4 46.8L160.0 47.6L161.6 48.2L163.3 48.8L164.9 49.2L166.5 49.8L168.2 50.3L169.8 50.9L171.4 51.5L173.1 52.0L174.7 52.6L176.3 53.2L178.0 53.8L179.6 54.4L181.2 55.0L182.9 55.6L184.5 56.1L186.1 56.5L187.8 57.0L189.4 57.4L191.0 57.7L192.7 57.9L194.3 57.8L195.9 57.8L197.6 57.8L199.2 58.0L200.8 58.5L202.4 59.2L204.1 59.8L205.7 60.4L207.3 60.9L209.0 61.0L210.6 61.2L212.2 61.6L213.9 61.9L215.5 62.2L217.1 62.8L218.8 63.4L220.4 63.7L222.0 64.2L223.7 64.7L225.3 65.0L226.9 65.5L228.6 65.9L230.2 66.4L231.8 66.8L233.5 67.1L235.1 67.5L236.7 67.8L238.4 68.1L240.0 68.3L241.6 68.6L243.3 69.0L244.9 69.4L246.5 69.8L248.2 70.3L249.8 70.7L251.4 71.0L253.1 71.3L254.7 71.6L256.3 71.9L258.0 72.3L259.6 72.8L261.2 73.2L262.9 73.6L264.5 74.0L266.1 74.3L267.8 74.4L269.4 74.8L271.0 75.3L272.7 75.9L274.3 76.5L275.9 77.3L277.6 78.0L279.2 78.5L280.8 79.1L282.4 79.8L284.1 80.2L285.7 80.7L287.3 81.3L289.0 81.6L290.6 81.9L292.2 82.4L293.9 82.8L295.5 83.1L297.1 83.6L298.8 84.2L300.4 84.8L302.0 85.3L303.7 85.7L305.3 85.8L306.9 85.9L308.6 86.1L310.2 86.4L311.8 87.1L313.5 88.0L315.1 88.7L316.7 89.4L318.4 89.8L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2650" data-u="w">2 650 m</span> → <span data-m="2160" data-u="w">2 160 m</span> · <span data-m="480" data-u="w">480 m</span> fallhöjd</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Jump Around</span><span class="v"><span data-m="4791.6" data-u="d">4,8 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.5L1.4 6.5L2.8 6.5L4.2 6.3L5.6 6.2L7.0 6.1L8.4 6.0L9.8 6.0L11.2 6.1L12.6 6.3L14.0 6.4L15.4 6.6L16.8 6.7L18.2 6.8L19.6 6.9L21.1 7.2L22.5 7.5L23.9 7.8L25.3 8.2L26.7 8.6L28.1 9.0L29.5 9.4L30.9 9.9L32.3 10.3L33.7 10.6L35.1 10.9L36.5 11.2L37.9 11.3L39.3 11.5L40.7 11.7L42.1 11.8L43.5 11.9L44.9 12.1L46.3 12.4L47.7 12.7L49.1 13.0L50.5 13.4L51.9 13.8L53.3 14.2L54.7 14.6L56.1 15.1L57.5 15.7L58.9 16.4L60.4 17.3L61.8 18.3L63.2 19.2L64.6 19.9L66.0 20.5L67.4 21.0L68.8 21.4L70.2 21.8L71.6 22.3L73.0 22.8L74.4 23.4L75.8 23.9L77.2 24.4L78.6 25.0L80.0 25.5L81.4 25.9L82.8 26.5L84.2 27.0L85.6 27.4L87.0 27.7L88.4 28.0L89.8 28.3L91.2 28.5L92.6 28.9L94.0 29.3L95.4 29.7L96.8 30.0L98.2 30.2L99.6 30.4L101.1 30.6L102.5 30.9L103.9 31.3L105.3 31.8L106.7 32.4L108.1 33.0L109.5 33.6L110.9 34.2L112.3 34.8L113.7 35.3L115.1 35.8L116.5 36.2L117.9 36.5L119.3 36.9L120.7 37.3L122.1 37.6L123.5 38.0L124.9 38.4L126.3 38.8L127.7 39.2L129.1 39.6L130.5 40.0L131.9 40.5L133.3 41.0L134.7 41.6L136.1 42.0L137.5 42.4L138.9 42.8L140.4 43.1L141.8 43.2L143.2 43.2L144.6 43.3L146.0 43.4L147.4 43.3L148.8 43.4L150.2 43.6L151.6 43.9L153.0 44.2L154.4 44.6L155.8 45.1L157.2 45.5L158.6 45.9L160.0 46.3L161.4 46.8L162.8 47.1L164.2 47.4L165.6 47.8L167.0 48.2L168.4 48.7L169.8 49.2L171.2 49.5L172.6 49.7L174.0 50.0L175.4 50.3L176.8 50.5L178.2 50.9L179.6 51.1L181.1 51.4L182.5 51.6L183.9 52.0L185.3 52.4L186.7 53.0L188.1 53.7L189.5 54.5L190.9 55.3L192.3 55.8L193.7 55.9L195.1 56.1L196.5 56.2L197.9 56.5L199.3 57.2L200.7 58.2L202.1 59.2L203.5 60.2L204.9 61.2L206.3 62.0L207.7 62.9L209.1 63.5L210.5 63.8L211.9 63.7L213.3 63.8L214.7 63.9L216.1 64.3L217.5 65.1L218.9 66.0L220.4 66.7L221.8 67.3L223.2 67.7L224.6 68.0L226.0 68.3L227.4 68.6L228.8 68.9L230.2 69.1L231.6 69.3L233.0 69.3L234.4 69.4L235.8 69.5L237.2 69.6L238.6 69.7L240.0 70.1L241.4 70.3L242.8 70.4L244.2 70.6L245.6 70.7L247.0 70.7L248.4 70.9L249.8 71.1L251.2 71.3L252.6 71.5L254.0 71.7L255.4 71.8L256.8 72.0L258.2 72.3L259.6 72.7L261.1 73.2L262.5 73.8L263.9 74.3L265.3 74.8L266.7 75.4L268.1 75.9L269.5 76.4L270.9 77.0L272.3 77.5L273.7 78.0L275.1 78.3L276.5 78.5L277.9 78.6L279.3 78.6L280.7 78.6L282.1 78.6L283.5 78.6L284.9 78.8L286.3 79.1L287.7 79.4L289.1 79.7L290.5 80.0L291.9 80.3L293.3 80.6L294.7 81.0L296.1 81.4L297.5 81.9L298.9 82.4L300.4 82.8L301.8 83.4L303.2 84.0L304.6 84.5L306.0 85.1L307.4 85.6L308.8 85.8L310.2 86.1L311.6 86.4L313.0 86.8L314.4 87.6L315.8 88.4L317.2 89.1L318.6 89.6L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.5L1.4 6.5L2.8 6.5L4.2 6.3L5.6 6.2L7.0 6.1L8.4 6.0L9.8 6.0L11.2 6.1L12.6 6.3L14.0 6.4L15.4 6.6L16.8 6.7L18.2 6.8L19.6 6.9L21.1 7.2L22.5 7.5L23.9 7.8L25.3 8.2L26.7 8.6L28.1 9.0L29.5 9.4L30.9 9.9L32.3 10.3L33.7 10.6L35.1 10.9L36.5 11.2L37.9 11.3L39.3 11.5L40.7 11.7L42.1 11.8L43.5 11.9L44.9 12.1L46.3 12.4L47.7 12.7L49.1 13.0L50.5 13.4L51.9 13.8L53.3 14.2L54.7 14.6L56.1 15.1L57.5 15.7L58.9 16.4L60.4 17.3L61.8 18.3L63.2 19.2L64.6 19.9L66.0 20.5L67.4 21.0L68.8 21.4L70.2 21.8L71.6 22.3L73.0 22.8L74.4 23.4L75.8 23.9L77.2 24.4L78.6 25.0L80.0 25.5L81.4 25.9L82.8 26.5L84.2 27.0L85.6 27.4L87.0 27.7L88.4 28.0L89.8 28.3L91.2 28.5L92.6 28.9L94.0 29.3L95.4 29.7L96.8 30.0L98.2 30.2L99.6 30.4L101.1 30.6L102.5 30.9L103.9 31.3L105.3 31.8L106.7 32.4L108.1 33.0L109.5 33.6L110.9 34.2L112.3 34.8L113.7 35.3L115.1 35.8L116.5 36.2L117.9 36.5L119.3 36.9L120.7 37.3L122.1 37.6L123.5 38.0L124.9 38.4L126.3 38.8L127.7 39.2L129.1 39.6L130.5 40.0L131.9 40.5L133.3 41.0L134.7 41.6L136.1 42.0L137.5 42.4L138.9 42.8L140.4 43.1L141.8 43.2L143.2 43.2L144.6 43.3L146.0 43.4L147.4 43.3L148.8 43.4L150.2 43.6L151.6 43.9L153.0 44.2L154.4 44.6L155.8 45.1L157.2 45.5L158.6 45.9L160.0 46.3L161.4 46.8L162.8 47.1L164.2 47.4L165.6 47.8L167.0 48.2L168.4 48.7L169.8 49.2L171.2 49.5L172.6 49.7L174.0 50.0L175.4 50.3L176.8 50.5L178.2 50.9L179.6 51.1L181.1 51.4L182.5 51.6L183.9 52.0L185.3 52.4L186.7 53.0L188.1 53.7L189.5 54.5L190.9 55.3L192.3 55.8L193.7 55.9L195.1 56.1L196.5 56.2L197.9 56.5L199.3 57.2L200.7 58.2L202.1 59.2L203.5 60.2L204.9 61.2L206.3 62.0L207.7 62.9L209.1 63.5L210.5 63.8L211.9 63.7L213.3 63.8L214.7 63.9L216.1 64.3L217.5 65.1L218.9 66.0L220.4 66.7L221.8 67.3L223.2 67.7L224.6 68.0L226.0 68.3L227.4 68.6L228.8 68.9L230.2 69.1L231.6 69.3L233.0 69.3L234.4 69.4L235.8 69.5L237.2 69.6L238.6 69.7L240.0 70.1L241.4 70.3L242.8 70.4L244.2 70.6L245.6 70.7L247.0 70.7L248.4 70.9L249.8 71.1L251.2 71.3L252.6 71.5L254.0 71.7L255.4 71.8L256.8 72.0L258.2 72.3L259.6 72.7L261.1 73.2L262.5 73.8L263.9 74.3L265.3 74.8L266.7 75.4L268.1 75.9L269.5 76.4L270.9 77.0L272.3 77.5L273.7 78.0L275.1 78.3L276.5 78.5L277.9 78.6L279.3 78.6L280.7 78.6L282.1 78.6L283.5 78.6L284.9 78.8L286.3 79.1L287.7 79.4L289.1 79.7L290.5 80.0L291.9 80.3L293.3 80.6L294.7 81.0L296.1 81.4L297.5 81.9L298.9 82.4L300.4 82.8L301.8 83.4L303.2 84.0L304.6 84.5L306.0 85.1L307.4 85.6L308.8 85.8L310.2 86.1L311.6 86.4L313.0 86.8L314.4 87.6L315.8 88.4L317.2 89.1L318.6 89.6L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2550" data-u="w">2 550 m</span> → <span data-m="2130" data-u="w">2 130 m</span> · <span data-m="420" data-u="w">420 m</span> fallhöjd</p></li></ul>
+  <p class="note">Höjder från en öppen terrängmodell (Terrain Tiles), med ungefär tio meters noggrannhet.</p>
+
+  <h2>Officiella trails</h2>
+  <p class="mix-h">Trails efter svårighet</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.0997;--c:#30D158"></span><span class="" style="flex:0.5290;--c:#0A84FF"></span><span class="" style="flex:0.1293;--c:#FF453A"></span><span class="dark" style="flex:0.2420;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Grön</span><span class="v"><span data-m="7111.3" data-u="d">7,1 km</span> · 10 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blå</span><span class="v"><span data-m="37730.4" data-u="d">37,7 km</span> · 53 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Röd</span><span class="v"><span data-m="9225" data-u="d">9,2 km</span> · 13 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Svart</span><span class="v"><span data-m="17258.8" data-u="d">17,3 km</span> · 24 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Grön · 2 · <span data-m="7111.3" data-u="d">7,1 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Smoothie</span><span class="v" data-m="6026.9" data-u="d">6,0 km</span><small>Downhill · IMBA 1 · Jord · Enkelriktad</small></li><li data-k="t1"><span>Bollinette</span><span class="v" data-m="1084.4" data-u="d">1,1 km</span><small>Downhill · Jord · Enkelriktad</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blå · 13 · <span data-m="37730.4" data-u="d">37,7 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Fée Magique</span><span class="v" data-m="7124.8" data-u="d">7,1 km</span><small>Downhill · Jord</small></li><li data-k="t3"><span>Jump Around</span><span class="v" data-m="4791.6" data-u="d">4,8 km</span><small>Downhill · S1 · Jord · Enkelriktad</small></li><li data-k="t4"><span>Tarentaise Airline</span><span class="v" data-m="4342.8" data-u="d">4,3 km</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t5"><span>Gunpowder</span><span class="v" data-m="3869.1" data-u="d">3,9 km</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t6"><span>Wonderboisses</span><span class="v" data-m="3637.7" data-u="d">3,6 km</span><small>IMBA 2 · Jord</small></li><li data-k="t7"><span>Blue Lagoon</span><span class="v" data-m="3358.8" data-u="d">3,4 km</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t8"><span>E-Zyride</span><span class="v" data-m="3082.6" data-u="d">3,1 km</span><small>Jord</small></li><li data-k="t9"><span>Tarte à Lognan</span><span class="v" data-m="2305.4" data-u="d">2,3 km</span><small>Downhill · Enkelriktad</small></li><li data-k="t10"><span>Borsattack</span><span class="v" data-m="2067.9" data-u="d">2,1 km</span><small>Downhill · Grus · Enkelriktad</small></li><li data-k="t11"><span>GaraTfresse</span><span class="v" data-m="1902.9" data-u="d">1,9 km</span><small>Jord</small></li><li data-k="t12"><span>Borsalino</span><span class="v" data-m="1212.1" data-u="d">1,2 km</span><small>Jord</small></li><li data-k="t13"><span>Easyride</span><span class="v" data-m="30.5" data-u="d">30 m</span><small>Downhill · S1 · Enkelriktad</small></li><li data-k="t14"><span>DH Jump Around</span><span class="v" data-m="4.1" data-u="d">0 m</span><small>Downhill · S1 · Enkelriktad</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Röd · 7 · <span data-m="9225" data-u="d">9,2 km</span></p>
+  <ul class="rows tr"><li data-k="t15"><span>Chardon'Up</span><span class="v" data-m="3885.1" data-u="d">3,9 km</span><small>Jord</small></li><li data-k="t16"><span>Lucky Lac</span><span class="v" data-m="1589.5" data-u="d">1,6 km</span><small>Sten</small></li><li data-k="t17"><span>Kangooride</span><span class="v" data-m="1411.6" data-u="d">1,4 km</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t18"><span>Fresse Tagada</span><span class="v" data-m="1089.4" data-u="d">1,1 km</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t19"><span>~red 1</span><span class="v" data-m="1023.4" data-u="d">1,0 km</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t20"><span>~red 2</span><span class="v" data-m="188.2" data-u="d">190 m</span><small>Downhill · Enkelriktad</small></li><li data-k="t21"><span>L'Aiguille Percée</span><span class="v" data-m="37.7" data-u="d">40 m</span><small>Jord</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Svart · 9 · <span data-m="17258.8" data-u="d">17,3 km</span></p>
+  <ul class="rows tr"><li data-k="t22"><span>Rock'n Ride</span><span class="v" data-m="4044.3" data-u="d">4,0 km</span><small>Downhill · Jord</small></li><li data-k="t23"><span>Rocky Trail</span><span class="v" data-m="3818.9" data-u="d">3,8 km</span><small>IMBA 3 · Jord</small></li><li data-k="t24"><span>Dark Jador</span><span class="v" data-m="3468.9" data-u="d">3,5 km</span></li><li data-k="t25"><span>Kamasutrail</span><span class="v" data-m="1896.5" data-u="d">1,9 km</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t26"><span>Gypsy</span><span class="v" data-m="1205" data-u="d">1,2 km</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t27"><span>Black Metal</span><span class="v" data-m="885.3" data-u="d">890 m</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t28"><span>Scarefresse</span><span class="v" data-m="836.8" data-u="d">840 m</span><small>Downhill · Jord · Enkelriktad</small></li><li data-k="t29"><span>Moustache</span><span class="v" data-m="612.6" data-u="d">610 m</span><small>Downhill · Enkelriktad</small></li><li data-k="t30"><span>Salon de la vache</span><span class="v" data-m="490.7" data-u="d">490 m</span><small>IMBA 4</small></li></ul>
+  <p class="note">Svårighetsgraderna kommer från OpenStreetMap och kan skilja sig från skyltarna på plats. I backen är det skyltarna som gäller.</p>
+
+  <h2>Liftar som tar cyklar</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Borsat</span><span class="v">Stollift · <span data-m="361" data-u="up">361 m höjdskillnad</span></span></li><li data-k="l1"><span>Fresse</span><span class="v">Stollift · <span data-m="357" data-u="up">357 m höjdskillnad</span></span></li><li data-k="l2"><span>Paquis</span><span class="v">Stollift · <span data-m="425" data-u="up">425 m höjdskillnad</span></span></li><li data-k="l3"><span>Tufs</span><span class="v">Stollift · <span data-m="533" data-u="up">533 m höjdskillnad</span></span></li><li data-k="l4"><span>Palafour</span><span class="v">Stollift · <span data-m="471" data-u="up">471 m höjdskillnad</span></span></li></ul>
+
+  <section class="help">
+    <h2>Saknas en trail?</h2>
+    <p>Kartan kommer från OpenStreetMap, en öppen karta som frivilliga håller uppdaterad för hand. Därför kan den vara ofullständig: en trail som öppnat den här säsongen, eller ett namn eller en färg som ändrats, kanske inte finns med än.</p>
+    <p>Du kan hjälpa till att fylla i den med Ripida. När du åker en trail som inte finns på kartan föreslår appen att du namnger den och skickar oss spåret, och vi lägger in den i OpenStreetMap för alla riders. Det funkar i vilken park som helst. Du kan också rätta kartan själv på <a href="https://www.openstreetmap.org/#map=14/45.4569/6.9160">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Åk i Tignes med Ripida</h2>
+    <p>Starta dagen på parkeringen och låt mobilen ligga i fickan. Ripida delar själv upp dagen i runs och liftar, visar vilken trail varje run gick på och tar tid på det. Kartan över Tignes funkar utan täckning.</p>
+    <a class="btn" href="/sv/?ref=parks#inscription">Mejla mig när den släpps</a>
+  </section>
+
+  <h2>Bikeparker i närheten</h2>
+  <ul class="rows"><li><a href="/sv/parks/fr-val-d-isere/">Val-d'Isère</a><span class="v" data-m="3975.4" data-u="k0">4 km</span></li><li><a href="/sv/parks/fr-pralognan-la-vanoise/">Pralognan-la-Vanoise</a><span class="v" data-m="14850.1" data-u="k0">15 km</span></li><li><a href="/sv/parks/fr-peisey-vallandry/">Peisey-Vallandry</a><span class="v" data-m="15943.6" data-u="k0">16 km</span></li><li><a href="/sv/parks/fr-les-arcs/">Les Arcs</a><span class="v" data-m="16777.9" data-u="k0">17 km</span></li></ul>
+
+  <footer>
+    <span>Ripida är en fristående app utan koppling till Tignes. Kartdata © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, per 16 december 2026.</span>
+    <span><a href="/sv/parks/">Alla bikeparker</a> · <a href="/legal.html?lang=sv">Juridisk information och integritet</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

@@ -68,7 +68,7 @@ a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="solo-prefs"><details class="prefs" data-inplace data-labels="{&quot;fr&quot;: &quot;Langue&quot;, &quot;en&quot;: &quot;Language&quot;, &quot;de&quot;: &quot;Sprache&quot;, &quot;it&quot;: &quot;Lingua&quot;, &quot;nl&quot;: &quot;Taal&quot;}"><summary aria-label="Language · English"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>EN</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Language</p><ul class="prefs-langs"><li><a href="?lang=fr" hreflang="fr" lang="fr">Français</a></li><li><a href="?lang=en" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></li><li><a href="?lang=it" hreflang="it" lang="it">Italiano</a></li><li><a href="?lang=nl" hreflang="nl" lang="nl">Nederlands</a></li></ul></div></details></div>
+<div class="solo-prefs"><details class="prefs" data-inplace data-labels="{&quot;fr&quot;: &quot;Langue&quot;, &quot;en&quot;: &quot;Language&quot;, &quot;de&quot;: &quot;Sprache&quot;, &quot;it&quot;: &quot;Lingua&quot;, &quot;nl&quot;: &quot;Taal&quot;, &quot;es&quot;: &quot;Idioma&quot;, &quot;pl&quot;: &quot;Język&quot;, &quot;cs&quot;: &quot;Jazyk&quot;, &quot;sv&quot;: &quot;Språk&quot;, &quot;nb&quot;: &quot;Språk&quot;, &quot;fi&quot;: &quot;Kieli&quot;}"><summary aria-label="Language · English"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>EN</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Language</p><ul class="prefs-langs"><li><a href="?lang=fr" hreflang="fr" lang="fr">Français</a></li><li><a href="?lang=en" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></li><li><a href="?lang=it" hreflang="it" lang="it">Italiano</a></li><li><a href="?lang=nl" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="?lang=es" hreflang="es" lang="es">Español</a></li><li><a href="?lang=pl" hreflang="pl" lang="pl">Polski</a></li><li><a href="?lang=cs" hreflang="cs" lang="cs">Čeština</a></li><li><a href="?lang=sv" hreflang="sv" lang="sv">Svenska</a></li><li><a href="?lang=nb" hreflang="nb" lang="nb">Norsk</a></li><li><a href="?lang=fi" hreflang="fi" lang="fi">Suomi</a></li></ul></div></details></div>
 <main>
   <a class="brand" id="brand" href="/"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 L54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg>RIPIDA</a>
   <div class="num">404</div>
@@ -84,10 +84,16 @@ a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
     fr: { tab: 'Ripida · Page introuvable', title: 'Cette page n’existe pas', body: 'Le lien est peut-être ancien, ou l’adresse mal recopiée.', home: 'Retour à l’accueil', parks: 'Voir les bike parks' },
     de: { tab: 'Ripida · Seite nicht gefunden', title: 'Diese Seite gibt es nicht', body: 'Vielleicht ist der Link veraltet oder die Adresse falsch abgetippt.', home: 'Zur Startseite', parks: 'Zu den Bikeparks' },
     it: { tab: 'Ripida · Pagina non trovata', title: 'Questa pagina non esiste', body: 'Forse il link è vecchio o l’indirizzo è scritto male.', home: 'Torna alla home', parks: 'Vedi i bike park' },
-    nl: { tab: 'Ripida · Pagina niet gevonden', title: 'Deze pagina bestaat niet', body: 'Misschien is de link oud of is het adres verkeerd overgetypt.', home: 'Terug naar de homepage', parks: 'Bekijk de bikeparks' }
+    nl: { tab: 'Ripida · Pagina niet gevonden', title: 'Deze pagina bestaat niet', body: 'Misschien is de link oud of is het adres verkeerd overgetypt.', home: 'Terug naar de homepage', parks: 'Bekijk de bikeparks' },
+    es: {"tab": "Ripida · Página no encontrada", "title": "Esta página no existe", "body": "Puede que el enlace sea antiguo o que la dirección esté mal escrita.", "home": "Volver al inicio", "parks": "Ver los bike parks"},
+    pl: {"tab": "Ripida · Nie ma takiej strony", "title": "Ta strona nie istnieje", "body": "Link może być stary albo w adresie jest literówka.", "home": "Wróć na stronę główną", "parks": "Zobacz bike parki"},
+    cs: {"tab": "Ripida · Stránka nenalezena", "title": "Tahle stránka neexistuje", "body": "Odkaz může být starý, nebo je v adrese překlep.", "home": "Zpět na úvodní stránku", "parks": "Prohlédnout bikeparky"},
+    sv: {"tab": "Ripida · Sidan hittades inte", "title": "Den här sidan finns inte", "body": "Länken kan vara gammal, eller så är adressen felskriven.", "home": "Tillbaka till startsidan", "parks": "Se bikeparkerna"},
+    nb: {"tab": "Ripida · Fant ikke siden", "title": "Denne siden finnes ikke", "body": "Lenken kan være gammel, eller adressen kan være skrevet feil.", "home": "Tilbake til forsiden", "parks": "Se bikeparkene"},
+    fi: {"tab": "Ripida · Sivua ei löytynyt", "title": "Tätä sivua ei ole", "body": "Linkki voi olla vanha tai osoite kirjoitettu väärin.", "home": "Takaisin etusivulle", "parks": "Katso bike parkit"},
   };
-  var codes = ['fr', 'en', 'de', 'it', 'nl'];
-  var pick = function (l) { l = String(l || '').slice(0, 2).toLowerCase(); return codes.indexOf(l) >= 0 ? l : null; };
+  var codes = ['fr', 'en', 'de', 'it', 'nl', 'es', 'pl', 'cs', 'sv', 'nb', 'fi'];
+  var pick = function (l) { l = String(l || '').slice(0, 2).toLowerCase(); if (l === 'no' || l === 'nn') l = 'nb'; return codes.indexOf(l) >= 0 ? l : null; };
   var saved = null;
   try { saved = localStorage.getItem('ripida-lang'); } catch (e) {}
   var inPath = location.pathname.match(/^\/([a-z]{2})\//);
@@ -108,6 +114,6 @@ a:focus-visible{outline:3px solid var(--tx);outline-offset:3px}
   window.addEventListener('ripida-lang', function (e) { if (pick(e.detail)) apply(e.detail); });
 })();
 </script>
-<script src="/prefs.js?v=1803315e"></script>
+<script src="/prefs.js?v=ba41f01f"></script>
 </body>
 </html>

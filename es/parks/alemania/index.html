@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alemania: bike parks, trails y remontes para bicis · Ripida</title>
+<meta name="description" content="Alemania: 16 bike parks, 158 trails oficiales y 22 remontes para bicis. Un mapa de trails por dificultad para cada park.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/es/parks/alemania/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/allemagne/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/germany/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/deutschland/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/germania/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/duitsland/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/alemania/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/niemcy/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/nemecko/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/tyskland/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/tyskland/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/saksa/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/germany/">
+<meta property="og:title" content="Alemania: bike parks, trails y remontes para bicis · Ripida">
+<meta property="og:description" content="Alemania: 16 bike parks, 158 trails oficiales y 22 remontes para bicis. Un mapa de trails por dificultad para cada park.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/es/parks/alemania/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ripida.com/es/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/es/parks/"},{"@type":"ListItem","position":3,"name":"Alemania","item":"https://ripida.com/es/parks/alemania/"}]},{"@type":"CollectionPage","@id":"https://ripida.com/es/parks/alemania/#page","url":"https://ripida.com/es/parks/alemania/","name":"Alemania: bike parks, trails y remontes para bicis · Ripida","description":"Alemania: 16 bike parks, 158 trails oficiales y 22 remontes para bicis. Un mapa de trails por dificultad para cada park.","inLanguage":"es","isPartOf":{"@id":"https://ripida.com/#site"},"mainEntity":{"@type":"ItemList","numberOfItems":16,"itemListElement":[{"@type":"ListItem","position":1,"name":"The Mother Bikepark Winterberg","url":"https://ripida.com/es/parks/de-the-mother-bikepark-winterberg/"},{"@type":"ListItem","position":2,"name":"Geißkopf","url":"https://ripida.com/es/parks/de-geikopf/"},{"@type":"ListItem","position":3,"name":"Green Hill Bikepark","url":"https://ripida.com/es/parks/de-green-hill-bikepark/"},{"@type":"ListItem","position":4,"name":"MTB ZONE Bikepark Willingen","url":"https://ripida.com/es/parks/de-mtb-zone-bikepark-willingen/"},{"@type":"ListItem","position":5,"name":"Ochsenkopf","url":"https://ripida.com/es/parks/de-ochsenkopf/"},{"@type":"ListItem","position":6,"name":"Bikepark Oberhof","url":"https://ripida.com/es/parks/de-bikepark-oberhof/"},{"@type":"ListItem","position":7,"name":"St. Andreasberg","url":"https://ripida.com/es/parks/de-braunlage/"},{"@type":"ListItem","position":8,"name":"Bikepark Albstadt","url":"https://ripida.com/es/parks/de-bikepark-albstadt/"},{"@type":"ListItem","position":9,"name":"Thale","url":"https://ripida.com/es/parks/de-thale/"},{"@type":"ListItem","position":10,"name":"Black Mountain Elstra","url":"https://ripida.com/es/parks/de-black-mountain-elstra/"},{"@type":"ListItem","position":11,"name":"Schöneck","url":"https://ripida.com/es/parks/de-schoneck/"},{"@type":"ListItem","position":12,"name":"Arber","url":"https://ripida.com/es/parks/de-arber/"},{"@type":"ListItem","position":13,"name":"Silbersattel Steinach","url":"https://ripida.com/es/parks/de-silbersattel-steinach/"},{"@type":"ListItem","position":14,"name":"Bikepark Hahnenklee","url":"https://ripida.com/es/parks/de-bikepark-hahnenklee/"},{"@type":"ListItem","position":15,"name":"Osternohe","url":"https://ripida.com/es/parks/de-schnaittach/"},{"@type":"ListItem","position":16,"name":"Oberammergau","url":"https://ripida.com/es/parks/de-oberammergau/"}]}}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/es/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menú</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menú">
+      <a class="nav-plus bp1080" href="/es/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/es/#fonctionnement">Cómo funciona</a>
+      <a href="/es/app/">La app</a>
+      <a href="/es/crew/">Crew</a>
+      <a href="/es/parks/" aria-current="page">Bike parks</a>
+      <a class="nav-cta" href="/es/#inscription">Avísame</a>
+      <details class="prefs"><summary aria-label="Idioma y unidades · Español"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>ES</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Idioma</p><ul class="prefs-langs"><li><a href="/fr/parks/allemagne/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/germany/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/deutschland/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/germania/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/duitsland/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/alemania/" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="/pl/parks/niemcy/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/nemecko/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/tyskland/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/tyskland/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/saksa/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unidades</p><div class="prefs-seg" role="group" aria-label="Unidades"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/es/">Inicio</a></li><li><a href="/es/parks/">Bike parks</a></li><li>Alemania</li></ol>
+  <p class="kicker">bike parks</p>
+  <h1>Alemania</h1>
+  <ul class="facts">
+    <li><b>16</b><span>bike parks</span></li>
+    <li><b>158</b><span>trails oficiales</span></li>
+    <li><b data-m="147956.5" data-u="n0">148</b><span data-m="0" data-u="lbl">km de trails</span></li>
+  </ul>
+  <p class="intro">Los bike parks más grandes del país, por número de trails oficiales: The Mother Bikepark Winterberg (39), Geißkopf (24), Green Hill Bikepark (16).</p>
+  <div class="map cmap" id="cmap" hidden data-t="{&quot;all&quot;:&quot;Todo el país&quot;,&quot;hint&quot;:&quot;Usa dos dedos para mover el mapa&quot;,&quot;zin&quot;:&quot;Acercar&quot;,&quot;zout&quot;:&quot;Alejar&quot;,&quot;open&quot;:&quot;Abrir el park&quot;,&quot;trails&quot;:&quot;{n} trails&quot;}" data-tiles="{&quot;pm&quot;:&quot;/country-tiles/de.pmtiles&quot;,&quot;z&quot;:[3,7],&quot;b&quot;:[45.78662,0.06027,53.50815,22.42133],&quot;lang&quot;:&quot;es&quot;}" data-parks="[{&quot;id&quot;:&quot;de-the-mother-bikepark-winterberg&quot;,&quot;n&quot;:&quot;The Mother Bikepark Winterberg&quot;,&quot;a&quot;:51.1843,&quot;o&quot;:8.5053,&quot;t&quot;:39,&quot;s&quot;:&quot;Skiliftkarussell Winterberg, Hochsauerlandkreis&quot;,&quot;km&quot;:22.88,&quot;l&quot;:&quot;3 remontes para bicis&quot;},{&quot;id&quot;:&quot;de-geikopf&quot;,&quot;n&quot;:&quot;Geißkopf&quot;,&quot;a&quot;:48.9284,&quot;o&quot;:13.0416,&quot;t&quot;:24,&quot;s&quot;:&quot;Landkreis Regen&quot;,&quot;km&quot;:28.99,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-green-hill-bikepark&quot;,&quot;n&quot;:&quot;Green Hill Bikepark&quot;,&quot;a&quot;:51.236,&quot;o&quot;:8.3526,&quot;t&quot;:16,&quot;s&quot;:&quot;Schmallenberg, Hochsauerlandkreis&quot;,&quot;km&quot;:15.17,&quot;l&quot;:&quot;2 remontes para bicis&quot;},{&quot;id&quot;:&quot;de-mtb-zone-bikepark-willingen&quot;,&quot;n&quot;:&quot;MTB ZONE Bikepark Willingen&quot;,&quot;a&quot;:51.2848,&quot;o&quot;:8.5985,&quot;t&quot;:11,&quot;s&quot;:&quot;Skigebiet Willingen, Willingen (Upland), Landkreis Waldeck-Frankenberg&quot;,&quot;km&quot;:15.95,&quot;l&quot;:&quot;2 remontes para bicis&quot;},{&quot;id&quot;:&quot;de-ochsenkopf&quot;,&quot;n&quot;:&quot;Ochsenkopf&quot;,&quot;a&quot;:50.022,&quot;o&quot;:11.8147,&quot;t&quot;:10,&quot;s&quot;:&quot;Landkreis Bayreuth&quot;,&quot;km&quot;:13.65,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-bikepark-oberhof&quot;,&quot;n&quot;:&quot;Bikepark Oberhof&quot;,&quot;a&quot;:50.7122,&quot;o&quot;:10.7075,&quot;t&quot;:8,&quot;s&quot;:&quot;LOTTO Thüringen SNOWPARK Oberhof, Landkreis Schmalkalden-Meiningen&quot;,&quot;km&quot;:5.9,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-braunlage&quot;,&quot;n&quot;:&quot;St. Andreasberg&quot;,&quot;a&quot;:51.7056,&quot;o&quot;:10.5228,&quot;t&quot;:7,&quot;s&quot;:&quot;Landkreis Goslar&quot;,&quot;km&quot;:7.89,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-bikepark-albstadt&quot;,&quot;n&quot;:&quot;Bikepark Albstadt&quot;,&quot;a&quot;:48.2426,&quot;o&quot;:9.0274,&quot;t&quot;:7,&quot;s&quot;:&quot;Wintersportverein Tailfingen e. V., Zollernalbkreis&quot;,&quot;km&quot;:1.58,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-thale&quot;,&quot;n&quot;:&quot;Thale&quot;,&quot;a&quot;:51.742,&quot;o&quot;:11.0217,&quot;t&quot;:5,&quot;s&quot;:&quot;Landkreis Harz&quot;,&quot;km&quot;:7.15,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-black-mountain-elstra&quot;,&quot;n&quot;:&quot;Black Mountain Elstra&quot;,&quot;a&quot;:51.213,&quot;o&quot;:14.129,&quot;t&quot;:5,&quot;s&quot;:&quot;Landkreis Bautzen&quot;,&quot;km&quot;:4.84,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-schoneck&quot;,&quot;n&quot;:&quot;Schöneck&quot;,&quot;a&quot;:50.388,&quot;o&quot;:12.341,&quot;t&quot;:5,&quot;s&quot;:&quot;Vogtlandkreis&quot;,&quot;km&quot;:4.77,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-arber&quot;,&quot;n&quot;:&quot;Arber&quot;,&quot;a&quot;:49.1277,&quot;o&quot;:13.1381,&quot;t&quot;:5,&quot;s&quot;:&quot;Landkreis Regen&quot;,&quot;km&quot;:4.44,&quot;l&quot;:&quot;2 remontes para bicis&quot;},{&quot;id&quot;:&quot;de-silbersattel-steinach&quot;,&quot;n&quot;:&quot;Silbersattel Steinach&quot;,&quot;a&quot;:50.434,&quot;o&quot;:11.135,&quot;t&quot;:4,&quot;s&quot;:&quot;Landkreis Sonneberg&quot;,&quot;km&quot;:5.35,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-bikepark-hahnenklee&quot;,&quot;n&quot;:&quot;Bikepark Hahnenklee&quot;,&quot;a&quot;:51.8578,&quot;o&quot;:10.3533,&quot;t&quot;:4,&quot;s&quot;:&quot;ErlebnisBocksBerg Hahnenklee, Goslar, Landkreis Goslar&quot;,&quot;km&quot;:4.12,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-schnaittach&quot;,&quot;n&quot;:&quot;Osternohe&quot;,&quot;a&quot;:49.5841,&quot;o&quot;:11.378,&quot;t&quot;:4,&quot;s&quot;:&quot;Landkreis Nürnberger Land&quot;,&quot;km&quot;:2.67,&quot;l&quot;:&quot;1 remonte para bicis&quot;},{&quot;id&quot;:&quot;de-oberammergau&quot;,&quot;n&quot;:&quot;Oberammergau&quot;,&quot;a&quot;:47.59,&quot;o&quot;:11.035,&quot;t&quot;:4,&quot;s&quot;:&quot;Kolbensattel, Landkreis Garmisch-Partenkirchen&quot;,&quot;km&quot;:2.59,&quot;l&quot;:&quot;2 remontes para bicis&quot;}]"><div class="map-stage"><div class="map-view"></div></div></div>
+  <p class="note cmap-note" hidden>Cada punto es un bike park, más grande cuantos más trails tiene. Toca un punto para ver sus cifras y su página.</p>
+
+  <h2>El país de un vistazo</h2>
+  <p class="brief"><a href="/es/parks/de-geikopf/">Geißkopf</a> es el que tiene más kilómetros de trails: <span data-m="28991.3" data-u="kt">29,0 km</span> en 24 trails oficiales. El park más alto es <a href="/es/parks/de-arber/">Arber</a>, con trails que salen a <span data-m="1140" data-u="w">1140 m</span>. El trail con más desnivel es Enduro 1, en <a href="/es/parks/de-geikopf/">Geißkopf</a>: <span data-m="260" data-u="w">260 m</span> en <span data-m="2609.8" data-u="d">2,6 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1140" data-u="w">1140 m</span></b><span>salida más alta</span></li><li><b><span data-m="260" data-u="w">260 m</span></b><span>mayor desnivel</span></li><li><b><span data-m="3845.9" data-u="d">3,8 km</span></b><span>trail más largo</span></li></ul>
+  <p class="mix-h">Trails por dificultad</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.2438;--c:#30D158"></span><span class="" style="flex:0.3289;--c:#0A84FF"></span><span class="" style="flex:0.2049;--c:#FF453A"></span><span class="dark" style="flex:0.1063;--c:#0B0B0C"></span><span class="" style="flex:0.1161;--c:#00E5FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Verde</span><span class="v"><span data-m="36073.5" data-u="kt">36,1 km</span> · 24 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Azul</span><span class="v"><span data-m="48665.9" data-u="kt">48,7 km</span> · 33 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rojo</span><span class="v"><span data-m="30314.8" data-u="kt">30,3 km</span> · 20 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Negro</span><span class="v"><span data-m="15731.7" data-u="kt">15,7 km</span> · 11 %</span></li><li><span class="dot" style="--c:#00E5FF"></span><span>Sin dificultad</span><span class="v"><span data-m="17170.6" data-u="kt">17,2 km</span> · 12 %</span></li></ul>
+
+  <h2>Las bajadas con más desnivel del país</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Enduro 1</span><span class="v"><span data-m="2609.8" data-u="d">2,6 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.5 6.3L4.9 6.6L7.4 7.2L9.8 7.9L12.3 8.5L14.8 9.1L17.2 9.7L19.7 10.2L22.2 10.7L24.6 11.2L27.1 11.8L29.5 12.6L32.0 13.4L34.5 14.1L36.9 14.8L39.4 15.4L41.8 16.2L44.3 17.0L46.8 18.1L49.2 19.4L51.7 20.8L54.2 22.2L56.6 23.6L59.1 25.0L61.5 26.3L64.0 27.4L66.5 28.4L68.9 29.2L71.4 29.9L73.8 30.4L76.3 30.8L78.8 31.2L81.2 31.5L83.7 31.9L86.2 32.3L88.6 32.8L91.1 33.2L93.5 33.7L96.0 34.3L98.5 35.1L100.9 35.9L103.4 36.8L105.8 37.7L108.3 38.6L110.8 39.4L113.2 40.1L115.7 40.7L118.2 41.2L120.6 41.6L123.1 42.0L125.5 42.4L128.0 42.7L130.5 43.1L132.9 43.6L135.4 44.1L137.8 44.8L140.3 45.5L142.8 46.1L145.2 46.7L147.7 47.2L150.2 47.8L152.6 48.3L155.1 48.8L157.5 49.2L160.0 49.6L162.5 50.0L164.9 50.5L167.4 51.1L169.8 51.9L172.3 52.9L174.8 54.1L177.2 55.2L179.7 56.3L182.2 57.2L184.6 57.9L187.1 58.3L189.5 58.6L192.0 58.7L194.5 58.8L196.9 58.9L199.4 59.1L201.8 59.4L204.3 59.9L206.8 60.4L209.2 61.0L211.7 61.7L214.2 62.3L216.6 62.9L219.1 63.4L221.5 63.9L224.0 64.2L226.5 64.5L228.9 64.8L231.4 65.1L233.8 65.5L236.3 66.1L238.8 66.9L241.2 67.8L243.7 68.7L246.2 69.6L248.6 70.4L251.1 71.0L253.5 71.6L256.0 72.1L258.5 72.5L260.9 72.9L263.4 73.2L265.8 73.7L268.3 74.1L270.8 74.6L273.2 75.2L275.7 75.7L278.2 76.2L280.6 76.6L283.1 77.1L285.5 77.6L288.0 78.3L290.5 79.1L292.9 80.2L295.4 81.2L297.8 82.3L300.3 83.4L302.8 84.5L305.2 85.5L307.7 86.6L310.2 87.5L312.6 88.5L315.1 89.3L317.5 89.7L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L2.5 6.3L4.9 6.6L7.4 7.2L9.8 7.9L12.3 8.5L14.8 9.1L17.2 9.7L19.7 10.2L22.2 10.7L24.6 11.2L27.1 11.8L29.5 12.6L32.0 13.4L34.5 14.1L36.9 14.8L39.4 15.4L41.8 16.2L44.3 17.0L46.8 18.1L49.2 19.4L51.7 20.8L54.2 22.2L56.6 23.6L59.1 25.0L61.5 26.3L64.0 27.4L66.5 28.4L68.9 29.2L71.4 29.9L73.8 30.4L76.3 30.8L78.8 31.2L81.2 31.5L83.7 31.9L86.2 32.3L88.6 32.8L91.1 33.2L93.5 33.7L96.0 34.3L98.5 35.1L100.9 35.9L103.4 36.8L105.8 37.7L108.3 38.6L110.8 39.4L113.2 40.1L115.7 40.7L118.2 41.2L120.6 41.6L123.1 42.0L125.5 42.4L128.0 42.7L130.5 43.1L132.9 43.6L135.4 44.1L137.8 44.8L140.3 45.5L142.8 46.1L145.2 46.7L147.7 47.2L150.2 47.8L152.6 48.3L155.1 48.8L157.5 49.2L160.0 49.6L162.5 50.0L164.9 50.5L167.4 51.1L169.8 51.9L172.3 52.9L174.8 54.1L177.2 55.2L179.7 56.3L182.2 57.2L184.6 57.9L187.1 58.3L189.5 58.6L192.0 58.7L194.5 58.8L196.9 58.9L199.4 59.1L201.8 59.4L204.3 59.9L206.8 60.4L209.2 61.0L211.7 61.7L214.2 62.3L216.6 62.9L219.1 63.4L221.5 63.9L224.0 64.2L226.5 64.5L228.9 64.8L231.4 65.1L233.8 65.5L236.3 66.1L238.8 66.9L241.2 67.8L243.7 68.7L246.2 69.6L248.6 70.4L251.1 71.0L253.5 71.6L256.0 72.1L258.5 72.5L260.9 72.9L263.4 73.2L265.8 73.7L268.3 74.1L270.8 74.6L273.2 75.2L275.7 75.7L278.2 76.2L280.6 76.6L283.1 77.1L285.5 77.6L288.0 78.3L290.5 79.1L292.9 80.2L295.4 81.2L297.8 82.3L300.3 83.4L302.8 84.5L305.2 85.5L307.7 86.6L310.2 87.5L312.6 88.5L315.1 89.3L317.5 89.7L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><a href="/es/parks/de-geikopf/">Geißkopf</a> · <span data-m="1090" data-u="w">1090 m</span> → <span data-m="840" data-u="w">840 m</span> · <span data-m="260" data-u="w">260 m</span> de desnivel</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Willing Country Flow Trail</span><span class="v"><span data-m="3491.9" data-u="d">3,5 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L1.8 6.3L3.7 6.6L5.5 7.2L7.4 7.9L9.2 8.6L11.0 9.2L12.9 9.4L14.7 9.7L16.6 10.0L18.4 10.4L20.2 10.8L22.1 11.5L23.9 12.1L25.7 12.4L27.6 12.8L29.4 13.2L31.3 13.6L33.1 13.9L34.9 14.3L36.8 14.7L38.6 15.1L40.5 15.5L42.3 16.0L44.1 16.5L46.0 17.0L47.8 17.4L49.7 17.8L51.5 18.0L53.3 18.2L55.2 18.4L57.0 18.5L58.9 18.8L60.7 19.1L62.5 19.3L64.4 19.5L66.2 19.8L68.0 20.0L69.9 20.2L71.7 20.4L73.6 20.4L75.4 20.4L77.2 20.4L79.1 20.6L80.9 20.7L82.8 21.0L84.6 21.3L86.4 21.7L88.3 22.0L90.1 22.4L92.0 22.8L93.8 23.3L95.6 23.9L97.5 24.7L99.3 25.6L101.1 26.7L103.0 27.8L104.8 29.0L106.7 30.0L108.5 31.1L110.3 31.8L112.2 32.5L114.0 33.0L115.9 33.5L117.7 33.8L119.5 34.2L121.4 34.4L123.2 34.6L125.1 34.7L126.9 35.0L128.7 35.3L130.6 35.7L132.4 36.1L134.3 36.5L136.1 36.9L137.9 37.4L139.8 37.8L141.6 38.5L143.4 39.0L145.3 39.6L147.1 40.2L149.0 40.8L150.8 41.3L152.6 41.9L154.5 42.4L156.3 42.9L158.2 43.4L160.0 44.0L161.8 44.4L163.7 44.9L165.5 45.5L167.4 46.0L169.2 46.6L171.0 47.3L172.9 47.8L174.7 48.5L176.6 49.2L178.4 50.0L180.2 50.6L182.1 51.3L183.9 52.1L185.7 52.9L187.6 53.8L189.4 54.9L191.3 55.8L193.1 56.7L194.9 57.3L196.8 57.8L198.6 58.1L200.5 58.6L202.3 59.1L204.1 59.7L206.0 60.5L207.8 61.2L209.7 62.1L211.5 63.0L213.3 63.8L215.2 64.4L217.0 64.9L218.9 65.3L220.7 65.7L222.5 66.3L224.4 67.1L226.2 67.9L228.0 68.6L229.9 69.2L231.7 69.8L233.6 70.1L235.4 70.6L237.2 71.0L239.1 71.3L240.9 71.7L242.8 72.1L244.6 72.5L246.4 72.9L248.3 73.3L250.1 73.7L252.0 74.2L253.8 74.8L255.6 75.3L257.5 75.8L259.3 76.3L261.1 76.9L263.0 77.4L264.8 77.8L266.7 78.0L268.5 78.2L270.3 78.3L272.2 78.4L274.0 78.7L275.9 79.0L277.7 79.6L279.5 80.2L281.4 80.7L283.2 81.3L285.1 82.0L286.9 82.7L288.7 83.3L290.6 83.8L292.4 84.4L294.3 85.0L296.1 85.6L297.9 86.2L299.8 86.9L301.6 87.5L303.4 87.9L305.3 88.1L307.1 88.2L309.0 88.2L310.8 88.3L312.6 88.5L314.5 88.9L316.3 89.4L318.2 89.7L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L1.8 6.3L3.7 6.6L5.5 7.2L7.4 7.9L9.2 8.6L11.0 9.2L12.9 9.4L14.7 9.7L16.6 10.0L18.4 10.4L20.2 10.8L22.1 11.5L23.9 12.1L25.7 12.4L27.6 12.8L29.4 13.2L31.3 13.6L33.1 13.9L34.9 14.3L36.8 14.7L38.6 15.1L40.5 15.5L42.3 16.0L44.1 16.5L46.0 17.0L47.8 17.4L49.7 17.8L51.5 18.0L53.3 18.2L55.2 18.4L57.0 18.5L58.9 18.8L60.7 19.1L62.5 19.3L64.4 19.5L66.2 19.8L68.0 20.0L69.9 20.2L71.7 20.4L73.6 20.4L75.4 20.4L77.2 20.4L79.1 20.6L80.9 20.7L82.8 21.0L84.6 21.3L86.4 21.7L88.3 22.0L90.1 22.4L92.0 22.8L93.8 23.3L95.6 23.9L97.5 24.7L99.3 25.6L101.1 26.7L103.0 27.8L104.8 29.0L106.7 30.0L108.5 31.1L110.3 31.8L112.2 32.5L114.0 33.0L115.9 33.5L117.7 33.8L119.5 34.2L121.4 34.4L123.2 34.6L125.1 34.7L126.9 35.0L128.7 35.3L130.6 35.7L132.4 36.1L134.3 36.5L136.1 36.9L137.9 37.4L139.8 37.8L141.6 38.5L143.4 39.0L145.3 39.6L147.1 40.2L149.0 40.8L150.8 41.3L152.6 41.9L154.5 42.4L156.3 42.9L158.2 43.4L160.0 44.0L161.8 44.4L163.7 44.9L165.5 45.5L167.4 46.0L169.2 46.6L171.0 47.3L172.9 47.8L174.7 48.5L176.6 49.2L178.4 50.0L180.2 50.6L182.1 51.3L183.9 52.1L185.7 52.9L187.6 53.8L189.4 54.9L191.3 55.8L193.1 56.7L194.9 57.3L196.8 57.8L198.6 58.1L200.5 58.6L202.3 59.1L204.1 59.7L206.0 60.5L207.8 61.2L209.7 62.1L211.5 63.0L213.3 63.8L215.2 64.4L217.0 64.9L218.9 65.3L220.7 65.7L222.5 66.3L224.4 67.1L226.2 67.9L228.0 68.6L229.9 69.2L231.7 69.8L233.6 70.1L235.4 70.6L237.2 71.0L239.1 71.3L240.9 71.7L242.8 72.1L244.6 72.5L246.4 72.9L248.3 73.3L250.1 73.7L252.0 74.2L253.8 74.8L255.6 75.3L257.5 75.8L259.3 76.3L261.1 76.9L263.0 77.4L264.8 77.8L266.7 78.0L268.5 78.2L270.3 78.3L272.2 78.4L274.0 78.7L275.9 79.0L277.7 79.6L279.5 80.2L281.4 80.7L283.2 81.3L285.1 82.0L286.9 82.7L288.7 83.3L290.6 83.8L292.4 84.4L294.3 85.0L296.1 85.6L297.9 86.2L299.8 86.9L301.6 87.5L303.4 87.9L305.3 88.1L307.1 88.2L309.0 88.2L310.8 88.3L312.6 88.5L314.5 88.9L316.3 89.4L318.2 89.7L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><a href="/es/parks/de-mtb-zone-bikepark-willingen/">MTB ZONE Bikepark Willingen</a> · <span data-m="840" data-u="w">840 m</span> → <span data-m="590" data-u="w">590 m</span> · <span data-m="250" data-u="w">250 m</span> de desnivel</p></li><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Geißkopf Flowtrail</span><span class="v"><span data-m="3791.7" data-u="d">3,8 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.4L1.7 6.2L3.4 6.2L5.1 6.1L6.8 6.0L8.5 6.1L10.2 6.3L11.9 6.5L13.5 6.9L15.2 7.3L16.9 7.7L18.6 8.2L20.3 8.7L22.0 9.2L23.7 9.5L25.4 10.0L27.1 10.3L28.8 10.6L30.5 10.9L32.2 11.2L33.9 11.4L35.6 11.7L37.2 11.9L38.9 12.2L40.6 12.4L42.3 12.8L44.0 13.0L45.7 13.4L47.4 13.8L49.1 14.3L50.8 14.7L52.5 15.2L54.2 15.6L55.9 16.2L57.6 16.8L59.3 17.6L61.0 18.4L62.6 19.5L64.3 20.4L66.0 20.9L67.7 21.4L69.4 22.0L71.1 22.6L72.8 23.2L74.5 24.3L76.2 25.3L77.9 26.1L79.6 27.0L81.3 27.6L83.0 28.1L84.7 28.6L86.3 29.1L88.0 29.6L89.7 30.2L91.4 30.8L93.1 31.3L94.8 31.7L96.5 32.1L98.2 32.5L99.9 32.8L101.6 33.2L103.3 33.7L105.0 34.1L106.7 34.4L108.4 34.8L110.1 35.1L111.7 35.4L113.4 35.7L115.1 36.0L116.8 36.5L118.5 36.9L120.2 37.6L121.9 38.3L123.6 39.2L125.3 40.1L127.0 40.9L128.7 41.6L130.4 42.1L132.1 42.6L133.8 43.1L135.4 43.5L137.1 44.0L138.8 44.5L140.5 44.9L142.2 45.2L143.9 45.6L145.6 45.9L147.3 46.4L149.0 46.8L150.7 47.4L152.4 48.0L154.1 48.7L155.8 49.3L157.5 49.8L159.2 50.3L160.8 50.9L162.5 51.3L164.2 51.9L165.9 52.6L167.6 53.1L169.3 53.3L171.0 53.5L172.7 53.6L174.4 53.7L176.1 54.1L177.8 54.8L179.5 55.8L181.2 56.8L182.9 58.0L184.6 59.1L186.2 59.9L187.9 60.5L189.6 60.9L191.3 61.1L193.0 61.1L194.7 61.1L196.4 61.0L198.1 61.0L199.8 61.1L201.5 61.2L203.2 61.4L204.9 61.7L206.6 61.9L208.3 62.1L209.9 62.4L211.6 62.8L213.3 63.3L215.0 64.0L216.7 64.9L218.4 65.8L220.1 66.7L221.8 67.4L223.5 67.9L225.2 68.4L226.9 68.9L228.6 69.1L230.3 69.3L232.0 69.6L233.7 69.7L235.3 69.8L237.0 70.1L238.7 70.6L240.4 71.1L242.1 71.8L243.8 72.5L245.5 73.1L247.2 73.7L248.9 74.1L250.6 74.3L252.3 74.5L254.0 74.5L255.7 74.5L257.4 74.3L259.0 74.3L260.7 74.3L262.4 74.4L264.1 74.6L265.8 74.9L267.5 75.4L269.2 75.9L270.9 76.4L272.6 76.9L274.3 77.3L276.0 77.7L277.7 78.2L279.4 78.6L281.1 78.9L282.8 79.4L284.4 79.9L286.1 80.3L287.8 80.7L289.5 81.0L291.2 80.9L292.9 81.0L294.6 81.0L296.3 81.2L298.0 81.6L299.7 82.1L301.4 82.6L303.1 83.3L304.8 84.1L306.5 84.8L308.1 85.6L309.8 86.4L311.5 87.2L313.2 87.9L314.9 88.6L316.6 89.3L318.3 89.6L320.0 90.0L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.4L1.7 6.2L3.4 6.2L5.1 6.1L6.8 6.0L8.5 6.1L10.2 6.3L11.9 6.5L13.5 6.9L15.2 7.3L16.9 7.7L18.6 8.2L20.3 8.7L22.0 9.2L23.7 9.5L25.4 10.0L27.1 10.3L28.8 10.6L30.5 10.9L32.2 11.2L33.9 11.4L35.6 11.7L37.2 11.9L38.9 12.2L40.6 12.4L42.3 12.8L44.0 13.0L45.7 13.4L47.4 13.8L49.1 14.3L50.8 14.7L52.5 15.2L54.2 15.6L55.9 16.2L57.6 16.8L59.3 17.6L61.0 18.4L62.6 19.5L64.3 20.4L66.0 20.9L67.7 21.4L69.4 22.0L71.1 22.6L72.8 23.2L74.5 24.3L76.2 25.3L77.9 26.1L79.6 27.0L81.3 27.6L83.0 28.1L84.7 28.6L86.3 29.1L88.0 29.6L89.7 30.2L91.4 30.8L93.1 31.3L94.8 31.7L96.5 32.1L98.2 32.5L99.9 32.8L101.6 33.2L103.3 33.7L105.0 34.1L106.7 34.4L108.4 34.8L110.1 35.1L111.7 35.4L113.4 35.7L115.1 36.0L116.8 36.5L118.5 36.9L120.2 37.6L121.9 38.3L123.6 39.2L125.3 40.1L127.0 40.9L128.7 41.6L130.4 42.1L132.1 42.6L133.8 43.1L135.4 43.5L137.1 44.0L138.8 44.5L140.5 44.9L142.2 45.2L143.9 45.6L145.6 45.9L147.3 46.4L149.0 46.8L150.7 47.4L152.4 48.0L154.1 48.7L155.8 49.3L157.5 49.8L159.2 50.3L160.8 50.9L162.5 51.3L164.2 51.9L165.9 52.6L167.6 53.1L169.3 53.3L171.0 53.5L172.7 53.6L174.4 53.7L176.1 54.1L177.8 54.8L179.5 55.8L181.2 56.8L182.9 58.0L184.6 59.1L186.2 59.9L187.9 60.5L189.6 60.9L191.3 61.1L193.0 61.1L194.7 61.1L196.4 61.0L198.1 61.0L199.8 61.1L201.5 61.2L203.2 61.4L204.9 61.7L206.6 61.9L208.3 62.1L209.9 62.4L211.6 62.8L213.3 63.3L215.0 64.0L216.7 64.9L218.4 65.8L220.1 66.7L221.8 67.4L223.5 67.9L225.2 68.4L226.9 68.9L228.6 69.1L230.3 69.3L232.0 69.6L233.7 69.7L235.3 69.8L237.0 70.1L238.7 70.6L240.4 71.1L242.1 71.8L243.8 72.5L245.5 73.1L247.2 73.7L248.9 74.1L250.6 74.3L252.3 74.5L254.0 74.5L255.7 74.5L257.4 74.3L259.0 74.3L260.7 74.3L262.4 74.4L264.1 74.6L265.8 74.9L267.5 75.4L269.2 75.9L270.9 76.4L272.6 76.9L274.3 77.3L276.0 77.7L277.7 78.2L279.4 78.6L281.1 78.9L282.8 79.4L284.4 79.9L286.1 80.3L287.8 80.7L289.5 81.0L291.2 80.9L292.9 81.0L294.6 81.0L296.3 81.2L298.0 81.6L299.7 82.1L301.4 82.6L303.1 83.3L304.8 84.1L306.5 84.8L308.1 85.6L309.8 86.4L311.5 87.2L313.2 87.9L314.9 88.6L316.6 89.3L318.3 89.6L320.0 90.0" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><a href="/es/parks/de-geikopf/">Geißkopf</a> · <span data-m="1100" data-u="w">1100 m</span> → <span data-m="840" data-u="w">840 m</span> · <span data-m="250" data-u="w">250 m</span> de desnivel</p></li></ul>
+  <p class="note">Altitudes de un modelo de terreno abierto (Terrain Tiles), con unos diez metros de precisión.</p>
+
+  <style>.artlink{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:28px 0 0;padding:16px 20px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);color:var(--tx);text-decoration:none}.artlink span{color:var(--run);font:800 15px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase}.artlink b{flex:1 1 220px;font-size:18px}.artlink svg{color:var(--run);flex:none}.artlink:hover{box-shadow:inset 0 0 0 1px var(--run)}</style><a class="artlink" href="/es/bike-parks-mas-grandes-alemania/"><span>Clasificación</span><b>Los bike parks más grandes de Alemania</b><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+  <h2>Los parks</h2>
+  <ul class="pcards"><li data-id="de-the-mother-bikepark-winterberg"><a href="/es/parks/de-the-mother-bikepark-winterberg/"><img src="/maps/de-the-mother-bikepark-winterberg-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">The Mother Bikepark Winterberg</span><span class="pc-v">39 trails</span><small>Skiliftkarussell Winterberg, Hochsauerlandkreis · <span data-m="22879" data-u="kt">22,9 km</span> · 3 remontes para bicis</small></a></li><li data-id="de-geikopf"><a href="/es/parks/de-geikopf/"><img src="/maps/de-geikopf-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Geißkopf</span><span class="pc-v">24 trails</span><small>Landkreis Regen · <span data-m="28991.3" data-u="kt">29,0 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-green-hill-bikepark"><a href="/es/parks/de-green-hill-bikepark/"><img src="/maps/de-green-hill-bikepark-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Green Hill Bikepark</span><span class="pc-v">16 trails</span><small>Schmallenberg, Hochsauerlandkreis · <span data-m="15171.2" data-u="kt">15,2 km</span> · 2 remontes para bicis</small></a></li><li data-id="de-mtb-zone-bikepark-willingen"><a href="/es/parks/de-mtb-zone-bikepark-willingen/"><img src="/maps/de-mtb-zone-bikepark-willingen-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">MTB ZONE Bikepark Willingen</span><span class="pc-v">11 trails</span><small>Skigebiet Willingen, Willingen (Upland), Landkreis Waldeck-Frankenberg · <span data-m="15945.7" data-u="kt">15,9 km</span> · 2 remontes para bicis</small></a></li><li data-id="de-ochsenkopf"><a href="/es/parks/de-ochsenkopf/"><img src="/maps/de-ochsenkopf-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Ochsenkopf</span><span class="pc-v">10 trails</span><small>Landkreis Bayreuth · <span data-m="13654.8" data-u="kt">13,7 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-bikepark-oberhof"><a href="/es/parks/de-bikepark-oberhof/"><img src="/maps/de-bikepark-oberhof-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Bikepark Oberhof</span><span class="pc-v">8 trails</span><small>LOTTO Thüringen SNOWPARK Oberhof, Landkreis Schmalkalden-Meiningen · <span data-m="5903.9" data-u="kt">5,9 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-braunlage"><a href="/es/parks/de-braunlage/"><img src="/maps/de-braunlage-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">St. Andreasberg</span><span class="pc-v">7 trails</span><small>Landkreis Goslar · <span data-m="7885.4" data-u="kt">7,9 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-bikepark-albstadt"><a href="/es/parks/de-bikepark-albstadt/"><img src="/maps/de-bikepark-albstadt-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Bikepark Albstadt</span><span class="pc-v">7 trails</span><small>Wintersportverein Tailfingen e. V., Zollernalbkreis · <span data-m="1583.7" data-u="kt">1,6 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-thale"><a href="/es/parks/de-thale/"><img src="/maps/de-thale-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Thale</span><span class="pc-v">5 trails</span><small>Landkreis Harz · <span data-m="7153" data-u="kt">7,2 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-black-mountain-elstra"><a href="/es/parks/de-black-mountain-elstra/"><img src="/maps/de-black-mountain-elstra-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Black Mountain Elstra</span><span class="pc-v">5 trails</span><small>Landkreis Bautzen · <span data-m="4835.6" data-u="kt">4,8 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-schoneck"><a href="/es/parks/de-schoneck/"><img src="/maps/de-schoneck-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Schöneck</span><span class="pc-v">5 trails</span><small>Vogtlandkreis · <span data-m="4772.4" data-u="kt">4,8 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-arber"><a href="/es/parks/de-arber/"><img src="/maps/de-arber-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Arber</span><span class="pc-v">5 trails</span><small>Landkreis Regen · <span data-m="4442.5" data-u="kt">4,4 km</span> · 2 remontes para bicis</small></a></li><li data-id="de-silbersattel-steinach"><a href="/es/parks/de-silbersattel-steinach/"><img src="/maps/de-silbersattel-steinach-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Silbersattel Steinach</span><span class="pc-v">4 trails</span><small>Landkreis Sonneberg · <span data-m="5353.3" data-u="kt">5,4 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-bikepark-hahnenklee"><a href="/es/parks/de-bikepark-hahnenklee/"><img src="/maps/de-bikepark-hahnenklee-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Bikepark Hahnenklee</span><span class="pc-v">4 trails</span><small>ErlebnisBocksBerg Hahnenklee, Goslar, Landkreis Goslar · <span data-m="4120.9" data-u="kt">4,1 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-schnaittach"><a href="/es/parks/de-schnaittach/"><img src="/maps/de-schnaittach-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Osternohe</span><span class="pc-v">4 trails</span><small>Landkreis Nürnberger Land · <span data-m="2673.3" data-u="kt">2,7 km</span> · 1 remonte para bicis</small></a></li><li data-id="de-oberammergau"><a href="/es/parks/de-oberammergau/"><img src="/maps/de-oberammergau-thumb.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><span class="pc-n">Oberammergau</span><span class="pc-v">4 trails</span><small>Kolbensattel, Landkreis Garmisch-Partenkirchen · <span data-m="2590.5" data-u="kt">2,6 km</span> · 2 remontes para bicis</small></a></li></ul>
+  <p class="note">Del más grande al más pequeño, por número de trails oficiales.</p>
+
+  <section class="app">
+    <h2>Rueda con Ripida</h2>
+    <p>Empieza el día en el parking y deja el móvil en el bolsillo. Ripida divide el día en runs y remontes, te dice en qué trail fue cada run y lo cronometra. Los mapas de los parks funcionan sin cobertura.</p>
+    <a class="btn" href="/es/?ref=parks#inscription">Escríbeme cuando salga</a>
+  </section>
+
+  <h2>Otros países</h2>
+  <ul class="ctry"><li><a href="/es/parks/francia/">Francia <span>67</span></a></li><li><a href="/es/parks/italia/">Italia <span>34</span></a></li><li><a href="/es/parks/austria/">Austria <span>33</span></a></li><li><a href="/es/parks/suiza/">Suiza <span>24</span></a></li><li><a href="/es/parks/suecia/">Suecia <span>10</span></a></li><li><a href="/es/parks/polonia/">Polonia <span>9</span></a></li><li><a href="/es/parks/chequia/">Chequia <span>6</span></a></li><li><a href="/es/parks/finlandia/">Finlandia <span>6</span></a></li><li><a href="/es/parks/eslovaquia/">Eslovaquia <span>5</span></a></li><li><a href="/es/parks/noruega/">Noruega <span>5</span></a></li><li><a href="/es/parks/reino-unido/">Reino Unido <span>4</span></a></li><li><a href="/es/parks/eslovenia/">Eslovenia <span>3</span></a></li><li><a href="/es/parks/estados-unidos/">Estados Unidos <span>48</span></a></li><li><a href="/es/parks/canada/">Canadá <span>14</span></a></li><li><a href="/es/parks/australia/">Australia <span>4</span></a></li></ul>
+
+  <footer>
+    <span>Ripida es una app independiente y no tiene relación con estos parks. Datos del mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</span>
+    <span><a href="/es/parks/">Todos los bike parks</a> · <a href="/legal.html?lang=es">Aviso legal y privacidad</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/country-map.js?v=4799da9a"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

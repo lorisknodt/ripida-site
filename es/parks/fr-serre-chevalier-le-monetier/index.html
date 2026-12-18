@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serre Chevalier Le Monêtier: trails, remontes y mapa de trails</title>
+<meta name="description" content="Serre Chevalier Le Monêtier (Francia): 4 trails oficiales (azul 1, rojo 1, negro 2) y un remonte para bicis. Mapa de trails y crono de tus runs con Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/es/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/fr-serre-chevalier-le-monetier/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/fr-serre-chevalier-le-monetier/">
+<meta property="og:title" content="Serre Chevalier Le Monêtier: trails, remontes y mapa de trails">
+<meta property="og:description" content="Serre Chevalier Le Monêtier (Francia): 4 trails oficiales (azul 1, rojo 1, negro 2) y un remonte para bicis. Mapa de trails y crono de tus runs con Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/es/parks/fr-serre-chevalier-le-monetier/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/fr-serre-chevalier-le-monetier-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa de los trails oficiales y los remontes para bicis de Serre Chevalier Le Monêtier">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ripida.com/es/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/es/parks/"},{"@type":"ListItem","position":3,"name":"Francia","item":"https://ripida.com/es/parks/francia/"},{"@type":"ListItem","position":4,"name":"Serre Chevalier Le Monêtier","item":"https://ripida.com/es/parks/fr-serre-chevalier-le-monetier/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/es/parks/fr-serre-chevalier-le-monetier/#page","url":"https://ripida.com/es/parks/fr-serre-chevalier-le-monetier/","name":"Serre Chevalier Le Monêtier: trails, remontes y mapa de trails","description":"Serre Chevalier Le Monêtier (Francia): 4 trails oficiales (azul 1, rojo 1, negro 2) y un remonte para bicis. Mapa de trails y crono de tus runs con Ripida.","inLanguage":"es","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/fr-serre-chevalier-le-monetier-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/fr-serre-chevalier-le-monetier/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/fr-serre-chevalier-le-monetier-trail-map.png","url":"https://ripida.com/maps/fr-serre-chevalier-le-monetier-trail-map.png","contentUrl":"https://ripida.com/maps/fr-serre-chevalier-le-monetier-trail-map.png","width":1200,"height":630,"caption":"Mapa de los trails oficiales y los remontes para bicis de Serre Chevalier Le Monêtier","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/fr-serre-chevalier-le-monetier/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Serre Chevalier Le Monêtier","geo":{"@type":"GeoCoordinates","latitude":44.9521,"longitude":6.5115},"address":{"@type":"PostalAddress","addressCountry":"FR"},"image":"https://ripida.com/maps/fr-serre-chevalier-le-monetier-trail-map.png","hasMap":"https://ripida.com/maps/fr-serre-chevalier-le-monetier-trail-map.svg","sameAs":"https://www.serre-chevalier.com/en/altitude-area/mtb-bike-park"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/es/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menú</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menú">
+      <a class="nav-plus bp1080" href="/es/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/es/#fonctionnement">Cómo funciona</a>
+      <a href="/es/app/">La app</a>
+      <a href="/es/crew/">Crew</a>
+      <a href="/es/parks/" aria-current="page">Bike parks</a>
+      <a class="nav-cta" href="/es/#inscription">Avísame</a>
+      <details class="prefs"><summary aria-label="Idioma y unidades · Español"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>ES</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Idioma</p><ul class="prefs-langs"><li><a href="/fr/parks/fr-serre-chevalier-le-monetier/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/fr-serre-chevalier-le-monetier/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/fr-serre-chevalier-le-monetier/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/fr-serre-chevalier-le-monetier/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/fr-serre-chevalier-le-monetier/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/fr-serre-chevalier-le-monetier/" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="/pl/parks/fr-serre-chevalier-le-monetier/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/fr-serre-chevalier-le-monetier/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/fr-serre-chevalier-le-monetier/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/fr-serre-chevalier-le-monetier/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/fr-serre-chevalier-le-monetier/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unidades</p><div class="prefs-seg" role="group" aria-label="Unidades"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/es/">Inicio</a></li><li><a href="/es/parks/">Bike parks</a></li><li><a href="/es/parks/francia/">Francia</a></li><li>Serre Chevalier Le Monêtier</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-serre-chevalier-le-monetier-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bike park</p>
+  <h1>Serre Chevalier Le Monêtier</h1>
+  <p class="where">Serre Chevalier, Hautes-Alpes, Francia</p>
+  <ul class="facts">
+    <li><b>4</b><span>trails oficiales</span></li>
+    <li><b data-m="10844.6" data-u="n1">10,8</b><span data-m="0" data-u="lbl">km de trails</span></li>
+    <li class="lift-t"><b>Telesilla</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>1 remonte para bicis</span></li>
+  </ul>
+  </div></section>
+  <h2>Mapa de trails</h2>
+  <div class="map" id="map" data-src="/park-data/fr-serre-chevalier-le-monetier.json?v=e8aa8f7b" data-t="{&quot;all&quot;:&quot;Todo el park&quot;,&quot;hint&quot;:&quot;Usa dos dedos para mover el mapa&quot;,&quot;zin&quot;:&quot;Acercar&quot;,&quot;zout&quot;:&quot;Alejar&quot;,&quot;show&quot;:&quot;Mostrar {name} en el mapa&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Azul&quot;,&quot;red&quot;:&quot;Rojo&quot;,&quot;black&quot;:&quot;Negro&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-serre-chevalier-le-monetier.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[44.92961,6.44188,44.97419,6.58046],&quot;lang&quot;:&quot;es&quot;}" data-relief="/park-relief/fr-serre-chevalier-le-monetier.json"><div class="chips" role="group" aria-label="Filtrar por dificultad" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Todos · 4</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Azul · 1</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rojo · 1</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Negro · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-serre-chevalier-le-monetier-trail-map.svg" alt="Mapa de los trails oficiales y los remontes para bicis de Serre Chevalier Le Monêtier" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Los trails llevan el color de su dificultad. Los remontes para bicis van en morado. Las líneas grises son de parks cercanos.<span class="pick-note"> Elige un trail en el mapa o en la lista para ver por dónde pasa.</span></p>
+  <p class="intro">Serre Chevalier Le Monêtier tiene 4 trails oficiales, <span data-m="10844.6" data-u="k1">10,8 km</span> en total. El más largo es La Monet' (<span data-m="4153.8" data-u="d">4,2 km</span>). Un remonte sube bicis: Bachas.</p>
+  <p class="official">Fechas de apertura, horarios y precios: <a href="https://www.serre-chevalier.com/en/altitude-area/mtb-bike-park" rel="external noopener">web oficial de Serre Chevalier Le Monêtier</a>.</p>
+
+  <h2>El park de un vistazo</h2>
+  <p class="brief">Los trails salen a <span data-m="2570" data-u="w">2570 m</span> y bajan hasta <span data-m="1610" data-u="w">1610 m</span>: <span data-m="970" data-u="w">970 m</span> de desnivel. El 62 % de los kilómetros está marcado en rojo o negro: un park para riders con experiencia. El trail con más desnivel es Tripe Chaude: <span data-m="610" data-u="w">610 m</span> en <span data-m="3173" data-u="d">3,2 km</span>. Bachas sube <span data-m="700" data-u="w">700 m</span> de un tirón.</p>
+  <ul class="facts alts"><li><b><span data-m="2570" data-u="w">2570 m</span></b><span>arriba</span></li><li><b><span data-m="1610" data-u="w">1610 m</span></b><span>abajo</span></li><li><b><span data-m="970" data-u="w">970 m</span></b><span>de desnivel</span></li></ul>
+
+  <h2>Las bajadas con más desnivel</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Tripe Chaude</span><span class="v"><span data-m="3173" data-u="d">3,2 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 13.8L2.0 13.5L4.1 13.2L6.1 12.7L8.1 12.3L10.1 11.9L12.2 11.6L14.2 11.4L16.2 11.2L18.2 11.0L20.3 10.7L22.3 10.5L24.3 10.1L26.3 9.7L28.4 9.4L30.4 9.1L32.4 8.7L34.4 8.4L36.5 7.9L38.5 7.3L40.5 6.8L42.5 6.4L44.6 6.1L46.6 6.0L48.6 6.1L50.6 6.3L52.7 6.6L54.7 6.8L56.7 7.0L58.7 7.2L60.8 7.3L62.8 7.5L64.8 7.8L66.8 8.0L68.9 8.1L70.9 8.4L72.9 8.6L74.9 8.8L77.0 9.1L79.0 9.5L81.0 9.6L83.0 9.8L85.1 10.1L87.1 10.3L89.1 10.5L91.1 10.8L93.2 11.0L95.2 11.2L97.2 11.3L99.2 11.5L101.3 11.6L103.3 11.9L105.3 12.3L107.3 12.8L109.4 13.5L111.4 14.4L113.4 15.4L115.4 16.3L117.5 17.3L119.5 18.1L121.5 18.8L123.5 19.5L125.6 20.1L127.6 20.7L129.6 21.4L131.6 22.1L133.7 22.9L135.7 23.6L137.7 24.3L139.7 25.0L141.8 25.7L143.8 26.4L145.8 27.1L147.8 27.8L149.9 28.6L151.9 29.3L153.9 30.1L155.9 30.9L158.0 31.7L160.0 32.3L162.0 32.9L164.1 33.6L166.1 34.3L168.1 34.9L170.1 35.8L172.2 36.5L174.2 37.2L176.2 37.8L178.2 38.4L180.3 38.9L182.3 39.5L184.3 39.9L186.3 40.5L188.4 41.1L190.4 41.6L192.4 42.1L194.4 42.6L196.5 43.2L198.5 43.6L200.5 44.0L202.5 44.5L204.6 45.0L206.6 45.6L208.6 46.2L210.6 46.9L212.7 47.7L214.7 48.3L216.7 48.9L218.7 49.6L220.8 50.2L222.8 50.9L224.8 51.6L226.8 52.4L228.9 53.1L230.9 54.0L232.9 54.8L234.9 55.8L237.0 56.8L239.0 57.8L241.0 58.8L243.0 59.7L245.1 60.5L247.1 61.2L249.1 61.9L251.1 62.5L253.2 63.0L255.2 63.7L257.2 64.2L259.2 64.4L261.3 64.6L263.3 64.7L265.3 64.8L267.3 65.1L269.4 65.7L271.4 66.5L273.4 67.3L275.4 68.3L277.5 69.4L279.5 70.6L281.5 71.7L283.5 73.0L285.6 74.2L287.6 75.5L289.6 76.9L291.6 78.5L293.7 80.1L295.7 81.8L297.7 83.3L299.7 84.6L301.8 85.6L303.8 86.3L305.8 86.8L307.8 87.3L309.9 87.7L311.9 88.2L313.9 88.7L315.9 89.3L318.0 89.6L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 13.8L2.0 13.5L4.1 13.2L6.1 12.7L8.1 12.3L10.1 11.9L12.2 11.6L14.2 11.4L16.2 11.2L18.2 11.0L20.3 10.7L22.3 10.5L24.3 10.1L26.3 9.7L28.4 9.4L30.4 9.1L32.4 8.7L34.4 8.4L36.5 7.9L38.5 7.3L40.5 6.8L42.5 6.4L44.6 6.1L46.6 6.0L48.6 6.1L50.6 6.3L52.7 6.6L54.7 6.8L56.7 7.0L58.7 7.2L60.8 7.3L62.8 7.5L64.8 7.8L66.8 8.0L68.9 8.1L70.9 8.4L72.9 8.6L74.9 8.8L77.0 9.1L79.0 9.5L81.0 9.6L83.0 9.8L85.1 10.1L87.1 10.3L89.1 10.5L91.1 10.8L93.2 11.0L95.2 11.2L97.2 11.3L99.2 11.5L101.3 11.6L103.3 11.9L105.3 12.3L107.3 12.8L109.4 13.5L111.4 14.4L113.4 15.4L115.4 16.3L117.5 17.3L119.5 18.1L121.5 18.8L123.5 19.5L125.6 20.1L127.6 20.7L129.6 21.4L131.6 22.1L133.7 22.9L135.7 23.6L137.7 24.3L139.7 25.0L141.8 25.7L143.8 26.4L145.8 27.1L147.8 27.8L149.9 28.6L151.9 29.3L153.9 30.1L155.9 30.9L158.0 31.7L160.0 32.3L162.0 32.9L164.1 33.6L166.1 34.3L168.1 34.9L170.1 35.8L172.2 36.5L174.2 37.2L176.2 37.8L178.2 38.4L180.3 38.9L182.3 39.5L184.3 39.9L186.3 40.5L188.4 41.1L190.4 41.6L192.4 42.1L194.4 42.6L196.5 43.2L198.5 43.6L200.5 44.0L202.5 44.5L204.6 45.0L206.6 45.6L208.6 46.2L210.6 46.9L212.7 47.7L214.7 48.3L216.7 48.9L218.7 49.6L220.8 50.2L222.8 50.9L224.8 51.6L226.8 52.4L228.9 53.1L230.9 54.0L232.9 54.8L234.9 55.8L237.0 56.8L239.0 57.8L241.0 58.8L243.0 59.7L245.1 60.5L247.1 61.2L249.1 61.9L251.1 62.5L253.2 63.0L255.2 63.7L257.2 64.2L259.2 64.4L261.3 64.6L263.3 64.7L265.3 64.8L267.3 65.1L269.4 65.7L271.4 66.5L273.4 67.3L275.4 68.3L277.5 69.4L279.5 70.6L281.5 71.7L283.5 73.0L285.6 74.2L287.6 75.5L289.6 76.9L291.6 78.5L293.7 80.1L295.7 81.8L297.7 83.3L299.7 84.6L301.8 85.6L303.8 86.3L305.8 86.8L307.8 87.3L309.9 87.7L311.9 88.2L313.9 88.7L315.9 89.3L318.0 89.6L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2510" data-u="w">2510 m</span> → <span data-m="1900" data-u="w">1900 m</span> · <span data-m="610" data-u="w">610 m</span> de desnivel</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Clôt Gaillard</span><span class="v"><span data-m="1897.8" data-u="d">1,9 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.4 6.1L6.8 6.1L10.2 6.3L13.6 6.6L17.0 7.0L20.4 7.5L23.8 8.1L27.2 8.8L30.6 9.8L34.0 10.5L37.4 11.3L40.9 12.4L44.3 13.5L47.7 14.3L51.1 15.3L54.5 16.0L57.9 16.7L61.3 17.3L64.7 18.0L68.1 19.0L71.5 20.1L74.9 20.9L78.3 21.6L81.7 22.4L85.1 23.0L88.5 23.9L91.9 24.8L95.3 25.9L98.7 27.1L102.1 28.3L105.5 29.5L108.9 30.9L112.3 32.1L115.7 33.2L119.1 34.1L122.6 35.0L126.0 35.8L129.4 36.5L132.8 37.3L136.2 38.0L139.6 38.6L143.0 39.1L146.4 39.8L149.8 40.4L153.2 41.0L156.6 41.4L160.0 41.6L163.4 41.8L166.8 42.0L170.2 42.5L173.6 43.5L177.0 44.8L180.4 46.3L183.8 47.6L187.2 49.0L190.6 50.3L194.0 51.6L197.4 52.8L200.9 54.0L204.3 55.1L207.7 56.1L211.1 56.8L214.5 57.6L217.9 58.5L221.3 59.2L224.7 60.1L228.1 61.3L231.5 62.7L234.9 64.3L238.3 66.1L241.7 67.9L245.1 69.6L248.5 71.1L251.9 72.3L255.3 73.3L258.7 74.0L262.1 74.9L265.5 75.7L268.9 76.4L272.3 77.5L275.7 78.4L279.1 79.1L282.6 80.1L286.0 81.1L289.4 82.2L292.8 83.5L296.2 85.0L299.6 86.3L303.0 87.4L306.4 88.3L309.8 89.0L313.2 89.6L316.6 89.8L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L3.4 6.1L6.8 6.1L10.2 6.3L13.6 6.6L17.0 7.0L20.4 7.5L23.8 8.1L27.2 8.8L30.6 9.8L34.0 10.5L37.4 11.3L40.9 12.4L44.3 13.5L47.7 14.3L51.1 15.3L54.5 16.0L57.9 16.7L61.3 17.3L64.7 18.0L68.1 19.0L71.5 20.1L74.9 20.9L78.3 21.6L81.7 22.4L85.1 23.0L88.5 23.9L91.9 24.8L95.3 25.9L98.7 27.1L102.1 28.3L105.5 29.5L108.9 30.9L112.3 32.1L115.7 33.2L119.1 34.1L122.6 35.0L126.0 35.8L129.4 36.5L132.8 37.3L136.2 38.0L139.6 38.6L143.0 39.1L146.4 39.8L149.8 40.4L153.2 41.0L156.6 41.4L160.0 41.6L163.4 41.8L166.8 42.0L170.2 42.5L173.6 43.5L177.0 44.8L180.4 46.3L183.8 47.6L187.2 49.0L190.6 50.3L194.0 51.6L197.4 52.8L200.9 54.0L204.3 55.1L207.7 56.1L211.1 56.8L214.5 57.6L217.9 58.5L221.3 59.2L224.7 60.1L228.1 61.3L231.5 62.7L234.9 64.3L238.3 66.1L241.7 67.9L245.1 69.6L248.5 71.1L251.9 72.3L255.3 73.3L258.7 74.0L262.1 74.9L265.5 75.7L268.9 76.4L272.3 77.5L275.7 78.4L279.1 79.1L282.6 80.1L286.0 81.1L289.4 82.2L292.8 83.5L296.2 85.0L299.6 86.3L303.0 87.4L306.4 88.3L309.8 89.0L313.2 89.6L316.6 89.8L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2160" data-u="w">2160 m</span> → <span data-m="1800" data-u="w">1800 m</span> · <span data-m="370" data-u="w">370 m</span> de desnivel</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Endur'Hope</span><span class="v"><span data-m="1619.9" data-u="d">1,6 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 9.3L4.1 9.2L8.2 9.0L12.3 8.5L16.4 8.0L20.5 7.8L24.6 7.8L28.7 8.1L32.8 8.5L36.9 8.8L41.0 8.8L45.1 8.6L49.2 8.4L53.3 8.6L57.4 9.0L61.5 9.8L65.6 10.7L69.7 11.2L73.8 11.3L77.9 11.1L82.1 10.8L86.2 10.2L90.3 9.6L94.4 9.0L98.5 8.2L102.6 7.3L106.7 6.5L110.8 6.0L114.9 6.1L119.0 6.9L123.1 8.0L127.2 9.7L131.3 11.7L135.4 13.7L139.5 15.7L143.6 17.4L147.7 18.6L151.8 19.7L155.9 20.7L160.0 22.0L164.1 23.5L168.2 25.3L172.3 27.4L176.4 29.4L180.5 31.1L184.6 32.8L188.7 34.6L192.8 36.3L196.9 37.8L201.0 39.7L205.1 41.1L209.2 42.0L213.3 43.1L217.4 44.6L221.5 45.9L225.6 47.5L229.7 49.4L233.8 51.1L237.9 52.7L242.1 54.4L246.2 56.3L250.3 58.3L254.4 60.2L258.5 62.1L262.6 63.7L266.7 65.1L270.8 66.3L274.9 67.7L279.0 69.2L283.1 70.8L287.2 73.0L291.3 75.1L295.4 77.4L299.5 79.6L303.6 82.2L307.7 84.7L311.8 87.3L315.9 88.6L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 9.3L4.1 9.2L8.2 9.0L12.3 8.5L16.4 8.0L20.5 7.8L24.6 7.8L28.7 8.1L32.8 8.5L36.9 8.8L41.0 8.8L45.1 8.6L49.2 8.4L53.3 8.6L57.4 9.0L61.5 9.8L65.6 10.7L69.7 11.2L73.8 11.3L77.9 11.1L82.1 10.8L86.2 10.2L90.3 9.6L94.4 9.0L98.5 8.2L102.6 7.3L106.7 6.5L110.8 6.0L114.9 6.1L119.0 6.9L123.1 8.0L127.2 9.7L131.3 11.7L135.4 13.7L139.5 15.7L143.6 17.4L147.7 18.6L151.8 19.7L155.9 20.7L160.0 22.0L164.1 23.5L168.2 25.3L172.3 27.4L176.4 29.4L180.5 31.1L184.6 32.8L188.7 34.6L192.8 36.3L196.9 37.8L201.0 39.7L205.1 41.1L209.2 42.0L213.3 43.1L217.4 44.6L221.5 45.9L225.6 47.5L229.7 49.4L233.8 51.1L237.9 52.7L242.1 54.4L246.2 56.3L250.3 58.3L254.4 60.2L258.5 62.1L262.6 63.7L266.7 65.1L270.8 66.3L274.9 67.7L279.0 69.2L283.1 70.8L287.2 73.0L291.3 75.1L295.4 77.4L299.5 79.6L303.6 82.2L307.7 84.7L311.8 87.3L315.9 88.6L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1900" data-u="w">1900 m</span> → <span data-m="1610" data-u="w">1610 m</span> · <span data-m="300" data-u="w">300 m</span> de desnivel</p></li></ul>
+  <p class="note">Altitudes de un modelo de terreno abierto (Terrain Tiles), con unos diez metros de precisión.</p>
+
+  <h2>Trails oficiales</h2>
+  <p class="mix-h">Trails por dificultad</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.3830;--c:#0A84FF"></span><span class="" style="flex:0.1750;--c:#FF453A"></span><span class="dark" style="flex:0.4420;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Azul</span><span class="v"><span data-m="4153.8" data-u="d">4,2 km</span> · 38 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rojo</span><span class="v"><span data-m="1897.8" data-u="d">1,9 km</span> · 18 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Negro</span><span class="v"><span data-m="4792.9" data-u="d">4,8 km</span> · 44 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Azul · 1 · <span data-m="4153.8" data-u="d">4,2 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>La Monet'</span><span class="v" data-m="4153.8" data-u="d">4,2 km</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rojo · 1 · <span data-m="1897.8" data-u="d">1,9 km</span></p>
+  <ul class="rows tr"><li data-k="t1"><span>Clôt Gaillard</span><span class="v" data-m="1897.8" data-u="d">1,9 km</span><small>S2 · Tierra</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Negro · 2 · <span data-m="4792.9" data-u="d">4,8 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Tripe Chaude</span><span class="v" data-m="3173" data-u="d">3,2 km</span></li><li data-k="t3"><span>Endur'Hope</span><span class="v" data-m="1619.9" data-u="d">1,6 km</span><small>Ancho <span data-m="1" data-u="w">1 m</span></small></li></ul>
+  <p class="note">La dificultad viene de OpenStreetMap y puede no coincidir con los carteles. Sobre el terreno, haz caso a los carteles.</p>
+
+  <h2>Remontes para bicis</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Bachas</span><span class="v">Telesilla · <span data-m="703" data-u="up">703 m de desnivel</span></span></li></ul>
+
+  <section class="help">
+    <h2>¿Falta un trail?</h2>
+    <p>Este mapa viene de OpenStreetMap, un mapa abierto que unos voluntarios mantienen al día a mano. Por eso puede estar incompleto: un trail abierto esta temporada, o un nombre o un color que han cambiado, puede que todavía no aparezcan.</p>
+    <p>Puedes ayudar a completarlo con Ripida. Cuando bajas un trail que no está en el mapa, la app te propone ponerle nombre y mandarnos su track, y lo añadimos a OpenStreetMap para todos los riders. Funciona en cualquier park. También puedes corregir el mapa tú mismo en <a href="https://www.openstreetmap.org/#map=14/44.9521/6.5115">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Rueda en Serre Chevalier Le Monêtier con Ripida</h2>
+    <p>Empieza el día en el parking y deja el móvil en el bolsillo. Ripida divide sola el día en runs y remontes, te dice en qué trail fue cada run y lo cronometra. El mapa de Serre Chevalier Le Monêtier funciona sin cobertura.</p>
+    <a class="btn" href="/es/?ref=parks#inscription">Escríbeme cuando salga</a>
+  </section>
+
+  <h2>Bike parks cercanos</h2>
+  <ul class="rows"><li><a href="/es/parks/fr-serre-chevalier/">Serre Chevalier</a><span class="v" data-m="4580.8" data-u="k0">5 km</span></li><li><a href="/es/parks/fr-puy-saint-vincent/">Puy-Saint-Vincent</a><span class="v" data-m="13891.5" data-u="k0">14 km</span></li></ul>
+
+  <footer>
+    <span>Ripida es una app independiente y no tiene relación con Serre Chevalier Le Monêtier. Datos del mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, a fecha de 16 de diciembre de 2026.</span>
+    <span><a href="/es/parks/">Todos los bike parks</a> · <a href="/legal.html?lang=es">Aviso legal y privacidad</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

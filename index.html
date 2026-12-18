@@ -18,16 +18,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ripida.com/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ripida.com/#org","name":"Ripida","url":"https://ripida.com/","logo":{"@type":"ImageObject","url":"https://ripida.com/logo-512.png","width":512,"height":512},"email":"contact@ripida.com"},{"@type":"WebSite","@id":"https://ripida.com/#site","url":"https://ripida.com/","name":"Ripida","inLanguage":["fr","en","de","it","nl"],"publisher":{"@id":"https://ripida.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ripida.com/#org","name":"Ripida","url":"https://ripida.com/","logo":{"@type":"ImageObject","url":"https://ripida.com/logo-512.png","width":512,"height":512},"email":"contact@ripida.com"},{"@type":"WebSite","@id":"https://ripida.com/#site","url":"https://ripida.com/","name":"Ripida","inLanguage":["fr","en","de","it","nl","es","pl","cs","sv","nb","fi"],"publisher":{"@id":"https://ripida.com/#org"}}]}</script>
 <script>
 // ?lang=xx (anciens liens), sinon le dernier choix, la langue du navigateur, l'anglais ;
 // la provenance (?ref=reddit) suit jusqu'à la page de la langue
 (() => {
-  const codes = ["fr", "en", "de", "it", "nl"];
+  const codes = ["fr", "en", "de", "it", "nl", "es", "pl", "cs", "sv", "nb", "fi"];
   const pick = (l) => (l && codes.includes(l) ? l : null);
   let saved = null;
   try { saved = localStorage.getItem('ripida-lang'); } catch (e) {}
-  const nav = (navigator.languages || [navigator.language || '']).map((l) => String(l).slice(0, 2).toLowerCase());
+  const nav = (navigator.languages || [navigator.language || '']).map((l) => { l = String(l).slice(0, 2).toLowerCase(); return l === 'no' || l === 'nn' ? 'nb' : l; });
   const lang = pick(new URLSearchParams(location.search).get('lang')) || pick(saved) || nav.map(pick).find(Boolean) || 'en';
   const ref = (new URLSearchParams(location.search).get('ref') || '').toLowerCase();
   location.replace('/' + lang + '/' + (/^[a-z0-9]{2,16}$/.test(ref) ? '?ref=' + ref : '') + location.hash);
@@ -40,6 +40,6 @@ a{color:#00E5FF;font-weight:600}
 </style>
 <style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
 <body>
-<ul><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li></ul>
+<ul><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/" hreflang="fi" lang="fi">Suomi</a></li></ul>
 </body>
 </html>

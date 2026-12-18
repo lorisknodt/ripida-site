@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbier bike park: trailit, hissit ja trailikartta · Ripida</title>
+<meta name="description" content="Verbier, Sveitsi: 11 virallista trailia (sininen 3, punainen 2, musta 6), yhteensä 18,3 km ja 7 pyörähissiä. Trailikartta ja runien ajanotto Ripidalla.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/fi/parks/ch-verbier/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/ch-verbier/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/ch-verbier/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/ch-verbier/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/ch-verbier/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/ch-verbier/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/ch-verbier/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/ch-verbier/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/ch-verbier/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/ch-verbier/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/ch-verbier/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/ch-verbier/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/ch-verbier/">
+<meta property="og:title" content="Verbier bike park: trailit, hissit ja trailikartta · Ripida">
+<meta property="og:description" content="Verbier, Sveitsi: 11 virallista trailia (sininen 3, punainen 2, musta 6), yhteensä 18,3 km ja 7 pyörähissiä. Trailikartta ja runien ajanotto Ripidalla.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/fi/parks/ch-verbier/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/ch-verbier-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Verbier: virallisten trailien ja pyörähissien kartta">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://ripida.com/fi/"},{"@type":"ListItem","position":2,"name":"Bike parkit","item":"https://ripida.com/fi/parks/"},{"@type":"ListItem","position":3,"name":"Sveitsi","item":"https://ripida.com/fi/parks/sveitsi/"},{"@type":"ListItem","position":4,"name":"Verbier","item":"https://ripida.com/fi/parks/ch-verbier/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/fi/parks/ch-verbier/#page","url":"https://ripida.com/fi/parks/ch-verbier/","name":"Verbier bike park: trailit, hissit ja trailikartta · Ripida","description":"Verbier, Sveitsi: 11 virallista trailia (sininen 3, punainen 2, musta 6), yhteensä 18,3 km ja 7 pyörähissiä. Trailikartta ja runien ajanotto Ripidalla.","inLanguage":"fi","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/ch-verbier-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/ch-verbier/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/ch-verbier-trail-map.png","url":"https://ripida.com/maps/ch-verbier-trail-map.png","contentUrl":"https://ripida.com/maps/ch-verbier-trail-map.png","width":1200,"height":630,"caption":"Verbier: virallisten trailien ja pyörähissien kartta","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/ch-verbier/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Verbier","geo":{"@type":"GeoCoordinates","latitude":46.09,"longitude":7.2509},"address":{"@type":"PostalAddress","addressCountry":"CH"},"image":"https://ripida.com/maps/ch-verbier-trail-map.png","hasMap":"https://ripida.com/maps/ch-verbier-trail-map.svg","sameAs":"https://verbier4vallees.ch/en"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/fi/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Valikko</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Valikko">
+      <a class="nav-plus bp1080" href="/fi/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/fi/#fonctionnement">Näin se toimii</a>
+      <a href="/fi/app/">Sovellus</a>
+      <a href="/fi/crew/">Crew</a>
+      <a href="/fi/parks/" aria-current="page">Bike parkit</a>
+      <a class="nav-cta" href="/fi/#inscription">Kerro minulle</a>
+      <details class="prefs"><summary aria-label="Kieli ja yksiköt · Suomi"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>FI</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Kieli</p><ul class="prefs-langs"><li><a href="/fr/parks/ch-verbier/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/ch-verbier/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/ch-verbier/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/ch-verbier/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/ch-verbier/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/ch-verbier/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/parks/ch-verbier/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/ch-verbier/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/ch-verbier/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/ch-verbier/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/ch-verbier/" hreflang="fi" lang="fi" aria-current="page">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Yksiköt</p><div class="prefs-seg" role="group" aria-label="Yksiköt"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/fi/">Etusivu</a></li><li><a href="/fi/parks/">Bike parkit</a></li><li><a href="/fi/parks/sveitsi/">Sveitsi</a></li><li>Verbier</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/ch-verbier-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bike park</p>
+  <h1>Verbier</h1>
+  <p class="where">4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon, Entremont, Sveitsi</p>
+  <ul class="facts">
+    <li><b>11</b><span>virallista trailia</span></li>
+    <li><b data-m="18263.2" data-u="n1">18,3</b><span data-m="0" data-u="lbl">km traileja</span></li>
+    <li class="lift-t"><b class="long">Gondolihissi</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V7"/><path d="M5 7h14l-1.5 13h-11z"/><path d="M5.6 12h12.8"/></svg>7 hissiä pyörille</span></li>
+  </ul>
+  </div></section>
+  <h2>Trailikartta</h2>
+  <div class="map" id="map" data-src="/park-data/ch-verbier.json?v=70426ad5" data-t="{&quot;all&quot;:&quot;Koko park&quot;,&quot;hint&quot;:&quot;Liikuta karttaa kahdella sormella&quot;,&quot;zin&quot;:&quot;Lähennä&quot;,&quot;zout&quot;:&quot;Loitonna&quot;,&quot;show&quot;:&quot;Näytä {name} kartalla&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Sininen&quot;,&quot;red&quot;:&quot;Punainen&quot;,&quot;black&quot;:&quot;Musta&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/ch-verbier.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[46.07073,7.1188,46.1502,7.37096],&quot;lang&quot;:&quot;fi&quot;}" data-relief="/park-relief/ch-verbier.json"><div class="chips" role="group" aria-label="Suodata vaikeustason mukaan" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Kaikki · 11</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Sininen · 3</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Punainen · 2</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Musta · 6</button></div><div class="map-stage"><div class="map-view"><img src="/maps/ch-verbier-trail-map.svg" alt="Verbier: virallisten trailien ja pyörähissien kartta" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Trailit on väritetty vaikeustason mukaan. Pyöriä kuljettavat hissit ovat violetteja.<span class="pick-note"> Valitse trail kartalta tai listasta, niin näet, missä se kulkee.</span></p>
+  <p class="intro">Verbier tarjoaa 11 virallista trailia, yhteensä <span data-m="18263.2" data-u="k1">18,3 km</span>. Pisin niistä on Chôtatai (Freeride) (<span data-m="4531.6" data-u="d">4,5 km</span>). 7 hissiä kuljettaa pyöriä: Tzoumaz, Jumbo, Châble - Verbier, Savoleyres…</p>
+  <p class="official">Aukiolopäivät, -ajat ja hinnat: <a href="https://verbier4vallees.ch/en" rel="external noopener">Verbier, virallinen sivusto</a>.</p>
+
+  <h2>Park lyhyesti</h2>
+  <p class="brief">Trailit alkavat korkeudelta <span data-m="2440" data-u="w">2 440 m</span> ja laskeutuvat korkeudelle <span data-m="1540" data-u="w">1 540 m</span>, pudotusta <span data-m="900" data-u="w">900 m</span>. 65 % kilometreistä on vaativilla traileilla (punainen tai musta): park varmoille kuskeille. Eniten pudotusta on traililla Chôtatai (Freeride): <span data-m="680" data-u="w">680 m</span>, pituutta <span data-m="4531.6" data-u="d">4,5 km</span>. Trailikilometreillä mitattuna se on maan 4. suurin park Ripidassa. Tzoumaz nousee <span data-m="790" data-u="w">790 m</span> kerralla.</p>
+  <ul class="facts alts"><li><b><span data-m="2440" data-u="w">2 440 m</span></b><span>huipulla</span></li><li><b><span data-m="1540" data-u="w">1 540 m</span></b><span>alhaalla</span></li><li><b><span data-m="900" data-u="w">900 m</span></b><span>pudotus</span></li></ul>
+
+  <h2>Suurimmat pudotukset</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Chôtatai (Freeride)</span><span class="v"><span data-m="4531.6" data-u="d">4,5 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L1.4 6.2L2.8 6.4L4.2 6.8L5.6 7.1L7.0 7.5L8.3 7.8L9.7 8.2L11.1 8.5L12.5 8.8L13.9 9.1L15.3 9.3L16.7 9.6L18.1 10.0L19.5 10.3L20.9 10.6L22.3 10.9L23.7 11.2L25.0 11.4L26.4 11.7L27.8 12.1L29.2 12.5L30.6 12.8L32.0 13.2L33.4 13.6L34.8 13.9L36.2 14.1L37.6 14.4L39.0 14.8L40.3 15.2L41.7 15.6L43.1 16.1L44.5 16.6L45.9 17.0L47.3 17.3L48.7 17.6L50.1 17.9L51.5 18.2L52.9 18.6L54.3 19.0L55.7 19.4L57.0 19.8L58.4 20.1L59.8 20.4L61.2 20.7L62.6 20.9L64.0 21.1L65.4 21.4L66.8 21.7L68.2 22.1L69.6 22.5L71.0 22.9L72.3 23.4L73.7 23.8L75.1 24.3L76.5 24.6L77.9 24.9L79.3 25.3L80.7 25.7L82.1 26.0L83.5 26.4L84.9 26.8L86.3 27.0L87.7 27.3L89.0 27.5L90.4 27.8L91.8 28.1L93.2 28.4L94.6 28.8L96.0 29.1L97.4 29.5L98.8 29.8L100.2 30.2L101.6 30.5L103.0 30.8L104.3 31.0L105.7 31.2L107.1 31.5L108.5 31.7L109.9 32.1L111.3 32.5L112.7 32.9L114.1 33.1L115.5 33.3L116.9 33.5L118.3 33.7L119.7 33.9L121.0 34.2L122.4 34.6L123.8 35.0L125.2 35.6L126.6 36.2L128.0 36.9L129.4 37.5L130.8 38.2L132.2 38.7L133.6 39.2L135.0 39.6L136.3 39.9L137.7 40.2L139.1 40.6L140.5 40.9L141.9 41.2L143.3 41.6L144.7 41.8L146.1 42.1L147.5 42.5L148.9 42.8L150.3 43.2L151.7 43.6L153.0 43.9L154.4 44.2L155.8 44.5L157.2 44.8L158.6 45.0L160.0 45.3L161.4 45.5L162.8 45.7L164.2 46.0L165.6 46.3L167.0 46.6L168.3 46.8L169.7 47.1L171.1 47.5L172.5 47.7L173.9 48.0L175.3 48.4L176.7 48.6L178.1 48.9L179.5 49.3L180.9 49.7L182.3 50.1L183.7 50.5L185.0 51.0L186.4 51.5L187.8 52.2L189.2 52.8L190.6 53.2L192.0 53.7L193.4 54.1L194.8 54.5L196.2 54.9L197.6 55.5L199.0 56.0L200.3 56.5L201.7 57.0L203.1 57.4L204.5 57.7L205.9 58.1L207.3 58.5L208.7 58.8L210.1 59.1L211.5 59.3L212.9 59.5L214.3 59.6L215.7 59.9L217.0 60.1L218.4 60.5L219.8 60.9L221.2 61.3L222.6 61.6L224.0 61.8L225.4 62.0L226.8 62.3L228.2 62.7L229.6 63.1L231.0 63.5L232.3 63.8L233.7 64.2L235.1 64.5L236.5 64.8L237.9 65.2L239.3 65.7L240.7 66.1L242.1 66.6L243.5 67.2L244.9 67.7L246.3 68.3L247.7 68.9L249.0 69.5L250.4 70.1L251.8 70.7L253.2 71.3L254.6 71.8L256.0 72.1L257.4 72.3L258.8 72.4L260.2 72.5L261.6 72.5L263.0 72.6L264.3 72.9L265.7 73.3L267.1 73.7L268.5 74.3L269.9 75.0L271.3 75.7L272.7 76.4L274.1 77.2L275.5 77.9L276.9 78.5L278.3 79.0L279.7 79.6L281.0 80.1L282.4 80.5L283.8 80.8L285.2 81.1L286.6 81.3L288.0 81.5L289.4 81.7L290.8 82.0L292.2 82.3L293.6 82.6L295.0 82.9L296.3 83.2L297.7 83.5L299.1 83.9L300.5 84.3L301.9 84.8L303.3 85.2L304.7 85.7L306.1 86.1L307.5 86.3L308.9 86.6L310.3 87.0L311.7 87.3L313.0 87.7L314.4 88.2L315.8 88.7L317.2 89.3L318.6 89.7L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L1.4 6.2L2.8 6.4L4.2 6.8L5.6 7.1L7.0 7.5L8.3 7.8L9.7 8.2L11.1 8.5L12.5 8.8L13.9 9.1L15.3 9.3L16.7 9.6L18.1 10.0L19.5 10.3L20.9 10.6L22.3 10.9L23.7 11.2L25.0 11.4L26.4 11.7L27.8 12.1L29.2 12.5L30.6 12.8L32.0 13.2L33.4 13.6L34.8 13.9L36.2 14.1L37.6 14.4L39.0 14.8L40.3 15.2L41.7 15.6L43.1 16.1L44.5 16.6L45.9 17.0L47.3 17.3L48.7 17.6L50.1 17.9L51.5 18.2L52.9 18.6L54.3 19.0L55.7 19.4L57.0 19.8L58.4 20.1L59.8 20.4L61.2 20.7L62.6 20.9L64.0 21.1L65.4 21.4L66.8 21.7L68.2 22.1L69.6 22.5L71.0 22.9L72.3 23.4L73.7 23.8L75.1 24.3L76.5 24.6L77.9 24.9L79.3 25.3L80.7 25.7L82.1 26.0L83.5 26.4L84.9 26.8L86.3 27.0L87.7 27.3L89.0 27.5L90.4 27.8L91.8 28.1L93.2 28.4L94.6 28.8L96.0 29.1L97.4 29.5L98.8 29.8L100.2 30.2L101.6 30.5L103.0 30.8L104.3 31.0L105.7 31.2L107.1 31.5L108.5 31.7L109.9 32.1L111.3 32.5L112.7 32.9L114.1 33.1L115.5 33.3L116.9 33.5L118.3 33.7L119.7 33.9L121.0 34.2L122.4 34.6L123.8 35.0L125.2 35.6L126.6 36.2L128.0 36.9L129.4 37.5L130.8 38.2L132.2 38.7L133.6 39.2L135.0 39.6L136.3 39.9L137.7 40.2L139.1 40.6L140.5 40.9L141.9 41.2L143.3 41.6L144.7 41.8L146.1 42.1L147.5 42.5L148.9 42.8L150.3 43.2L151.7 43.6L153.0 43.9L154.4 44.2L155.8 44.5L157.2 44.8L158.6 45.0L160.0 45.3L161.4 45.5L162.8 45.7L164.2 46.0L165.6 46.3L167.0 46.6L168.3 46.8L169.7 47.1L171.1 47.5L172.5 47.7L173.9 48.0L175.3 48.4L176.7 48.6L178.1 48.9L179.5 49.3L180.9 49.7L182.3 50.1L183.7 50.5L185.0 51.0L186.4 51.5L187.8 52.2L189.2 52.8L190.6 53.2L192.0 53.7L193.4 54.1L194.8 54.5L196.2 54.9L197.6 55.5L199.0 56.0L200.3 56.5L201.7 57.0L203.1 57.4L204.5 57.7L205.9 58.1L207.3 58.5L208.7 58.8L210.1 59.1L211.5 59.3L212.9 59.5L214.3 59.6L215.7 59.9L217.0 60.1L218.4 60.5L219.8 60.9L221.2 61.3L222.6 61.6L224.0 61.8L225.4 62.0L226.8 62.3L228.2 62.7L229.6 63.1L231.0 63.5L232.3 63.8L233.7 64.2L235.1 64.5L236.5 64.8L237.9 65.2L239.3 65.7L240.7 66.1L242.1 66.6L243.5 67.2L244.9 67.7L246.3 68.3L247.7 68.9L249.0 69.5L250.4 70.1L251.8 70.7L253.2 71.3L254.6 71.8L256.0 72.1L257.4 72.3L258.8 72.4L260.2 72.5L261.6 72.5L263.0 72.6L264.3 72.9L265.7 73.3L267.1 73.7L268.5 74.3L269.9 75.0L271.3 75.7L272.7 76.4L274.1 77.2L275.5 77.9L276.9 78.5L278.3 79.0L279.7 79.6L281.0 80.1L282.4 80.5L283.8 80.8L285.2 81.1L286.6 81.3L288.0 81.5L289.4 81.7L290.8 82.0L292.2 82.3L293.6 82.6L295.0 82.9L296.3 83.2L297.7 83.5L299.1 83.9L300.5 84.3L301.9 84.8L303.3 85.2L304.7 85.7L306.1 86.1L307.5 86.3L308.9 86.6L310.3 87.0L311.7 87.3L313.0 87.7L314.4 88.2L315.8 88.7L317.2 89.3L318.6 89.7L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2310" data-u="w">2 310 m</span> → <span data-m="1630" data-u="w">1 630 m</span> · pudotus <span data-m="680" data-u="w">680 m</span></p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">01. Tire's Fire</span><span class="v"><span data-m="2283.4" data-u="d">2,3 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.7 6.4L5.4 6.8L8.1 7.4L10.8 8.1L13.6 8.9L16.3 9.7L19.0 10.6L21.7 11.6L24.4 12.6L27.1 13.5L29.8 14.4L32.5 15.2L35.3 16.0L38.0 16.9L40.7 17.8L43.4 18.7L46.1 19.5L48.8 20.2L51.5 20.9L54.2 21.5L56.9 22.2L59.7 22.9L62.4 23.8L65.1 24.6L67.8 25.6L70.5 26.5L73.2 27.4L75.9 28.3L78.6 29.1L81.4 29.9L84.1 30.5L86.8 31.0L89.5 31.4L92.2 31.9L94.9 32.4L97.6 33.0L100.3 33.8L103.1 34.7L105.8 35.6L108.5 36.6L111.2 37.5L113.9 38.4L116.6 39.3L119.3 40.1L122.0 40.8L124.7 41.5L127.5 42.2L130.2 43.0L132.9 43.8L135.6 44.8L138.3 45.7L141.0 46.6L143.7 47.3L146.4 47.9L149.2 48.5L151.9 49.0L154.6 49.6L157.3 50.2L160.0 50.7L162.7 51.3L165.4 51.9L168.1 52.5L170.8 53.0L173.6 53.6L176.3 54.2L179.0 54.7L181.7 55.2L184.4 55.7L187.1 56.1L189.8 56.6L192.5 57.0L195.3 57.6L198.0 58.3L200.7 59.2L203.4 60.2L206.1 61.1L208.8 61.8L211.5 62.5L214.2 62.8L216.9 62.8L219.7 62.9L222.4 63.2L225.1 63.6L227.8 64.3L230.5 65.0L233.2 65.6L235.9 66.1L238.6 66.5L241.4 66.8L244.1 67.4L246.8 68.2L249.5 69.3L252.2 70.4L254.9 71.6L257.6 72.7L260.3 73.8L263.1 74.8L265.8 75.9L268.5 77.0L271.2 78.1L273.9 79.2L276.6 80.0L279.3 80.9L282.0 81.6L284.7 82.3L287.5 82.9L290.2 83.5L292.9 84.1L295.6 84.8L298.3 85.4L301.0 86.1L303.7 86.7L306.4 87.3L309.2 87.9L311.9 88.6L314.6 89.2L317.3 89.6L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L2.7 6.4L5.4 6.8L8.1 7.4L10.8 8.1L13.6 8.9L16.3 9.7L19.0 10.6L21.7 11.6L24.4 12.6L27.1 13.5L29.8 14.4L32.5 15.2L35.3 16.0L38.0 16.9L40.7 17.8L43.4 18.7L46.1 19.5L48.8 20.2L51.5 20.9L54.2 21.5L56.9 22.2L59.7 22.9L62.4 23.8L65.1 24.6L67.8 25.6L70.5 26.5L73.2 27.4L75.9 28.3L78.6 29.1L81.4 29.9L84.1 30.5L86.8 31.0L89.5 31.4L92.2 31.9L94.9 32.4L97.6 33.0L100.3 33.8L103.1 34.7L105.8 35.6L108.5 36.6L111.2 37.5L113.9 38.4L116.6 39.3L119.3 40.1L122.0 40.8L124.7 41.5L127.5 42.2L130.2 43.0L132.9 43.8L135.6 44.8L138.3 45.7L141.0 46.6L143.7 47.3L146.4 47.9L149.2 48.5L151.9 49.0L154.6 49.6L157.3 50.2L160.0 50.7L162.7 51.3L165.4 51.9L168.1 52.5L170.8 53.0L173.6 53.6L176.3 54.2L179.0 54.7L181.7 55.2L184.4 55.7L187.1 56.1L189.8 56.6L192.5 57.0L195.3 57.6L198.0 58.3L200.7 59.2L203.4 60.2L206.1 61.1L208.8 61.8L211.5 62.5L214.2 62.8L216.9 62.8L219.7 62.9L222.4 63.2L225.1 63.6L227.8 64.3L230.5 65.0L233.2 65.6L235.9 66.1L238.6 66.5L241.4 66.8L244.1 67.4L246.8 68.2L249.5 69.3L252.2 70.4L254.9 71.6L257.6 72.7L260.3 73.8L263.1 74.8L265.8 75.9L268.5 77.0L271.2 78.1L273.9 79.2L276.6 80.0L279.3 80.9L282.0 81.6L284.7 82.3L287.5 82.9L290.2 83.5L292.9 84.1L295.6 84.8L298.3 85.4L301.0 86.1L303.7 86.7L306.4 87.3L309.2 87.9L311.9 88.6L314.6 89.2L317.3 89.6L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2060" data-u="w">2 060 m</span> → <span data-m="1540" data-u="w">1 540 m</span> · pudotus <span data-m="520" data-u="w">520 m</span></p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">04. Wouaiy</span><span class="v"><span data-m="1951.9" data-u="d">2,0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.3 6.3L6.5 6.7L9.8 7.6L13.1 8.5L16.3 9.6L19.6 10.7L22.9 11.6L26.1 12.3L29.4 12.9L32.7 13.4L35.9 13.8L39.2 14.4L42.4 15.2L45.7 16.0L49.0 17.2L52.2 18.3L55.5 19.7L58.8 21.0L62.0 22.3L65.3 23.6L68.6 24.8L71.8 25.9L75.1 27.0L78.4 28.0L81.6 29.2L84.9 30.3L88.2 31.4L91.4 32.4L94.7 33.7L98.0 34.8L101.2 36.0L104.5 37.4L107.8 38.9L111.0 40.1L114.3 41.1L117.6 41.8L120.8 42.5L124.1 43.1L127.3 43.7L130.6 44.4L133.9 45.3L137.1 46.1L140.4 46.9L143.7 47.9L146.9 49.0L150.2 50.2L153.5 51.4L156.7 52.4L160.0 53.4L163.3 54.4L166.5 55.4L169.8 56.4L173.1 57.4L176.3 58.0L179.6 58.4L182.9 58.8L186.1 59.1L189.4 59.4L192.7 59.8L195.9 60.2L199.2 60.8L202.4 61.3L205.7 61.7L209.0 62.3L212.2 62.8L215.5 63.2L218.8 63.7L222.0 64.1L225.3 64.4L228.6 64.9L231.8 65.4L235.1 65.9L238.4 66.5L241.6 67.1L244.9 67.9L248.2 68.6L251.4 69.4L254.7 70.2L258.0 71.0L261.2 71.8L264.5 72.8L267.8 74.0L271.0 75.2L274.3 76.4L277.6 77.7L280.8 78.9L284.1 80.1L287.3 81.5L290.6 82.8L293.9 83.7L297.1 84.6L300.4 85.5L303.7 86.2L306.9 87.0L310.2 88.0L313.5 89.0L316.7 89.5L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L3.3 6.3L6.5 6.7L9.8 7.6L13.1 8.5L16.3 9.6L19.6 10.7L22.9 11.6L26.1 12.3L29.4 12.9L32.7 13.4L35.9 13.8L39.2 14.4L42.4 15.2L45.7 16.0L49.0 17.2L52.2 18.3L55.5 19.7L58.8 21.0L62.0 22.3L65.3 23.6L68.6 24.8L71.8 25.9L75.1 27.0L78.4 28.0L81.6 29.2L84.9 30.3L88.2 31.4L91.4 32.4L94.7 33.7L98.0 34.8L101.2 36.0L104.5 37.4L107.8 38.9L111.0 40.1L114.3 41.1L117.6 41.8L120.8 42.5L124.1 43.1L127.3 43.7L130.6 44.4L133.9 45.3L137.1 46.1L140.4 46.9L143.7 47.9L146.9 49.0L150.2 50.2L153.5 51.4L156.7 52.4L160.0 53.4L163.3 54.4L166.5 55.4L169.8 56.4L173.1 57.4L176.3 58.0L179.6 58.4L182.9 58.8L186.1 59.1L189.4 59.4L192.7 59.8L195.9 60.2L199.2 60.8L202.4 61.3L205.7 61.7L209.0 62.3L212.2 62.8L215.5 63.2L218.8 63.7L222.0 64.1L225.3 64.4L228.6 64.9L231.8 65.4L235.1 65.9L238.4 66.5L241.6 67.1L244.9 67.9L248.2 68.6L251.4 69.4L254.7 70.2L258.0 71.0L261.2 71.8L264.5 72.8L267.8 74.0L271.0 75.2L274.3 76.4L277.6 77.7L280.8 78.9L284.1 80.1L287.3 81.5L290.6 82.8L293.9 83.7L297.1 84.6L300.4 85.5L303.7 86.2L306.9 87.0L310.2 88.0L313.5 89.0L316.7 89.5L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2120" data-u="w">2 120 m</span> → <span data-m="1700" data-u="w">1 700 m</span> · pudotus <span data-m="420" data-u="w">420 m</span></p></li></ul>
+  <p class="note">Korkeudet avoimesta maastomallista (Terrain Tiles), noin kymmenen metrin tarkkuudella.</p>
+
+  <h2>Viralliset trailit</h2>
+  <p class="mix-h">Trailit vaikeustason mukaan</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.3538;--c:#0A84FF"></span><span class="" style="flex:0.2183;--c:#FF453A"></span><span class="dark" style="flex:0.4279;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Sininen</span><span class="v"><span data-m="6462.4" data-u="d">6,5 km</span> · 35 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Punainen</span><span class="v"><span data-m="3986.1" data-u="d">4,0 km</span> · 22 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Musta</span><span class="v"><span data-m="7814.7" data-u="d">7,8 km</span> · 43 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Sininen · 3 · <span data-m="6462.4" data-u="d">6,5 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Chôtatai (Freeride)</span><span class="v" data-m="4531.6" data-u="d">4,5 km</span><small>S1 · Yksisuuntainen</small></li><li data-k="t1"><span>Tsenelle</span><span class="v" data-m="1684.1" data-u="d">1,7 km</span><small>S1</small></li><li data-k="t2"><span>Tsopu</span><span class="v" data-m="246.7" data-u="d">250 m</span><small>Downhill · S1 · Yksisuuntainen</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Punainen · 2 · <span data-m="3986.1" data-u="d">4,0 km</span></p>
+  <ul class="rows tr"><li data-k="t3"><span>02. Tsopu</span><span class="v" data-m="2716.8" data-u="d">2,7 km</span><small>Downhill · S2 · Yksisuuntainen</small></li><li data-k="t4"><span>Bortabiche</span><span class="v" data-m="1269.3" data-u="d">1,3 km</span><small>S2 · Yksisuuntainen</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Musta · 6 · <span data-m="7814.7" data-u="d">7,8 km</span></p>
+  <ul class="rows tr"><li data-k="t5"><span>01. Tire's Fire</span><span class="v" data-m="2283.4" data-u="d">2,3 km</span><small>Downhill · S4 · Yksisuuntainen</small></li><li data-k="t6"><span>04. Wouaiy</span><span class="v" data-m="1951.9" data-u="d">2,0 km</span><small>Downhill · S3 · Yksisuuntainen</small></li><li data-k="t7"><span>07 Rodze</span><span class="v" data-m="1758.8" data-u="d">1,8 km</span><small>S3 · Yksisuuntainen</small></li><li data-k="t8"><span>03. Tû çuci</span><span class="v" data-m="952.2" data-u="d">1,0 km</span><small>Downhill · S3 · Yksisuuntainen</small></li><li data-k="t9"><span>05 Woooohhh</span><span class="v" data-m="508.8" data-u="d">510 m</span><small>S4 · Yksisuuntainen</small></li><li data-k="t10"><span>Wouaiy</span><span class="v" data-m="359.6" data-u="d">360 m</span><small>Downhill · S3 · Yksisuuntainen</small></li></ul>
+  <p class="note">Vaikeustaso tulee OpenStreetMapista ja voi poiketa paikan päällä olevista opasteista. Rinteessä luota opasteisiin.</p>
+
+  <h2>Pyöriä kuljettavat hissit</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Tzoumaz</span><span class="v">Gondolihissi · <span data-m="792" data-u="up">792 m nousua</span></span></li><li data-k="l1"><span>Jumbo</span><span class="v">Köysirata · <span data-m="625" data-u="up">625 m nousua</span></span></li><li data-k="l2"><span>Châble - Verbier</span><span class="v">Gondolihissi · <span data-m="700" data-u="up">700 m nousua</span></span></li><li data-k="l3"><span>Savoleyres</span><span class="v">Gondolihissi · <span data-m="727" data-u="up">727 m nousua</span></span></li><li data-k="l4"><span>Médran 4</span><span class="v">Gondolihissi · <span data-m="666" data-u="up">666 m nousua</span></span></li><li data-k="l5"><span>Chaux-Express</span><span class="v">Yhdistelmähissi · <span data-m="243" data-u="up">243 m nousua</span></span></li><li data-k="l6"><span>Chaux Express</span><span class="v">Yhdistelmähissi · <span data-m="178" data-u="up">178 m nousua</span></span></li></ul>
+
+  <section class="help">
+    <h2>Puuttuuko trail?</h2>
+    <p>Tämä kartta tulee OpenStreetMapista, avoimesta kartasta, jota vapaaehtoiset päivittävät käsin. Siksi se voi olla vajaa: tällä kaudella avattu trail tai muuttunut nimi tai väri ei välttämättä ole siinä vielä.</p>
+    <p>Voit auttaa täydentämään sitä Ripidalla. Kun ajat trailin, jota ei ole kartalla, sovellus tarjoutuu nimeämään sen ja lähettämään meille sen jäljen, ja lisäämme sen OpenStreetMapiin kaikille kuskeille. Tämä toimii missä tahansa parkissa. Voit myös korjata kartan itse osoitteessa <a href="https://www.openstreetmap.org/#map=14/46.0900/7.2509">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Verbier Ripidan kanssa</h2>
+    <p>Aloita päivä parkkipaikalla ja jätä puhelin taskuun. Ripida jakaa päivän itsestään runeihin ja hissinousuihin, kertoo, millä traililla kukin run oli, ja ottaa siitä ajan. Verbier on kartalla myös ilman verkkoa.</p>
+    <a class="btn" href="/fi/?ref=parks#inscription">Ilmoita julkaisusta</a>
+  </section>
+
+  <h2>Lähimmät bike parkit</h2>
+  <ul class="rows"><li><a href="/fi/parks/ch-nendaz/">Nendaz</a><span class="v" data-m="9499.5" data-u="k0">9 km</span></li></ul>
+
+  <footer>
+    <span>Ripida on itsenäinen sovellus, eikä Verbier ole sen yhteistyökumppani. Karttatiedot © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, tilanne 16. joulukuuta 2026.</span>
+    <span><a href="/fi/parks/">Kaikki bike parkit</a> · <a href="/legal.html?lang=fi">Oikeudelliset tiedot ja tietosuoja</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike park de Krvavec: trails, remontes y mapa · Ripida</title>
+<meta name="description" content="Krvavec (Eslovenia): 4 trails oficiales (azul 2, rojo 2) en 5,5 km y 2 remontes para bicis. Mapa de trails y crono de tus runs con Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/es/parks/si-krvavec/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/si-krvavec/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/si-krvavec/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/si-krvavec/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/si-krvavec/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/si-krvavec/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/si-krvavec/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/si-krvavec/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/si-krvavec/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/si-krvavec/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/si-krvavec/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/si-krvavec/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/si-krvavec/">
+<meta property="og:title" content="Bike park de Krvavec: trails, remontes y mapa · Ripida">
+<meta property="og:description" content="Krvavec (Eslovenia): 4 trails oficiales (azul 2, rojo 2) en 5,5 km y 2 remontes para bicis. Mapa de trails y crono de tus runs con Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/es/parks/si-krvavec/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/si-krvavec-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa de los trails oficiales y los remontes para bicis de Krvavec">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ripida.com/es/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/es/parks/"},{"@type":"ListItem","position":3,"name":"Eslovenia","item":"https://ripida.com/es/parks/eslovenia/"},{"@type":"ListItem","position":4,"name":"Krvavec","item":"https://ripida.com/es/parks/si-krvavec/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/es/parks/si-krvavec/#page","url":"https://ripida.com/es/parks/si-krvavec/","name":"Bike park de Krvavec: trails, remontes y mapa · Ripida","description":"Krvavec (Eslovenia): 4 trails oficiales (azul 2, rojo 2) en 5,5 km y 2 remontes para bicis. Mapa de trails y crono de tus runs con Ripida.","inLanguage":"es","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/si-krvavec-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/si-krvavec/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/si-krvavec-trail-map.png","url":"https://ripida.com/maps/si-krvavec-trail-map.png","contentUrl":"https://ripida.com/maps/si-krvavec-trail-map.png","width":1200,"height":630,"caption":"Mapa de los trails oficiales y los remontes para bicis de Krvavec","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/si-krvavec/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Krvavec","geo":{"@type":"GeoCoordinates","latitude":46.29,"longitude":14.535},"address":{"@type":"PostalAddress","addressCountry":"SI"},"image":"https://ripida.com/maps/si-krvavec-trail-map.png","hasMap":"https://ripida.com/maps/si-krvavec-trail-map.svg","sameAs":"https://www.rtc-krvavec.si/bike-park-krvavec-en"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/es/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menú</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menú">
+      <a class="nav-plus bp1080" href="/es/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/es/#fonctionnement">Cómo funciona</a>
+      <a href="/es/app/">La app</a>
+      <a href="/es/crew/">Crew</a>
+      <a href="/es/parks/" aria-current="page">Bike parks</a>
+      <a class="nav-cta" href="/es/#inscription">Avísame</a>
+      <details class="prefs"><summary aria-label="Idioma y unidades · Español"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>ES</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Idioma</p><ul class="prefs-langs"><li><a href="/fr/parks/si-krvavec/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/si-krvavec/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/si-krvavec/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/si-krvavec/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/si-krvavec/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/si-krvavec/" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="/pl/parks/si-krvavec/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/si-krvavec/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/si-krvavec/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/si-krvavec/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/si-krvavec/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unidades</p><div class="prefs-seg" role="group" aria-label="Unidades"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/es/">Inicio</a></li><li><a href="/es/parks/">Bike parks</a></li><li><a href="/es/parks/eslovenia/">Eslovenia</a></li><li>Krvavec</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/si-krvavec-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bike park</p>
+  <h1>Krvavec</h1>
+  <p class="where">Cerklje na Gorenjskem, Gorenjska, Eslovenia</p>
+  <ul class="facts">
+    <li><b>4</b><span>trails oficiales</span></li>
+    <li><b data-m="5521.2" data-u="n1">5,5</b><span data-m="0" data-u="lbl">km de trails</span></li>
+    <li class="lift-t"><b>Telecabina</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>2 remontes para bicis</span></li>
+  </ul>
+  </div></section>
+  <h2>Mapa de trails</h2>
+  <div class="map" id="map" data-src="/park-data/si-krvavec.json?v=46a7d928" data-t="{&quot;all&quot;:&quot;Todo el park&quot;,&quot;hint&quot;:&quot;Usa dos dedos para mover el mapa&quot;,&quot;zin&quot;:&quot;Acercar&quot;,&quot;zout&quot;:&quot;Alejar&quot;,&quot;show&quot;:&quot;Mostrar {name} en el mapa&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Azul&quot;,&quot;red&quot;:&quot;Rojo&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/si-krvavec.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.27369,14.47959,46.30576,14.56948],&quot;lang&quot;:&quot;es&quot;}" data-relief="/park-relief/si-krvavec.json"><div class="chips" role="group" aria-label="Filtrar por dificultad" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Todos · 4</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Azul · 2</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Rojo · 2</button></div><div class="map-stage"><div class="map-view"><img src="/maps/si-krvavec-trail-map.svg" alt="Mapa de los trails oficiales y los remontes para bicis de Krvavec" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Los trails llevan el color de su dificultad. Los remontes para bicis van en morado.<span class="pick-note"> Elige un trail en el mapa o en la lista para ver por dónde pasa.</span></p>
+  <p class="intro">Krvavec tiene 4 trails oficiales, <span data-m="5521.2" data-u="k1">5,5 km</span> en total. El más largo es Jezerca MTB trail (<span data-m="2354.7" data-u="d">2,4 km</span>). 2 remontes suben bicis: Kabinska žičnica Krvavec, Tiha dolina.</p>
+  <p class="official">Fechas de apertura, horarios y precios: <a href="https://www.rtc-krvavec.si/bike-park-krvavec-en" rel="external noopener">web oficial de Krvavec</a>.</p>
+
+  <h2>El park de un vistazo</h2>
+  <p class="brief">Los trails salen a <span data-m="1590" data-u="w">1590 m</span> y bajan hasta <span data-m="1280" data-u="w">1280 m</span>: <span data-m="320" data-u="w">320 m</span> de desnivel. El 69 % de los kilómetros está marcado en rojo: un park para riders con experiencia. El trail con más desnivel es Jezerca MTB trail: <span data-m="130" data-u="w">130 m</span> en <span data-m="2354.7" data-u="d">2,4 km</span>. Kabinska žičnica Krvavec sube <span data-m="860" data-u="w">860 m</span> de un tirón.</p>
+  <ul class="facts alts"><li><b><span data-m="1590" data-u="w">1590 m</span></b><span>arriba</span></li><li><b><span data-m="1280" data-u="w">1280 m</span></b><span>abajo</span></li><li><b><span data-m="320" data-u="w">320 m</span></b><span>de desnivel</span></li></ul>
+
+  <h2>Las bajadas con más desnivel</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Jezerca MTB trail</span><span class="v"><span data-m="2354.7" data-u="d">2,4 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 16.8L2.7 16.3L5.4 15.7L8.1 14.6L10.8 13.7L13.4 13.0L16.1 12.6L18.8 12.1L21.5 11.7L24.2 11.0L26.9 10.0L29.6 8.8L32.3 7.5L35.0 6.5L37.6 6.0L40.3 6.1L43.0 6.6L45.7 7.6L48.4 9.1L51.1 10.7L53.8 12.1L56.5 13.6L59.2 15.4L61.8 17.2L64.5 19.0L67.2 21.1L69.9 23.6L72.6 26.1L75.3 28.3L78.0 30.0L80.7 31.0L83.4 31.2L86.1 31.0L88.7 30.3L91.4 30.1L94.1 30.9L96.8 32.5L99.5 34.7L102.2 37.7L104.9 40.8L107.6 43.6L110.3 46.4L112.9 49.1L115.6 51.4L118.3 53.3L121.0 54.3L123.7 54.5L126.4 54.4L129.1 54.3L131.8 53.9L134.5 53.8L137.1 53.9L139.8 53.6L142.5 52.9L145.2 52.6L147.9 52.6L150.6 53.0L153.3 53.9L156.0 55.3L158.7 56.8L161.3 58.1L164.0 59.2L166.7 59.9L169.4 60.1L172.1 59.8L174.8 59.4L177.5 59.0L180.2 58.7L182.9 58.9L185.5 59.4L188.2 60.0L190.9 60.5L193.6 60.7L196.3 60.7L199.0 60.5L201.7 60.5L204.4 60.9L207.1 61.6L209.7 62.6L212.4 63.6L215.1 64.6L217.8 65.4L220.5 66.2L223.2 67.0L225.9 67.6L228.6 68.3L231.3 68.8L233.9 69.2L236.6 69.5L239.3 69.9L242.0 70.6L244.7 71.7L247.4 73.3L250.1 75.2L252.8 77.0L255.5 78.0L258.2 78.3L260.8 77.9L263.5 76.8L266.2 75.5L268.9 74.4L271.6 73.7L274.3 73.3L277.0 73.3L279.7 73.9L282.4 75.0L285.0 76.5L287.7 78.4L290.4 80.6L293.1 83.1L295.8 85.3L298.5 87.2L301.2 88.6L303.9 89.6L306.6 89.9L309.2 90.0L311.9 89.9L314.6 89.8L317.3 89.7L320.0 89.6L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 16.8L2.7 16.3L5.4 15.7L8.1 14.6L10.8 13.7L13.4 13.0L16.1 12.6L18.8 12.1L21.5 11.7L24.2 11.0L26.9 10.0L29.6 8.8L32.3 7.5L35.0 6.5L37.6 6.0L40.3 6.1L43.0 6.6L45.7 7.6L48.4 9.1L51.1 10.7L53.8 12.1L56.5 13.6L59.2 15.4L61.8 17.2L64.5 19.0L67.2 21.1L69.9 23.6L72.6 26.1L75.3 28.3L78.0 30.0L80.7 31.0L83.4 31.2L86.1 31.0L88.7 30.3L91.4 30.1L94.1 30.9L96.8 32.5L99.5 34.7L102.2 37.7L104.9 40.8L107.6 43.6L110.3 46.4L112.9 49.1L115.6 51.4L118.3 53.3L121.0 54.3L123.7 54.5L126.4 54.4L129.1 54.3L131.8 53.9L134.5 53.8L137.1 53.9L139.8 53.6L142.5 52.9L145.2 52.6L147.9 52.6L150.6 53.0L153.3 53.9L156.0 55.3L158.7 56.8L161.3 58.1L164.0 59.2L166.7 59.9L169.4 60.1L172.1 59.8L174.8 59.4L177.5 59.0L180.2 58.7L182.9 58.9L185.5 59.4L188.2 60.0L190.9 60.5L193.6 60.7L196.3 60.7L199.0 60.5L201.7 60.5L204.4 60.9L207.1 61.6L209.7 62.6L212.4 63.6L215.1 64.6L217.8 65.4L220.5 66.2L223.2 67.0L225.9 67.6L228.6 68.3L231.3 68.8L233.9 69.2L236.6 69.5L239.3 69.9L242.0 70.6L244.7 71.7L247.4 73.3L250.1 75.2L252.8 77.0L255.5 78.0L258.2 78.3L260.8 77.9L263.5 76.8L266.2 75.5L268.9 74.4L271.6 73.7L274.3 73.3L277.0 73.3L279.7 73.9L282.4 75.0L285.0 76.5L287.7 78.4L290.4 80.6L293.1 83.1L295.8 85.3L298.5 87.2L301.2 88.6L303.9 89.6L306.6 89.9L309.2 90.0L311.9 89.9L314.6 89.8L317.3 89.7L320.0 89.6" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1560" data-u="w">1560 m</span> → <span data-m="1420" data-u="w">1420 m</span> · <span data-m="130" data-u="w">130 m</span> de desnivel</p></li><li><p class="pn"><span class="dot" style="--c:#FF453A"></span><span class="nm">Muci MTB trail</span><span class="v"><span data-m="1479.3" data-u="d">1,5 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.4 7.2L8.8 8.5L13.2 11.3L17.5 13.7L21.9 15.7L26.3 17.2L30.7 18.3L35.1 18.9L39.5 19.5L43.8 20.3L48.2 21.7L52.6 23.5L57.0 25.7L61.4 27.8L65.8 29.9L70.1 31.8L74.5 33.2L78.9 33.8L83.3 34.2L87.7 34.8L92.1 35.3L96.4 36.1L100.8 37.3L105.2 38.4L109.6 39.5L114.0 40.3L118.4 41.2L122.7 42.5L127.1 44.0L131.5 45.9L135.9 48.2L140.3 50.4L144.7 52.0L149.0 53.6L153.4 55.0L157.8 56.1L162.2 57.2L166.6 58.0L171.0 58.6L175.3 59.3L179.7 60.6L184.1 62.3L188.5 65.0L192.9 68.5L197.3 72.2L201.6 76.0L206.0 78.9L210.4 80.8L214.8 81.8L219.2 81.7L223.6 81.1L227.9 81.0L232.3 81.4L236.7 81.8L241.1 82.4L245.5 82.6L249.9 82.7L254.2 82.7L258.6 83.1L263.0 84.1L267.4 85.8L271.8 87.4L276.2 88.9L280.5 89.6L284.9 89.5L289.3 89.1L293.7 88.5L298.1 87.9L302.5 88.0L306.8 88.6L311.2 89.2L315.6 89.5L320.0 90.0L320 96L0 96Z" fill="#FF453A" fill-opacity=".16"/><path d="M0.0 6.0L4.4 7.2L8.8 8.5L13.2 11.3L17.5 13.7L21.9 15.7L26.3 17.2L30.7 18.3L35.1 18.9L39.5 19.5L43.8 20.3L48.2 21.7L52.6 23.5L57.0 25.7L61.4 27.8L65.8 29.9L70.1 31.8L74.5 33.2L78.9 33.8L83.3 34.2L87.7 34.8L92.1 35.3L96.4 36.1L100.8 37.3L105.2 38.4L109.6 39.5L114.0 40.3L118.4 41.2L122.7 42.5L127.1 44.0L131.5 45.9L135.9 48.2L140.3 50.4L144.7 52.0L149.0 53.6L153.4 55.0L157.8 56.1L162.2 57.2L166.6 58.0L171.0 58.6L175.3 59.3L179.7 60.6L184.1 62.3L188.5 65.0L192.9 68.5L197.3 72.2L201.6 76.0L206.0 78.9L210.4 80.8L214.8 81.8L219.2 81.7L223.6 81.1L227.9 81.0L232.3 81.4L236.7 81.8L241.1 82.4L245.5 82.6L249.9 82.7L254.2 82.7L258.6 83.1L263.0 84.1L267.4 85.8L271.8 87.4L276.2 88.9L280.5 89.6L284.9 89.5L289.3 89.1L293.7 88.5L298.1 87.9L302.5 88.0L306.8 88.6L311.2 89.2L315.6 89.5L320.0 90.0" fill="none" stroke="#FF453A" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1410" data-u="w">1410 m</span> → <span data-m="1280" data-u="w">1280 m</span> · <span data-m="130" data-u="w">130 m</span> de desnivel</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Bambino MTB trail</span><span class="v"><span data-m="918.9" data-u="d">920 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L7.1 6.9L14.2 7.9L21.3 9.1L28.4 10.2L35.6 11.9L42.7 13.3L49.8 15.1L56.9 18.0L64.0 21.1L71.1 24.4L78.2 27.5L85.3 30.4L92.4 33.0L99.6 35.1L106.7 36.6L113.8 38.5L120.9 40.5L128.0 42.9L135.1 45.6L142.2 47.8L149.3 49.8L156.4 51.2L163.6 51.5L170.7 51.6L177.8 52.4L184.9 53.7L192.0 55.0L199.1 57.1L206.2 59.1L213.3 61.1L220.4 63.0L227.6 65.0L234.7 67.3L241.8 70.3L248.9 73.3L256.0 75.8L263.1 78.5L270.2 81.2L277.3 82.7L284.4 83.8L291.6 85.8L298.7 87.3L305.8 88.1L312.9 88.9L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L7.1 6.9L14.2 7.9L21.3 9.1L28.4 10.2L35.6 11.9L42.7 13.3L49.8 15.1L56.9 18.0L64.0 21.1L71.1 24.4L78.2 27.5L85.3 30.4L92.4 33.0L99.6 35.1L106.7 36.6L113.8 38.5L120.9 40.5L128.0 42.9L135.1 45.6L142.2 47.8L149.3 49.8L156.4 51.2L163.6 51.5L170.7 51.6L177.8 52.4L184.9 53.7L192.0 55.0L199.1 57.1L206.2 59.1L213.3 61.1L220.4 63.0L227.6 65.0L234.7 67.3L241.8 70.3L248.9 73.3L256.0 75.8L263.1 78.5L270.2 81.2L277.3 82.7L284.4 83.8L291.6 85.8L298.7 87.3L305.8 88.1L312.9 88.9L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1580" data-u="w">1580 m</span> → <span data-m="1480" data-u="w">1480 m</span> · <span data-m="100" data-u="w">100 m</span> de desnivel</p></li></ul>
+  <p class="note">Altitudes de un modelo de terreno abierto (Terrain Tiles), con unos diez metros de precisión.</p>
+
+  <h2>Trails oficiales</h2>
+  <p class="mix-h">Trails por dificultad</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.3056;--c:#0A84FF"></span><span class="" style="flex:0.6944;--c:#FF453A"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Azul</span><span class="v"><span data-m="1687.1" data-u="d">1,7 km</span> · 31 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Rojo</span><span class="v"><span data-m="3834.1" data-u="d">3,8 km</span> · 69 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Azul · 2 · <span data-m="1687.1" data-u="d">1,7 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Bambino MTB trail</span><span class="v" data-m="918.9" data-u="d">920 m</span></li><li data-k="t1"><span>Panorama MTB trail</span><span class="v" data-m="768.2" data-u="d">770 m</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Rojo · 2 · <span data-m="3834.1" data-u="d">3,8 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Jezerca MTB trail</span><span class="v" data-m="2354.7" data-u="d">2,4 km</span></li><li data-k="t3"><span>Muci MTB trail</span><span class="v" data-m="1479.3" data-u="d">1,5 km</span></li></ul>
+  <p class="note">La dificultad viene de OpenStreetMap y puede no coincidir con los carteles. Sobre el terreno, haz caso a los carteles.</p>
+
+  <h2>Remontes para bicis</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Kabinska žičnica Krvavec</span><span class="v">Telecabina · <span data-m="855" data-u="up">855 m de desnivel</span></span></li><li data-k="l1"><span>Tiha dolina</span><span class="v">Telesilla · <span data-m="111" data-u="up">111 m de desnivel</span></span></li></ul>
+
+  <section class="help">
+    <h2>¿Falta un trail?</h2>
+    <p>Este mapa viene de OpenStreetMap, un mapa abierto que unos voluntarios mantienen al día a mano. Por eso puede estar incompleto: un trail abierto esta temporada, o un nombre o un color que han cambiado, puede que todavía no aparezcan.</p>
+    <p>Puedes ayudar a completarlo con Ripida. Cuando bajas un trail que no está en el mapa, la app te propone ponerle nombre y mandarnos su track, y lo añadimos a OpenStreetMap para todos los riders. Funciona en cualquier park. También puedes corregir el mapa tú mismo en <a href="https://www.openstreetmap.org/#map=14/46.2900/14.5350">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Rueda en Krvavec con Ripida</h2>
+    <p>Empieza el día en el parking y deja el móvil en el bolsillo. Ripida divide sola el día en runs y remontes, te dice en qué trail fue cada run y lo cronometra. El mapa de Krvavec funciona sin cobertura.</p>
+    <a class="btn" href="/es/?ref=parks#inscription">Escríbeme cuando salga</a>
+  </section>
+
+
+  <footer>
+    <span>Ripida es una app independiente y no tiene relación con Krvavec. Datos del mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, a fecha de 16 de diciembre de 2026.</span>
+    <span><a href="/es/parks/">Todos los bike parks</a> · <a href="/legal.html?lang=es">Aviso legal y privacidad</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

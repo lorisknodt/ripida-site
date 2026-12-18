@@ -17,7 +17,7 @@
   const imp = () => units === 'imperial';
   const ft10 = (m) => nf(Math.round((m * FT) / 10) * 10);
   // dénivelé d'une remontée, l'unité étant dans la phrase (« Höhenmeter »)
-  const UP = { fr: '{v} ft de dénivelé', en: '{v} ft vertical', de: '{v} ft Höhenunterschied', it: '{v} ft di dislivello', nl: '{v} ft hoogteverschil' };
+  const UP = { fr: '{v} ft de dénivelé', en: '{v} ft vertical', de: '{v} ft Höhenunterschied', it: '{v} ft di dislivello', nl: '{v} ft hoogteverschil', es: '{v} ft de desnivel', pl: '{v} ft przewyższenia', cs: 'převýšení {v} ft', sv: '{v} ft höjdskillnad', nb: '{v} ft høydeforskjell', fi: '{v} ft nousua' };
   const U = {
     imp,
     /** Longueur d'un trail : « 1,2 km », « 380 m » ; « 0,8 mi », « 450 ft ». */

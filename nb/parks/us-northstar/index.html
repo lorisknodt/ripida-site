@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar bikepark: trails, heiser og trailkart · Ripida</title>
+<meta name="description" content="Northstar bikepark, USA: 30 offisielle trails (grønn 3, blå 11, svart 9, dobbelsvart 7) og 3 sykkelheiser. Trailkart og tidtaking av runs med Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/nb/parks/us-northstar/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/us-northstar/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/us-northstar/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/us-northstar/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/us-northstar/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/us-northstar/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/us-northstar/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/us-northstar/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/us-northstar/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/us-northstar/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/us-northstar/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/us-northstar/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/us-northstar/">
+<meta property="og:title" content="Northstar bikepark: trails, heiser og trailkart · Ripida">
+<meta property="og:description" content="Northstar bikepark, USA: 30 offisielle trails (grønn 3, blå 11, svart 9, dobbelsvart 7) og 3 sykkelheiser. Trailkart og tidtaking av runs med Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/nb/parks/us-northstar/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/us-northstar-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kart over de offisielle trailene og sykkelheisene i Northstar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forside","item":"https://ripida.com/nb/"},{"@type":"ListItem","position":2,"name":"Bikeparker","item":"https://ripida.com/nb/parks/"},{"@type":"ListItem","position":3,"name":"USA","item":"https://ripida.com/nb/parks/usa/"},{"@type":"ListItem","position":4,"name":"Northstar","item":"https://ripida.com/nb/parks/us-northstar/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/nb/parks/us-northstar/#page","url":"https://ripida.com/nb/parks/us-northstar/","name":"Northstar bikepark: trails, heiser og trailkart · Ripida","description":"Northstar bikepark, USA: 30 offisielle trails (grønn 3, blå 11, svart 9, dobbelsvart 7) og 3 sykkelheiser. Trailkart og tidtaking av runs med Ripida.","inLanguage":"nb","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/us-northstar-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/us-northstar/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/us-northstar-trail-map.png","url":"https://ripida.com/maps/us-northstar-trail-map.png","contentUrl":"https://ripida.com/maps/us-northstar-trail-map.png","width":1200,"height":630,"caption":"Kart over de offisielle trailene og sykkelheisene i Northstar","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/us-northstar/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Northstar","geo":{"@type":"GeoCoordinates","latitude":39.27,"longitude":-120.12},"address":{"@type":"PostalAddress","addressCountry":"US"},"image":"https://ripida.com/maps/us-northstar-trail-map.png","hasMap":"https://ripida.com/maps/us-northstar-trail-map.svg","sameAs":"https://www.northstarcalifornia.com/travel-guide/northstar-bike-park-bucket-list.aspx"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/nb/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Meny</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Meny">
+      <a class="nav-plus bp1080" href="/nb/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/nb/#fonctionnement">Slik funker det</a>
+      <a href="/nb/app/">Appen</a>
+      <a href="/nb/crew/">Crew</a>
+      <a href="/nb/parks/" aria-current="page">Bikeparker</a>
+      <a class="nav-cta" href="/nb/#inscription">Gi meg beskjed</a>
+      <details class="prefs"><summary aria-label="Språk og enheter · Norsk"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>NB</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Språk</p><ul class="prefs-langs"><li><a href="/fr/parks/us-northstar/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/us-northstar/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/us-northstar/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/us-northstar/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/us-northstar/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/us-northstar/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/parks/us-northstar/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/us-northstar/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/us-northstar/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/us-northstar/" hreflang="nb" lang="nb" aria-current="page">Norsk</a></li><li><a href="/fi/parks/us-northstar/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Enheter</p><div class="prefs-seg" role="group" aria-label="Enheter"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/nb/">Forside</a></li><li><a href="/nb/parks/">Bikeparker</a></li><li><a href="/nb/parks/usa/">USA</a></li><li>Northstar</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/us-northstar-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bikepark</p>
+  <h1>Northstar</h1>
+  <p class="where">Northstar California, California, USA</p>
+  <ul class="facts">
+    <li><b>30</b><span>offisielle trails</span></li>
+    <li><b data-m="44045.9" data-u="n1">44,0</b><span data-m="0" data-u="lbl">km trails</span></li>
+    <li class="lift-t"><b>Stolheis</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>3 heiser som tar sykler</span></li>
+  </ul>
+  </div></section>
+  <h2>Trailkart</h2>
+  <div class="map" id="map" data-src="/park-data/us-northstar.json?v=3eb1b416" data-t="{&quot;all&quot;:&quot;Hele parken&quot;,&quot;hint&quot;:&quot;Bruk to fingre for å flytte kartet&quot;,&quot;zin&quot;:&quot;Zoom inn&quot;,&quot;zout&quot;:&quot;Zoom ut&quot;,&quot;show&quot;:&quot;Vis {name} på kartet&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Grønn&quot;,&quot;blue&quot;:&quot;Blå&quot;,&quot;black&quot;:&quot;Svart&quot;,&quot;double_black&quot;:&quot;Dobbelsvart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/us-northstar.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[39.21904,-120.21246,39.28353,-120.0304],&quot;lang&quot;:&quot;nb&quot;}" data-relief="/park-relief/us-northstar.json"><div class="chips" role="group" aria-label="Filtrer etter vanskelighetsgrad" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alle · 30</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Grønn · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blå · 11</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Svart · 9</button><button type="button" class="chip" data-g="double_black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Dobbelsvart · 7</button></div><div class="map-stage"><div class="map-view"><img src="/maps/us-northstar-trail-map.svg" alt="Kart over de offisielle trailene og sykkelheisene i Northstar" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Trailene er farget etter vanskelighetsgrad. Heiser som tar sykler er lilla.<span class="pick-note"> Velg en trail på kartet eller i lista for å se hvor den går.</span></p>
+  <p class="intro">Northstar har 30 offisielle trails, <span data-m="44045.9" data-u="k1">44,0 km</span> til sammen. Den lengste er Tahoe Rim Trail (<span data-m="4796.8" data-u="d">4,8 km</span>). 3 heiser tar sykler: Vista Express, Tahoe Zephyr Express, Big Springs Express Gondola.</p>
+  <p class="official">Åpningsdatoer, åpningstider og priser: <a href="https://www.northstarcalifornia.com/travel-guide/northstar-bike-park-bucket-list.aspx" rel="external noopener">den offisielle nettsiden til Northstar</a>.</p>
+
+  <h2>Parken i korte trekk</h2>
+  <p class="brief">Trailene starter på <span data-m="2440" data-u="w">2 440 m</span> og går ned til <span data-m="1870" data-u="w">1 870 m</span>, en fallhøyde på <span data-m="580" data-u="w">580 m</span>. Kilometerne er fordelt mellom lette og tekniske trails: her er det noe for alle nivåer. Trailen med størst fallhøyde er The Woods: <span data-m="360" data-u="w">360 m</span> på <span data-m="4003.3" data-u="d">4,0 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="2440" data-u="w">2 440 m</span></b><span>på toppen</span></li><li><b><span data-m="1870" data-u="w">1 870 m</span></b><span>i bunnen</span></li><li><b><span data-m="580" data-u="w">580 m</span></b><span>fallhøyde</span></li></ul>
+
+  <h2>De største fallhøydene</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">The Woods</span><span class="v"><span data-m="4003.3" data-u="d">4,0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L1.6 6.2L3.1 6.4L4.7 6.9L6.2 7.3L7.8 7.7L9.3 8.1L10.9 8.5L12.4 8.9L14.0 9.2L15.5 9.7L17.1 10.3L18.6 10.9L20.2 11.5L21.7 12.0L23.3 12.3L24.9 12.6L26.4 12.8L28.0 13.1L29.5 13.3L31.1 13.7L32.6 14.2L34.2 14.5L35.7 14.8L37.3 15.0L38.8 15.2L40.4 15.3L41.9 15.4L43.5 15.7L45.0 16.0L46.6 16.4L48.2 16.9L49.7 17.3L51.3 17.8L52.8 18.3L54.4 18.8L55.9 19.4L57.5 19.9L59.0 20.4L60.6 20.8L62.1 21.2L63.7 21.8L65.2 22.4L66.8 22.8L68.3 23.4L69.9 23.9L71.5 24.3L73.0 24.7L74.6 25.4L76.1 26.1L77.7 26.8L79.2 27.5L80.8 28.3L82.3 29.0L83.9 29.7L85.4 30.4L87.0 31.1L88.5 31.6L90.1 32.1L91.7 32.5L93.2 33.0L94.8 33.5L96.3 34.1L97.9 34.7L99.4 35.4L101.0 36.0L102.5 36.7L104.1 37.3L105.6 37.8L107.2 38.1L108.7 38.4L110.3 38.6L111.8 39.0L113.4 39.4L115.0 39.9L116.5 40.4L118.1 40.8L119.6 41.2L121.2 41.5L122.7 41.8L124.3 42.1L125.8 42.4L127.4 42.6L128.9 43.0L130.5 43.2L132.0 43.5L133.6 43.9L135.1 44.3L136.7 44.5L138.3 44.8L139.8 45.1L141.4 45.5L142.9 46.0L144.5 46.5L146.0 47.1L147.6 47.7L149.1 48.2L150.7 48.6L152.2 49.1L153.8 49.7L155.3 50.3L156.9 50.9L158.4 51.4L160.0 51.8L161.6 52.0L163.1 52.2L164.7 52.4L166.2 52.7L167.8 53.0L169.3 53.4L170.9 53.8L172.4 54.1L174.0 54.5L175.5 54.9L177.1 55.4L178.6 55.9L180.2 56.3L181.7 56.6L183.3 56.9L184.9 57.3L186.4 57.6L188.0 57.9L189.5 58.3L191.1 58.7L192.6 59.0L194.2 59.4L195.7 59.8L197.3 60.1L198.8 60.5L200.4 60.9L201.9 61.3L203.5 61.7L205.0 62.0L206.6 62.4L208.2 62.9L209.7 63.3L211.3 63.8L212.8 64.2L214.4 64.6L215.9 64.9L217.5 65.3L219.0 65.7L220.6 66.2L222.1 66.7L223.7 67.3L225.2 67.7L226.8 68.1L228.3 68.4L229.9 68.8L231.5 69.1L233.0 69.3L234.6 69.6L236.1 69.9L237.7 70.3L239.2 70.7L240.8 71.2L242.3 71.7L243.9 72.3L245.4 72.8L247.0 73.2L248.5 73.5L250.1 73.7L251.7 74.0L253.2 74.3L254.8 74.9L256.3 75.5L257.9 76.1L259.4 76.6L261.0 77.0L262.5 77.2L264.1 77.4L265.6 77.5L267.2 77.6L268.7 77.8L270.3 77.9L271.8 78.1L273.4 78.4L275.0 78.6L276.5 78.9L278.1 79.2L279.6 79.5L281.2 79.8L282.7 80.1L284.3 80.6L285.8 81.3L287.4 82.0L288.9 82.7L290.5 83.5L292.0 84.2L293.6 84.7L295.1 85.1L296.7 85.4L298.3 85.6L299.8 85.7L301.4 85.7L302.9 85.7L304.5 85.9L306.0 86.1L307.6 86.5L309.1 87.1L310.7 87.6L312.2 88.3L313.8 88.8L315.3 89.3L316.9 89.7L318.4 89.8L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L1.6 6.2L3.1 6.4L4.7 6.9L6.2 7.3L7.8 7.7L9.3 8.1L10.9 8.5L12.4 8.9L14.0 9.2L15.5 9.7L17.1 10.3L18.6 10.9L20.2 11.5L21.7 12.0L23.3 12.3L24.9 12.6L26.4 12.8L28.0 13.1L29.5 13.3L31.1 13.7L32.6 14.2L34.2 14.5L35.7 14.8L37.3 15.0L38.8 15.2L40.4 15.3L41.9 15.4L43.5 15.7L45.0 16.0L46.6 16.4L48.2 16.9L49.7 17.3L51.3 17.8L52.8 18.3L54.4 18.8L55.9 19.4L57.5 19.9L59.0 20.4L60.6 20.8L62.1 21.2L63.7 21.8L65.2 22.4L66.8 22.8L68.3 23.4L69.9 23.9L71.5 24.3L73.0 24.7L74.6 25.4L76.1 26.1L77.7 26.8L79.2 27.5L80.8 28.3L82.3 29.0L83.9 29.7L85.4 30.4L87.0 31.1L88.5 31.6L90.1 32.1L91.7 32.5L93.2 33.0L94.8 33.5L96.3 34.1L97.9 34.7L99.4 35.4L101.0 36.0L102.5 36.7L104.1 37.3L105.6 37.8L107.2 38.1L108.7 38.4L110.3 38.6L111.8 39.0L113.4 39.4L115.0 39.9L116.5 40.4L118.1 40.8L119.6 41.2L121.2 41.5L122.7 41.8L124.3 42.1L125.8 42.4L127.4 42.6L128.9 43.0L130.5 43.2L132.0 43.5L133.6 43.9L135.1 44.3L136.7 44.5L138.3 44.8L139.8 45.1L141.4 45.5L142.9 46.0L144.5 46.5L146.0 47.1L147.6 47.7L149.1 48.2L150.7 48.6L152.2 49.1L153.8 49.7L155.3 50.3L156.9 50.9L158.4 51.4L160.0 51.8L161.6 52.0L163.1 52.2L164.7 52.4L166.2 52.7L167.8 53.0L169.3 53.4L170.9 53.8L172.4 54.1L174.0 54.5L175.5 54.9L177.1 55.4L178.6 55.9L180.2 56.3L181.7 56.6L183.3 56.9L184.9 57.3L186.4 57.6L188.0 57.9L189.5 58.3L191.1 58.7L192.6 59.0L194.2 59.4L195.7 59.8L197.3 60.1L198.8 60.5L200.4 60.9L201.9 61.3L203.5 61.7L205.0 62.0L206.6 62.4L208.2 62.9L209.7 63.3L211.3 63.8L212.8 64.2L214.4 64.6L215.9 64.9L217.5 65.3L219.0 65.7L220.6 66.2L222.1 66.7L223.7 67.3L225.2 67.7L226.8 68.1L228.3 68.4L229.9 68.8L231.5 69.1L233.0 69.3L234.6 69.6L236.1 69.9L237.7 70.3L239.2 70.7L240.8 71.2L242.3 71.7L243.9 72.3L245.4 72.8L247.0 73.2L248.5 73.5L250.1 73.7L251.7 74.0L253.2 74.3L254.8 74.9L256.3 75.5L257.9 76.1L259.4 76.6L261.0 77.0L262.5 77.2L264.1 77.4L265.6 77.5L267.2 77.6L268.7 77.8L270.3 77.9L271.8 78.1L273.4 78.4L275.0 78.6L276.5 78.9L278.1 79.2L279.6 79.5L281.2 79.8L282.7 80.1L284.3 80.6L285.8 81.3L287.4 82.0L288.9 82.7L290.5 83.5L292.0 84.2L293.6 84.7L295.1 85.1L296.7 85.4L298.3 85.6L299.8 85.7L301.4 85.7L302.9 85.7L304.5 85.9L306.0 86.1L307.6 86.5L309.1 87.1L310.7 87.6L312.2 88.3L313.8 88.8L315.3 89.3L316.9 89.7L318.4 89.8L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2440" data-u="w">2 440 m</span> → <span data-m="2080" data-u="w">2 080 m</span> · <span data-m="360" data-u="w">360 m</span> fallhøyde</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Livewire</span><span class="v"><span data-m="3155.1" data-u="d">3,2 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.0 6.3L4.1 6.5L6.1 6.9L8.2 7.4L10.2 7.9L12.2 8.5L14.3 9.0L16.3 9.7L18.3 10.3L20.4 11.0L22.4 11.6L24.5 12.1L26.5 12.5L28.5 12.9L30.6 13.1L32.6 13.4L34.6 13.8L36.7 14.5L38.7 15.3L40.8 16.3L42.8 17.3L44.8 18.4L46.9 19.3L48.9 20.2L51.0 20.8L53.0 21.3L55.0 21.7L57.1 21.9L59.1 22.0L61.1 22.2L63.2 22.4L65.2 22.4L67.3 22.5L69.3 22.4L71.3 22.6L73.4 22.9L75.4 23.4L77.5 24.2L79.5 25.1L81.5 26.0L83.6 26.7L85.6 27.4L87.6 28.1L89.7 28.7L91.7 29.3L93.8 29.9L95.8 30.3L97.8 30.4L99.9 30.4L101.9 30.6L103.9 30.9L106.0 31.4L108.0 32.0L110.1 32.9L112.1 33.6L114.1 34.3L116.2 35.0L118.2 35.8L120.3 36.6L122.3 37.3L124.3 38.0L126.4 38.6L128.4 39.1L130.4 39.7L132.5 40.2L134.5 40.8L136.6 41.4L138.6 42.0L140.6 42.7L142.7 43.4L144.7 44.0L146.8 44.6L148.8 45.0L150.8 45.3L152.9 45.3L154.9 45.3L156.9 45.2L159.0 45.2L161.0 45.3L163.1 45.6L165.1 45.9L167.1 46.5L169.2 47.2L171.2 48.1L173.2 48.7L175.3 49.5L177.3 50.3L179.4 51.0L181.4 51.6L183.4 52.1L185.5 52.8L187.5 53.4L189.6 54.1L191.6 54.9L193.6 55.7L195.7 56.4L197.7 57.1L199.7 57.7L201.8 58.4L203.8 59.0L205.9 59.5L207.9 60.0L209.9 60.6L212.0 61.1L214.0 61.7L216.1 62.1L218.1 62.4L220.1 62.4L222.2 62.4L224.2 62.6L226.2 63.0L228.3 63.5L230.3 64.2L232.4 64.7L234.4 65.2L236.4 65.7L238.5 66.2L240.5 66.7L242.5 67.5L244.6 68.5L246.6 69.6L248.7 70.7L250.7 71.9L252.7 72.8L254.8 73.6L256.8 74.3L258.9 74.8L260.9 75.2L262.9 75.7L265.0 76.1L267.0 76.5L269.0 76.8L271.1 77.4L273.1 78.0L275.2 78.7L277.2 79.5L279.2 80.3L281.3 81.0L283.3 81.7L285.4 82.3L287.4 83.0L289.4 83.7L291.5 84.5L293.5 85.0L295.5 85.6L297.6 86.1L299.6 86.5L301.7 86.8L303.7 87.1L305.7 87.4L307.8 87.7L309.8 88.0L311.8 88.4L313.9 88.9L315.9 89.5L318.0 89.7L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L2.0 6.3L4.1 6.5L6.1 6.9L8.2 7.4L10.2 7.9L12.2 8.5L14.3 9.0L16.3 9.7L18.3 10.3L20.4 11.0L22.4 11.6L24.5 12.1L26.5 12.5L28.5 12.9L30.6 13.1L32.6 13.4L34.6 13.8L36.7 14.5L38.7 15.3L40.8 16.3L42.8 17.3L44.8 18.4L46.9 19.3L48.9 20.2L51.0 20.8L53.0 21.3L55.0 21.7L57.1 21.9L59.1 22.0L61.1 22.2L63.2 22.4L65.2 22.4L67.3 22.5L69.3 22.4L71.3 22.6L73.4 22.9L75.4 23.4L77.5 24.2L79.5 25.1L81.5 26.0L83.6 26.7L85.6 27.4L87.6 28.1L89.7 28.7L91.7 29.3L93.8 29.9L95.8 30.3L97.8 30.4L99.9 30.4L101.9 30.6L103.9 30.9L106.0 31.4L108.0 32.0L110.1 32.9L112.1 33.6L114.1 34.3L116.2 35.0L118.2 35.8L120.3 36.6L122.3 37.3L124.3 38.0L126.4 38.6L128.4 39.1L130.4 39.7L132.5 40.2L134.5 40.8L136.6 41.4L138.6 42.0L140.6 42.7L142.7 43.4L144.7 44.0L146.8 44.6L148.8 45.0L150.8 45.3L152.9 45.3L154.9 45.3L156.9 45.2L159.0 45.2L161.0 45.3L163.1 45.6L165.1 45.9L167.1 46.5L169.2 47.2L171.2 48.1L173.2 48.7L175.3 49.5L177.3 50.3L179.4 51.0L181.4 51.6L183.4 52.1L185.5 52.8L187.5 53.4L189.6 54.1L191.6 54.9L193.6 55.7L195.7 56.4L197.7 57.1L199.7 57.7L201.8 58.4L203.8 59.0L205.9 59.5L207.9 60.0L209.9 60.6L212.0 61.1L214.0 61.7L216.1 62.1L218.1 62.4L220.1 62.4L222.2 62.4L224.2 62.6L226.2 63.0L228.3 63.5L230.3 64.2L232.4 64.7L234.4 65.2L236.4 65.7L238.5 66.2L240.5 66.7L242.5 67.5L244.6 68.5L246.6 69.6L248.7 70.7L250.7 71.9L252.7 72.8L254.8 73.6L256.8 74.3L258.9 74.8L260.9 75.2L262.9 75.7L265.0 76.1L267.0 76.5L269.0 76.8L271.1 77.4L273.1 78.0L275.2 78.7L277.2 79.5L279.2 80.3L281.3 81.0L283.3 81.7L285.4 82.3L287.4 83.0L289.4 83.7L291.5 84.5L293.5 85.0L295.5 85.6L297.6 86.1L299.6 86.5L301.7 86.8L303.7 87.1L305.7 87.4L307.8 87.7L309.8 88.0L311.8 88.4L313.9 88.9L315.9 89.5L318.0 89.7L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2410" data-u="w">2 410 m</span> → <span data-m="2100" data-u="w">2 100 m</span> · <span data-m="310" data-u="w">310 m</span> fallhøyde</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Sticks &amp; Stones</span><span class="v"><span data-m="2134.5" data-u="d">2,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.0 6.2L5.9 6.3L8.9 6.6L11.9 6.8L14.8 6.9L17.8 7.1L20.7 7.2L23.7 7.3L26.7 7.4L29.6 7.6L32.6 7.8L35.6 8.1L38.5 8.5L41.5 8.9L44.4 9.4L47.4 9.9L50.4 10.3L53.3 10.8L56.3 11.2L59.3 11.8L62.2 12.4L65.2 13.1L68.1 13.8L71.1 14.5L74.1 15.3L77.0 16.1L80.0 17.0L83.0 17.8L85.9 18.6L88.9 19.5L91.9 20.5L94.8 21.3L97.8 22.1L100.7 23.0L103.7 23.9L106.7 24.8L109.6 25.8L112.6 27.0L115.6 28.2L118.5 29.3L121.5 30.5L124.4 31.8L127.4 33.1L130.4 34.3L133.3 35.5L136.3 36.8L139.3 38.0L142.2 39.2L145.2 40.5L148.1 41.9L151.1 43.3L154.1 44.5L157.0 45.6L160.0 46.5L163.0 47.4L165.9 48.0L168.9 48.5L171.9 48.9L174.8 49.4L177.8 49.8L180.7 50.3L183.7 50.9L186.7 51.6L189.6 52.2L192.6 52.8L195.6 53.4L198.5 54.0L201.5 54.5L204.4 55.0L207.4 55.5L210.4 55.9L213.3 56.3L216.3 56.9L219.3 57.5L222.2 58.3L225.2 59.3L228.1 60.3L231.1 61.4L234.1 62.5L237.0 63.6L240.0 64.5L243.0 65.2L245.9 66.1L248.9 67.0L251.9 68.0L254.8 69.3L257.8 70.7L260.7 71.9L263.7 73.1L266.7 74.1L269.6 75.0L272.6 75.8L275.6 76.7L278.5 77.8L281.5 79.0L284.4 80.3L287.4 81.5L290.4 82.7L293.3 83.8L296.3 84.7L299.3 85.5L302.2 86.4L305.2 87.2L308.1 87.9L311.1 88.6L314.1 89.3L317.0 89.7L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L3.0 6.2L5.9 6.3L8.9 6.6L11.9 6.8L14.8 6.9L17.8 7.1L20.7 7.2L23.7 7.3L26.7 7.4L29.6 7.6L32.6 7.8L35.6 8.1L38.5 8.5L41.5 8.9L44.4 9.4L47.4 9.9L50.4 10.3L53.3 10.8L56.3 11.2L59.3 11.8L62.2 12.4L65.2 13.1L68.1 13.8L71.1 14.5L74.1 15.3L77.0 16.1L80.0 17.0L83.0 17.8L85.9 18.6L88.9 19.5L91.9 20.5L94.8 21.3L97.8 22.1L100.7 23.0L103.7 23.9L106.7 24.8L109.6 25.8L112.6 27.0L115.6 28.2L118.5 29.3L121.5 30.5L124.4 31.8L127.4 33.1L130.4 34.3L133.3 35.5L136.3 36.8L139.3 38.0L142.2 39.2L145.2 40.5L148.1 41.9L151.1 43.3L154.1 44.5L157.0 45.6L160.0 46.5L163.0 47.4L165.9 48.0L168.9 48.5L171.9 48.9L174.8 49.4L177.8 49.8L180.7 50.3L183.7 50.9L186.7 51.6L189.6 52.2L192.6 52.8L195.6 53.4L198.5 54.0L201.5 54.5L204.4 55.0L207.4 55.5L210.4 55.9L213.3 56.3L216.3 56.9L219.3 57.5L222.2 58.3L225.2 59.3L228.1 60.3L231.1 61.4L234.1 62.5L237.0 63.6L240.0 64.5L243.0 65.2L245.9 66.1L248.9 67.0L251.9 68.0L254.8 69.3L257.8 70.7L260.7 71.9L263.7 73.1L266.7 74.1L269.6 75.0L272.6 75.8L275.6 76.7L278.5 77.8L281.5 79.0L284.4 80.3L287.4 81.5L290.4 82.7L293.3 83.8L296.3 84.7L299.3 85.5L302.2 86.4L305.2 87.2L308.1 87.9L311.1 88.6L314.1 89.3L317.0 89.7L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2440" data-u="w">2 440 m</span> → <span data-m="2140" data-u="w">2 140 m</span> · <span data-m="300" data-u="w">300 m</span> fallhøyde</p></li></ul>
+  <p class="note">Høyder fra en åpen terrengmodell (Terrain Tiles), med omtrent ti meters nøyaktighet.</p>
+
+  <h2>Offisielle trails</h2>
+  <p class="mix-h">Trails etter vanskelighetsgrad</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.0856;--c:#30D158"></span><span class="" style="flex:0.4664;--c:#0A84FF"></span><span class="dark" style="flex:0.2249;--c:#0B0B0C"></span><span class="dark" style="flex:0.2231;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Grønn</span><span class="v"><span data-m="3772.4" data-u="d">3,8 km</span> · 9 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Blå</span><span class="v"><span data-m="20541.2" data-u="d">20,5 km</span> · 47 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Svart</span><span class="v"><span data-m="9906.4" data-u="d">9,9 km</span> · 22 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Dobbelsvart</span><span class="v"><span data-m="9825.9" data-u="d">9,8 km</span> · 22 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Grønn · 3 · <span data-m="3772.4" data-u="d">3,8 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Easy Rider</span><span class="v" data-m="1692.9" data-u="d">1,7 km</span><small>IMBA 1 · Jord</small></li><li data-k="t1"><span>First Tracks</span><span class="v" data-m="1648.5" data-u="d">1,6 km</span><small>IMBA 1 · Jord</small></li><li data-k="t2"><span>6%</span><span class="v" data-m="431" data-u="d">430 m</span><small>IMBA 1 · Jord</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blå · 11 · <span data-m="20541.2" data-u="d">20,5 km</span></p>
+  <ul class="rows tr"><li data-k="t3"><span>Tahoe Rim Trail</span><span class="v" data-m="4796.8" data-u="d">4,8 km</span><small>IMBA 2 · Jord</small></li><li data-k="t4"><span>The Woods</span><span class="v" data-m="4003.3" data-u="d">4,0 km</span><small>IMBA 2 · Jord</small></li><li data-k="t5"><span>Coaster</span><span class="v" data-m="3706.6" data-u="d">3,7 km</span><small>IMBA 2 · Jord</small></li><li data-k="t6"><span>Bill-E-Goat</span><span class="v" data-m="2031.8" data-u="d">2,0 km</span><small>IMBA 2</small></li><li data-k="t7"><span>Playground</span><span class="v" data-m="1237.3" data-u="d">1,2 km</span><small>IMBA 2 · Jord</small></li><li data-k="t8"><span>Mineshaft</span><span class="v" data-m="1188.8" data-u="d">1,2 km</span><small>IMBA 2 · Jord</small></li><li data-k="t9"><span>Watson Creek Trail</span><span class="v" data-m="1045.4" data-u="d">1,0 km</span><small>IMBA 2 · Jord</small></li><li data-k="t10"><span>Liftline</span><span class="v" data-m="718.6" data-u="d">720 m</span><small>IMBA 2 · Jord</small></li><li data-k="t11"><span>Meander</span><span class="v" data-m="694" data-u="d">690 m</span><small>IMBA 2 · Jord</small></li><li data-k="t12"><span>Elizabethtown Meadows Trail</span><span class="v" data-m="628.5" data-u="d">630 m</span><small>IMBA 2 · Jord</small></li><li data-k="t13"><span>Booster</span><span class="v" data-m="490.2" data-u="d">490 m</span><small>IMBA 2 · Jord</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Svart · 9 · <span data-m="9906.4" data-u="d">9,9 km</span></p>
+  <ul class="rows tr"><li data-k="t14"><span>Livewire</span><span class="v" data-m="3155.1" data-u="d">3,2 km</span><small>IMBA 3 · Jord</small></li><li data-k="t15"><span>Gypsy</span><span class="v" data-m="2628.4" data-u="d">2,6 km</span><small>IMBA 3 · Jord</small></li><li data-k="t16"><span>Flameout</span><span class="v" data-m="1555.9" data-u="d">1,6 km</span><small>IMBA 3 · Jord</small></li><li data-k="t17"><span>Pho Dogg</span><span class="v" data-m="745.4" data-u="d">750 m</span><small>IMBA 3 · Jord</small></li><li data-k="t18"><span>Sinuous</span><span class="v" data-m="648.7" data-u="d">650 m</span><small>IMBA 3 · Jord</small></li><li data-k="t19"><span>Cena Lar Trail</span><span class="v" data-m="469.5" data-u="d">470 m</span><small>IMBA 3 · Jord</small></li><li data-k="t20"><span>Speed Control</span><span class="v" data-m="430.3" data-u="d">430 m</span><small>IMBA 3 · Jord</small></li><li data-k="t21"><span>Twigs &amp; Berries</span><span class="v" data-m="138.3" data-u="d">140 m</span><small>IMBA 3 · Jord</small></li><li data-k="t22"><span>Little Trees</span><span class="v" data-m="134.7" data-u="d">130 m</span><small>IMBA 3 · Jord</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Dobbelsvart · 7 · <span data-m="9825.9" data-u="d">9,8 km</span></p>
+  <ul class="rows tr"><li data-k="t23"><span>Boondocks</span><span class="v" data-m="2145.1" data-u="d">2,1 km</span><small>IMBA 4 · Jord</small></li><li data-k="t24"><span>Sticks &amp; Stones</span><span class="v" data-m="2134.5" data-u="d">2,1 km</span><small>IMBA 4 · Jord</small></li><li data-k="t25"><span>Karpiel</span><span class="v" data-m="1576.6" data-u="d">1,6 km</span><small>IMBA 4 · Jord</small></li><li data-k="t26"><span>River Styx</span><span class="v" data-m="1389.7" data-u="d">1,4 km</span><small>IMBA 4 · Jord</small></li><li data-k="t27"><span>Tell No Tales</span><span class="v" data-m="1125.2" data-u="d">1,1 km</span><small>IMBA 4 · Jord</small></li><li data-k="t28"><span>Wirecutter</span><span class="v" data-m="769.5" data-u="d">770 m</span><small>IMBA 4 · Jord</small></li><li data-k="t29"><span>Dogbone</span><span class="v" data-m="685.4" data-u="d">690 m</span><small>IMBA 4 · Jord</small></li></ul>
+  <p class="note">Vanskelighetsgraden kommer fra OpenStreetMap og kan avvike fra skiltene i parken. I bakken er det skiltene som gjelder.</p>
+
+  <h2>Heiser som tar sykler</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Vista Express</span><span class="v">Stolheis · <span data-m="362" data-u="up">362 m høydeforskjell</span></span></li><li data-k="l1"><span>Tahoe Zephyr Express</span><span class="v">Stolheis · <span data-m="327" data-u="up">327 m høydeforskjell</span></span></li><li data-k="l2"><span>Big Springs Express Gondola</span><span class="v">Gondol · <span data-m="139" data-u="up">139 m høydeforskjell</span></span></li></ul>
+
+  <section class="help">
+    <h2>Mangler det en trail?</h2>
+    <p>Dette kartet kommer fra OpenStreetMap, et åpent kart som frivillige holder oppdatert for hånd. Derfor kan det være ufullstendig: en trail som åpnet denne sesongen, eller et navn eller en farge som er endret, er kanskje ikke med ennå.</p>
+    <p>Du kan hjelpe til med å fylle det ut med Ripida. Når du kjører en trail som ikke er på kartet, foreslår appen at du gir den et navn og sender oss sporet, og vi legger den inn i OpenStreetMap for alle riders. Det funker i alle parker. Du kan også rette kartet selv på <a href="https://www.openstreetmap.org/#map=14/39.2700/-120.1200">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Kjør Northstar med Ripida</h2>
+    <p>Start dagen på parkeringsplassen og la mobilen ligge i lomma. Ripida deler dagen i runs og heiser av seg selv, viser hvilken trail hvert run gikk på og tar tiden. Kartet over Northstar funker uten dekning.</p>
+    <a class="btn" href="/nb/?ref=parks#inscription">Send meg en e-post når den er ute</a>
+  </section>
+
+
+  <footer>
+    <span>Ripida er en uavhengig app og har ingen tilknytning til Northstar. Kartdata © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, per 16. desember 2026.</span>
+    <span><a href="/nb/parks/">Alle bikeparker</a> · <a href="/legal.html?lang=nb">Juridisk informasjon og personvern</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

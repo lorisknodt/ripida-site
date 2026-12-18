@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mount Washington: trailit, hissit ja trailikartta · Ripida</title>
+<meta name="description" content="Mount Washington, Kanada: 24 virallista trailia (vihreä 2, sininen 13, musta 6, tuplamusta 3) ja 2 pyörähissiä. Trailikartta ja runien ajanotto Ripidalla.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/fi/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/ca-mount-washington/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/ca-mount-washington/">
+<meta property="og:title" content="Mount Washington: trailit, hissit ja trailikartta · Ripida">
+<meta property="og:description" content="Mount Washington, Kanada: 24 virallista trailia (vihreä 2, sininen 13, musta 6, tuplamusta 3) ja 2 pyörähissiä. Trailikartta ja runien ajanotto Ripidalla.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/fi/parks/ca-mount-washington/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/ca-mount-washington-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mount Washington: virallisten trailien ja pyörähissien kartta">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Etusivu","item":"https://ripida.com/fi/"},{"@type":"ListItem","position":2,"name":"Bike parkit","item":"https://ripida.com/fi/parks/"},{"@type":"ListItem","position":3,"name":"Kanada","item":"https://ripida.com/fi/parks/kanada/"},{"@type":"ListItem","position":4,"name":"Mount Washington","item":"https://ripida.com/fi/parks/ca-mount-washington/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/fi/parks/ca-mount-washington/#page","url":"https://ripida.com/fi/parks/ca-mount-washington/","name":"Mount Washington: trailit, hissit ja trailikartta · Ripida","description":"Mount Washington, Kanada: 24 virallista trailia (vihreä 2, sininen 13, musta 6, tuplamusta 3) ja 2 pyörähissiä. Trailikartta ja runien ajanotto Ripidalla.","inLanguage":"fi","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/ca-mount-washington-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/ca-mount-washington/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/ca-mount-washington-trail-map.png","url":"https://ripida.com/maps/ca-mount-washington-trail-map.png","contentUrl":"https://ripida.com/maps/ca-mount-washington-trail-map.png","width":1200,"height":630,"caption":"Mount Washington: virallisten trailien ja pyörähissien kartta","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/ca-mount-washington/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Mount Washington","geo":{"@type":"GeoCoordinates","latitude":49.745,"longitude":-125.295},"address":{"@type":"PostalAddress","addressCountry":"CA"},"image":"https://ripida.com/maps/ca-mount-washington-trail-map.png","hasMap":"https://ripida.com/maps/ca-mount-washington-trail-map.svg","sameAs":"https://www.mountwashington.ca/the-mountain/bike-park-conditions/"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/fi/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Valikko</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Valikko">
+      <a class="nav-plus bp1080" href="/fi/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/fi/#fonctionnement">Näin se toimii</a>
+      <a href="/fi/app/">Sovellus</a>
+      <a href="/fi/crew/">Crew</a>
+      <a href="/fi/parks/" aria-current="page">Bike parkit</a>
+      <a class="nav-cta" href="/fi/#inscription">Kerro minulle</a>
+      <details class="prefs"><summary aria-label="Kieli ja yksiköt · Suomi"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>FI</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Kieli</p><ul class="prefs-langs"><li><a href="/fr/parks/ca-mount-washington/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/ca-mount-washington/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/ca-mount-washington/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/ca-mount-washington/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/ca-mount-washington/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/ca-mount-washington/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/parks/ca-mount-washington/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/ca-mount-washington/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/ca-mount-washington/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/ca-mount-washington/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/ca-mount-washington/" hreflang="fi" lang="fi" aria-current="page">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Yksiköt</p><div class="prefs-seg" role="group" aria-label="Yksiköt"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/fi/">Etusivu</a></li><li><a href="/fi/parks/">Bike parkit</a></li><li><a href="/fi/parks/kanada/">Kanada</a></li><li>Mount Washington</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/ca-mount-washington-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bike park</p>
+  <h1>Mount Washington</h1>
+  <p class="where">Mount Washington Alpine Resort, British Columbia, Kanada</p>
+  <ul class="facts">
+    <li><b>24</b><span>virallista trailia</span></li>
+    <li><b data-m="25393.1" data-u="n1">25,4</b><span data-m="0" data-u="lbl">km traileja</span></li>
+    <li class="lift-t"><b>Tuolihissi</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>2 hissiä pyörille</span></li>
+  </ul>
+  </div></section>
+  <h2>Trailikartta</h2>
+  <div class="map" id="map" data-src="/park-data/ca-mount-washington.json?v=ece723ad" data-t="{&quot;all&quot;:&quot;Koko park&quot;,&quot;hint&quot;:&quot;Liikuta karttaa kahdella sormella&quot;,&quot;zin&quot;:&quot;Lähennä&quot;,&quot;zout&quot;:&quot;Loitonna&quot;,&quot;show&quot;:&quot;Näytä {name} kartalla&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Vihreä&quot;,&quot;blue&quot;:&quot;Sininen&quot;,&quot;black&quot;:&quot;Musta&quot;,&quot;double_black&quot;:&quot;Tuplamusta&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/ca-mount-washington.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[49.73449,-125.36259,49.77047,-125.25979],&quot;lang&quot;:&quot;fi&quot;}" data-relief="/park-relief/ca-mount-washington.json"><div class="chips" role="group" aria-label="Suodata vaikeustason mukaan" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Kaikki · 24</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Vihreä · 2</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Sininen · 13</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Musta · 6</button><button type="button" class="chip" data-g="double_black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Tuplamusta · 3</button></div><div class="map-stage"><div class="map-view"><img src="/maps/ca-mount-washington-trail-map.svg" alt="Mount Washington: virallisten trailien ja pyörähissien kartta" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Trailit on väritetty vaikeustason mukaan. Pyöriä kuljettavat hissit ovat violetteja.<span class="pick-note"> Valitse trail kartalta tai listasta, niin näet, missä se kulkee.</span></p>
+  <p class="intro">Mount Washington tarjoaa 24 virallista trailia, yhteensä <span data-m="25393.1" data-u="k1">25,4 km</span>. Pisin niistä on Greenline (<span data-m="3382.8" data-u="d">3,4 km</span>). 2 hissiä kuljettaa pyöriä: Hawk Express, Eagle Express.</p>
+  <p class="official">Aukiolopäivät, -ajat ja hinnat: <a href="https://www.mountwashington.ca/the-mountain/bike-park-conditions/" rel="external noopener">Mount Washington, virallinen sivusto</a>.</p>
+
+  <h2>Park lyhyesti</h2>
+  <p class="brief">Trailit alkavat korkeudelta <span data-m="1570" data-u="w">1 570 m</span> ja laskeutuvat korkeudelle <span data-m="1110" data-u="w">1 110 m</span>, pudotusta <span data-m="460" data-u="w">460 m</span>. 70 % kilometreistä on helpoilla traileilla (vihreä tai sininen): hyvä park kehittymiseen. Eniten pudotusta on traililla Greenline: <span data-m="310" data-u="w">310 m</span>, pituutta <span data-m="3382.8" data-u="d">3,4 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1570" data-u="w">1 570 m</span></b><span>huipulla</span></li><li><b><span data-m="1110" data-u="w">1 110 m</span></b><span>alhaalla</span></li><li><b><span data-m="460" data-u="w">460 m</span></b><span>pudotus</span></li></ul>
+
+  <h2>Suurimmat pudotukset</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Greenline</span><span class="v"><span data-m="3382.8" data-u="d">3,4 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.6L1.9 6.4L3.8 6.2L5.7 6.0L7.6 6.0L9.5 6.2L11.4 6.7L13.3 7.5L15.1 8.1L17.0 8.6L18.9 9.0L20.8 9.4L22.7 9.9L24.6 10.3L26.5 10.6L28.4 11.0L30.3 11.3L32.2 11.6L34.1 11.9L36.0 12.2L37.9 12.7L39.8 13.3L41.7 14.0L43.6 14.7L45.4 15.6L47.3 16.3L49.2 16.9L51.1 17.7L53.0 18.7L54.9 19.6L56.8 20.6L58.7 21.6L60.6 22.3L62.5 22.8L64.4 23.3L66.3 23.8L68.2 24.3L70.1 24.8L72.0 25.3L73.8 25.7L75.7 25.9L77.6 26.3L79.5 26.6L81.4 27.0L83.3 27.6L85.2 28.2L87.1 28.6L89.0 29.0L90.9 29.2L92.8 29.6L94.7 30.0L96.6 30.5L98.5 31.2L100.4 31.9L102.2 32.5L104.1 33.0L106.0 33.4L107.9 33.9L109.8 34.3L111.7 34.7L113.6 35.3L115.5 35.7L117.4 36.2L119.3 36.9L121.2 37.5L123.1 38.1L125.0 38.7L126.9 39.3L128.8 39.6L130.7 39.9L132.5 40.3L134.4 40.7L136.3 41.2L138.2 41.7L140.1 42.2L142.0 42.7L143.9 43.0L145.8 43.4L147.7 43.7L149.6 44.1L151.5 44.7L153.4 45.4L155.3 46.1L157.2 46.9L159.1 47.6L160.9 48.2L162.8 48.6L164.7 49.3L166.6 49.9L168.5 50.4L170.4 51.0L172.3 51.6L174.2 51.9L176.1 52.2L178.0 52.4L179.9 52.7L181.8 53.1L183.7 53.6L185.6 54.2L187.5 54.8L189.3 55.5L191.2 56.4L193.1 57.3L195.0 58.4L196.9 59.4L198.8 60.2L200.7 60.9L202.6 61.5L204.5 62.1L206.4 62.7L208.3 63.4L210.2 64.0L212.1 64.6L214.0 65.2L215.9 65.7L217.8 66.1L219.6 66.6L221.5 67.0L223.4 67.4L225.3 67.9L227.2 68.3L229.1 68.8L231.0 69.3L232.9 69.8L234.8 70.2L236.7 70.7L238.6 71.1L240.5 71.6L242.4 72.1L244.3 72.7L246.2 73.3L248.0 73.8L249.9 74.3L251.8 74.9L253.7 75.4L255.6 75.8L257.5 76.2L259.4 76.5L261.3 76.7L263.2 76.8L265.1 77.1L267.0 77.4L268.9 77.6L270.8 77.8L272.7 77.9L274.6 77.9L276.4 77.8L278.3 77.9L280.2 78.1L282.1 78.6L284.0 79.2L285.9 79.7L287.8 80.2L289.7 80.8L291.6 81.4L293.5 82.0L295.4 82.5L297.3 83.3L299.2 83.9L301.1 84.5L303.0 85.1L304.9 85.9L306.7 86.6L308.6 87.3L310.5 88.0L312.4 88.5L314.3 89.0L316.2 89.5L318.1 89.7L320.0 90.0L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.6L1.9 6.4L3.8 6.2L5.7 6.0L7.6 6.0L9.5 6.2L11.4 6.7L13.3 7.5L15.1 8.1L17.0 8.6L18.9 9.0L20.8 9.4L22.7 9.9L24.6 10.3L26.5 10.6L28.4 11.0L30.3 11.3L32.2 11.6L34.1 11.9L36.0 12.2L37.9 12.7L39.8 13.3L41.7 14.0L43.6 14.7L45.4 15.6L47.3 16.3L49.2 16.9L51.1 17.7L53.0 18.7L54.9 19.6L56.8 20.6L58.7 21.6L60.6 22.3L62.5 22.8L64.4 23.3L66.3 23.8L68.2 24.3L70.1 24.8L72.0 25.3L73.8 25.7L75.7 25.9L77.6 26.3L79.5 26.6L81.4 27.0L83.3 27.6L85.2 28.2L87.1 28.6L89.0 29.0L90.9 29.2L92.8 29.6L94.7 30.0L96.6 30.5L98.5 31.2L100.4 31.9L102.2 32.5L104.1 33.0L106.0 33.4L107.9 33.9L109.8 34.3L111.7 34.7L113.6 35.3L115.5 35.7L117.4 36.2L119.3 36.9L121.2 37.5L123.1 38.1L125.0 38.7L126.9 39.3L128.8 39.6L130.7 39.9L132.5 40.3L134.4 40.7L136.3 41.2L138.2 41.7L140.1 42.2L142.0 42.7L143.9 43.0L145.8 43.4L147.7 43.7L149.6 44.1L151.5 44.7L153.4 45.4L155.3 46.1L157.2 46.9L159.1 47.6L160.9 48.2L162.8 48.6L164.7 49.3L166.6 49.9L168.5 50.4L170.4 51.0L172.3 51.6L174.2 51.9L176.1 52.2L178.0 52.4L179.9 52.7L181.8 53.1L183.7 53.6L185.6 54.2L187.5 54.8L189.3 55.5L191.2 56.4L193.1 57.3L195.0 58.4L196.9 59.4L198.8 60.2L200.7 60.9L202.6 61.5L204.5 62.1L206.4 62.7L208.3 63.4L210.2 64.0L212.1 64.6L214.0 65.2L215.9 65.7L217.8 66.1L219.6 66.6L221.5 67.0L223.4 67.4L225.3 67.9L227.2 68.3L229.1 68.8L231.0 69.3L232.9 69.8L234.8 70.2L236.7 70.7L238.6 71.1L240.5 71.6L242.4 72.1L244.3 72.7L246.2 73.3L248.0 73.8L249.9 74.3L251.8 74.9L253.7 75.4L255.6 75.8L257.5 76.2L259.4 76.5L261.3 76.7L263.2 76.8L265.1 77.1L267.0 77.4L268.9 77.6L270.8 77.8L272.7 77.9L274.6 77.9L276.4 77.8L278.3 77.9L280.2 78.1L282.1 78.6L284.0 79.2L285.9 79.7L287.8 80.2L289.7 80.8L291.6 81.4L293.5 82.0L295.4 82.5L297.3 83.3L299.2 83.9L301.1 84.5L303.0 85.1L304.9 85.9L306.7 86.6L308.6 87.3L310.5 88.0L312.4 88.5L314.3 89.0L316.2 89.5L318.1 89.7L320.0 90.0" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1420" data-u="w">1 420 m</span> → <span data-m="1110" data-u="w">1 110 m</span> · pudotus <span data-m="310" data-u="w">310 m</span></p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Monster Mile</span><span class="v"><span data-m="1638.5" data-u="d">1,6 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L4.0 6.5L7.9 7.0L11.9 8.0L15.8 9.0L19.8 10.0L23.7 11.2L27.7 12.6L31.6 14.2L35.6 15.8L39.5 17.4L43.5 19.0L47.4 20.7L51.4 22.4L55.3 24.2L59.3 26.0L63.2 27.9L67.2 29.7L71.1 31.4L75.1 32.7L79.0 33.7L83.0 34.3L86.9 34.7L90.9 35.1L94.8 35.5L98.8 36.0L102.7 36.6L106.7 37.2L110.6 37.8L114.6 38.5L118.5 39.4L122.5 40.5L126.4 41.8L130.4 43.1L134.3 44.3L138.3 45.2L142.2 45.9L146.2 46.6L150.1 47.4L154.1 48.3L158.0 49.4L162.0 50.5L165.9 51.6L169.9 52.5L173.8 53.3L177.8 54.1L181.7 55.0L185.7 56.0L189.6 57.1L193.6 58.0L197.5 59.0L201.5 59.9L205.4 60.9L209.4 61.8L213.3 62.9L217.3 63.9L221.2 64.8L225.2 65.7L229.1 66.7L233.1 67.9L237.0 69.1L241.0 70.4L244.9 71.7L248.9 72.8L252.8 73.7L256.8 74.5L260.7 75.1L264.7 75.7L268.6 76.2L272.6 76.8L276.5 77.5L280.5 78.4L284.4 79.5L288.4 80.5L292.3 81.7L296.3 82.8L300.2 84.0L304.2 85.1L308.1 86.6L312.1 88.3L316.0 89.1L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L4.0 6.5L7.9 7.0L11.9 8.0L15.8 9.0L19.8 10.0L23.7 11.2L27.7 12.6L31.6 14.2L35.6 15.8L39.5 17.4L43.5 19.0L47.4 20.7L51.4 22.4L55.3 24.2L59.3 26.0L63.2 27.9L67.2 29.7L71.1 31.4L75.1 32.7L79.0 33.7L83.0 34.3L86.9 34.7L90.9 35.1L94.8 35.5L98.8 36.0L102.7 36.6L106.7 37.2L110.6 37.8L114.6 38.5L118.5 39.4L122.5 40.5L126.4 41.8L130.4 43.1L134.3 44.3L138.3 45.2L142.2 45.9L146.2 46.6L150.1 47.4L154.1 48.3L158.0 49.4L162.0 50.5L165.9 51.6L169.9 52.5L173.8 53.3L177.8 54.1L181.7 55.0L185.7 56.0L189.6 57.1L193.6 58.0L197.5 59.0L201.5 59.9L205.4 60.9L209.4 61.8L213.3 62.9L217.3 63.9L221.2 64.8L225.2 65.7L229.1 66.7L233.1 67.9L237.0 69.1L241.0 70.4L244.9 71.7L248.9 72.8L252.8 73.7L256.8 74.5L260.7 75.1L264.7 75.7L268.6 76.2L272.6 76.8L276.5 77.5L280.5 78.4L284.4 79.5L288.4 80.5L292.3 81.7L296.3 82.8L300.2 84.0L304.2 85.1L308.1 86.6L312.1 88.3L316.0 89.1L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1570" data-u="w">1 570 m</span> → <span data-m="1260" data-u="w">1 260 m</span> · pudotus <span data-m="310" data-u="w">310 m</span></p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">HWY 19</span><span class="v"><span data-m="2841.5" data-u="d">2,8 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.2 6.5L4.5 6.9L6.7 8.0L9.0 9.0L11.2 9.9L13.4 10.9L15.7 11.9L17.9 12.6L20.1 13.2L22.4 13.5L24.6 13.6L26.9 13.9L29.1 14.3L31.3 14.7L33.6 15.3L35.8 16.1L38.0 16.9L40.3 17.7L42.5 18.6L44.8 19.5L47.0 20.3L49.2 21.0L51.5 21.6L53.7 22.3L55.9 23.0L58.2 23.7L60.4 24.5L62.7 25.2L64.9 25.9L67.1 26.3L69.4 26.6L71.6 26.9L73.8 27.3L76.1 27.9L78.3 28.4L80.6 28.7L82.8 29.1L85.0 29.6L87.3 29.9L89.5 30.5L91.7 31.5L94.0 32.3L96.2 32.9L98.5 33.7L100.7 34.4L102.9 35.1L105.2 35.9L107.4 36.6L109.7 37.3L111.9 37.8L114.1 38.3L116.4 38.7L118.6 39.1L120.8 39.4L123.1 39.7L125.3 40.1L127.6 40.5L129.8 41.0L132.0 41.5L134.3 42.1L136.5 42.9L138.7 43.5L141.0 44.0L143.2 44.7L145.5 45.3L147.7 45.8L149.9 46.5L152.2 47.2L154.4 47.7L156.6 48.2L158.9 48.8L161.1 49.3L163.4 49.6L165.6 49.9L167.8 50.3L170.1 50.8L172.3 51.4L174.5 52.3L176.8 53.2L179.0 54.1L181.3 55.0L183.5 55.7L185.7 56.2L188.0 56.9L190.2 57.5L192.4 58.0L194.7 58.6L196.9 59.3L199.2 60.0L201.4 60.7L203.6 61.4L205.9 61.9L208.1 62.4L210.3 62.9L212.6 63.2L214.8 63.4L217.1 63.6L219.3 63.8L221.5 63.9L223.8 64.0L226.0 64.4L228.3 65.0L230.5 65.5L232.7 66.2L235.0 67.0L237.2 67.7L239.4 68.4L241.7 68.9L243.9 69.5L246.2 70.0L248.4 70.5L250.6 71.0L252.9 71.7L255.1 72.4L257.3 73.2L259.6 74.1L261.8 74.8L264.1 75.6L266.3 76.3L268.5 77.0L270.8 77.6L273.0 78.2L275.2 78.7L277.5 79.2L279.7 79.6L282.0 80.0L284.2 80.4L286.4 80.8L288.7 81.3L290.9 81.7L293.1 82.3L295.4 82.9L297.6 83.7L299.9 84.7L302.1 85.8L304.3 86.8L306.6 87.7L308.8 88.4L311.0 89.0L313.3 89.4L315.5 89.7L317.8 89.9L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L2.2 6.5L4.5 6.9L6.7 8.0L9.0 9.0L11.2 9.9L13.4 10.9L15.7 11.9L17.9 12.6L20.1 13.2L22.4 13.5L24.6 13.6L26.9 13.9L29.1 14.3L31.3 14.7L33.6 15.3L35.8 16.1L38.0 16.9L40.3 17.7L42.5 18.6L44.8 19.5L47.0 20.3L49.2 21.0L51.5 21.6L53.7 22.3L55.9 23.0L58.2 23.7L60.4 24.5L62.7 25.2L64.9 25.9L67.1 26.3L69.4 26.6L71.6 26.9L73.8 27.3L76.1 27.9L78.3 28.4L80.6 28.7L82.8 29.1L85.0 29.6L87.3 29.9L89.5 30.5L91.7 31.5L94.0 32.3L96.2 32.9L98.5 33.7L100.7 34.4L102.9 35.1L105.2 35.9L107.4 36.6L109.7 37.3L111.9 37.8L114.1 38.3L116.4 38.7L118.6 39.1L120.8 39.4L123.1 39.7L125.3 40.1L127.6 40.5L129.8 41.0L132.0 41.5L134.3 42.1L136.5 42.9L138.7 43.5L141.0 44.0L143.2 44.7L145.5 45.3L147.7 45.8L149.9 46.5L152.2 47.2L154.4 47.7L156.6 48.2L158.9 48.8L161.1 49.3L163.4 49.6L165.6 49.9L167.8 50.3L170.1 50.8L172.3 51.4L174.5 52.3L176.8 53.2L179.0 54.1L181.3 55.0L183.5 55.7L185.7 56.2L188.0 56.9L190.2 57.5L192.4 58.0L194.7 58.6L196.9 59.3L199.2 60.0L201.4 60.7L203.6 61.4L205.9 61.9L208.1 62.4L210.3 62.9L212.6 63.2L214.8 63.4L217.1 63.6L219.3 63.8L221.5 63.9L223.8 64.0L226.0 64.4L228.3 65.0L230.5 65.5L232.7 66.2L235.0 67.0L237.2 67.7L239.4 68.4L241.7 68.9L243.9 69.5L246.2 70.0L248.4 70.5L250.6 71.0L252.9 71.7L255.1 72.4L257.3 73.2L259.6 74.1L261.8 74.8L264.1 75.6L266.3 76.3L268.5 77.0L270.8 77.6L273.0 78.2L275.2 78.7L277.5 79.2L279.7 79.6L282.0 80.0L284.2 80.4L286.4 80.8L288.7 81.3L290.9 81.7L293.1 82.3L295.4 82.9L297.6 83.7L299.9 84.7L302.1 85.8L304.3 86.8L306.6 87.7L308.8 88.4L311.0 89.0L313.3 89.4L315.5 89.7L317.8 89.9L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1420" data-u="w">1 420 m</span> → <span data-m="1110" data-u="w">1 110 m</span> · pudotus <span data-m="310" data-u="w">310 m</span></p></li></ul>
+  <p class="note">Korkeudet avoimesta maastomallista (Terrain Tiles), noin kymmenen metrin tarkkuudella.</p>
+
+  <h2>Viralliset trailit</h2>
+  <p class="mix-h">Trailit vaikeustason mukaan</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.1469;--c:#30D158"></span><span class="" style="flex:0.5511;--c:#0A84FF"></span><span class="dark" style="flex:0.1537;--c:#0B0B0C"></span><span class="dark" style="flex:0.1484;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Vihreä</span><span class="v"><span data-m="3730.1" data-u="d">3,7 km</span> · 15 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Sininen</span><span class="v"><span data-m="13993.4" data-u="d">14,0 km</span> · 55 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Musta</span><span class="v"><span data-m="3902.5" data-u="d">3,9 km</span> · 15 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Tuplamusta</span><span class="v"><span data-m="3767.1" data-u="d">3,8 km</span> · 15 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Vihreä · 2 · <span data-m="3730.1" data-u="d">3,7 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Greenline</span><span class="v" data-m="3382.8" data-u="d">3,4 km</span><small>IMBA 1</small></li><li data-k="t1"><span>Panda Gardens</span><span class="v" data-m="347.2" data-u="d">350 m</span><small>IMBA 1</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Sininen · 13 · <span data-m="13993.4" data-u="d">14,0 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Finger Trail XC</span><span class="v" data-m="3182.7" data-u="d">3,2 km</span><small>IMBA 2</small></li><li data-k="t3"><span>HWY 19</span><span class="v" data-m="2841.5" data-u="d">2,8 km</span><small>IMBA 2</small></li><li data-k="t4"><span>Hustler</span><span class="v" data-m="1724" data-u="d">1,7 km</span><small>IMBA 2</small></li><li data-k="t5"><span>Osezno</span><span class="v" data-m="1443.2" data-u="d">1,4 km</span><small>IMBA 2</small></li><li data-k="t6"><span>Helter Skelter</span><span class="v" data-m="1380.2" data-u="d">1,4 km</span><small>IMBA 2</small></li><li data-k="t7"><span>Call It In</span><span class="v" data-m="910.9" data-u="d">910 m</span><small>IMBA 2</small></li><li data-k="t8"><span>Blue Hammer</span><span class="v" data-m="735" data-u="d">730 m</span><small>IMBA 2</small></li><li data-k="t9"><span>Little Blue</span><span class="v" data-m="453.7" data-u="d">450 m</span><small>IMBA 2</small></li><li data-k="t10"><span>Great Big View</span><span class="v" data-m="444.8" data-u="d">440 m</span><small>IMBA 2</small></li><li data-k="t11"><span>17</span><span class="v" data-m="257.3" data-u="d">260 m</span><small>IMBA 2</small></li><li data-k="t12"><span>No Pickles</span><span class="v" data-m="220.9" data-u="d">220 m</span><small>IMBA 2</small></li><li data-k="t13"><span>Salami Hands</span><span class="v" data-m="217" data-u="d">220 m</span><small>IMBA 2</small></li><li data-k="t14"><span>Step Brother</span><span class="v" data-m="182.2" data-u="d">180 m</span><small>IMBA 2</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Musta · 6 · <span data-m="3902.5" data-u="d">3,9 km</span></p>
+  <ul class="rows tr"><li data-k="t15"><span>Time Warp</span><span class="v" data-m="1449.6" data-u="d">1,4 km</span><small>IMBA 3</small></li><li data-k="t16"><span>Riptide Ridge</span><span class="v" data-m="771.1" data-u="d">770 m</span><small>IMBA 3</small></li><li data-k="t17"><span>Lower Time Warp</span><span class="v" data-m="607.3" data-u="d">610 m</span><small>IMBA 3</small></li><li data-k="t18"><span>The Wiz Lower</span><span class="v" data-m="580.9" data-u="d">580 m</span><small>IMBA 3</small></li><li data-k="t19"><span>The Wiz Upper</span><span class="v" data-m="289.1" data-u="d">290 m</span><small>IMBA 3</small></li><li data-k="t20"><span>Straight Shot</span><span class="v" data-m="204.5" data-u="d">200 m</span><small>IMBA 3</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Tuplamusta · 3 · <span data-m="3767.1" data-u="d">3,8 km</span></p>
+  <ul class="rows tr"><li data-k="t21"><span>Back in Black</span><span class="v" data-m="1871.4" data-u="d">1,9 km</span><small>IMBA 4</small></li><li data-k="t22"><span>Monster Mile</span><span class="v" data-m="1638.5" data-u="d">1,6 km</span><small>IMBA 4</small></li><li data-k="t23"><span>Upper Helter Skelter</span><span class="v" data-m="257.2" data-u="d">260 m</span><small>IMBA 4</small></li></ul>
+  <p class="note">Vaikeustaso tulee OpenStreetMapista ja voi poiketa paikan päällä olevista opasteista. Rinteessä luota opasteisiin.</p>
+
+  <h2>Pyöriä kuljettavat hissit</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Hawk Express</span><span class="v">Tuolihissi · <span data-m="316" data-u="up">316 m nousua</span></span></li><li data-k="l1"><span>Eagle Express</span><span class="v">Tuolihissi · <span data-m="392" data-u="up">392 m nousua</span></span></li></ul>
+
+  <section class="help">
+    <h2>Puuttuuko trail?</h2>
+    <p>Tämä kartta tulee OpenStreetMapista, avoimesta kartasta, jota vapaaehtoiset päivittävät käsin. Siksi se voi olla vajaa: tällä kaudella avattu trail tai muuttunut nimi tai väri ei välttämättä ole siinä vielä.</p>
+    <p>Voit auttaa täydentämään sitä Ripidalla. Kun ajat trailin, jota ei ole kartalla, sovellus tarjoutuu nimeämään sen ja lähettämään meille sen jäljen, ja lisäämme sen OpenStreetMapiin kaikille kuskeille. Tämä toimii missä tahansa parkissa. Voit myös korjata kartan itse osoitteessa <a href="https://www.openstreetmap.org/#map=14/49.7450/-125.2950">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Mount Washington Ripidan kanssa</h2>
+    <p>Aloita päivä parkkipaikalla ja jätä puhelin taskuun. Ripida jakaa päivän itsestään runeihin ja hissinousuihin, kertoo, millä traililla kukin run oli, ja ottaa siitä ajan. Mount Washington on kartalla myös ilman verkkoa.</p>
+    <a class="btn" href="/fi/?ref=parks#inscription">Ilmoita julkaisusta</a>
+  </section>
+
+
+  <footer>
+    <span>Ripida on itsenäinen sovellus, eikä Mount Washington ole sen yhteistyökumppani. Karttatiedot © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, tilanne 16. joulukuuta 2026.</span>
+    <span><a href="/fi/parks/">Kaikki bike parkit</a> · <a href="/legal.html?lang=fi">Oikeudelliset tiedot ja tietosuoja</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

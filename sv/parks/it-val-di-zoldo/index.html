@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Val di Zoldo bikepark: trails, liftar och trailkarta · Ripida</title>
+<meta name="description" content="Val di Zoldo bikepark, Italien: 4 officiella trails (blå 2, röd 1, svart 1) och 2 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/sv/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/it-val-di-zoldo/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/it-val-di-zoldo/">
+<meta property="og:title" content="Val di Zoldo bikepark: trails, liftar och trailkarta · Ripida">
+<meta property="og:description" content="Val di Zoldo bikepark, Italien: 4 officiella trails (blå 2, röd 1, svart 1) och 2 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/sv/parks/it-val-di-zoldo/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/it-val-di-zoldo-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karta över officiella trails och liftar som tar cyklar i Val di Zoldo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://ripida.com/sv/"},{"@type":"ListItem","position":2,"name":"Bikeparker","item":"https://ripida.com/sv/parks/"},{"@type":"ListItem","position":3,"name":"Italien","item":"https://ripida.com/sv/parks/italien/"},{"@type":"ListItem","position":4,"name":"Val di Zoldo","item":"https://ripida.com/sv/parks/it-val-di-zoldo/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/sv/parks/it-val-di-zoldo/#page","url":"https://ripida.com/sv/parks/it-val-di-zoldo/","name":"Val di Zoldo bikepark: trails, liftar och trailkarta · Ripida","description":"Val di Zoldo bikepark, Italien: 4 officiella trails (blå 2, röd 1, svart 1) och 2 liftar för cyklar. Trailkarta och tidtagning av dina runs med Ripida.","inLanguage":"sv","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/it-val-di-zoldo-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/it-val-di-zoldo/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/it-val-di-zoldo-trail-map.png","url":"https://ripida.com/maps/it-val-di-zoldo-trail-map.png","contentUrl":"https://ripida.com/maps/it-val-di-zoldo-trail-map.png","width":1200,"height":630,"caption":"Karta över officiella trails och liftar som tar cyklar i Val di Zoldo","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/it-val-di-zoldo/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Val di Zoldo","geo":{"@type":"GeoCoordinates","latitude":46.3913,"longitude":12.0956},"address":{"@type":"PostalAddress","addressCountry":"IT"},"image":"https://ripida.com/maps/it-val-di-zoldo-trail-map.png","hasMap":"https://ripida.com/maps/it-val-di-zoldo-trail-map.svg","sameAs":"https://www.civettasuperbike.it/"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/sv/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Meny</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Meny">
+      <a class="nav-plus bp1080" href="/sv/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/sv/#fonctionnement">Så funkar det</a>
+      <a href="/sv/app/">Appen</a>
+      <a href="/sv/crew/">Crew</a>
+      <a href="/sv/parks/" aria-current="page">Bikeparker</a>
+      <a class="nav-cta" href="/sv/#inscription">Meddela mig</a>
+      <details class="prefs"><summary aria-label="Språk och enheter · Svenska"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>SV</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Språk</p><ul class="prefs-langs"><li><a href="/fr/parks/it-val-di-zoldo/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/it-val-di-zoldo/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/it-val-di-zoldo/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/it-val-di-zoldo/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/it-val-di-zoldo/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/it-val-di-zoldo/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/parks/it-val-di-zoldo/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/it-val-di-zoldo/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/it-val-di-zoldo/" hreflang="sv" lang="sv" aria-current="page">Svenska</a></li><li><a href="/nb/parks/it-val-di-zoldo/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/it-val-di-zoldo/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Enheter</p><div class="prefs-seg" role="group" aria-label="Enheter"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/sv/">Start</a></li><li><a href="/sv/parks/">Bikeparker</a></li><li><a href="/sv/parks/italien/">Italien</a></li><li>Val di Zoldo</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/it-val-di-zoldo-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bikepark</p>
+  <h1>Val di Zoldo</h1>
+  <p class="where">Ski Civetta, Belluno, Italien</p>
+  <ul class="facts">
+    <li><b>4</b><span>officiella trails</span></li>
+    <li><b data-m="9747.4" data-u="n1">9,7</b><span data-m="0" data-u="lbl">km trails</span></li>
+    <li class="lift-t"><b>Gondol</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V9"/><path d="M6 9h11"/><path d="M8 9v8h10"/><path d="M18 17v-3"/></svg>2 liftar som tar cyklar</span></li>
+  </ul>
+  </div></section>
+  <h2>Trailkarta</h2>
+  <div class="map" id="map" data-src="/park-data/it-val-di-zoldo.json?v=92d12efe" data-t="{&quot;all&quot;:&quot;Hela parken&quot;,&quot;hint&quot;:&quot;Använd två fingrar för att flytta kartan&quot;,&quot;zin&quot;:&quot;Zooma in&quot;,&quot;zout&quot;:&quot;Zooma ut&quot;,&quot;show&quot;:&quot;Visa {name} på kartan&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Blå&quot;,&quot;red&quot;:&quot;Röd&quot;,&quot;black&quot;:&quot;Svart&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/it-val-di-zoldo.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[46.36751,12.04902,46.39806,12.13838],&quot;lang&quot;:&quot;sv&quot;}" data-relief="/park-relief/it-val-di-zoldo.json"><div class="chips" role="group" aria-label="Filtrera efter svårighet" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Alla · 4</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Blå · 2</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Röd · 1</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Svart · 1</button></div><div class="map-stage"><div class="map-view"><img src="/maps/it-val-di-zoldo-trail-map.svg" alt="Karta över officiella trails och liftar som tar cyklar i Val di Zoldo" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Trails är färgade efter svårighet. Liftar som tar cyklar är lila. Grå linjer hör till parker i närheten.<span class="pick-note"> Välj en trail på kartan eller i listan för att se var den går.</span></p>
+  <p class="intro">Val di Zoldo har 4 officiella trails, totalt <span data-m="9747.4" data-u="k1">9,7 km</span>. Den längsta är Hammer Trail (<span data-m="3693.6" data-u="d">3,7 km</span>). 2 liftar tar cyklar: Pian del Crep, Delle Coste.</p>
+  <p class="official">Öppningsdatum, öppettider och priser: <a href="https://www.civettasuperbike.it/" rel="external noopener">officiell webbplats för Val di Zoldo</a>.</p>
+
+  <h2>Parken i korthet</h2>
+  <p class="brief">Trails startar på <span data-m="1740" data-u="w">1 740 m</span> och går ner till <span data-m="1380" data-u="w">1 380 m</span>, <span data-m="360" data-u="w">360 m</span> fallhöjd. Kilometrarna fördelas mellan lätta och tekniska trails: det finns något för alla nivåer. Trailen med störst fallhöjd är Ciclo Turistico Cristelin: <span data-m="360" data-u="w">360 m</span> på <span data-m="2151.2" data-u="d">2,2 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1740" data-u="w">1 740 m</span></b><span>på toppen</span></li><li><b><span data-m="1380" data-u="w">1 380 m</span></b><span>i botten</span></li><li><b><span data-m="360" data-u="w">360 m</span></b><span>fallhöjd</span></li></ul>
+
+  <h2>Störst fallhöjd</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Ciclo Turistico Cristelin</span><span class="v"><span data-m="2151.2" data-u="d">2,2 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.9 6.2L5.8 6.3L8.7 6.6L11.6 6.8L14.5 7.2L17.5 7.8L20.4 8.3L23.3 8.7L26.2 9.2L29.1 9.8L32.0 10.4L34.9 11.4L37.8 12.6L40.7 13.5L43.6 14.0L46.5 14.3L49.5 14.4L52.4 14.5L55.3 14.9L58.2 15.7L61.1 16.7L64.0 17.5L66.9 18.2L69.8 18.9L72.7 19.6L75.6 20.2L78.5 20.9L81.5 21.9L84.4 22.8L87.3 23.9L90.2 25.1L93.1 26.3L96.0 27.6L98.9 28.7L101.8 29.7L104.7 30.8L107.6 31.7L110.5 32.6L113.5 33.4L116.4 34.2L119.3 34.8L122.2 35.3L125.1 35.7L128.0 36.0L130.9 36.3L133.8 36.7L136.7 37.3L139.6 38.1L142.5 39.2L145.5 40.6L148.4 42.1L151.3 43.6L154.2 45.2L157.1 46.7L160.0 48.0L162.9 49.0L165.8 49.8L168.7 50.4L171.6 50.7L174.5 51.0L177.5 51.3L180.4 51.8L183.3 52.3L186.2 52.8L189.1 53.4L192.0 54.2L194.9 55.1L197.8 56.3L200.7 57.7L203.6 59.2L206.5 60.9L209.5 62.5L212.4 64.0L215.3 65.4L218.2 66.6L221.1 67.6L224.0 68.4L226.9 69.2L229.8 69.9L232.7 70.6L235.6 71.4L238.5 72.3L241.5 73.2L244.4 74.3L247.3 75.4L250.2 76.2L253.1 77.1L256.0 78.0L258.9 78.9L261.8 80.0L264.7 81.2L267.6 82.4L270.5 83.4L273.5 84.2L276.4 84.8L279.3 85.3L282.2 85.8L285.1 86.2L288.0 86.5L290.9 86.8L293.8 87.1L296.7 87.2L299.6 87.4L302.5 87.6L305.5 88.0L308.4 88.4L311.3 88.9L314.2 89.5L317.1 89.8L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L2.9 6.2L5.8 6.3L8.7 6.6L11.6 6.8L14.5 7.2L17.5 7.8L20.4 8.3L23.3 8.7L26.2 9.2L29.1 9.8L32.0 10.4L34.9 11.4L37.8 12.6L40.7 13.5L43.6 14.0L46.5 14.3L49.5 14.4L52.4 14.5L55.3 14.9L58.2 15.7L61.1 16.7L64.0 17.5L66.9 18.2L69.8 18.9L72.7 19.6L75.6 20.2L78.5 20.9L81.5 21.9L84.4 22.8L87.3 23.9L90.2 25.1L93.1 26.3L96.0 27.6L98.9 28.7L101.8 29.7L104.7 30.8L107.6 31.7L110.5 32.6L113.5 33.4L116.4 34.2L119.3 34.8L122.2 35.3L125.1 35.7L128.0 36.0L130.9 36.3L133.8 36.7L136.7 37.3L139.6 38.1L142.5 39.2L145.5 40.6L148.4 42.1L151.3 43.6L154.2 45.2L157.1 46.7L160.0 48.0L162.9 49.0L165.8 49.8L168.7 50.4L171.6 50.7L174.5 51.0L177.5 51.3L180.4 51.8L183.3 52.3L186.2 52.8L189.1 53.4L192.0 54.2L194.9 55.1L197.8 56.3L200.7 57.7L203.6 59.2L206.5 60.9L209.5 62.5L212.4 64.0L215.3 65.4L218.2 66.6L221.1 67.6L224.0 68.4L226.9 69.2L229.8 69.9L232.7 70.6L235.6 71.4L238.5 72.3L241.5 73.2L244.4 74.3L247.3 75.4L250.2 76.2L253.1 77.1L256.0 78.0L258.9 78.9L261.8 80.0L264.7 81.2L267.6 82.4L270.5 83.4L273.5 84.2L276.4 84.8L279.3 85.3L282.2 85.8L285.1 86.2L288.0 86.5L290.9 86.8L293.8 87.1L296.7 87.2L299.6 87.4L302.5 87.6L305.5 88.0L308.4 88.4L311.3 88.9L314.2 89.5L317.1 89.8L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1740" data-u="w">1 740 m</span> → <span data-m="1380" data-u="w">1 380 m</span> · <span data-m="360" data-u="w">360 m</span> fallhöjd</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Ciclo Turistico Foppe</span><span class="v"><span data-m="1991" data-u="d">2,0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 8.1L3.2 8.0L6.5 7.8L9.7 7.5L12.9 7.0L16.2 6.6L19.4 6.2L22.6 6.0L25.9 6.0L29.1 6.3L32.3 6.8L35.6 7.5L38.8 8.1L42.0 8.6L45.3 9.1L48.5 9.4L51.7 9.5L54.9 9.5L58.2 9.3L61.4 8.9L64.6 8.4L67.9 7.9L71.1 7.9L74.3 8.1L77.6 8.4L80.8 8.8L84.0 9.1L87.3 9.5L90.5 10.0L93.7 11.0L97.0 12.5L100.2 14.2L103.4 16.1L106.7 17.7L109.9 18.7L113.1 19.5L116.4 20.2L119.6 20.8L122.8 21.4L126.1 22.1L129.3 22.7L132.5 23.4L135.8 24.0L139.0 24.6L142.2 25.6L145.5 26.9L148.7 28.1L151.9 29.3L155.2 30.7L158.4 32.4L161.6 34.0L164.8 35.4L168.1 37.0L171.3 38.5L174.5 39.9L177.8 40.9L181.0 41.6L184.2 41.7L187.5 41.4L190.7 40.7L193.9 40.3L197.2 40.6L200.4 41.7L203.6 43.1L206.9 44.6L210.1 45.6L213.3 45.9L216.6 45.8L219.8 46.0L223.0 46.6L226.3 47.8L229.5 49.6L232.7 51.6L236.0 53.4L239.2 54.9L242.4 55.9L245.7 56.7L248.9 57.6L252.1 58.5L255.4 59.7L258.6 61.5L261.8 63.4L265.1 65.3L268.3 67.3L271.5 69.3L274.7 70.9L278.0 72.3L281.2 73.7L284.4 74.9L287.7 76.2L290.9 77.9L294.1 79.8L297.4 81.8L300.6 83.7L303.8 85.4L307.1 86.8L310.3 88.0L313.5 89.1L316.8 89.5L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 8.1L3.2 8.0L6.5 7.8L9.7 7.5L12.9 7.0L16.2 6.6L19.4 6.2L22.6 6.0L25.9 6.0L29.1 6.3L32.3 6.8L35.6 7.5L38.8 8.1L42.0 8.6L45.3 9.1L48.5 9.4L51.7 9.5L54.9 9.5L58.2 9.3L61.4 8.9L64.6 8.4L67.9 7.9L71.1 7.9L74.3 8.1L77.6 8.4L80.8 8.8L84.0 9.1L87.3 9.5L90.5 10.0L93.7 11.0L97.0 12.5L100.2 14.2L103.4 16.1L106.7 17.7L109.9 18.7L113.1 19.5L116.4 20.2L119.6 20.8L122.8 21.4L126.1 22.1L129.3 22.7L132.5 23.4L135.8 24.0L139.0 24.6L142.2 25.6L145.5 26.9L148.7 28.1L151.9 29.3L155.2 30.7L158.4 32.4L161.6 34.0L164.8 35.4L168.1 37.0L171.3 38.5L174.5 39.9L177.8 40.9L181.0 41.6L184.2 41.7L187.5 41.4L190.7 40.7L193.9 40.3L197.2 40.6L200.4 41.7L203.6 43.1L206.9 44.6L210.1 45.6L213.3 45.9L216.6 45.8L219.8 46.0L223.0 46.6L226.3 47.8L229.5 49.6L232.7 51.6L236.0 53.4L239.2 54.9L242.4 55.9L245.7 56.7L248.9 57.6L252.1 58.5L255.4 59.7L258.6 61.5L261.8 63.4L265.1 65.3L268.3 67.3L271.5 69.3L274.7 70.9L278.0 72.3L281.2 73.7L284.4 74.9L287.7 76.2L290.9 77.9L294.1 79.8L297.4 81.8L300.6 83.7L303.8 85.4L307.1 86.8L310.3 88.0L313.5 89.1L316.8 89.5L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1720" data-u="w">1 720 m</span> → <span data-m="1430" data-u="w">1 430 m</span> · <span data-m="290" data-u="w">290 m</span> fallhöjd</p></li></ul>
+  <p class="note">Höjder från en öppen terrängmodell (Terrain Tiles), med ungefär tio meters noggrannhet.</p>
+
+  <h2>Officiella trails</h2>
+  <p class="mix-h">Trails efter svårighet</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.5996;--c:#0A84FF"></span><span class="" style="flex:0.1961;--c:#FF453A"></span><span class="dark" style="flex:0.2043;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Blå</span><span class="v"><span data-m="5844.8" data-u="d">5,8 km</span> · 60 %</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Röd</span><span class="v"><span data-m="1911.6" data-u="d">1,9 km</span> · 20 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Svart</span><span class="v"><span data-m="1991" data-u="d">2,0 km</span> · 20 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Blå · 2 · <span data-m="5844.8" data-u="d">5,8 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Hammer Trail</span><span class="v" data-m="3693.6" data-u="d">3,7 km</span><small>S1+ · Obelagt · Bredd <span data-m="2" data-u="w">2 m</span></small></li><li data-k="t1"><span>Ciclo Turistico Cristelin</span><span class="v" data-m="2151.2" data-u="d">2,2 km</span><small>S1</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Röd · 1 · <span data-m="1911.6" data-u="d">1,9 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Ciclo Turistico Lendina</span><span class="v" data-m="1911.6" data-u="d">1,9 km</span><small>S2</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Svart · 1 · <span data-m="1991" data-u="d">2,0 km</span></p>
+  <ul class="rows tr"><li data-k="t3"><span>Ciclo Turistico Foppe</span><span class="v" data-m="1991" data-u="d">2,0 km</span><small>S3</small></li></ul>
+  <p class="note">Svårighetsgraderna kommer från OpenStreetMap och kan skilja sig från skyltarna på plats. I backen är det skyltarna som gäller.</p>
+
+  <h2>Liftar som tar cyklar</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Pian del Crep</span><span class="v">Gondol · <span data-m="368" data-u="up">368 m höjdskillnad</span></span></li><li data-k="l1"><span>Delle Coste</span><span class="v">Stollift · <span data-m="203" data-u="up">203 m höjdskillnad</span></span></li></ul>
+
+  <section class="help">
+    <h2>Saknas en trail?</h2>
+    <p>Kartan kommer från OpenStreetMap, en öppen karta som frivilliga håller uppdaterad för hand. Därför kan den vara ofullständig: en trail som öppnat den här säsongen, eller ett namn eller en färg som ändrats, kanske inte finns med än.</p>
+    <p>Du kan hjälpa till att fylla i den med Ripida. När du åker en trail som inte finns på kartan föreslår appen att du namnger den och skickar oss spåret, och vi lägger in den i OpenStreetMap för alla riders. Det funkar i vilken park som helst. Du kan också rätta kartan själv på <a href="https://www.openstreetmap.org/#map=14/46.3913/12.0956">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Åk i Val di Zoldo med Ripida</h2>
+    <p>Starta dagen på parkeringen och låt mobilen ligga i fickan. Ripida delar själv upp dagen i runs och liftar, visar vilken trail varje run gick på och tar tid på det. Kartan över Val di Zoldo funkar utan täckning.</p>
+    <a class="btn" href="/sv/?ref=parks#inscription">Mejla mig när den släpps</a>
+  </section>
+
+
+  <footer>
+    <span>Ripida är en fristående app utan koppling till Val di Zoldo. Kartdata © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, per 16 december 2026.</span>
+    <span><a href="/sv/parks/">Alla bikeparker</a> · <a href="/legal.html?lang=sv">Juridisk information och integritet</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikepark Oberndorf: traily, lanovky a mapa trailů · Ripida</title>
+<meta name="description" content="Bikepark Oberndorf, Rakousko. Oficiální traily: 6 (modrá 2), celkem 6,6 km, lanovky pro kola: 3. Mapa trailů a časy runů s Ripidou.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/cs/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/at-bikepark-oberndorf/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/at-bikepark-oberndorf/">
+<meta property="og:title" content="Bikepark Oberndorf: traily, lanovky a mapa trailů · Ripida">
+<meta property="og:description" content="Bikepark Oberndorf, Rakousko. Oficiální traily: 6 (modrá 2), celkem 6,6 km, lanovky pro kola: 3. Mapa trailů a časy runů s Ripidou.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/cs/parks/at-bikepark-oberndorf/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/at-bikepark-oberndorf-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa oficiálních trailů a lanovek pro kola v parku Bikepark Oberndorf">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Úvod","item":"https://ripida.com/cs/"},{"@type":"ListItem","position":2,"name":"Bikeparky","item":"https://ripida.com/cs/parks/"},{"@type":"ListItem","position":3,"name":"Rakousko","item":"https://ripida.com/cs/parks/rakousko/"},{"@type":"ListItem","position":4,"name":"Bikepark Oberndorf","item":"https://ripida.com/cs/parks/at-bikepark-oberndorf/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/cs/parks/at-bikepark-oberndorf/#page","url":"https://ripida.com/cs/parks/at-bikepark-oberndorf/","name":"Bikepark Oberndorf: traily, lanovky a mapa trailů · Ripida","description":"Bikepark Oberndorf, Rakousko. Oficiální traily: 6 (modrá 2), celkem 6,6 km, lanovky pro kola: 3. Mapa trailů a časy runů s Ripidou.","inLanguage":"cs","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/at-bikepark-oberndorf-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/at-bikepark-oberndorf/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/at-bikepark-oberndorf-trail-map.png","url":"https://ripida.com/maps/at-bikepark-oberndorf-trail-map.png","contentUrl":"https://ripida.com/maps/at-bikepark-oberndorf-trail-map.png","width":1200,"height":630,"caption":"Mapa oficiálních trailů a lanovek pro kola v parku Bikepark Oberndorf","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/at-bikepark-oberndorf/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Bikepark Oberndorf","geo":{"@type":"GeoCoordinates","latitude":47.498,"longitude":12.4137},"address":{"@type":"PostalAddress","addressCountry":"AT"},"image":"https://ripida.com/maps/at-bikepark-oberndorf-trail-map.png","hasMap":"https://ripida.com/maps/at-bikepark-oberndorf-trail-map.svg","sameAs":"https://www.kitzbueheler-alpen.com/de/stjo/so/rad/od-trails.html"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/cs/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu">
+      <a class="nav-plus bp1080" href="/cs/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/cs/#fonctionnement">Jak to funguje</a>
+      <a href="/cs/app/">Aplikace</a>
+      <a href="/cs/crew/">Crew</a>
+      <a href="/cs/parks/" aria-current="page">Bikeparky</a>
+      <a class="nav-cta" href="/cs/#inscription">Dej mi vědět</a>
+      <details class="prefs"><summary aria-label="Jazyk a jednotky · Čeština"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>CS</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Jazyk</p><ul class="prefs-langs"><li><a href="/fr/parks/at-bikepark-oberndorf/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/at-bikepark-oberndorf/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/at-bikepark-oberndorf/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/at-bikepark-oberndorf/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/at-bikepark-oberndorf/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/at-bikepark-oberndorf/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/parks/at-bikepark-oberndorf/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/at-bikepark-oberndorf/" hreflang="cs" lang="cs" aria-current="page">Čeština</a></li><li><a href="/sv/parks/at-bikepark-oberndorf/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/at-bikepark-oberndorf/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/at-bikepark-oberndorf/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Jednotky</p><div class="prefs-seg" role="group" aria-label="Jednotky"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/cs/">Úvod</a></li><li><a href="/cs/parks/">Bikeparky</a></li><li><a href="/cs/parks/rakousko/">Rakousko</a></li><li>Bikepark Oberndorf</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/at-bikepark-oberndorf-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bikepark</p>
+  <h1>Bikepark Oberndorf</h1>
+  <p class="where">St. Johann in Tirol, Sankt Johann in Tirol, Bezirk Kitzbühel, Rakousko</p>
+  <ul class="facts">
+    <li><b>6</b><span>oficiální traily</span></li>
+    <li><b data-m="6553.5" data-u="n1">6,6</b><span data-m="0" data-u="lbl">km trailů</span></li>
+    <li class="lift-t"><b class="long">Kabinková lanovka</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V18"/><path d="M7 18h10"/></svg>3 lanovky pro kola</span></li>
+  </ul>
+  </div></section>
+  <h2>Mapa trailů</h2>
+  <div class="map" id="map" data-src="/park-data/at-bikepark-oberndorf.json?v=5e04f515" data-t="{&quot;all&quot;:&quot;Celý park&quot;,&quot;hint&quot;:&quot;Mapou pohybuj dvěma prsty&quot;,&quot;zin&quot;:&quot;Přiblížit&quot;,&quot;zout&quot;:&quot;Oddálit&quot;,&quot;show&quot;:&quot;Ukázat {name} na mapě&quot;,&quot;g&quot;:{&quot;blue&quot;:&quot;Modrá&quot;,&quot;&quot;:&quot;Bez obtížnosti&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/at-bikepark-oberndorf.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[47.48425,12.36576,47.52623,12.45795],&quot;lang&quot;:&quot;cs&quot;}" data-relief="/park-relief/at-bikepark-oberndorf.json"><div class="chips" role="group" aria-label="Filtr podle obtížnosti" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Vše · 6</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Modrá · 2</button><button type="button" class="chip" data-g="" aria-pressed="false"><span class="dot" style="--c:#00E5FF"></span>Bez obtížnosti · 4</button></div><div class="map-stage"><div class="map-view"><img src="/maps/at-bikepark-oberndorf-trail-map.svg" alt="Mapa oficiálních trailů a lanovek pro kola v parku Bikepark Oberndorf" width="1000" height="964" decoding="async"></div></div></div>
+  <p class="note">Barva trailu ukazuje obtížnost. Lanovky pro kola jsou fialové. Šedé čáry patří sousedním parkům.<span class="pick-note"> Vyber trail na mapě nebo v seznamu a uvidíš, kudy vede.</span></p>
+  <p class="intro">Oficiální traily v parku Bikepark Oberndorf: 6, celkem <span data-m="6553.5" data-u="k1">6,6 km</span>. Nejdelší z nich je Harschbichl Trail Rot (<span data-m="2996.9" data-u="d">3,0 km</span>). Kola vezou lanovky (3): Harschbichl I, Harschbichl II, Tauwiesenlift.</p>
+  <p class="official">Termíny otevření, provozní doba a ceny: <a href="https://www.kitzbueheler-alpen.com/de/stjo/so/rad/od-trails.html" rel="external noopener">oficiální web parku Bikepark Oberndorf</a>.</p>
+
+  <h2>Park v kostce</h2>
+  <p class="brief">Traily začínají ve výšce <span data-m="1180" data-u="w">1 180 m</span> a končí ve výšce <span data-m="670" data-u="w">670 m</span>, převýšení <span data-m="510" data-u="w">510 m</span>. 100 % kilometrů má obtížnost modrá: dobrý park na zlepšování. Největší převýšení má trail Harschbichl Trail Rot: <span data-m="410" data-u="w">410 m</span> na <span data-m="2996.9" data-u="d">3,0 km</span>. Harschbichl I překoná v jednom kuse <span data-m="520" data-u="w">520 m</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="1180" data-u="w">1 180 m</span></b><span>nahoře</span></li><li><b><span data-m="670" data-u="w">670 m</span></b><span>dole</span></li><li><b><span data-m="510" data-u="w">510 m</span></b><span>převýšení</span></li></ul>
+
+  <h2>Největší sjezdy</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Harschbichl Trail Rot</span><span class="v"><span data-m="2996.9" data-u="d">3,0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.1 6.3L4.3 6.6L6.4 7.2L8.6 8.0L10.7 8.9L12.9 9.9L15.0 10.8L17.2 11.7L19.3 12.3L21.5 12.8L23.6 13.2L25.8 13.6L27.9 14.0L30.1 14.4L32.2 14.8L34.4 15.3L36.5 15.8L38.7 16.3L40.8 16.8L43.0 17.5L45.1 18.2L47.2 18.9L49.4 19.8L51.5 20.7L53.7 21.6L55.8 22.5L58.0 23.4L60.1 24.3L62.3 25.3L64.4 26.1L66.6 27.0L68.7 27.7L70.9 28.3L73.0 28.9L75.2 29.5L77.3 29.8L79.5 30.2L81.6 30.5L83.8 30.8L85.9 31.1L88.1 31.5L90.2 32.0L92.3 32.4L94.5 32.6L96.6 32.9L98.8 33.1L100.9 33.4L103.1 33.8L105.2 34.2L107.4 34.7L109.5 35.0L111.7 35.3L113.8 35.6L116.0 36.0L118.1 36.4L120.3 36.8L122.4 37.3L124.6 37.6L126.7 37.9L128.9 38.2L131.0 38.5L133.2 39.0L135.3 39.5L137.4 40.0L139.6 40.5L141.7 40.9L143.9 41.4L146.0 42.0L148.2 42.7L150.3 43.5L152.5 44.3L154.6 45.2L156.8 46.1L158.9 46.9L161.1 47.8L163.2 48.5L165.4 49.3L167.5 49.9L169.7 50.6L171.8 51.3L174.0 52.0L176.1 52.9L178.3 53.8L180.4 54.9L182.6 55.9L184.7 57.0L186.8 58.0L189.0 59.0L191.1 59.8L193.3 60.6L195.4 61.2L197.6 61.9L199.7 62.5L201.9 63.2L204.0 63.8L206.2 64.5L208.3 65.2L210.5 65.9L212.6 66.5L214.8 67.0L216.9 67.6L219.1 68.2L221.2 69.0L223.4 69.8L225.5 70.6L227.7 71.2L229.8 71.7L231.9 72.1L234.1 72.5L236.2 73.1L238.4 73.7L240.5 74.4L242.7 75.1L244.8 75.7L247.0 76.4L249.1 77.1L251.3 77.8L253.4 78.5L255.6 79.1L257.7 79.7L259.9 80.3L262.0 80.7L264.2 81.0L266.3 81.2L268.5 81.1L270.6 80.9L272.8 80.7L274.9 80.5L277.0 80.3L279.2 80.4L281.3 80.6L283.5 81.0L285.6 81.6L287.8 82.2L289.9 82.8L292.1 83.5L294.2 84.2L296.4 84.8L298.5 85.6L300.7 86.4L302.8 87.0L305.0 87.6L307.1 88.1L309.3 88.4L311.4 88.7L313.6 89.0L315.7 89.5L317.9 89.7L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L2.1 6.3L4.3 6.6L6.4 7.2L8.6 8.0L10.7 8.9L12.9 9.9L15.0 10.8L17.2 11.7L19.3 12.3L21.5 12.8L23.6 13.2L25.8 13.6L27.9 14.0L30.1 14.4L32.2 14.8L34.4 15.3L36.5 15.8L38.7 16.3L40.8 16.8L43.0 17.5L45.1 18.2L47.2 18.9L49.4 19.8L51.5 20.7L53.7 21.6L55.8 22.5L58.0 23.4L60.1 24.3L62.3 25.3L64.4 26.1L66.6 27.0L68.7 27.7L70.9 28.3L73.0 28.9L75.2 29.5L77.3 29.8L79.5 30.2L81.6 30.5L83.8 30.8L85.9 31.1L88.1 31.5L90.2 32.0L92.3 32.4L94.5 32.6L96.6 32.9L98.8 33.1L100.9 33.4L103.1 33.8L105.2 34.2L107.4 34.7L109.5 35.0L111.7 35.3L113.8 35.6L116.0 36.0L118.1 36.4L120.3 36.8L122.4 37.3L124.6 37.6L126.7 37.9L128.9 38.2L131.0 38.5L133.2 39.0L135.3 39.5L137.4 40.0L139.6 40.5L141.7 40.9L143.9 41.4L146.0 42.0L148.2 42.7L150.3 43.5L152.5 44.3L154.6 45.2L156.8 46.1L158.9 46.9L161.1 47.8L163.2 48.5L165.4 49.3L167.5 49.9L169.7 50.6L171.8 51.3L174.0 52.0L176.1 52.9L178.3 53.8L180.4 54.9L182.6 55.9L184.7 57.0L186.8 58.0L189.0 59.0L191.1 59.8L193.3 60.6L195.4 61.2L197.6 61.9L199.7 62.5L201.9 63.2L204.0 63.8L206.2 64.5L208.3 65.2L210.5 65.9L212.6 66.5L214.8 67.0L216.9 67.6L219.1 68.2L221.2 69.0L223.4 69.8L225.5 70.6L227.7 71.2L229.8 71.7L231.9 72.1L234.1 72.5L236.2 73.1L238.4 73.7L240.5 74.4L242.7 75.1L244.8 75.7L247.0 76.4L249.1 77.1L251.3 77.8L253.4 78.5L255.6 79.1L257.7 79.7L259.9 80.3L262.0 80.7L264.2 81.0L266.3 81.2L268.5 81.1L270.6 80.9L272.8 80.7L274.9 80.5L277.0 80.3L279.2 80.4L281.3 80.6L283.5 81.0L285.6 81.6L287.8 82.2L289.9 82.8L292.1 83.5L294.2 84.2L296.4 84.8L298.5 85.6L300.7 86.4L302.8 87.0L305.0 87.6L307.1 88.1L309.3 88.4L311.4 88.7L313.6 89.0L315.7 89.5L317.9 89.7L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1180" data-u="w">1 180 m</span> → <span data-m="770" data-u="w">770 m</span> · převýšení <span data-m="410" data-u="w">410 m</span></p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Harschbichl Trail - blau</span><span class="v"><span data-m="788.9" data-u="d">790 m</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L8.2 6.7L16.4 8.0L24.6 9.3L32.8 11.9L41.0 14.2L49.2 16.5L57.4 18.3L65.6 20.6L73.8 22.4L82.1 24.4L90.3 26.4L98.5 28.2L106.7 29.6L114.9 31.3L123.1 32.9L131.3 34.6L139.5 36.7L147.7 39.4L155.9 41.7L164.1 44.4L172.3 47.3L180.5 49.9L188.7 52.3L196.9 55.1L205.1 57.8L213.3 60.1L221.5 62.6L229.7 65.0L237.9 67.3L246.2 70.2L254.4 72.7L262.6 75.2L270.8 77.8L279.0 80.5L287.2 82.9L295.4 85.5L303.6 87.7L311.8 88.9L320.0 90.0L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L8.2 6.7L16.4 8.0L24.6 9.3L32.8 11.9L41.0 14.2L49.2 16.5L57.4 18.3L65.6 20.6L73.8 22.4L82.1 24.4L90.3 26.4L98.5 28.2L106.7 29.6L114.9 31.3L123.1 32.9L131.3 34.6L139.5 36.7L147.7 39.4L155.9 41.7L164.1 44.4L172.3 47.3L180.5 49.9L188.7 52.3L196.9 55.1L205.1 57.8L213.3 60.1L221.5 62.6L229.7 65.0L237.9 67.3L246.2 70.2L254.4 72.7L262.6 75.2L270.8 77.8L279.0 80.5L287.2 82.9L295.4 85.5L303.6 87.7L311.8 88.9L320.0 90.0" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="770" data-u="w">770 m</span> → <span data-m="670" data-u="w">670 m</span> · převýšení <span data-m="100" data-u="w">100 m</span></p></li><li><p class="pn"><span class="dot" style="--c:#00E5FF"></span><span class="nm">Green Line</span><span class="v"><span data-m="980.3" data-u="d">1,0 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L6.5 7.1L13.1 8.2L19.6 10.3L26.1 12.6L32.7 14.8L39.2 17.1L45.7 19.0L52.2 20.9L58.8 22.6L65.3 24.2L71.8 25.7L78.4 27.4L84.9 29.1L91.4 30.7L98.0 32.4L104.5 33.9L111.0 35.6L117.6 37.0L124.1 38.6L130.6 40.2L137.1 42.0L143.7 43.8L150.2 45.9L156.7 48.0L163.3 50.4L169.8 53.1L176.3 55.9L182.9 58.7L189.4 61.0L195.9 62.8L202.4 64.3L209.0 65.4L215.5 66.2L222.0 67.6L228.6 69.1L235.1 70.6L241.6 72.4L248.2 74.5L254.7 76.5L261.2 78.4L267.8 80.2L274.3 81.6L280.8 82.8L287.3 83.9L293.9 84.9L300.4 86.3L306.9 88.1L313.5 88.9L320.0 90.0L320 96L0 96Z" fill="#00E5FF" fill-opacity=".16"/><path d="M0.0 6.0L6.5 7.1L13.1 8.2L19.6 10.3L26.1 12.6L32.7 14.8L39.2 17.1L45.7 19.0L52.2 20.9L58.8 22.6L65.3 24.2L71.8 25.7L78.4 27.4L84.9 29.1L91.4 30.7L98.0 32.4L104.5 33.9L111.0 35.6L117.6 37.0L124.1 38.6L130.6 40.2L137.1 42.0L143.7 43.8L150.2 45.9L156.7 48.0L163.3 50.4L169.8 53.1L176.3 55.9L182.9 58.7L189.4 61.0L195.9 62.8L202.4 64.3L209.0 65.4L215.5 66.2L222.0 67.6L228.6 69.1L235.1 70.6L241.6 72.4L248.2 74.5L254.7 76.5L261.2 78.4L267.8 80.2L274.3 81.6L280.8 82.8L287.3 83.9L293.9 84.9L300.4 86.3L306.9 88.1L313.5 88.9L320.0 90.0" fill="none" stroke="#00E5FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="770" data-u="w">770 m</span> → <span data-m="710" data-u="w">710 m</span> · převýšení <span data-m="70" data-u="w">70 m</span></p></li></ul>
+  <p class="note">Nadmořské výšky z otevřeného modelu terénu (Terrain Tiles), přesné zhruba na deset metrů.</p>
+
+  <h2>Oficiální traily</h2>
+  <p class="mix-h">Traily podle obtížnosti</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.5777;--c:#0A84FF"></span><span class="" style="flex:0.4223;--c:#00E5FF"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#0A84FF"></span><span>Modrá</span><span class="v"><span data-m="3785.7" data-u="d">3,8 km</span> · 58 %</span></li><li><span class="dot" style="--c:#00E5FF"></span><span>Bez obtížnosti</span><span class="v"><span data-m="2767.7" data-u="d">2,8 km</span> · 42 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Modrá · 2 · <span data-m="3785.7" data-u="d">3,8 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Harschbichl Trail Rot</span><span class="v" data-m="2996.9" data-u="d">3,0 km</span><small>IMBA 2 · Hlína · Jednosměrný</small></li><li data-k="t1"><span>Harschbichl Trail - blau</span><span class="v" data-m="788.9" data-u="d">790 m</span><small>S1 · Štěrk</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#00E5FF"></span>Bez obtížnosti · 4 · <span data-m="2767.7" data-u="d">2,8 km</span></p>
+  <ul class="rows tr"><li data-k="t2"><span>Blue Line</span><span class="v" data-m="1062.5" data-u="d">1,1 km</span><small>Jednosměrný</small></li><li data-k="t3"><span>Green Line</span><span class="v" data-m="980.3" data-u="d">1,0 km</span><small>Zhutněný · Jednosměrný</small></li><li data-k="t4"><span>Red Line</span><span class="v" data-m="559" data-u="d">560 m</span><small>Jednosměrný</small></li><li data-k="t5"><span>Jump Line</span><span class="v" data-m="165.9" data-u="d">170 m</span><small>Jednosměrný</small></li></ul>
+  <p class="note">Obtížnost pochází z OpenStreetMap a může se lišit od značení na místě. Na kopci se řiď značením.</p>
+
+  <h2>Lanovky, které vezou kola</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Harschbichl I</span><span class="v">Kabinková lanovka · <span data-m="522" data-u="up">převýšení 522 m</span></span></li><li data-k="l1"><span>Harschbichl II</span><span class="v">Kabinková lanovka · <span data-m="395" data-u="up">převýšení 395 m</span></span></li><li data-k="l2"><span>Tauwiesenlift</span><span class="v">Vlek</span></li></ul>
+
+  <section class="help">
+    <h2>Chybí trail?</h2>
+    <p>Tahle mapa pochází z OpenStreetMap, otevřené mapy, kterou dobrovolníci aktualizují ručně. Proto může být neúplná: trail otevřený tuhle sezónu nebo změněný název či barva v ní ještě nemusí být.</p>
+    <p>S Ripidou ji můžeš pomoct doplnit. Když pojedeš trail, který v mapě není, aplikace ti nabídne ho pojmenovat a poslat nám jeho stopu, a my ho přidáme do OpenStreetMap pro všechny ridery. Funguje to v každém parku. Mapu můžeš opravit i přímo na <a href="https://www.openstreetmap.org/#map=14/47.4980/12.4137">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Jezdi v parku Bikepark Oberndorf s Ripidou</h2>
+    <p>Den spustíš na parkovišti a telefon necháš v kapse. Ripida sama rozdělí den na runy a lanovky, řekne ti, po kterém trailu který run vedl, a změří mu čas. Mapa parku Bikepark Oberndorf funguje bez signálu.</p>
+    <a class="btn" href="/cs/?ref=parks#inscription">Napiš mi, až vyjde</a>
+  </section>
+
+  <h2>Bikeparky v okolí</h2>
+  <ul class="rows"><li><a href="/cs/parks/at-kitzbuhel/">Kitzbühel</a><span class="v" data-m="9120.5" data-u="k0">9 km</span></li><li><a href="/cs/parks/at-kirchberg-in-tirol/">Kirchberg in Tirol</a><span class="v" data-m="9490.6" data-u="k0">9 km</span></li><li><a href="/cs/parks/at-fieberbrunn/">Fieberbrunn</a><span class="v" data-m="10948.4" data-u="k0">11 km</span></li></ul>
+
+  <footer>
+    <span>Ripida je nezávislá aplikace a s parkem Bikepark Oberndorf nemá nic společného. Mapová data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, stav ke dni 16. prosince 2026.</span>
+    <span><a href="/cs/parks/">Všechny bikeparky</a> · <a href="/legal.html?lang=cs">Právní informace a soukromí</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

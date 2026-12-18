@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike park Les Menuires: traile, wyciągi i mapa traili · Ripida</title>
+<meta name="description" content="Bike park Les Menuires (Val Thorens, Savoie, Francja). Oficjalne traile: 16, razem 35,9 km i jeden wyciąg dla rowerów. Mapa traili i czasy runów z Ripidą.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/pl/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/fr-les-menuires/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/fr-les-menuires/">
+<meta property="og:title" content="Bike park Les Menuires: traile, wyciągi i mapa traili · Ripida">
+<meta property="og:description" content="Bike park Les Menuires (Val Thorens, Savoie, Francja). Oficjalne traile: 16, razem 35,9 km i jeden wyciąg dla rowerów. Mapa traili i czasy runów z Ripidą.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/pl/parks/fr-les-menuires/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/fr-les-menuires-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa oficjalnych traili i wyciągów dla rowerów: Les Menuires">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://ripida.com/pl/"},{"@type":"ListItem","position":2,"name":"Bike parki","item":"https://ripida.com/pl/parks/"},{"@type":"ListItem","position":3,"name":"Francja","item":"https://ripida.com/pl/parks/francja/"},{"@type":"ListItem","position":4,"name":"Les Menuires","item":"https://ripida.com/pl/parks/fr-les-menuires/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/pl/parks/fr-les-menuires/#page","url":"https://ripida.com/pl/parks/fr-les-menuires/","name":"Bike park Les Menuires: traile, wyciągi i mapa traili · Ripida","description":"Bike park Les Menuires (Val Thorens, Savoie, Francja). Oficjalne traile: 16, razem 35,9 km i jeden wyciąg dla rowerów. Mapa traili i czasy runów z Ripidą.","inLanguage":"pl","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/fr-les-menuires-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/fr-les-menuires/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/fr-les-menuires-trail-map.png","url":"https://ripida.com/maps/fr-les-menuires-trail-map.png","contentUrl":"https://ripida.com/maps/fr-les-menuires-trail-map.png","width":1200,"height":630,"caption":"Mapa oficjalnych traili i wyciągów dla rowerów: Les Menuires","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/fr-les-menuires/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Les Menuires","geo":{"@type":"GeoCoordinates","latitude":45.3148,"longitude":6.5446},"address":{"@type":"PostalAddress","addressCountry":"FR"},"image":"https://ripida.com/maps/fr-les-menuires-trail-map.png","hasMap":"https://ripida.com/maps/fr-les-menuires-trail-map.svg","sameAs":"https://lesmenuires.com/en/bike-park"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/pl/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menu">
+      <a class="nav-plus bp1080" href="/pl/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/pl/#fonctionnement">Jak to działa</a>
+      <a href="/pl/aplikacja/">Aplikacja</a>
+      <a href="/pl/crew/">Crew</a>
+      <a href="/pl/parks/" aria-current="page">Bike parki</a>
+      <a class="nav-cta" href="/pl/#inscription">Daj znać</a>
+      <details class="prefs"><summary aria-label="Język i jednostki · Polski"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>PL</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Język</p><ul class="prefs-langs"><li><a href="/fr/parks/fr-les-menuires/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/fr-les-menuires/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/fr-les-menuires/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/fr-les-menuires/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/fr-les-menuires/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/fr-les-menuires/" hreflang="es" lang="es">Español</a></li><li><a href="/pl/parks/fr-les-menuires/" hreflang="pl" lang="pl" aria-current="page">Polski</a></li><li><a href="/cs/parks/fr-les-menuires/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/fr-les-menuires/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/fr-les-menuires/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/fr-les-menuires/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Jednostki</p><div class="prefs-seg" role="group" aria-label="Jednostki"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/pl/">Strona główna</a></li><li><a href="/pl/parks/">Bike parki</a></li><li><a href="/pl/parks/francja/">Francja</a></li><li>Les Menuires</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/fr-les-menuires-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bike park</p>
+  <h1>Les Menuires</h1>
+  <p class="where">Val Thorens, Savoie, Francja</p>
+  <ul class="facts">
+    <li><b>16</b><span>oficjalne traile</span></li>
+    <li><b data-m="35866.9" data-u="n1">35,9</b><span data-m="0" data-u="lbl">km traili</span></li>
+    <li class="lift-t"><b>Gondola</b><span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M2 5l20-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="12" rx="3"/><path d="M6 13h12"/></svg>1 wyciąg dla rowerów</span></li>
+  </ul>
+  </div></section>
+  <h2>Mapa traili</h2>
+  <div class="map" id="map" data-src="/park-data/fr-les-menuires.json?v=393c7c8c" data-t="{&quot;all&quot;:&quot;Cały park&quot;,&quot;hint&quot;:&quot;Przesuwaj mapę dwoma palcami&quot;,&quot;zin&quot;:&quot;Przybliż&quot;,&quot;zout&quot;:&quot;Oddal&quot;,&quot;show&quot;:&quot;Pokaż {name} na mapie&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Zielony&quot;,&quot;blue&quot;:&quot;Niebieski&quot;,&quot;red&quot;:&quot;Czerwony&quot;,&quot;black&quot;:&quot;Czarny&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/fr-les-menuires.pmtiles&quot;,&quot;z&quot;:[11,14],&quot;b&quot;:[45.28152,6.34223,45.39351,6.69275],&quot;lang&quot;:&quot;pl&quot;}" data-relief="/park-relief/fr-les-menuires.json"><div class="chips" role="group" aria-label="Filtruj według trudności" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Wszystkie · 16</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Zielony · 3</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Niebieski · 3</button><button type="button" class="chip" data-g="red" aria-pressed="false"><span class="dot" style="--c:#FF453A"></span>Czerwony · 6</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Czarny · 4</button></div><div class="map-stage"><div class="map-view"><img src="/maps/fr-les-menuires-trail-map.svg" alt="Mapa oficjalnych traili i wyciągów dla rowerów: Les Menuires" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Kolor trailu oznacza jego trudność. Wyciągi dla rowerów są fioletowe. Szare linie należą do sąsiednich parków.<span class="pick-note"> Wybierz trail na mapie albo na liście, żeby zobaczyć, którędy biegnie.</span></p>
+  <p class="intro">Oficjalne traile w parku Les Menuires: 16, razem <span data-m="35866.9" data-u="k1">35,9 km</span>. Najdłuższy z nich to Gyrophare (<span data-m="5587.1" data-u="d">5,6 km</span>). Na górę z rowerem wjedziesz jednym wyciągiem: Roc 1.</p>
+  <p class="official">Daty otwarcia, godziny i ceny: <a href="https://lesmenuires.com/en/bike-park" rel="external noopener">oficjalna strona parku Les Menuires</a>.</p>
+
+  <h2>Park w skrócie</h2>
+  <p class="brief">Traile startują na wysokości <span data-m="2300" data-u="w">2300 m</span> i schodzą do <span data-m="1380" data-u="w">1380 m</span>: to <span data-m="920" data-u="w">920 m</span> przewyższenia. 64% kilometrów to traile w kolorze: czerwony lub czarny. Park raczej dla doświadczonych riderów. Trail z największym przewyższeniem to Panoramic Belleville-Encombres: <span data-m="600" data-u="w">600 m</span> na <span data-m="2817.3" data-u="d">2,8 km</span>. Roc 1 pokonuje za jednym razem <span data-m="480" data-u="w">480 m</span> przewyższenia.</p>
+  <ul class="facts alts"><li><b><span data-m="2300" data-u="w">2300 m</span></b><span>na górze</span></li><li><b><span data-m="1380" data-u="w">1380 m</span></b><span>na dole</span></li><li><b><span data-m="920" data-u="w">920 m</span></b><span>przewyższenie</span></li></ul>
+
+  <h2>Największe przewyższenia</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">Panoramic Belleville-Encombres</span><span class="v"><span data-m="2817.3" data-u="d">2,8 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.2 6.1L4.4 6.3L6.6 6.7L8.8 7.1L11.0 7.7L13.2 8.3L15.3 8.9L17.5 9.5L19.7 10.1L21.9 10.6L24.1 11.1L26.3 11.7L28.5 12.3L30.7 12.8L32.9 13.4L35.1 14.0L37.3 14.6L39.5 15.1L41.6 15.7L43.8 16.3L46.0 16.9L48.2 17.6L50.4 18.4L52.6 19.2L54.8 20.0L57.0 20.8L59.2 21.6L61.4 22.4L63.6 23.3L65.8 24.1L67.9 24.9L70.1 25.7L72.3 26.4L74.5 27.1L76.7 27.9L78.9 28.6L81.1 29.2L83.3 29.7L85.5 30.1L87.7 30.3L89.9 30.4L92.1 30.5L94.2 30.8L96.4 31.0L98.6 31.3L100.8 31.7L103.0 32.1L105.2 32.5L107.4 32.9L109.6 33.4L111.8 34.1L114.0 34.8L116.2 35.5L118.4 36.2L120.5 36.9L122.7 37.4L124.9 37.9L127.1 38.3L129.3 38.7L131.5 39.1L133.7 39.5L135.9 40.1L138.1 40.7L140.3 41.4L142.5 42.0L144.7 42.6L146.8 43.2L149.0 43.8L151.2 44.5L153.4 45.1L155.6 45.7L157.8 46.3L160.0 46.9L162.2 47.4L164.4 48.0L166.6 48.6L168.8 49.3L171.0 50.0L173.2 50.7L175.3 51.5L177.5 52.2L179.7 52.9L181.9 53.5L184.1 54.0L186.3 54.6L188.5 55.1L190.7 55.6L192.9 56.3L195.1 56.8L197.3 57.4L199.5 57.9L201.6 58.4L203.8 58.9L206.0 59.4L208.2 59.9L210.4 60.4L212.6 60.8L214.8 61.3L217.0 61.8L219.2 62.3L221.4 62.9L223.6 63.6L225.8 64.2L227.9 64.9L230.1 65.7L232.3 66.5L234.5 67.4L236.7 68.2L238.9 68.9L241.1 69.3L243.3 69.8L245.5 70.2L247.7 70.6L249.9 71.2L252.1 71.9L254.2 72.6L256.4 73.2L258.6 73.8L260.8 74.4L263.0 75.0L265.2 75.6L267.4 76.2L269.6 76.9L271.8 77.5L274.0 78.1L276.2 78.8L278.4 79.4L280.5 80.1L282.7 80.8L284.9 81.4L287.1 82.1L289.3 82.7L291.5 83.3L293.7 83.8L295.9 84.3L298.1 84.9L300.3 85.5L302.5 86.0L304.7 86.6L306.8 87.2L309.0 87.8L311.2 88.3L313.4 88.9L315.6 89.4L317.8 89.7L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L2.2 6.1L4.4 6.3L6.6 6.7L8.8 7.1L11.0 7.7L13.2 8.3L15.3 8.9L17.5 9.5L19.7 10.1L21.9 10.6L24.1 11.1L26.3 11.7L28.5 12.3L30.7 12.8L32.9 13.4L35.1 14.0L37.3 14.6L39.5 15.1L41.6 15.7L43.8 16.3L46.0 16.9L48.2 17.6L50.4 18.4L52.6 19.2L54.8 20.0L57.0 20.8L59.2 21.6L61.4 22.4L63.6 23.3L65.8 24.1L67.9 24.9L70.1 25.7L72.3 26.4L74.5 27.1L76.7 27.9L78.9 28.6L81.1 29.2L83.3 29.7L85.5 30.1L87.7 30.3L89.9 30.4L92.1 30.5L94.2 30.8L96.4 31.0L98.6 31.3L100.8 31.7L103.0 32.1L105.2 32.5L107.4 32.9L109.6 33.4L111.8 34.1L114.0 34.8L116.2 35.5L118.4 36.2L120.5 36.9L122.7 37.4L124.9 37.9L127.1 38.3L129.3 38.7L131.5 39.1L133.7 39.5L135.9 40.1L138.1 40.7L140.3 41.4L142.5 42.0L144.7 42.6L146.8 43.2L149.0 43.8L151.2 44.5L153.4 45.1L155.6 45.7L157.8 46.3L160.0 46.9L162.2 47.4L164.4 48.0L166.6 48.6L168.8 49.3L171.0 50.0L173.2 50.7L175.3 51.5L177.5 52.2L179.7 52.9L181.9 53.5L184.1 54.0L186.3 54.6L188.5 55.1L190.7 55.6L192.9 56.3L195.1 56.8L197.3 57.4L199.5 57.9L201.6 58.4L203.8 58.9L206.0 59.4L208.2 59.9L210.4 60.4L212.6 60.8L214.8 61.3L217.0 61.8L219.2 62.3L221.4 62.9L223.6 63.6L225.8 64.2L227.9 64.9L230.1 65.7L232.3 66.5L234.5 67.4L236.7 68.2L238.9 68.9L241.1 69.3L243.3 69.8L245.5 70.2L247.7 70.6L249.9 71.2L252.1 71.9L254.2 72.6L256.4 73.2L258.6 73.8L260.8 74.4L263.0 75.0L265.2 75.6L267.4 76.2L269.6 76.9L271.8 77.5L274.0 78.1L276.2 78.8L278.4 79.4L280.5 80.1L282.7 80.8L284.9 81.4L287.1 82.1L289.3 82.7L291.5 83.3L293.7 83.8L295.9 84.3L298.1 84.9L300.3 85.5L302.5 86.0L304.7 86.6L306.8 87.2L309.0 87.8L311.2 88.3L313.4 88.9L315.6 89.4L317.8 89.7L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="1990" data-u="w">1990 m</span> → <span data-m="1380" data-u="w">1380 m</span> · <span data-m="600" data-u="w">600 m</span> w dół</p></li><li><p class="pn"><span class="dot dark" style="--c:#0B0B0C"></span><span class="nm">~black 1</span><span class="v"><span data-m="2094.9" data-u="d">2,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.1 6.3L6.2 6.7L9.2 7.4L12.3 8.0L15.4 8.7L18.5 9.4L21.5 10.2L24.6 11.1L27.7 12.1L30.8 13.3L33.8 14.6L36.9 15.9L40.0 17.3L43.1 18.6L46.2 19.7L49.2 20.8L52.3 21.8L55.4 22.7L58.5 23.5L61.5 24.4L64.6 25.2L67.7 26.1L70.8 27.0L73.8 27.9L76.9 28.9L80.0 29.9L83.1 30.9L86.2 31.9L89.2 32.9L92.3 33.7L95.4 34.4L98.5 35.0L101.5 35.5L104.6 35.9L107.7 36.4L110.8 36.9L113.8 37.3L116.9 37.6L120.0 37.9L123.1 38.3L126.2 38.6L129.2 39.1L132.3 39.8L135.4 40.7L138.5 41.7L141.5 42.7L144.6 43.6L147.7 44.6L150.8 45.6L153.8 46.4L156.9 47.3L160.0 48.1L163.1 48.7L166.2 49.2L169.2 49.8L172.3 50.4L175.4 51.0L178.5 51.8L181.5 52.7L184.6 53.7L187.7 54.6L190.8 55.4L193.8 56.3L196.9 57.2L200.0 58.1L203.1 59.1L206.2 60.1L209.2 60.9L212.3 61.5L215.4 62.0L218.5 62.3L221.5 62.7L224.6 63.3L227.7 64.0L230.8 64.7L233.8 65.5L236.9 66.3L240.0 67.2L243.1 68.2L246.2 69.2L249.2 70.3L252.3 71.3L255.4 72.4L258.5 73.4L261.5 74.4L264.6 75.4L267.7 76.4L270.8 77.5L273.8 78.6L276.9 79.7L280.0 80.9L283.1 82.0L286.2 82.9L289.2 83.7L292.3 84.3L295.4 84.8L298.5 85.4L301.5 86.1L304.6 86.9L307.7 87.7L310.8 88.5L313.8 89.3L316.9 89.6L320.0 90.0L320 96L0 96Z" fill="#C9CDD3" fill-opacity=".16"/><path d="M0.0 6.0L3.1 6.3L6.2 6.7L9.2 7.4L12.3 8.0L15.4 8.7L18.5 9.4L21.5 10.2L24.6 11.1L27.7 12.1L30.8 13.3L33.8 14.6L36.9 15.9L40.0 17.3L43.1 18.6L46.2 19.7L49.2 20.8L52.3 21.8L55.4 22.7L58.5 23.5L61.5 24.4L64.6 25.2L67.7 26.1L70.8 27.0L73.8 27.9L76.9 28.9L80.0 29.9L83.1 30.9L86.2 31.9L89.2 32.9L92.3 33.7L95.4 34.4L98.5 35.0L101.5 35.5L104.6 35.9L107.7 36.4L110.8 36.9L113.8 37.3L116.9 37.6L120.0 37.9L123.1 38.3L126.2 38.6L129.2 39.1L132.3 39.8L135.4 40.7L138.5 41.7L141.5 42.7L144.6 43.6L147.7 44.6L150.8 45.6L153.8 46.4L156.9 47.3L160.0 48.1L163.1 48.7L166.2 49.2L169.2 49.8L172.3 50.4L175.4 51.0L178.5 51.8L181.5 52.7L184.6 53.7L187.7 54.6L190.8 55.4L193.8 56.3L196.9 57.2L200.0 58.1L203.1 59.1L206.2 60.1L209.2 60.9L212.3 61.5L215.4 62.0L218.5 62.3L221.5 62.7L224.6 63.3L227.7 64.0L230.8 64.7L233.8 65.5L236.9 66.3L240.0 67.2L243.1 68.2L246.2 69.2L249.2 70.3L252.3 71.3L255.4 72.4L258.5 73.4L261.5 74.4L264.6 75.4L267.7 76.4L270.8 77.5L273.8 78.6L276.9 79.7L280.0 80.9L283.1 82.0L286.2 82.9L289.2 83.7L292.3 84.3L295.4 84.8L298.5 85.4L301.5 86.1L304.6 86.9L307.7 87.7L310.8 88.5L313.8 89.3L316.9 89.6L320.0 90.0" fill="none" stroke="#C9CDD3" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2080" data-u="w">2080 m</span> → <span data-m="1610" data-u="w">1610 m</span> · <span data-m="470" data-u="w">470 m</span> w dół</p></li><li><p class="pn"><span class="dot" style="--c:#0A84FF"></span><span class="nm">Kiss Cool</span><span class="v"><span data-m="3352.9" data-u="d">3,4 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L1.9 6.3L3.8 6.6L5.6 7.3L7.5 8.0L9.4 8.7L11.3 9.4L13.2 9.8L15.1 10.3L16.9 10.7L18.8 11.2L20.7 11.8L22.6 12.4L24.5 12.9L26.4 13.3L28.2 13.6L30.1 13.8L32.0 13.9L33.9 14.0L35.8 14.1L37.6 14.3L39.5 14.7L41.4 15.3L43.3 16.0L45.2 16.6L47.1 17.2L48.9 17.7L50.8 18.2L52.7 18.7L54.6 19.1L56.5 19.3L58.4 19.3L60.2 19.2L62.1 18.9L64.0 18.8L65.9 18.9L67.8 19.3L69.6 19.9L71.5 20.5L73.4 21.2L75.3 21.9L77.2 22.5L79.1 23.0L80.9 23.4L82.8 23.9L84.7 24.5L86.6 25.0L88.5 25.7L90.4 26.4L92.2 27.0L94.1 27.4L96.0 27.7L97.9 28.0L99.8 28.0L101.6 28.0L103.5 27.8L105.4 27.9L107.3 28.2L109.2 28.5L111.1 29.0L112.9 29.5L114.8 29.8L116.7 30.0L118.6 30.0L120.5 30.1L122.4 30.3L124.2 30.5L126.1 30.9L128.0 31.3L129.9 31.9L131.8 32.5L133.6 33.0L135.5 33.4L137.4 33.9L139.3 34.5L141.2 34.9L143.1 35.6L144.9 36.4L146.8 37.2L148.7 37.9L150.6 38.8L152.5 39.3L154.4 39.7L156.2 40.1L158.1 40.5L160.0 41.0L161.9 41.7L163.8 42.4L165.6 43.2L167.5 43.8L169.4 44.5L171.3 45.3L173.2 46.1L175.1 46.8L176.9 47.6L178.8 48.3L180.7 48.9L182.6 49.6L184.5 50.2L186.4 50.8L188.2 51.4L190.1 52.0L192.0 52.6L193.9 53.2L195.8 53.9L197.6 54.6L199.5 55.2L201.4 55.8L203.3 56.4L205.2 57.0L207.1 57.7L208.9 58.4L210.8 59.1L212.7 59.9L214.6 60.6L216.5 61.4L218.4 62.1L220.2 62.9L222.1 63.5L224.0 64.1L225.9 64.6L227.8 65.1L229.6 65.6L231.5 66.1L233.4 66.7L235.3 67.3L237.2 68.1L239.1 68.9L240.9 69.5L242.8 70.1L244.7 70.6L246.6 71.0L248.5 71.2L250.4 71.3L252.2 71.7L254.1 72.1L256.0 72.7L257.9 73.3L259.8 74.0L261.6 74.7L263.5 75.3L265.4 75.9L267.3 76.4L269.2 77.0L271.1 77.7L272.9 78.4L274.8 79.0L276.7 79.5L278.6 80.0L280.5 80.4L282.4 80.9L284.2 81.4L286.1 82.1L288.0 82.6L289.9 83.3L291.8 83.9L293.6 84.6L295.5 85.3L297.4 86.0L299.3 86.7L301.2 87.3L303.1 87.8L304.9 88.2L306.8 88.6L308.7 89.0L310.6 89.4L312.5 89.7L314.4 89.9L316.2 90.0L318.1 90.0L320.0 89.9L320 96L0 96Z" fill="#0A84FF" fill-opacity=".16"/><path d="M0.0 6.0L1.9 6.3L3.8 6.6L5.6 7.3L7.5 8.0L9.4 8.7L11.3 9.4L13.2 9.8L15.1 10.3L16.9 10.7L18.8 11.2L20.7 11.8L22.6 12.4L24.5 12.9L26.4 13.3L28.2 13.6L30.1 13.8L32.0 13.9L33.9 14.0L35.8 14.1L37.6 14.3L39.5 14.7L41.4 15.3L43.3 16.0L45.2 16.6L47.1 17.2L48.9 17.7L50.8 18.2L52.7 18.7L54.6 19.1L56.5 19.3L58.4 19.3L60.2 19.2L62.1 18.9L64.0 18.8L65.9 18.9L67.8 19.3L69.6 19.9L71.5 20.5L73.4 21.2L75.3 21.9L77.2 22.5L79.1 23.0L80.9 23.4L82.8 23.9L84.7 24.5L86.6 25.0L88.5 25.7L90.4 26.4L92.2 27.0L94.1 27.4L96.0 27.7L97.9 28.0L99.8 28.0L101.6 28.0L103.5 27.8L105.4 27.9L107.3 28.2L109.2 28.5L111.1 29.0L112.9 29.5L114.8 29.8L116.7 30.0L118.6 30.0L120.5 30.1L122.4 30.3L124.2 30.5L126.1 30.9L128.0 31.3L129.9 31.9L131.8 32.5L133.6 33.0L135.5 33.4L137.4 33.9L139.3 34.5L141.2 34.9L143.1 35.6L144.9 36.4L146.8 37.2L148.7 37.9L150.6 38.8L152.5 39.3L154.4 39.7L156.2 40.1L158.1 40.5L160.0 41.0L161.9 41.7L163.8 42.4L165.6 43.2L167.5 43.8L169.4 44.5L171.3 45.3L173.2 46.1L175.1 46.8L176.9 47.6L178.8 48.3L180.7 48.9L182.6 49.6L184.5 50.2L186.4 50.8L188.2 51.4L190.1 52.0L192.0 52.6L193.9 53.2L195.8 53.9L197.6 54.6L199.5 55.2L201.4 55.8L203.3 56.4L205.2 57.0L207.1 57.7L208.9 58.4L210.8 59.1L212.7 59.9L214.6 60.6L216.5 61.4L218.4 62.1L220.2 62.9L222.1 63.5L224.0 64.1L225.9 64.6L227.8 65.1L229.6 65.6L231.5 66.1L233.4 66.7L235.3 67.3L237.2 68.1L239.1 68.9L240.9 69.5L242.8 70.1L244.7 70.6L246.6 71.0L248.5 71.2L250.4 71.3L252.2 71.7L254.1 72.1L256.0 72.7L257.9 73.3L259.8 74.0L261.6 74.7L263.5 75.3L265.4 75.9L267.3 76.4L269.2 77.0L271.1 77.7L272.9 78.4L274.8 79.0L276.7 79.5L278.6 80.0L280.5 80.4L282.4 80.9L284.2 81.4L286.1 82.1L288.0 82.6L289.9 83.3L291.8 83.9L293.6 84.6L295.5 85.3L297.4 86.0L299.3 86.7L301.2 87.3L303.1 87.8L304.9 88.2L306.8 88.6L308.7 89.0L310.6 89.4L312.5 89.7L314.4 89.9L316.2 90.0L318.1 90.0L320.0 89.9" fill="none" stroke="#0A84FF" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2300" data-u="w">2300 m</span> → <span data-m="1840" data-u="w">1840 m</span> · <span data-m="460" data-u="w">460 m</span> w dół</p></li></ul>
+  <p class="note">Wysokości z otwartego modelu terenu (Terrain Tiles), z dokładnością do około dziesięciu metrów.</p>
+
+  <h2>Oficjalne traile</h2>
+  <p class="mix-h">Traile według trudności</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.1783;--c:#30D158"></span><span class="" style="flex:0.1793;--c:#0A84FF"></span><span class="" style="flex:0.3593;--c:#FF453A"></span><span class="dark" style="flex:0.2831;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Zielony</span><span class="v"><span data-m="6395.5" data-u="d">6,4 km</span> · 18%</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Niebieski</span><span class="v"><span data-m="6429.9" data-u="d">6,4 km</span> · 18%</span></li><li><span class="dot" style="--c:#FF453A"></span><span>Czerwony</span><span class="v"><span data-m="12887.1" data-u="d">12,9 km</span> · 36%</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Czarny</span><span class="v"><span data-m="10154.5" data-u="d">10,2 km</span> · 28%</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Zielony · 3 · <span data-m="6395.5" data-u="d">6,4 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Gyrophare</span><span class="v" data-m="5587.1" data-u="d">5,6 km</span><small>Downhill · Ziemia · Jednokierunkowy</small></li><li data-k="t1"><span>Kid Zone</span><span class="v" data-m="645.5" data-u="d">650 m</span></li><li data-k="t2"><span>~green 1</span><span class="v" data-m="162.9" data-u="d">160 m</span><small>Downhill · Ziemia · Jednokierunkowy</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Niebieski · 3 · <span data-m="6429.9" data-u="d">6,4 km</span></p>
+  <ul class="rows tr"><li data-k="t3"><span>Kiss Cool</span><span class="v" data-m="3352.9" data-u="d">3,4 km</span><small>Downhill · Ziemia · Jednokierunkowy</small></li><li data-k="t4"><span>Speedy</span><span class="v" data-m="2060.5" data-u="d">2,1 km</span><small>Ziemia · Jednokierunkowy</small></li><li data-k="t5"><span>Jumpy</span><span class="v" data-m="1016.5" data-u="d">1,0 km</span><small>Ziemia · Jednokierunkowy</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#FF453A"></span>Czerwony · 6 · <span data-m="12887.1" data-u="d">12,9 km</span></p>
+  <ul class="rows tr"><li data-k="t6"><span>La Masse</span><span class="v" data-m="3635.2" data-u="d">3,6 km</span><small>Jednokierunkowy</small></li><li data-k="t7"><span>Bloody Mary</span><span class="v" data-m="2478.4" data-u="d">2,5 km</span><small>Downhill · Ziemia · Jednokierunkowy</small></li><li data-k="t8"><span>Circuit des Bétachos</span><span class="v" data-m="2400" data-u="d">2,4 km</span><small>Cross-country</small></li><li data-k="t9"><span>Balcon du Lou</span><span class="v" data-m="2193.2" data-u="d">2,2 km</span><small>Ziemia</small></li><li data-k="t10"><span>Single des Bétachos</span><span class="v" data-m="2127" data-u="d">2,1 km</span><small>Enduro · Ziemia</small></li><li data-k="t11"><span>DH8 High Line</span><span class="v" data-m="53.3" data-u="d">50 m</span><small>Downhill · Jednokierunkowy</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Czarny · 4 · <span data-m="10154.5" data-u="d">10,2 km</span></p>
+  <ul class="rows tr"><li data-k="t12"><span>Col de la fenêtre</span><span class="v" data-m="3718.6" data-u="d">3,7 km</span><small>Cross-country</small></li><li data-k="t13"><span>Panoramic Belleville-Encombres</span><span class="v" data-m="2817.3" data-u="d">2,8 km</span><small>Cross-country · IMBA 4</small></li><li data-k="t14"><span>~black 1</span><span class="v" data-m="2094.9" data-u="d">2,1 km</span><small>Enduro · Ziemia</small></li><li data-k="t15"><span>La Coriace</span><span class="v" data-m="1523.7" data-u="d">1,5 km</span><small>Downhill · Ziemia · Jednokierunkowy</small></li></ul>
+  <p class="note">Trudność pochodzi z OpenStreetMap i może się różnić od oznaczeń na miejscu. Na stoku kieruj się oznaczeniami.</p>
+
+  <h2>Wyciągi, które zabierają rowery</h2>
+  <ul class="rows lf"><li data-k="l0"><span>Roc 1</span><span class="v">Gondola · <span data-m="484" data-u="up">484 m przewyższenia</span></span></li></ul>
+
+  <section class="help">
+    <h2>Brakuje trailu?</h2>
+    <p>Ta mapa pochodzi z OpenStreetMap, otwartej mapy, którą wolontariusze aktualizują ręcznie. Może więc być niepełna: trail otwarty w tym sezonie albo zmieniona nazwa czy kolor mogą jeszcze na niej nie być.</p>
+    <p>Możesz pomóc ją uzupełnić z Ripidą. Gdy zjedziesz trailem, którego nie ma na mapie, aplikacja zaproponuje, żeby go nazwać i wysłać nam jego ślad, a my dodamy go do OpenStreetMap dla wszystkich riderów. Działa to w każdym parku. Mapę możesz też poprawić sam na <a href="https://www.openstreetmap.org/#map=14/45.3148/6.5446">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Les Menuires z Ripidą w kieszeni</h2>
+    <p>Zacznij dzień na parkingu i zostaw telefon w kieszeni. Ripida sama dzieli dzień na runy i wyciągi, mówi, na którym trailu był każdy run, i mierzy jego czas. Mapa parku Les Menuires działa bez zasięgu.</p>
+    <a class="btn" href="/pl/?ref=parks#inscription">Napisz do mnie, gdy wyjdzie</a>
+  </section>
+
+  <h2>Bike parki w pobliżu</h2>
+  <ul class="rows"><li><a href="/pl/parks/fr-val-thorens/">Val Thorens</a><span class="v" data-m="3474.1" data-u="k0">3 km</span></li><li><a href="/pl/parks/fr-meribel/">Méribel</a><span class="v" data-m="7668.5" data-u="k0">8 km</span></li><li><a href="/pl/parks/fr-courchevel/">Courchevel</a><span class="v" data-m="12663.9" data-u="k0">13 km</span></li><li><a href="/pl/parks/fr-valmeinier/">Valmeinier</a><span class="v" data-m="15713.9" data-u="k0">16 km</span></li><li><a href="/pl/parks/fr-aussois/">Aussois</a><span class="v" data-m="17224.2" data-u="k0">17 km</span></li><li><a href="/pl/parks/fr-saint-francois-longchamp/">Saint-François-Longchamp</a><span class="v" data-m="17920.6" data-u="k0">18 km</span></li><li><a href="/pl/parks/fr-pralognan-la-vanoise/">Pralognan-la-Vanoise</a><span class="v" data-m="18228.2" data-u="k0">18 km</span></li><li><a href="/pl/parks/fr-la-norma/">La Norma</a><span class="v" data-m="18433.9" data-u="k0">18 km</span></li></ul>
+
+  <footer>
+    <span>Ripida to niezależna aplikacja, niezwiązana z parkiem Les Menuires. Dane mapy © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, stan na 16 grudnia 2026.</span>
+    <span><a href="/pl/parks/">Wszystkie bike parki</a> · <a href="/legal.html?lang=pl">Informacje prawne i prywatność</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike park de Granby Ranch: trails, remontes y mapa · Ripida</title>
+<meta name="description" content="Granby Ranch (Estados Unidos): 35 trails oficiales (verde 14, azul 9, negro 9, doble negro 3) en 58,7 km. Mapa de trails y crono de tus runs con Ripida.">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://ripida.com/es/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="fr" href="https://ripida.com/fr/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="en" href="https://ripida.com/en/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="de" href="https://ripida.com/de/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="it" href="https://ripida.com/it/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="nl" href="https://ripida.com/nl/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="es" href="https://ripida.com/es/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="pl" href="https://ripida.com/pl/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="cs" href="https://ripida.com/cs/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="sv" href="https://ripida.com/sv/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="nb" href="https://ripida.com/nb/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="fi" href="https://ripida.com/fi/parks/us-granby-ranch/">
+<link rel="alternate" hreflang="x-default" href="https://ripida.com/en/parks/us-granby-ranch/">
+<meta property="og:title" content="Bike park de Granby Ranch: trails, remontes y mapa · Ripida">
+<meta property="og:description" content="Granby Ranch (Estados Unidos): 35 trails oficiales (verde 14, azul 9, negro 9, doble negro 3) en 58,7 km. Mapa de trails y crono de tus runs con Ripida.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ripida.com/es/parks/us-granby-ranch/">
+<meta property="og:site_name" content="Ripida">
+<meta property="og:image" content="https://ripida.com/maps/us-granby-ranch-trail-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa de los trails oficiales y los remontes para bicis de Granby Ranch">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/vendor/leaflet-1.9.4/leaflet.css" rel="stylesheet">
+<style>
+:root{--bg:#0E0F11;--s1:#1A1C20;--s2:#26282D;--line:#2C2F35;--tx:#F4F4F2;--tx2:#C9CDD3;--mut:#9EA3AB;--run:#00E5FF;--lift:#A78BFA;--cond:'Barlow Condensed','Arial Narrow',sans-serif;--body:Barlow,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--run)} a:hover{color:#7DF2FF}
+:focus-visible{outline:3px solid var(--run);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:italic 800 28px/1 var(--cond);letter-spacing:.02em}
+.langs{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.langs a{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;text-transform:uppercase}
+.langs a[aria-current]{color:var(--tx)}
+.crumbs{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:15px}
+.crumbs li+li::before{content:"/";margin-right:8px;color:var(--line)}
+.crumbs a{display:inline-block;padding:11px 0;color:var(--tx2);text-decoration:none}
+.crumbs li{display:flex;align-items:center}
+.kicker{margin:34px 0 0;color:var(--run);font:800 20px/1 var(--cond);letter-spacing:.1em;text-transform:uppercase}
+h1{margin:6px 0 0;font:italic 800 clamp(48px,11vw,104px)/.92 var(--cond);text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.where{margin:12px 0 0;color:var(--tx2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.facts.two{grid-template-columns:repeat(2,1fr)}
+.facts li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.facts b{display:block;font:800 clamp(34px,7vw,54px)/1 var(--cond)}
+.facts span{color:var(--mut);font-size:15px}
+.facts .lift-t b{text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.facts .lift-t b.long{font-size:clamp(26px,4.6vw,40px);height:clamp(34px,7vw,54px);display:flex;align-items:flex-end}
+.facts .lift-t span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.facts .lift-t svg{flex:none;width:17px;height:17px;fill:none;stroke:var(--lift);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.intro{margin:22px 0 0;color:var(--tx2);max-width:68ch}
+.official{margin:12px 0 0;color:var(--tx2);max-width:68ch}
+h2{margin:54px 0 14px;font:800 clamp(30px,5vw,40px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.map{background:var(--s1);border-radius:22px;padding:14px}
+.map-view>svg{display:block;width:100%;height:auto;max-height:78vh}
+.note{margin:12px 2px 0;color:var(--mut);font-size:15px}
+.grade{margin:22px 0 8px;display:flex;align-items:center;gap:10px;color:var(--tx2);font-weight:600;font-size:16px}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.dot.dark{box-shadow:0 0 0 2px #C9CDD3}
+.rows{margin:0;padding:0;list-style:none;background:var(--s1);border-radius:18px;overflow:hidden}
+.rows li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 18px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows .v{flex:none;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows a{color:var(--tx);text-decoration:none;font-weight:600}
+.help p{margin:0 0 10px;color:var(--tx2);max-width:68ch}
+.app{margin-top:54px;background:var(--s1);border-radius:26px;padding:28px}
+.app h2{margin-top:0}
+.app p{margin:0;color:var(--tx2);max-width:62ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 26px;border-radius:999px;background:var(--run);color:#0E0F11;font-weight:700;text-decoration:none}
+.btn:hover{color:#0E0F11;background:#7DF2FF}
+.btn:focus-visible{outline-color:#F4F4F2}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:15px;display:grid;gap:8px}
+footer a{display:inline-block;padding:10px 0}
+.cols{columns:3 240px;column-gap:28px}
+.cols section{break-inside:avoid;margin-bottom:26px}
+.cols h2{margin:0 0 8px;font-size:26px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.cols a{color:var(--tx);text-decoration:none}
+.cols span{color:var(--mut);font-size:15px;white-space:nowrap}
+.map-view>img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+.rows.tr li,.rows.lf li{flex-wrap:wrap;row-gap:2px}
+.rows.tr li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.rows.lf .v{margin-left:auto;max-width:100%;white-space:normal;text-align:right}
+.rows.ct li{flex-wrap:wrap;row-gap:2px}
+.rows.ct li>:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.rows.ct small{flex:0 0 100%;color:var(--mut);font-size:15px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ctry a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--s1);color:var(--tx);text-decoration:none;font-weight:600}
+.ctry span{color:var(--mut);font-weight:400}
+.cmap[hidden]{display:none}
+.cmap{margin-top:28px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0E0F11;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-popup-content{margin:12px 16px;font:15px/1.4 var(--body)}
+.leaflet-popup-content b{display:block;font-size:17px;overflow-wrap:anywhere}
+.leaflet-popup-content span{display:block;color:var(--mut)}
+.leaflet-container .leaflet-popup-content a{display:inline-block;margin-top:8px;padding:6px 0;color:var(--run);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px var(--body);color:var(--mut)}
+.rows.ct li.hov{background:#202227}
+.cols h2 a{color:var(--tx);text-decoration:none}
+.cols h2 a:hover{color:var(--run)}
+.cols li.hov a{color:var(--run)}
+.cmap-world{margin-top:32px}
+.hero{position:relative;isolation:isolate;margin-top:18px;border-radius:26px;overflow:hidden;background:#1A1C20}
+.hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,15,17,.94) 0%,rgba(14,15,17,.78) 34%,rgba(14,15,17,.12) 72%,rgba(14,15,17,0) 100%),linear-gradient(0deg,rgba(14,15,17,.7) 0%,rgba(14,15,17,0) 42%)}
+.hero-in{padding:6px 28px 26px}
+.hero .kicker{margin-top:28px}
+.hero .facts li{background:rgba(26,28,32,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero h1,.hero .where{max-width:62%;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.brief{margin:0;color:var(--tx2);max-width:68ch}
+.alts{margin-top:18px}.alts b{font-size:clamp(28px,5.4vw,40px)}.facts b span{font:inherit;color:inherit}
+.mix-h{margin:6px 0 10px;color:var(--tx2);font-weight:600;font-size:16px}
+.mix{display:flex;gap:2px;height:16px}
+.mix span{min-width:4px;background:var(--c)}.mix span:first-child{border-radius:8px 0 0 8px}.mix span:last-child{border-radius:0 8px 8px 0}.mix span:only-child{border-radius:8px}
+.mix span.dark{box-shadow:inset 0 0 0 2px #C9CDD3}
+.mix-key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:12px 0 6px;padding:0;list-style:none;font-size:15px;color:var(--tx2)}
+.mix-key li{display:flex;align-items:center;gap:8px}.mix-key .v{color:var(--mut);font-variant-numeric:tabular-nums}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.profs li{background:var(--s1);border-radius:18px;padding:16px 18px}
+.profs .pn{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:600}
+.profs .pn .nm{flex:1;min-width:0;overflow-wrap:anywhere}.profs .pn .v{color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.profs svg{display:block;width:100%;height:96px}
+.profs .ps{margin:10px 0 0;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.hero-art{object-position:70% center;opacity:.55}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.92) 0%,rgba(14,15,17,.55) 55%,rgba(14,15,17,.35) 100%)}.hero h1,.hero .where{max-width:none}.hero-in{padding:2px 16px 16px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.pcards li{background:var(--s1);border-radius:18px;overflow:hidden;transition:background .15s}
+.pcards li.hov,.pcards li:hover{background:#202227}
+.pcards a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:0 0 14px;color:var(--tx);text-decoration:none;height:100%}
+.pcards a:focus-visible{outline:2px solid var(--run);outline-offset:-2px;border-radius:18px}
+.pcards img{display:block;width:100%;height:auto;aspect-ratio:8/5;margin-bottom:10px;background:#1A1C20;border-bottom:1px solid var(--line)}
+.pcards .pc-n{flex:1 1 0;min-width:0;padding-left:16px;font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.pcards .pc-v{padding-right:16px;color:var(--tx2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcards small{flex:0 0 100%;padding:0 16px;color:var(--mut);font-size:14px}
+.profs .ps a{color:var(--tx2)}
+.lf{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.lf label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.lf label>span{color:var(--mut);font-size:14px}
+.lf input,.lf select{width:100%;min-height:46px;box-sizing:border-box;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:var(--tx);font:16px var(--body)}
+.lf select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lf input:focus-visible,.lf select:focus-visible{outline:2px solid var(--run);outline-offset:1px}
+.lf-count{margin:4px 0 14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.lf-none{margin:18px 0;color:var(--tx2)}.lf-none button{margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--s2);color:var(--tx);font:inherit;cursor:pointer}
+.pcards li[hidden]{display:none}
+.ctry .nolink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+@media (max-width:900px){.lf{grid-template-columns:1fr 1fr}.lf-q{grid-column:1/-1}}
+@media (min-width:700px){.pcards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}}
+@media (max-width:699px){.pcards .pc-n{font-size:16px;padding-left:12px}.pcards .pc-v{flex:0 0 100%;padding:0 12px;font-size:14px}.pcards small{padding:0 12px;font-size:13px}.pcards li,.pcards a:focus-visible{border-radius:14px}}
+@media (max-width:560px){.facts{grid-template-columns:1fr 1fr}.facts li:last-child{grid-column:1/-1}.facts.two li:last-child{grid-column:auto}.langs a{min-width:38px}}
+@media (max-width:374px){.top{flex-wrap:wrap;gap:0 6px}.langs a{min-width:36px}}
+@media (max-width:560px){.hero .kicker{margin-top:20px}.facts{margin-top:20px;gap:10px}.facts li{padding:12px 14px}
+.facts .lift-t{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.facts .lift-t b,.facts .lift-t b.long{font-size:24px;height:auto;display:block;min-width:0}
+.facts.alts{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.facts.alts.two{grid-template-columns:1fr 1fr}.facts.alts li:last-child{grid-column:auto}
+.facts.alts li{padding:10px 10px 11px;border-radius:14px}.alts b{font-size:clamp(18px,6.2vw,24px);white-space:nowrap}.facts.alts li>span{display:block;font-size:13px;line-height:1.25;margin-top:3px}}
+@media (max-width:700px){.hero-art{opacity:.85}.hero::before{background:linear-gradient(0deg,rgba(14,15,17,.9) 0%,rgba(14,15,17,.5) 48%,rgba(14,15,17,.22) 100%)}}
+
+.map-stage{position:relative}
+.map-view.live{position:relative;z-index:0;height:clamp(340px,62vh,640px);border-radius:12px;overflow:hidden;background:var(--s1);font-family:var(--body)}
+.map-view.base{background:#15171A}
+.map-view.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.88) saturate(.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chips[hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--tx2);font:600 15px/1 var(--body);cursor:pointer}
+.chip:hover{border-color:var(--mut);color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);border-color:var(--tx);color:#0E0F11}
+.chip[aria-pressed="true"]:focus-visible{outline-offset:4px}
+.pick-note{display:none}
+.jsmap .pick-note{display:inline}
+.map-sel{position:absolute;z-index:2;left:12px;top:12px;max-width:calc(100% - 80px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:16px;background:#0E0F11f0;font-size:15px;line-height:1.3}
+.map-sel[hidden]{display:none}
+.map-sel .txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.map-sel .meta{color:var(--mut);white-space:nowrap}
+.map-sel .dot{display:inline-block;margin-right:8px;vertical-align:-1px}
+.map-all{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--s2);color:var(--tx);font:600 15px/1 var(--body);cursor:pointer}
+.map-all:hover{background:#32353B}
+.map-hint{position:absolute;inset:0;z-index:3;display:grid;place-items:center;padding:20px;border-radius:12px;background:#0E0F11b3;color:var(--tx);font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.map-hint.show{opacity:1}
+.ln{transition:opacity .2s}
+.dim .ln{opacity:.16}
+.dim .ln.on{opacity:1}
+.core.hov,.one .core.on{stroke-width:6.5px}
+.case.hov,.one .case.on{stroke-width:10px}
+.lift.hov,.one .lift.on{stroke-width:5px}
+.leaflet-container path.leaflet-interactive:focus{outline:none}
+.leaflet-container path.off{pointer-events:none}
+.rows li[data-k]{position:relative}
+.jsmap .rows li[data-k]:hover{background:#202227}
+.rows li.on,.jsmap .rows li.on:hover{background:var(--s2);box-shadow:inset 3px 0 var(--run)}
+.pick{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick::after{content:"";position:absolute;inset:0}
+.pick:focus-visible{outline:none}
+.pick:focus-visible::after{outline:3px solid var(--run);outline-offset:-3px;border-radius:8px}
+.leaflet-container a{color:var(--tx2)}
+.leaflet-container:focus-visible{outline-offset:-3px;border-radius:12px}
+.leaflet-touch .leaflet-bar,.leaflet-bar{border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:none}
+.leaflet-touch .leaflet-bar a,.leaflet-bar a{display:grid;place-items:center;width:44px;height:44px;line-height:44px;background:#1A1C20;color:var(--tx);border-bottom-color:var(--line)}
+.leaflet-bar a:hover,.leaflet-bar a:focus{background:var(--s2);color:var(--tx)}
+.leaflet-bar a.leaflet-disabled{background:#1A1C20;color:#6B7079}
+.leaflet-bar a:focus-visible{outline-offset:-3px}
+.leaflet-container .leaflet-control-attribution{padding:2px 8px;border-radius:8px 0 0 0;background:#0E0F11d9;color:var(--mut);font-size:12px}
+.leaflet-tooltip.tip{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#0E0F11;color:var(--tx);font:600 14px/1.2 var(--body);box-shadow:none}
+.leaflet-tooltip.tip::before{display:none}
+.relief{opacity:.9}
+.arr svg{display:block;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arr .o{stroke:#0E0F11;stroke-width:5.5}
+.arr .i{stroke:#fff;stroke-width:2.4}
+.arr.lift .i{stroke:#D9CCFF}
+.alt span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px/1 var(--body);font-variant-numeric:tabular-nums}
+.alt.curve span{color:#8A8F98;font-size:11px;font-weight:500;text-shadow:0 0 3px #15171A,0 0 3px #15171A,0 0 3px #15171A}
+.alt.lift span,.alt.trail span{padding:4px 7px;border-radius:7px;background:#0E0F11e6;border:1px solid var(--line);color:var(--tx)}
+.alt.lift span{border-color:#A78BFA88;color:#E4DAFF}
+.alt.hi span{transform:translate(-50%,-150%)}
+.alt.lo span{transform:translate(-50%,50%)}
+@media (max-width:560px){.map-view.live{height:clamp(320px,58vh,520px)}.chips{flex-wrap:nowrap;overflow-x:auto;margin:-4px -14px 8px;padding:4px 14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+@media (prefers-reduced-motion:reduce){.ln,.map-hint{transition:none}}
+
+header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max(20px,calc((100% - 1120px)/2));background:#0E0F11f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2C2F35}
+.top-r{display:flex;align-items:center;gap:10px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav > a{display:inline-flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;color:#C9CDD3;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav > a:hover,.nav > a[aria-current]{color:#F4F4F2}
+.nav > a.nav-cta{order:3;margin-left:8px;padding:0 18px;background:#00E5FF;color:#0E0F11}
+.nav > a.nav-cta:hover{background:#7DF2FF;color:#0E0F11}
+.nav > a.nav-cta:focus-visible{outline-color:#F4F4F2}
+.nav .langs{order:2;margin-left:6px;gap:0}
+.nav .langs a{min-width:36px}
+.menu-btn{display:none;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;border:1px solid #2C2F35;background:transparent;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.menu-btn:hover{border-color:#00E5FF}
+.menu-btn svg{width:18px;height:18px}
+.menu-btn .x{display:none}
+@media (max-width:1080px){
+  .menu-btn{display:inline-flex}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:4px 20px 24px;background:#0E0F11;border-bottom:1px solid #2C2F35;max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto}
+  header.top.open{background:#0E0F11}
+  .top.open .nav{display:flex}
+  .nav > a{height:58px;padding:0;border-radius:0;border-bottom:1px solid #2C2F35;font-size:19px;color:#F4F4F2}
+  .nav > a.nav-cta{order:0;justify-content:center;height:54px;margin:20px 0 0;border:0;border-radius:999px;font-size:17px;font-weight:700}
+  .nav .langs{order:3;margin:14px 0 0;justify-content:space-between}
+  .nav .langs a{min-width:48px;min-height:48px;font-size:16px}
+  .top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+}
+
+.prefs{position:relative}
+.nav .prefs{order:2;margin-left:8px}
+.prefs summary{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid #2C2F35;color:#F4F4F2;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;white-space:nowrap}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs summary:hover,.prefs[open] summary{border-color:#00E5FF}
+.prefs summary svg{width:18px;height:18px;flex:none}
+.prefs summary .chev{width:12px;height:12px;color:#9EA3AB;transition:transform .2s ease}
+.prefs[open]:not(.closing) summary .chev{transform:rotate(180deg)}
+.prefs-u{color:#9EA3AB;font-weight:500}
+.prefs-pop{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:236px;padding:8px;background:#16181C;border:1px solid #2C2F35;border-radius:16px;box-shadow:0 18px 44px #000000b0;transform-origin:top right;text-align:left}
+.prefs[open] .prefs-pop{animation:prefs-in .2s cubic-bezier(.2,.8,.2,1)}
+.prefs.closing .prefs-pop{animation:prefs-out .13s ease-in forwards}
+@keyframes prefs-in{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes prefs-out{to{opacity:0;transform:translateY(-6px) scale(.97)}}
+.prefs-h{margin:6px 10px 4px;color:#9EA3AB;font:600 13px/1.2 Barlow,system-ui,-apple-system,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.prefs-langs{list-style:none;margin:0;padding:0}
+.prefs-langs a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 10px;border-radius:10px;color:#C9CDD3;text-decoration:none;font:600 16px/1.2 Barlow,system-ui,-apple-system,sans-serif}
+.prefs-langs a:hover{background:#202227;color:#F4F4F2}
+.prefs-langs a[aria-current]{color:#00E5FF}
+.prefs-langs a[aria-current]::after{content:"";width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%2300E5FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.prefs-units{margin-top:6px;padding-top:6px;border-top:1px solid #2C2F35}
+.prefs-units[hidden]{display:none}
+.prefs-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:4px 2px 2px;padding:4px;border-radius:12px;background:#0E0F11}
+.prefs-seg button{min-height:40px;border:0;border-radius:9px;background:transparent;color:#C9CDD3;font:600 15px/1 Barlow,system-ui,-apple-system,sans-serif;cursor:pointer}
+.prefs-seg button:hover{color:#F4F4F2}
+.prefs-seg button[aria-pressed="true"]{background:#2C2F35;color:#F4F4F2}
+@media (prefers-reduced-motion:reduce){.prefs .prefs-pop{animation:none}.prefs summary .chev{transition:none}}
+@media (max-width:1080px){
+  .nav .prefs{order:3;margin:14px 0 0}
+  .nav .prefs summary{display:flex;width:100%;height:54px;font-size:17px}
+  .nav .prefs summary .chev{margin-left:auto}
+  .nav .prefs-pop{position:static;width:auto;margin-top:8px;box-shadow:none;transform-origin:top center}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ripida.com/es/"},{"@type":"ListItem","position":2,"name":"Bike parks","item":"https://ripida.com/es/parks/"},{"@type":"ListItem","position":3,"name":"Estados Unidos","item":"https://ripida.com/es/parks/estados-unidos/"},{"@type":"ListItem","position":4,"name":"Granby Ranch","item":"https://ripida.com/es/parks/us-granby-ranch/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://ripida.com/es/parks/us-granby-ranch/#page","url":"https://ripida.com/es/parks/us-granby-ranch/","name":"Bike park de Granby Ranch: trails, remontes y mapa · Ripida","description":"Granby Ranch (Estados Unidos): 35 trails oficiales (verde 14, azul 9, negro 9, doble negro 3) en 58,7 km. Mapa de trails y crono de tus runs con Ripida.","inLanguage":"es","isPartOf":{"@id":"https://ripida.com/#site"},"dateModified":"2026-12-16","primaryImageOfPage":{"@id":"https://ripida.com/maps/us-granby-ranch-trail-map.png"},"mainEntity":{"@id":"https://ripida.com/en/parks/us-granby-ranch/#park"}},{"@type":"ImageObject","@id":"https://ripida.com/maps/us-granby-ranch-trail-map.png","url":"https://ripida.com/maps/us-granby-ranch-trail-map.png","contentUrl":"https://ripida.com/maps/us-granby-ranch-trail-map.png","width":1200,"height":630,"caption":"Mapa de los trails oficiales y los remontes para bicis de Granby Ranch","creditText":"Ripida, map data © OpenStreetMap contributors"},{"@type":"Place","@id":"https://ripida.com/en/parks/us-granby-ranch/#park","additionalType":"https://schema.org/SportsActivityLocation","name":"Granby Ranch","geo":{"@type":"GeoCoordinates","latitude":40.045,"longitude":-105.905},"address":{"@type":"PostalAddress","addressCountry":"US"},"image":"https://ripida.com/maps/us-granby-ranch-trail-map.png","hasMap":"https://ripida.com/maps/us-granby-ranch-trail-map.svg","sameAs":"https://granbyranch.com/summer-tickets-passes/"}]}</script>
+<link href="/plus.css?v=e3ce49ab" rel="stylesheet">
+<link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
+<body>
+<header class="top">
+  <a class="brand" href="/es/"><svg viewBox="0 0 72 72" width="30" height="30" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#00E5FF"/><path d="M18 20 54 52" stroke="#0E0F11" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="48" r="6" fill="#0E0F11"/></svg><span>RIPIDA</span></a>
+  <div class="top-r">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="bars" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Menú</span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Menú">
+      <a class="nav-plus bp1080" href="/es/plus/" data-page="plus" data-plus-go title="Ripida+"><span class="nav-plus-t">Ripida+</span><span class="plus-disc" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></a>
+      <a href="/es/#fonctionnement">Cómo funciona</a>
+      <a href="/es/app/">La app</a>
+      <a href="/es/crew/">Crew</a>
+      <a href="/es/parks/" aria-current="page">Bike parks</a>
+      <a class="nav-cta" href="/es/#inscription">Avísame</a>
+      <details class="prefs"><summary aria-label="Idioma y unidades · Español"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 9h14.4M9 1.8c2 2.1 3 4.5 3 7.2s-1 5.1-3 7.2c-2-2.1-3-4.5-3-7.2s1-5.1 3-7.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>ES</span><span class="prefs-u" hidden>· km</span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6.2l4.5-4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="prefs-pop"><p class="prefs-h">Idioma</p><ul class="prefs-langs"><li><a href="/fr/parks/us-granby-ranch/" hreflang="fr" lang="fr">Français</a></li><li><a href="/en/parks/us-granby-ranch/" hreflang="en" lang="en">English</a></li><li><a href="/de/parks/us-granby-ranch/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/it/parks/us-granby-ranch/" hreflang="it" lang="it">Italiano</a></li><li><a href="/nl/parks/us-granby-ranch/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/es/parks/us-granby-ranch/" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="/pl/parks/us-granby-ranch/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/cs/parks/us-granby-ranch/" hreflang="cs" lang="cs">Čeština</a></li><li><a href="/sv/parks/us-granby-ranch/" hreflang="sv" lang="sv">Svenska</a></li><li><a href="/nb/parks/us-granby-ranch/" hreflang="nb" lang="nb">Norsk</a></li><li><a href="/fi/parks/us-granby-ranch/" hreflang="fi" lang="fi">Suomi</a></li></ul><div class="prefs-units" hidden><p class="prefs-h">Unidades</p><div class="prefs-seg" role="group" aria-label="Unidades"><button type="button" data-units="metric" aria-pressed="true">km · m</button><button type="button" data-units="imperial" aria-pressed="false">mi · ft</button></div></div></div></details>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <ol class="crumbs"><li><a href="/es/">Inicio</a></li><li><a href="/es/parks/">Bike parks</a></li><li><a href="/es/parks/estados-unidos/">Estados Unidos</a></li><li>Granby Ranch</li></ol>
+  <section class="hero"><img class="hero-art" src="/maps/us-granby-ranch-hero.svg" alt="" width="1000" height="420" decoding="async"><div class="hero-in">
+  <p class="kicker">Bike park</p>
+  <h1>Granby Ranch</h1>
+  <p class="where">Granby, Colorado, Estados Unidos</p>
+  <ul class="facts two">
+    <li><b>35</b><span>trails oficiales</span></li>
+    <li><b data-m="58708.8" data-u="n1">58,7</b><span data-m="0" data-u="lbl">km de trails</span></li>
+  </ul>
+  </div></section>
+  <h2>Mapa de trails</h2>
+  <div class="map" id="map" data-src="/park-data/us-granby-ranch.json?v=dcecb9ea" data-t="{&quot;all&quot;:&quot;Todo el park&quot;,&quot;hint&quot;:&quot;Usa dos dedos para mover el mapa&quot;,&quot;zin&quot;:&quot;Acercar&quot;,&quot;zout&quot;:&quot;Alejar&quot;,&quot;show&quot;:&quot;Mostrar {name} en el mapa&quot;,&quot;g&quot;:{&quot;green&quot;:&quot;Verde&quot;,&quot;blue&quot;:&quot;Azul&quot;,&quot;black&quot;:&quot;Negro&quot;,&quot;double_black&quot;:&quot;Doble negro&quot;}}" data-tiles="{&quot;pm&quot;:&quot;/park-tiles/us-granby-ranch.pmtiles&quot;,&quot;z&quot;:[12,14],&quot;b&quot;:[40.01052,-105.99172,40.07226,-105.8143],&quot;lang&quot;:&quot;es&quot;}" data-relief="/park-relief/us-granby-ranch.json"><div class="chips" role="group" aria-label="Filtrar por dificultad" hidden><button type="button" class="chip" data-g="*" aria-pressed="true">Todos · 35</button><button type="button" class="chip" data-g="green" aria-pressed="false"><span class="dot" style="--c:#30D158"></span>Verde · 14</button><button type="button" class="chip" data-g="blue" aria-pressed="false"><span class="dot" style="--c:#0A84FF"></span>Azul · 9</button><button type="button" class="chip" data-g="black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Negro · 9</button><button type="button" class="chip" data-g="double_black" aria-pressed="false"><span class="dot dark" style="--c:#0B0B0C"></span>Doble negro · 3</button></div><div class="map-stage"><div class="map-view"><img src="/maps/us-granby-ranch-trail-map.svg" alt="Mapa de los trails oficiales y los remontes para bicis de Granby Ranch" width="1000" height="1100" decoding="async"></div></div></div>
+  <p class="note">Los trails llevan el color de su dificultad.<span class="pick-note"> Elige un trail en el mapa o en la lista para ver por dónde pasa.</span></p>
+  <p class="intro">Granby Ranch tiene 35 trails oficiales, <span data-m="58708.8" data-u="k1">58,7 km</span> en total. El más largo es Granby Ranch Fraser Canyon Trail (<span data-m="7262.7" data-u="d">7,3 km</span>).</p>
+  <p class="official">Fechas de apertura, horarios y precios: <a href="https://granbyranch.com/summer-tickets-passes/" rel="external noopener">web oficial de Granby Ranch</a>.</p>
+
+  <h2>El park de un vistazo</h2>
+  <p class="brief">Los trails salen a <span data-m="2860" data-u="w">2860 m</span> y bajan hasta <span data-m="2440" data-u="w">2440 m</span>: <span data-m="430" data-u="w">430 m</span> de desnivel. El 84 % de los kilómetros está marcado en verde o azul: un buen park para progresar. El trail con más desnivel es Granby Ranch Fraser Canyon Trail: <span data-m="260" data-u="w">260 m</span> en <span data-m="7262.7" data-u="d">7,3 km</span>.</p>
+  <ul class="facts alts"><li><b><span data-m="2860" data-u="w">2860 m</span></b><span>arriba</span></li><li><b><span data-m="2440" data-u="w">2440 m</span></b><span>abajo</span></li><li><b><span data-m="430" data-u="w">430 m</span></b><span>de desnivel</span></li></ul>
+
+  <h2>Las bajadas con más desnivel</h2>
+  <ul class="profs"><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Granby Ranch Fraser Canyon Trail</span><span class="v"><span data-m="7262.7" data-u="d">7,3 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L0.9 6.1L1.7 6.2L2.6 6.6L3.5 7.1L4.3 7.5L5.2 7.9L6.1 8.4L6.9 8.7L7.8 9.2L8.7 9.6L9.5 10.1L10.4 10.7L11.3 11.2L12.1 11.7L13.0 12.5L13.9 13.4L14.7 14.3L15.6 14.9L16.5 15.1L17.3 15.4L18.2 15.6L19.1 15.6L19.9 15.8L20.8 16.4L21.7 16.7L22.5 17.0L23.4 17.6L24.3 18.2L25.1 18.8L26.0 19.5L26.9 20.2L27.8 20.9L28.6 21.5L29.5 22.1L30.4 22.9L31.2 23.5L32.1 23.9L33.0 24.2L33.8 24.6L34.7 24.9L35.6 25.2L36.4 25.7L37.3 26.4L38.2 27.2L39.0 27.9L39.9 28.8L40.8 29.7L41.6 30.6L42.5 31.5L43.4 32.2L44.2 32.7L45.1 33.1L46.0 33.5L46.8 33.9L47.7 34.3L48.6 34.7L49.4 35.2L50.3 35.6L51.2 36.0L52.0 36.5L52.9 36.9L53.8 37.3L54.6 37.7L55.5 38.1L56.4 38.3L57.2 38.4L58.1 38.5L59.0 38.6L59.8 38.8L60.7 39.1L61.6 39.5L62.4 39.8L63.3 40.2L64.2 40.5L65.0 40.8L65.9 41.1L66.8 41.5L67.6 42.0L68.5 42.5L69.4 43.2L70.2 43.9L71.1 44.5L72.0 45.1L72.8 46.0L73.7 46.9L74.6 47.7L75.4 48.5L76.3 49.0L77.2 49.2L78.0 49.4L78.9 49.7L79.8 50.0L80.7 50.5L81.5 51.0L82.4 51.5L83.3 52.1L84.1 52.8L85.0 53.4L85.9 53.9L86.7 54.2L87.6 54.4L88.5 54.4L89.3 54.5L90.2 54.8L91.1 55.3L91.9 56.0L92.8 56.8L93.7 57.4L94.5 58.0L95.4 58.7L96.3 59.3L97.1 60.0L98.0 60.7L98.9 61.4L99.7 61.9L100.6 62.4L101.5 62.9L102.3 63.5L103.2 64.1L104.1 64.8L104.9 65.4L105.8 65.8L106.7 66.4L107.5 66.9L108.4 67.4L109.3 68.1L110.1 68.7L111.0 69.2L111.9 69.6L112.7 69.5L113.6 69.3L114.5 68.8L115.3 68.2L116.2 67.5L117.1 67.2L117.9 67.0L118.8 67.0L119.7 67.1L120.5 67.3L121.4 67.3L122.3 67.2L123.1 66.9L124.0 66.6L124.9 66.2L125.7 65.7L126.6 65.2L127.5 64.9L128.3 64.7L129.2 64.5L130.1 64.5L130.9 64.4L131.8 64.2L132.7 64.0L133.6 63.8L134.4 63.5L135.3 63.3L136.2 63.1L137.0 62.8L137.9 62.5L138.8 62.3L139.6 61.9L140.5 61.6L141.4 61.2L142.2 60.9L143.1 60.6L144.0 60.2L144.8 59.8L145.7 59.5L146.6 59.1L147.4 58.6L148.3 58.1L149.2 57.6L150.0 57.0L150.9 56.4L151.8 55.9L152.6 55.4L153.5 54.9L154.4 54.5L155.2 54.2L156.1 54.1L157.0 54.0L157.8 54.1L158.7 54.4L159.6 54.5L160.4 54.5L161.3 54.7L162.2 54.8L163.0 55.0L163.9 55.2L164.8 55.5L165.6 55.9L166.5 56.3L167.4 56.9L168.2 57.5L169.1 58.1L170.0 58.5L170.8 58.8L171.7 59.1L172.6 59.2L173.4 59.2L174.3 59.1L175.2 58.9L176.0 58.5L176.9 58.2L177.8 57.9L178.6 57.8L179.5 57.9L180.4 58.2L181.2 58.4L182.1 58.7L183.0 59.1L183.8 59.5L184.7 59.9L185.6 60.5L186.4 61.3L187.3 62.0L188.2 62.8L189.1 63.6L189.9 64.3L190.8 65.0L191.7 65.6L192.5 66.1L193.4 66.5L194.3 67.0L195.1 67.2L196.0 67.5L196.9 67.6L197.7 67.7L198.6 68.0L199.5 68.5L200.3 69.0L201.2 69.5L202.1 70.1L202.9 70.5L203.8 70.9L204.7 71.3L205.5 71.7L206.4 72.0L207.3 72.2L208.1 72.5L209.0 72.7L209.9 72.8L210.7 72.9L211.6 72.9L212.5 72.9L213.3 72.9L214.2 72.9L215.1 73.0L215.9 73.3L216.8 73.5L217.7 73.8L218.5 74.2L219.4 74.5L220.3 74.7L221.1 75.0L222.0 75.1L222.9 75.3L223.7 75.5L224.6 75.7L225.5 75.8L226.3 76.1L227.2 76.3L228.1 76.6L228.9 76.9L229.8 77.3L230.7 77.6L231.5 78.1L232.4 78.4L233.3 78.8L234.1 79.2L235.0 79.5L235.9 79.9L236.7 80.4L237.6 80.9L238.5 81.3L239.3 81.6L240.2 81.8L241.1 81.8L242.0 81.9L242.8 82.1L243.7 82.2L244.6 82.4L245.4 82.5L246.3 82.5L247.2 82.6L248.0 82.8L248.9 83.0L249.8 83.3L250.6 83.7L251.5 84.1L252.4 84.4L253.2 84.8L254.1 85.2L255.0 85.6L255.8 85.7L256.7 85.7L257.6 85.6L258.4 85.3L259.3 85.1L260.2 84.9L261.0 84.8L261.9 84.8L262.8 85.0L263.6 85.2L264.5 85.5L265.4 85.9L266.2 86.3L267.1 86.8L268.0 87.3L268.8 87.8L269.7 88.3L270.6 88.9L271.4 89.3L272.3 89.6L273.2 89.7L274.0 89.7L274.9 89.7L275.8 89.7L276.6 89.8L277.5 89.8L278.4 90.0L279.2 90.0L280.1 89.8L281.0 89.5L281.8 89.2L282.7 88.9L283.6 88.6L284.4 88.3L285.3 88.1L286.2 87.9L287.0 87.8L287.9 87.8L288.8 87.7L289.6 87.6L290.5 87.4L291.4 87.0L292.2 86.7L293.1 86.5L294.0 86.4L294.9 86.4L295.7 86.5L296.6 86.6L297.5 86.6L298.3 86.4L299.2 86.1L300.1 85.7L300.9 85.3L301.8 84.9L302.7 84.5L303.5 84.2L304.4 83.9L305.3 83.6L306.1 83.2L307.0 83.0L307.9 83.0L308.7 83.0L309.6 83.2L310.5 83.5L311.3 83.7L312.2 83.9L313.1 83.9L313.9 84.0L314.8 84.0L315.7 84.0L316.5 84.1L317.4 84.2L318.3 84.2L319.1 84.2L320.0 84.2L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.0L0.9 6.1L1.7 6.2L2.6 6.6L3.5 7.1L4.3 7.5L5.2 7.9L6.1 8.4L6.9 8.7L7.8 9.2L8.7 9.6L9.5 10.1L10.4 10.7L11.3 11.2L12.1 11.7L13.0 12.5L13.9 13.4L14.7 14.3L15.6 14.9L16.5 15.1L17.3 15.4L18.2 15.6L19.1 15.6L19.9 15.8L20.8 16.4L21.7 16.7L22.5 17.0L23.4 17.6L24.3 18.2L25.1 18.8L26.0 19.5L26.9 20.2L27.8 20.9L28.6 21.5L29.5 22.1L30.4 22.9L31.2 23.5L32.1 23.9L33.0 24.2L33.8 24.6L34.7 24.9L35.6 25.2L36.4 25.7L37.3 26.4L38.2 27.2L39.0 27.9L39.9 28.8L40.8 29.7L41.6 30.6L42.5 31.5L43.4 32.2L44.2 32.7L45.1 33.1L46.0 33.5L46.8 33.9L47.7 34.3L48.6 34.7L49.4 35.2L50.3 35.6L51.2 36.0L52.0 36.5L52.9 36.9L53.8 37.3L54.6 37.7L55.5 38.1L56.4 38.3L57.2 38.4L58.1 38.5L59.0 38.6L59.8 38.8L60.7 39.1L61.6 39.5L62.4 39.8L63.3 40.2L64.2 40.5L65.0 40.8L65.9 41.1L66.8 41.5L67.6 42.0L68.5 42.5L69.4 43.2L70.2 43.9L71.1 44.5L72.0 45.1L72.8 46.0L73.7 46.9L74.6 47.7L75.4 48.5L76.3 49.0L77.2 49.2L78.0 49.4L78.9 49.7L79.8 50.0L80.7 50.5L81.5 51.0L82.4 51.5L83.3 52.1L84.1 52.8L85.0 53.4L85.9 53.9L86.7 54.2L87.6 54.4L88.5 54.4L89.3 54.5L90.2 54.8L91.1 55.3L91.9 56.0L92.8 56.8L93.7 57.4L94.5 58.0L95.4 58.7L96.3 59.3L97.1 60.0L98.0 60.7L98.9 61.4L99.7 61.9L100.6 62.4L101.5 62.9L102.3 63.5L103.2 64.1L104.1 64.8L104.9 65.4L105.8 65.8L106.7 66.4L107.5 66.9L108.4 67.4L109.3 68.1L110.1 68.7L111.0 69.2L111.9 69.6L112.7 69.5L113.6 69.3L114.5 68.8L115.3 68.2L116.2 67.5L117.1 67.2L117.9 67.0L118.8 67.0L119.7 67.1L120.5 67.3L121.4 67.3L122.3 67.2L123.1 66.9L124.0 66.6L124.9 66.2L125.7 65.7L126.6 65.2L127.5 64.9L128.3 64.7L129.2 64.5L130.1 64.5L130.9 64.4L131.8 64.2L132.7 64.0L133.6 63.8L134.4 63.5L135.3 63.3L136.2 63.1L137.0 62.8L137.9 62.5L138.8 62.3L139.6 61.9L140.5 61.6L141.4 61.2L142.2 60.9L143.1 60.6L144.0 60.2L144.8 59.8L145.7 59.5L146.6 59.1L147.4 58.6L148.3 58.1L149.2 57.6L150.0 57.0L150.9 56.4L151.8 55.9L152.6 55.4L153.5 54.9L154.4 54.5L155.2 54.2L156.1 54.1L157.0 54.0L157.8 54.1L158.7 54.4L159.6 54.5L160.4 54.5L161.3 54.7L162.2 54.8L163.0 55.0L163.9 55.2L164.8 55.5L165.6 55.9L166.5 56.3L167.4 56.9L168.2 57.5L169.1 58.1L170.0 58.5L170.8 58.8L171.7 59.1L172.6 59.2L173.4 59.2L174.3 59.1L175.2 58.9L176.0 58.5L176.9 58.2L177.8 57.9L178.6 57.8L179.5 57.9L180.4 58.2L181.2 58.4L182.1 58.7L183.0 59.1L183.8 59.5L184.7 59.9L185.6 60.5L186.4 61.3L187.3 62.0L188.2 62.8L189.1 63.6L189.9 64.3L190.8 65.0L191.7 65.6L192.5 66.1L193.4 66.5L194.3 67.0L195.1 67.2L196.0 67.5L196.9 67.6L197.7 67.7L198.6 68.0L199.5 68.5L200.3 69.0L201.2 69.5L202.1 70.1L202.9 70.5L203.8 70.9L204.7 71.3L205.5 71.7L206.4 72.0L207.3 72.2L208.1 72.5L209.0 72.7L209.9 72.8L210.7 72.9L211.6 72.9L212.5 72.9L213.3 72.9L214.2 72.9L215.1 73.0L215.9 73.3L216.8 73.5L217.7 73.8L218.5 74.2L219.4 74.5L220.3 74.7L221.1 75.0L222.0 75.1L222.9 75.3L223.7 75.5L224.6 75.7L225.5 75.8L226.3 76.1L227.2 76.3L228.1 76.6L228.9 76.9L229.8 77.3L230.7 77.6L231.5 78.1L232.4 78.4L233.3 78.8L234.1 79.2L235.0 79.5L235.9 79.9L236.7 80.4L237.6 80.9L238.5 81.3L239.3 81.6L240.2 81.8L241.1 81.8L242.0 81.9L242.8 82.1L243.7 82.2L244.6 82.4L245.4 82.5L246.3 82.5L247.2 82.6L248.0 82.8L248.9 83.0L249.8 83.3L250.6 83.7L251.5 84.1L252.4 84.4L253.2 84.8L254.1 85.2L255.0 85.6L255.8 85.7L256.7 85.7L257.6 85.6L258.4 85.3L259.3 85.1L260.2 84.9L261.0 84.8L261.9 84.8L262.8 85.0L263.6 85.2L264.5 85.5L265.4 85.9L266.2 86.3L267.1 86.8L268.0 87.3L268.8 87.8L269.7 88.3L270.6 88.9L271.4 89.3L272.3 89.6L273.2 89.7L274.0 89.7L274.9 89.7L275.8 89.7L276.6 89.8L277.5 89.8L278.4 90.0L279.2 90.0L280.1 89.8L281.0 89.5L281.8 89.2L282.7 88.9L283.6 88.6L284.4 88.3L285.3 88.1L286.2 87.9L287.0 87.8L287.9 87.8L288.8 87.7L289.6 87.6L290.5 87.4L291.4 87.0L292.2 86.7L293.1 86.5L294.0 86.4L294.9 86.4L295.7 86.5L296.6 86.6L297.5 86.6L298.3 86.4L299.2 86.1L300.1 85.7L300.9 85.3L301.8 84.9L302.7 84.5L303.5 84.2L304.4 83.9L305.3 83.6L306.1 83.2L307.0 83.0L307.9 83.0L308.7 83.0L309.6 83.2L310.5 83.5L311.3 83.7L312.2 83.9L313.1 83.9L313.9 84.0L314.8 84.0L315.7 84.0L316.5 84.1L317.4 84.2L318.3 84.2L319.1 84.2L320.0 84.2" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2790" data-u="w">2790 m</span> → <span data-m="2530" data-u="w">2530 m</span> · <span data-m="260" data-u="w">260 m</span> de desnivel</p></li><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Moga's Mile</span><span class="v"><span data-m="2126" data-u="d">2,1 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L3.0 6.2L6.0 6.4L9.1 6.8L12.1 7.4L15.1 8.0L18.1 8.6L21.1 9.2L24.2 9.8L27.2 10.4L30.2 11.0L33.2 11.5L36.2 12.1L39.2 12.7L42.3 13.3L45.3 13.9L48.3 14.6L51.3 15.3L54.3 15.9L57.4 16.6L60.4 17.3L63.4 18.0L66.4 18.8L69.4 19.7L72.5 20.6L75.5 21.3L78.5 22.1L81.5 22.8L84.5 23.4L87.5 24.0L90.6 24.6L93.6 25.2L96.6 25.9L99.6 26.5L102.6 27.3L105.7 28.1L108.7 28.9L111.7 29.8L114.7 30.8L117.7 31.8L120.8 32.8L123.8 33.8L126.8 34.8L129.8 35.8L132.8 36.6L135.8 37.5L138.9 38.4L141.9 39.2L144.9 40.1L147.9 41.0L150.9 41.7L154.0 42.4L157.0 43.0L160.0 43.7L163.0 44.5L166.0 45.4L169.1 46.5L172.1 47.6L175.1 48.7L178.1 49.7L181.1 50.8L184.2 51.7L187.2 52.7L190.2 53.7L193.2 54.7L196.2 55.7L199.2 56.7L202.3 57.6L205.3 58.5L208.3 59.5L211.3 60.6L214.3 61.7L217.4 62.9L220.4 64.0L223.4 65.1L226.4 66.1L229.4 67.1L232.5 68.1L235.5 69.1L238.5 70.0L241.5 70.9L244.5 71.7L247.5 72.5L250.6 73.4L253.6 74.3L256.6 75.3L259.6 76.3L262.6 77.2L265.7 77.9L268.7 78.5L271.7 79.0L274.7 79.6L277.7 80.2L280.8 80.8L283.8 81.5L286.8 82.1L289.8 82.9L292.8 83.6L295.8 84.4L298.9 85.2L301.9 86.0L304.9 86.8L307.9 87.6L310.9 88.5L314.0 89.2L317.0 89.6L320.0 90.0L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.0L3.0 6.2L6.0 6.4L9.1 6.8L12.1 7.4L15.1 8.0L18.1 8.6L21.1 9.2L24.2 9.8L27.2 10.4L30.2 11.0L33.2 11.5L36.2 12.1L39.2 12.7L42.3 13.3L45.3 13.9L48.3 14.6L51.3 15.3L54.3 15.9L57.4 16.6L60.4 17.3L63.4 18.0L66.4 18.8L69.4 19.7L72.5 20.6L75.5 21.3L78.5 22.1L81.5 22.8L84.5 23.4L87.5 24.0L90.6 24.6L93.6 25.2L96.6 25.9L99.6 26.5L102.6 27.3L105.7 28.1L108.7 28.9L111.7 29.8L114.7 30.8L117.7 31.8L120.8 32.8L123.8 33.8L126.8 34.8L129.8 35.8L132.8 36.6L135.8 37.5L138.9 38.4L141.9 39.2L144.9 40.1L147.9 41.0L150.9 41.7L154.0 42.4L157.0 43.0L160.0 43.7L163.0 44.5L166.0 45.4L169.1 46.5L172.1 47.6L175.1 48.7L178.1 49.7L181.1 50.8L184.2 51.7L187.2 52.7L190.2 53.7L193.2 54.7L196.2 55.7L199.2 56.7L202.3 57.6L205.3 58.5L208.3 59.5L211.3 60.6L214.3 61.7L217.4 62.9L220.4 64.0L223.4 65.1L226.4 66.1L229.4 67.1L232.5 68.1L235.5 69.1L238.5 70.0L241.5 70.9L244.5 71.7L247.5 72.5L250.6 73.4L253.6 74.3L256.6 75.3L259.6 76.3L262.6 77.2L265.7 77.9L268.7 78.5L271.7 79.0L274.7 79.6L277.7 80.2L280.8 80.8L283.8 81.5L286.8 82.1L289.8 82.9L292.8 83.6L295.8 84.4L298.9 85.2L301.9 86.0L304.9 86.8L307.9 87.6L310.9 88.5L314.0 89.2L317.0 89.6L320.0 90.0" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2790" data-u="w">2790 m</span> → <span data-m="2540" data-u="w">2540 m</span> · <span data-m="250" data-u="w">250 m</span> de desnivel</p></li><li><p class="pn"><span class="dot" style="--c:#30D158"></span><span class="nm">Strawberry Jam</span><span class="v"><span data-m="2763.3" data-u="d">2,8 km</span></span></p><svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 6.0L2.3 6.4L4.6 6.7L7.0 7.2L9.3 7.9L11.6 8.6L13.9 9.2L16.2 9.8L18.6 10.5L20.9 11.1L23.2 11.7L25.5 12.2L27.8 12.7L30.1 13.1L32.5 13.5L34.8 13.8L37.1 14.3L39.4 14.7L41.7 15.2L44.1 15.7L46.4 16.3L48.7 16.8L51.0 17.3L53.3 17.8L55.7 18.4L58.0 19.1L60.3 19.8L62.6 20.5L64.9 21.0L67.2 21.5L69.6 21.9L71.9 22.2L74.2 22.5L76.5 22.9L78.8 23.3L81.2 23.7L83.5 24.1L85.8 24.6L88.1 25.2L90.4 25.7L92.8 26.3L95.1 27.0L97.4 27.7L99.7 28.5L102.0 29.2L104.3 29.9L106.7 30.7L109.0 31.5L111.3 32.3L113.6 33.1L115.9 33.9L118.3 34.5L120.6 35.2L122.9 36.0L125.2 36.8L127.5 37.6L129.9 38.5L132.2 39.3L134.5 40.0L136.8 40.6L139.1 41.2L141.4 41.8L143.8 42.6L146.1 43.2L148.4 43.8L150.7 44.5L153.0 45.1L155.4 45.7L157.7 46.5L160.0 47.2L162.3 48.0L164.6 48.8L167.0 49.6L169.3 50.3L171.6 51.0L173.9 51.7L176.2 52.4L178.6 53.1L180.9 53.8L183.2 54.5L185.5 55.0L187.8 55.6L190.1 56.2L192.5 56.9L194.8 57.6L197.1 58.3L199.4 59.1L201.7 59.9L204.1 60.5L206.4 61.2L208.7 61.7L211.0 62.2L213.3 62.7L215.7 63.3L218.0 64.0L220.3 64.7L222.6 65.3L224.9 65.9L227.2 66.5L229.6 66.9L231.9 67.3L234.2 67.7L236.5 68.2L238.8 68.6L241.2 69.1L243.5 69.6L245.8 70.0L248.1 70.3L250.4 70.7L252.8 71.0L255.1 71.4L257.4 72.0L259.7 72.5L262.0 73.1L264.3 73.6L266.7 74.0L269.0 74.5L271.3 75.1L273.6 75.8L275.9 76.6L278.3 77.4L280.6 78.2L282.9 79.0L285.2 79.8L287.5 80.6L289.9 81.4L292.2 82.1L294.5 82.9L296.8 83.5L299.1 84.1L301.4 84.8L303.8 85.5L306.1 86.3L308.4 87.2L310.7 88.0L313.0 88.8L315.4 89.4L317.7 89.8L320.0 90.0L320 96L0 96Z" fill="#30D158" fill-opacity=".16"/><path d="M0.0 6.0L2.3 6.4L4.6 6.7L7.0 7.2L9.3 7.9L11.6 8.6L13.9 9.2L16.2 9.8L18.6 10.5L20.9 11.1L23.2 11.7L25.5 12.2L27.8 12.7L30.1 13.1L32.5 13.5L34.8 13.8L37.1 14.3L39.4 14.7L41.7 15.2L44.1 15.7L46.4 16.3L48.7 16.8L51.0 17.3L53.3 17.8L55.7 18.4L58.0 19.1L60.3 19.8L62.6 20.5L64.9 21.0L67.2 21.5L69.6 21.9L71.9 22.2L74.2 22.5L76.5 22.9L78.8 23.3L81.2 23.7L83.5 24.1L85.8 24.6L88.1 25.2L90.4 25.7L92.8 26.3L95.1 27.0L97.4 27.7L99.7 28.5L102.0 29.2L104.3 29.9L106.7 30.7L109.0 31.5L111.3 32.3L113.6 33.1L115.9 33.9L118.3 34.5L120.6 35.2L122.9 36.0L125.2 36.8L127.5 37.6L129.9 38.5L132.2 39.3L134.5 40.0L136.8 40.6L139.1 41.2L141.4 41.8L143.8 42.6L146.1 43.2L148.4 43.8L150.7 44.5L153.0 45.1L155.4 45.7L157.7 46.5L160.0 47.2L162.3 48.0L164.6 48.8L167.0 49.6L169.3 50.3L171.6 51.0L173.9 51.7L176.2 52.4L178.6 53.1L180.9 53.8L183.2 54.5L185.5 55.0L187.8 55.6L190.1 56.2L192.5 56.9L194.8 57.6L197.1 58.3L199.4 59.1L201.7 59.9L204.1 60.5L206.4 61.2L208.7 61.7L211.0 62.2L213.3 62.7L215.7 63.3L218.0 64.0L220.3 64.7L222.6 65.3L224.9 65.9L227.2 66.5L229.6 66.9L231.9 67.3L234.2 67.7L236.5 68.2L238.8 68.6L241.2 69.1L243.5 69.6L245.8 70.0L248.1 70.3L250.4 70.7L252.8 71.0L255.1 71.4L257.4 72.0L259.7 72.5L262.0 73.1L264.3 73.6L266.7 74.0L269.0 74.5L271.3 75.1L273.6 75.8L275.9 76.6L278.3 77.4L280.6 78.2L282.9 79.0L285.2 79.8L287.5 80.6L289.9 81.4L292.2 82.1L294.5 82.9L296.8 83.5L299.1 84.1L301.4 84.8L303.8 85.5L306.1 86.3L308.4 87.2L310.7 88.0L313.0 88.8L315.4 89.4L317.7 89.8L320.0 90.0" fill="none" stroke="#30D158" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><p class="ps"><span data-m="2790" data-u="w">2790 m</span> → <span data-m="2540" data-u="w">2540 m</span> · <span data-m="250" data-u="w">250 m</span> de desnivel</p></li></ul>
+  <p class="note">Altitudes de un modelo de terreno abierto (Terrain Tiles), con unos diez metros de precisión.</p>
+
+  <h2>Trails oficiales</h2>
+  <p class="mix-h">Trails por dificultad</p>
+  <div class="mix" aria-hidden="true"><span class="" style="flex:0.5906;--c:#30D158"></span><span class="" style="flex:0.2526;--c:#0A84FF"></span><span class="dark" style="flex:0.1069;--c:#0B0B0C"></span><span class="dark" style="flex:0.0498;--c:#0B0B0C"></span></div>
+  <ul class="mix-key"><li><span class="dot" style="--c:#30D158"></span><span>Verde</span><span class="v"><span data-m="34675.7" data-u="d">34,7 km</span> · 59 %</span></li><li><span class="dot" style="--c:#0A84FF"></span><span>Azul</span><span class="v"><span data-m="14829" data-u="d">14,8 km</span> · 25 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Negro</span><span class="v"><span data-m="6277.8" data-u="d">6,3 km</span> · 11 %</span></li><li><span class="dot dark" style="--c:#0B0B0C"></span><span>Doble negro</span><span class="v"><span data-m="2926.3" data-u="d">2,9 km</span> · 5 %</span></li></ul>
+  <p class="grade"><span class="dot" style="--c:#30D158"></span>Verde · 14 · <span data-m="34675.7" data-u="d">34,7 km</span></p>
+  <ul class="rows tr"><li data-k="t0"><span>Granby Ranch Fraser Canyon Trail</span><span class="v" data-m="7262.7" data-u="d">7,3 km</span><small>IMBA 1 · Tierra · Ancho <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t1"><span>Fraser to Granby Trail</span><span class="v" data-m="5999.9" data-u="d">6,0 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t2"><span>Nature's Way</span><span class="v" data-m="4520.3" data-u="d">4,5 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t3"><span>Hallett's Peak Trail</span><span class="v" data-m="3286" data-u="d">3,3 km</span><small>IMBA 1 · Tierra · Ancho <span data-m="1" data-u="w">1 m</span></small></li><li data-k="t4"><span>Strawberry Jam</span><span class="v" data-m="2763.3" data-u="d">2,8 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t5"><span>Moga's Mile</span><span class="v" data-m="2126" data-u="d">2,1 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t6"><span>Ike's Trail</span><span class="v" data-m="2102.7" data-u="d">2,1 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t7"><span>Bee Line</span><span class="v" data-m="1777.5" data-u="d">1,8 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t8"><span>Cake Walk</span><span class="v" data-m="1318.6" data-u="d">1,3 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t9"><span>Rabbit Run</span><span class="v" data-m="1151.7" data-u="d">1,2 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t10"><span>Vista Ridge</span><span class="v" data-m="1112.7" data-u="d">1,1 km</span><small>IMBA 1 · Tierra</small></li><li data-k="t11"><span>Loosey</span><span class="v" data-m="603.7" data-u="d">600 m</span><small>IMBA 1 · Tierra</small></li><li data-k="t12"><span>Traci's Trail</span><span class="v" data-m="560.8" data-u="d">560 m</span><small>IMBA 1 · Tierra</small></li><li data-k="t13"><span>Moga's Alt</span><span class="v" data-m="90" data-u="d">90 m</span><small>IMBA 1 · Tierra</small></li></ul>
+  <p class="grade"><span class="dot" style="--c:#0A84FF"></span>Azul · 9 · <span data-m="14829" data-u="d">14,8 km</span></p>
+  <ul class="rows tr"><li data-k="t14"><span>Lone Eagle</span><span class="v" data-m="4541.5" data-u="d">4,5 km</span><small>IMBA 2 · Tierra</small></li><li data-k="t15"><span>Lone Eagle Loop (Lower)</span><span class="v" data-m="2439.7" data-u="d">2,4 km</span><small>IMBA 2 · Tierra</small></li><li data-k="t16"><span>Vista Ridge Flow</span><span class="v" data-m="1473.9" data-u="d">1,5 km</span><small>IMBA 2 · Tierra</small></li><li data-k="t17"><span>Cabin Trail</span><span class="v" data-m="1405" data-u="d">1,4 km</span><small>IMBA 2 · Tierra</small></li><li data-k="t18"><span>Cheese-It</span><span class="v" data-m="1344.8" data-u="d">1,3 km</span><small>IMBA 2 · Tierra</small></li><li data-k="t19"><span>Silky Johnson</span><span class="v" data-m="1300.1" data-u="d">1,3 km</span><small>IMBA 2 · Tierra</small></li><li data-k="t20"><span>Low Road</span><span class="v" data-m="1210.3" data-u="d">1,2 km</span><small>IMBA 2 · Tierra</small></li><li data-k="t21"><span>Tron</span><span class="v" data-m="678.9" data-u="d">680 m</span><small>IMBA 2 · Tierra</small></li><li data-k="t22"><span>Ashy Larry</span><span class="v" data-m="434.9" data-u="d">430 m</span><small>IMBA 2 · Tierra</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Negro · 9 · <span data-m="6277.8" data-u="d">6,3 km</span></p>
+  <ul class="rows tr"><li data-k="t23"><span>Upper Backside</span><span class="v" data-m="1125" data-u="d">1,1 km</span><small>IMBA 3 · Tierra</small></li><li data-k="t24"><span>Yin</span><span class="v" data-m="1020.5" data-u="d">1,0 km</span><small>IMBA 3 · Tierra</small></li><li data-k="t25"><span>Yang</span><span class="v" data-m="997.8" data-u="d">1,0 km</span><small>IMBA 3 · Tierra</small></li><li data-k="t26"><span>Cougar</span><span class="v" data-m="946.4" data-u="d">950 m</span><small>IMBA 3 · Tierra</small></li><li data-k="t27"><span>Wade's World</span><span class="v" data-m="691" data-u="d">690 m</span><small>IMBA 3 · Tierra</small></li><li data-k="t28"><span>Tumbler</span><span class="v" data-m="547.1" data-u="d">550 m</span><small>IMBA 3 · Tierra</small></li><li data-k="t29"><span>Upper Sidewinder</span><span class="v" data-m="468.5" data-u="d">470 m</span><small>IMBA 3 · Tierra</small></li><li data-k="t30"><span>Ballroom Black</span><span class="v" data-m="324.7" data-u="d">320 m</span><small>IMBA 3 · Tierra</small></li><li data-k="t31"><span>Lone Eagle Connector</span><span class="v" data-m="156.9" data-u="d">160 m</span><small>IMBA 3 · Tierra</small></li></ul>
+  <p class="grade"><span class="dot dark" style="--c:#0B0B0C"></span>Doble negro · 3 · <span data-m="2926.3" data-u="d">2,9 km</span></p>
+  <ul class="rows tr"><li data-k="t32"><span>Drifter</span><span class="v" data-m="1221.9" data-u="d">1,2 km</span><small>IMBA 4 · Tierra</small></li><li data-k="t33"><span>Stranger</span><span class="v" data-m="1145.3" data-u="d">1,1 km</span><small>IMBA 4 · Tierra</small></li><li data-k="t34"><span>Bucnasty</span><span class="v" data-m="559" data-u="d">560 m</span><small>IMBA 4 · Tierra</small></li></ul>
+  <p class="note">La dificultad viene de OpenStreetMap y puede no coincidir con los carteles. Sobre el terreno, haz caso a los carteles.</p>
+
+
+  <section class="help">
+    <h2>¿Falta un trail?</h2>
+    <p>Este mapa viene de OpenStreetMap, un mapa abierto que unos voluntarios mantienen al día a mano. Por eso puede estar incompleto: un trail abierto esta temporada, o un nombre o un color que han cambiado, puede que todavía no aparezcan.</p>
+    <p>Puedes ayudar a completarlo con Ripida. Cuando bajas un trail que no está en el mapa, la app te propone ponerle nombre y mandarnos su track, y lo añadimos a OpenStreetMap para todos los riders. Funciona en cualquier park. También puedes corregir el mapa tú mismo en <a href="https://www.openstreetmap.org/#map=14/40.0450/-105.9050">openstreetmap.org</a>.</p>
+  </section>
+
+  <section class="app">
+    <h2>Rueda en Granby Ranch con Ripida</h2>
+    <p>Empieza el día en el parking y deja el móvil en el bolsillo. Ripida divide sola el día en runs y remontes, te dice en qué trail fue cada run y lo cronometra. El mapa de Granby Ranch funciona sin cobertura.</p>
+    <a class="btn" href="/es/?ref=parks#inscription">Escríbeme cuando salga</a>
+  </section>
+
+  <h2>Bike parks cercanos</h2>
+  <ul class="rows"><li><a href="/es/parks/us-trestle-bike-park/">Trestle Bike Park</a><span class="v" data-m="21437.9" data-u="k0">21 km</span></li></ul>
+
+  <footer>
+    <span>Ripida es una app independiente y no tiene relación con Granby Ranch. Datos del mapa © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, a fecha de 16 de diciembre de 2026.</span>
+    <span><a href="/es/parks/">Todos los bike parks</a> · <a href="/legal.html?lang=es">Aviso legal y privacidad</a></span>
+  </footer>
+</main>
+<script defer src="/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script defer src="/vendor/protomaps-leaflet-5.1.0/protomaps-leaflet.js"></script>
+<script defer src="/park-map.js?v=b3441337"></script>
+<script>
+// menu du téléphone : ouvert par le bouton, fermé par un lien, Échap, un toucher ailleurs ou le focus qui sort
+(() => {
+  const top = document.querySelector('header.top'), btn = top && top.querySelector('.menu-btn');
+  if (!btn) return;
+  const open = (on) => { top.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => open(!top.classList.contains('open')));
+  top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => open(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { open(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) open(false); });
+  // focus au clavier sorti de la barre : le menu se ferme, sinon il recouvre l'élément atteint
+  document.addEventListener('focusin', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) open(false); });
+})();
+</script>
+<script src="/prefs.js?v=ba41f01f"></script>
+<script src="/plus.js?v=723f429f"></script>
+</body>
+</html>

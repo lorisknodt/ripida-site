@@ -1179,7 +1179,9 @@ footer a{display:inline-block;padding:12px 0}
       } });
     phone3d.setProgress(heroP);
   })).catch(() => {});
-  const heroReady = small ? Promise.resolve() : startHero();
+  // téléphone comme ordinateur : l'écran de chargement attend le téléphone 3D (un passage de la
+  // capture à la 3D se voyait) ; la capture ne sert plus que si la 3D est trop lente ou en échec
+  const heroReady = startHero();
   // pas de montre sur l'accueil quand elle est sur la page « L'app » : rien à préparer
   const watchReady = !wCanvas ? Promise.resolve() : import('/watch3d.js?v=5f8fd0a7').then((m) => new Promise((res) => {
     watch3d = m.mountWatch(wCanvas, { screen: '/shots/v2/montre.png', anchor: document.querySelector('.stage'), reduce: reduce || !window.gsap,
@@ -1209,9 +1211,8 @@ footer a{display:inline-block;padding:12px 0}
     if (window.ScrollTrigger) ScrollTrigger.refresh(); // la barre de défilement revient
     if (intro) intro();
     goToHash();
-    if (small) setTimeout(startHero, reduce ? 0 : 2200); // après l'entrée du haut de page
   }
-  Promise.race([Promise.all([heroReady, watchReady]), new Promise((r) => setTimeout(r, small ? 300 : 5000))]).then(finishLoading);
+  Promise.race([Promise.all([heroReady, watchReady]), new Promise((r) => setTimeout(r, 5000))]).then(finishLoading);
 
   if (reduce || !window.gsap || !window.ScrollTrigger) return; // page statique complète
   gsap.registerPlugin(ScrollTrigger);

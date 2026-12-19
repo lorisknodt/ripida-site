@@ -159,6 +159,10 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(44px, 7vw, 96px);line
 /* téléphone 3D (phone3d.js) : remplace la capture de repli une fois prêt ; même échelle que le reste */
 .phone3d{position:absolute;left:50%;top:50%;width:560px;height:840px;transform:translate(-50%,-50%);pointer-events:none;opacity:0}
 .hero-phone.ready .phone3d{opacity:1}
+/* téléphone : la 3D arrive après la capture ; fondu enchaîné au lieu d'un saut d'image */
+.hero-phone.swap .phone3d{transition:opacity .9s ease}
+.hero-phone.swap .float-loop{transition:opacity .9s ease}
+.hero-phone.swap.ready .float-loop{opacity:0}
 /* avec JavaScript, rien tant que la 3D n'est pas prête (pas de capture plate qui saute) ;
    la capture ne revient qu'en secours (.fallback : 3D en échec ou trop lente) */
 .js .hero-phone .float-loop{visibility:hidden}
@@ -1165,7 +1169,12 @@ footer a{display:inline-block;padding:12px 0}
       onReady: () => {
         heroMode = 'ready';
         // 3D prête après l'affichage de la page (connexion lente) : on passe à la 3D
-        if (loaded) { heroPhone.classList.remove('fallback'); heroPhone.classList.add('ready'); }
+        // téléphone : fondu enchaîné de la capture vers la 3D (un saut d'image se voyait)
+        if (loaded && small) {
+          heroPhone.classList.add('swap');
+          requestAnimationFrame(() => requestAnimationFrame(() => heroPhone.classList.add('ready')));
+          setTimeout(() => heroPhone.classList.remove('fallback', 'swap'), 1000);
+        } else if (loaded) { heroPhone.classList.remove('fallback'); heroPhone.classList.add('ready'); }
         res();
       } });
     phone3d.setProgress(heroP);

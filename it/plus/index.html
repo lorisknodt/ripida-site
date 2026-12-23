@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ripida+ · il tuo distacco dal record, settore per settore</title>
-<meta name="description" content="Ripida+ aggiunge il distacco dal tuo record all&#x27;arrivo, il confronto tra due run, i tuoi progressi, il replay di un run e il video con il cronometro. Presto.">
+<meta name="description" content="Ripida+ aggiunge il distacco dal tuo record all&#x27;arrivo, il confronto tra due run, i tuoi progressi, il replay di un run e video con tutti i numeri. Presto.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/it/plus/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/plus/">
@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="fi" href="https://ripida.com/fi/plus/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/plus/">
 <meta property="og:title" content="Ripida+ · il tuo distacco dal record, settore per settore">
-<meta property="og:description" content="Ripida+ aggiunge il distacco dal tuo record all&#x27;arrivo, il confronto tra due run, i tuoi progressi, il replay di un run e il video con il cronometro. Presto.">
+<meta property="og:description" content="Ripida+ aggiunge il distacco dal tuo record all&#x27;arrivo, il confronto tra due run, i tuoi progressi, il replay di un run e video con tutti i numeri. Presto.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/it/plus/">
 <meta property="og:locale" content="it_IT">
@@ -214,7 +214,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </style>
 <link href="/plus.css?v=e3ce49ab" rel="stylesheet">
 <link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/plus-page.css?v=62f1fee0" rel="stylesheet">
+<link href="/plus-page.css?v=48c1d92d" rel="stylesheet">
 <script>try{if(sessionStorage.getItem('ripida-plus-in')){sessionStorage.removeItem('ripida-plus-in');document.documentElement.classList.add('plus-arrive')}}catch(e){}</script><style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
 <body class="plus-page">
 <div class="plus-veil plus-veil-in" aria-hidden="true"><b>RIPIDA<i>+</i></b></div>
@@ -242,7 +242,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 <div class="wrap wide p-hero">
   <p class="p-badge"><i aria-hidden="true"></i><span data-i18n="plusSoon">Presto</span></p>
   <h1><span data-i18n="plusH1a">Vai a prenderti</span> <span class="p-g" data-i18n="plusH1b">il tuo record.</span></h1>
-  <p class="lede" data-i18n="plusLede">Ripida+ aggiunge quello che serve per andare più forte: il distacco dal tuo record, i tuoi run a confronto settore per settore, i tuoi progressi, i tuoi run in replay e in video.</p>
+  <p class="lede" data-i18n="plusLede">Ripida+ aggiunge quello che serve per andare più forte: il distacco dal tuo record, i tuoi run a confronto settore per settore, i tuoi progressi, i tuoi run in replay. E video con tutti i numeri.</p>
   <div class="p-cta">
     <a class="btn p-btn" href="#inscription" data-i18n="nButton">Avvisami</a>
     <span class="p-price" data-i18n="plusPrice">Prezzo e data non ancora decisi.</span>
@@ -283,11 +283,23 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </section>
 
 <section class="wrap wide p-lead p-lead-rev pr">
-  <div class="p-vid"><div class="p-duo"><div class="shot"><video data-plus-video muted playsinline loop controls preload="none" width="600" height="1304" poster="/shots/plus/video-it.webp?v=fb5099564e" src="/shots/plus/video-it.mp4?v=d94ef1cc02" data-i18n-attr="aria-label:plusVVideo" aria-label="Video dell&#x27;app: la schermata di esportazione mette il video del run in verticale, poi scorre il video esportato con cronometro, velocità, dislivello, tracciato e nome del trail"></video></div></div><button class="pv-btn" type="button" hidden data-play="Riproduci il video" data-pause="Metti in pausa il video" aria-label="Metti in pausa il video"></button></div>
+  <div class="p-vid">
+    <div class="p-vs">
+      <figure>
+        <div class="p-clip"><video data-plus-follow muted playsinline loop preload="none" width="480" height="854" poster="/shots/plus/export-free.webp?v=c2f270ca2c" src="/shots/plus/export-free.mp4?v=f9743fffc3" data-i18n-attr="aria-label:plusVFree" aria-label="Video esportato con la versione gratuita: un rider davanti alla videocamera, in basso a sinistra il cronometro del run e la velocità, in alto il logo Ripida"></video></div>
+        <figcaption><b>Ripida <small data-i18n="gpFree">gratis</small></b><span data-i18n="gpCapFree">Cronometro e velocità</span></figcaption>
+      </figure>
+      <figure class="p-vs-plus">
+        <div class="p-clip"><video data-plus-video muted playsinline loop controls preload="none" width="480" height="854" poster="/shots/plus/export-it.webp?v=be7386d1df" src="/shots/plus/export-it.mp4?v=9840d2de85" data-i18n-attr="aria-label:plusVExport" aria-label="Lo stesso video con Ripida+: il nome del trail e il suo colore, il cronometro, la velocità, il dislivello e il tracciato che avanza; i widget cambiano stile strada facendo"></video></div>
+        <figcaption><b class="p-g">Ripida+</b><span data-i18n="gpCapPlus">Trail, tracciato, dislivello, stili a scelta</span></figcaption>
+      </figure>
+    </div>
+    <button class="pv-btn" type="button" hidden data-play="Riproduci il video" data-pause="Metti in pausa il video" aria-label="Metti in pausa il video"></button>
+  </div>
   <div class="p-lead-txt">
     <p class="p-num"><b>05</b><span data-i18n="plusF5k">Video</span></p>
-    <h2 data-i18n="plusF5h">Il tuo video, con il cronometro</h2>
-    <p data-i18n="plusF5p">Ripida ritrova il video girato durante il tuo run e ne fa una copia con cronometro, velocità, tracciato e nome del trail. Orizzontale o verticale, pronto da postare o da mandare agli amici. L'originale non cambia.</p>
+    <h2 data-i18n="plusF5h">Il tuo video, con tutti i numeri</h2>
+    <p data-i18n="plusF5p">Ripida prende i tuoi video dalla GoPro e mette ognuno sul suo run. Guardarli ed esportarli con cronometro e velocità è gratis. Ripida+ aggiunge il trail, il suo tracciato, il dislivello, sei stili per widget e la qualità originale.</p>
   </div>
 </section>
 
@@ -306,11 +318,12 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <tr><th scope="row" data-i18n="plusFree5">La schermata «Ho un problema»: la tua posizione da inviare ai tuoi o da dettare ai soccorsi</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
       <tr><th scope="row" data-i18n="plusFree6">Classifiche tra amici</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
       <tr><th scope="row" data-i18n="plusFree2">La tua stagione: dislivello in discesa, giornate, migliori tempi</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
+      <tr><th scope="row" data-i18n="plusFree7">I tuoi video GoPro sui tuoi run, esportati con cronometro e velocità</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP1">I tuoi progressi su un trail, run dopo run</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Non incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP2">Il distacco dal tuo record, durante il run e all'arrivo</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Non incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP3">Due run a confronto, settore per settore</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Non incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP4">Il tuo run in replay contro il tuo record</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Non incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
-      <tr class="p-only"><th scope="row" data-i18n="plusP5">Il tuo video con il cronometro, pronto da condividere</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Non incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
+      <tr class="p-only"><th scope="row" data-i18n="plusP5">I tuoi video con trail, tracciato e dislivello, in qualità originale</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Non incluso</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Incluso</span></td></tr>
       </tbody>
     </table>
     <p class="p-cmp-note" data-i18n="plusCmpNote">Ripida+ non è ancora in vendita, questa suddivisione può cambiare prima dell'uscita.</p>
@@ -335,6 +348,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <p class="p-form-note"><a href="/legal.html?lang=it#confidentialite" data-i18n="nPrivacy">Privacy</a></p>
   </div>
   <p class="note" data-i18n="plusNote">Schermate registrate nell'app, con il park e i tempi della giornata di esempio.</p>
+  <p class="note" data-i18n="gpTm">GoPro è un marchio di GoPro, Inc. Ripida non ha alcun legame con questa società.</p>
 </section>
 </main>
 <footer class="wrap wide">

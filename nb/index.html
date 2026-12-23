@@ -733,6 +733,22 @@ footer a{display:inline-block;padding:12px 0}
           <div class="shot"><img src="/shots/v2/nb/saison.webp" width="600" height="1304" loading="lazy" data-i18n-attr="alt:saisonAlt" alt="Siden Sesong 2026: kart over de 5 parkene du har kjørt i 4 land, 60 348 høydemeter ned i runs, 75 runs, 12 dager og høydemeter per uke"></div>
         </div>
       </article>
+      <article class="card">
+        <div><span class="num">05</span><h3 data-i18n="c5t">GoPro-videoene dine, på riktig run.</h3><p data-i18n="c5p">På slutten av dagen henter Ripida videoene fra kameraet og finner ut hvilket run som er på hvilken video. Du eksporterer en kopi med tid og fart, liggende eller stående, klar til å legge ut. Det er gratis.</p></div>
+        <div class="vis">
+          <div class="vid">
+          <div class="shot"><video src="/shots/gopro/gopro-nb.mp4?v=cb2fe1f549" poster="/shots/gopro/gopro-nb.webp?v=9b5a1d1ae2" width="600" height="1304" muted loop playsinline preload="none" data-i18n-attr="aria-label:c5Aria" aria-label="App-video: Ripida finner GoPro-kameraet, kopierer videoene fra fem runs, og så viser dagssiden hvert run med videoen sin"></video></div>
+          <div class="vbar">
+            <button class="vplay" type="button" aria-label="Mettre la vidéo en pause">
+              <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+              <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z" fill="currentColor"/></svg>
+            </button>
+            <div class="vprog" role="slider" tabindex="0" aria-label="Posisjon i videoen" data-i18n-attr="aria-label:vSeek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <span class="vtime">0:00</span>
+          </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -837,7 +853,7 @@ footer a{display:inline-block;padding:12px 0}
       <span class="plus-band-mark" aria-hidden="true">RIPIDA<span class="plus-disc"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></span>
       <span class="plus-band-txt">
         <strong id="plus-band-titre" data-i18n="plusBandH">Og for å gå for rekorden: Ripida+</strong>
-        <span data-i18n="plusBandP">Forskjellen i mål, runsene dine sammenlignet seksjon for seksjon, i reprise og på video.</span>
+        <span data-i18n="plusBandP">Forskjellen i mål, runsene dine sammenlignet seksjon for seksjon og i reprise, videoene dine med alle tallene.</span>
       </span>
       <span class="plus-band-go"><span data-i18n="plusBandGo">Oppdag Ripida+</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
@@ -888,6 +904,10 @@ footer a{display:inline-block;padding:12px 0}
       <details>
         <summary data-i18n="faq5q">Kan jeg importere turene mine fra Strava eller Garmin?</summary>
         <div class="faq-a"><p data-i18n="faq5a">Ja. Eksporter turen som GPX-fil fra Strava eller Garmin Connect, og importer den i Ripida. Appen deler den opp i runs og heiser, som en dag tatt opp med selve appen.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="faq7q">Fungerer det med min GoPro?</summary>
+        <div class="faq-a"><p data-i18n="faq7a">Ja, med en HERO9 eller nyere. Første gang kobler du kameraet til telefonen. Etterpå henter Ripida en lett kopi av videoene som ble filmet under runsene dine, og originalene blir på kortet. Filmer du med noe annet? Ripida finner også videoer som allerede ligger blant bildene på telefonen.</p><p><small data-i18n="gpTm">GoPro er et varemerke som tilhører GoPro, Inc. Ripida har ingen tilknytning til det selskapet.</small></p></div>
       </details>
     </div>
   </div>

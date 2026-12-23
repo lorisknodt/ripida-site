@@ -733,6 +733,22 @@ footer a{display:inline-block;padding:12px 0}
           <div class="shot"><img src="/shots/v2/sv/saison.webp" width="600" height="1304" loading="lazy" data-i18n-attr="alt:saisonAlt" alt="Sidan Säsong 2026: karta över de 5 parker du åkt i 4 länder, 60 348 m fallhöjd i runs, 75 runs, 12 dagar och fallhöjd per vecka"></div>
         </div>
       </article>
+      <article class="card">
+        <div><span class="num">05</span><h3 data-i18n="c5t">Dina GoPro-videor, på rätt run.</h3><p data-i18n="c5p">I slutet av dagen hämtar Ripida dina videor från kameran och tar reda på vilket run som syns i vilken video. Du exporterar en kopia med tid och fart, liggande eller stående, redo att posta. Det är gratis.</p></div>
+        <div class="vis">
+          <div class="vid">
+          <div class="shot"><video src="/shots/gopro/gopro-sv.mp4?v=5e4d880d06" poster="/shots/gopro/gopro-sv.webp?v=ffba16d542" width="600" height="1304" muted loop playsinline preload="none" data-i18n-attr="aria-label:c5Aria" aria-label="Appvideo: Ripida hittar GoPro-kameran, kopierar videorna från fem runs, och sedan visar dagssidan varje run med sin video"></video></div>
+          <div class="vbar">
+            <button class="vplay" type="button" aria-label="Mettre la vidéo en pause">
+              <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+              <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12.5 7 L3 12.5 Z" fill="currentColor"/></svg>
+            </button>
+            <div class="vprog" role="slider" tabindex="0" aria-label="Position i videon" data-i18n-attr="aria-label:vSeek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+            <span class="vtime">0:00</span>
+          </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -837,7 +853,7 @@ footer a{display:inline-block;padding:12px 0}
       <span class="plus-band-mark" aria-hidden="true">RIPIDA<span class="plus-disc"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></span>
       <span class="plus-band-txt">
         <strong id="plus-band-titre" data-i18n="plusBandH">Och för att jaga ditt rekord: Ripida+</strong>
-        <span data-i18n="plusBandP">Tidsskillnaden vid målet, dina runs jämförda sektion för sektion, dina runs i repris och på video.</span>
+        <span data-i18n="plusBandP">Tidsskillnaden vid målet, dina runs jämförda sektion för sektion och i repris, dina videor med alla siffror.</span>
       </span>
       <span class="plus-band-go"><span data-i18n="plusBandGo">Upptäck Ripida+</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
@@ -888,6 +904,10 @@ footer a{display:inline-block;padding:12px 0}
       <details>
         <summary data-i18n="faq5q">Kan jag importera mina turer från Strava eller Garmin?</summary>
         <div class="faq-a"><p data-i18n="faq5a">Ja. Exportera turen som GPX-fil från Strava eller Garmin Connect och importera den i Ripida. Appen delar upp den i runs och liftar, precis som en dag inspelad med appen.</p></div>
+      </details>
+      <details>
+        <summary data-i18n="faq7q">Fungerar det med min GoPro?</summary>
+        <div class="faq-a"><p data-i18n="faq7a">Ja, med en HERO9 eller nyare. Första gången parkopplar du kameran med telefonen. Därefter hämtar Ripida en lätt kopia av videorna som filmades under dina runs, och originalen stannar på kortet. Filmar du med något annat? Ripida hittar också videor som redan ligger bland bilderna i telefonen.</p><p><small data-i18n="gpTm">GoPro är ett varumärke som tillhör GoPro, Inc. Ripida har ingen koppling till det företaget.</small></p></div>
       </details>
     </div>
   </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ripida+ · tvůj rozdíl oproti rekordu, úsek po úseku</title>
-<meta name="description" content="Ripida+ přidá rozdíl oproti rekordu v cíli, srovnání runů, tvůj progres na trailu, přehrání runu a video s časem v obraze. Už brzy.">
+<meta name="description" content="Ripida+ přidá rozdíl oproti rekordu v cíli, srovnání runů, tvůj progres na trailu, přehrání runu a videa se všemi čísly. Už brzy.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/cs/plus/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/plus/">
@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="fi" href="https://ripida.com/fi/plus/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/plus/">
 <meta property="og:title" content="Ripida+ · tvůj rozdíl oproti rekordu, úsek po úseku">
-<meta property="og:description" content="Ripida+ přidá rozdíl oproti rekordu v cíli, srovnání runů, tvůj progres na trailu, přehrání runu a video s časem v obraze. Už brzy.">
+<meta property="og:description" content="Ripida+ přidá rozdíl oproti rekordu v cíli, srovnání runů, tvůj progres na trailu, přehrání runu a videa se všemi čísly. Už brzy.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/cs/plus/">
 <meta property="og:locale" content="cs_CZ">
@@ -214,7 +214,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </style>
 <link href="/plus.css?v=e3ce49ab" rel="stylesheet">
 <link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/plus-page.css?v=62f1fee0" rel="stylesheet">
+<link href="/plus-page.css?v=48c1d92d" rel="stylesheet">
 <script>try{if(sessionStorage.getItem('ripida-plus-in')){sessionStorage.removeItem('ripida-plus-in');document.documentElement.classList.add('plus-arrive')}}catch(e){}</script><style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
 <body class="plus-page">
 <div class="plus-veil plus-veil-in" aria-hidden="true"><b>RIPIDA<i>+</i></b></div>
@@ -242,7 +242,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 <div class="wrap wide p-hero">
   <p class="p-badge"><i aria-hidden="true"></i><span data-i18n="plusSoon">Už brzy</span></p>
   <h1><span data-i18n="plusH1a">Jdi si pro</span> <span class="p-g" data-i18n="plusH1b">svůj rekord.</span></h1>
-  <p class="lede" data-i18n="plusLede">Ripida+ přidává to, co ti pomůže jezdit rychleji: rozdíl oproti rekordu, runy porovnané úsek po úseku, tvůj progres a runy přehrané i na videu.</p>
+  <p class="lede" data-i18n="plusLede">Ripida+ přidává to, co ti pomůže jezdit rychleji: rozdíl oproti rekordu, runy porovnané úsek po úseku, tvůj progres a přehrání runů. A videa se všemi čísly.</p>
   <div class="p-cta">
     <a class="btn p-btn" href="#inscription" data-i18n="nButton">Dej mi vědět</a>
     <span class="p-price" data-i18n="plusPrice">Cena a datum zatím nejsou dané.</span>
@@ -283,11 +283,23 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </section>
 
 <section class="wrap wide p-lead p-lead-rev pr">
-  <div class="p-vid"><div class="p-duo"><div class="shot"><video data-plus-video muted playsinline loop controls preload="none" width="600" height="1304" poster="/shots/plus/video-cs.webp?v=74c337aa85" src="/shots/plus/video-cs.mp4?v=24eccef0f2" data-i18n-attr="aria-label:plusVVideo" aria-label="Video aplikace: obrazovka exportu přepne video runu na výšku, pak se přehraje exportované video s časem, rychlostí, klesáním, stopou a názvem trailu"></video></div></div><button class="pv-btn" type="button" hidden data-play="Přehrát video" data-pause="Pozastavit video" aria-label="Pozastavit video"></button></div>
+  <div class="p-vid">
+    <div class="p-vs">
+      <figure>
+        <div class="p-clip"><video data-plus-follow muted playsinline loop preload="none" width="480" height="854" poster="/shots/plus/export-free.webp?v=c2f270ca2c" src="/shots/plus/export-free.mp4?v=f9743fffc3" data-i18n-attr="aria-label:plusVFree" aria-label="Video exportované v bezplatné verzi: jezdec před kamerou, vlevo dole čas runu a rychlost, nahoře logo Ripida"></video></div>
+        <figcaption><b>Ripida <small data-i18n="gpFree">zdarma</small></b><span data-i18n="gpCapFree">Čas a rychlost</span></figcaption>
+      </figure>
+      <figure class="p-vs-plus">
+        <div class="p-clip"><video data-plus-video muted playsinline loop controls preload="none" width="480" height="854" poster="/shots/plus/export-cs.webp?v=6c48350709" src="/shots/plus/export-cs.mp4?v=6720d5dd21" data-i18n-attr="aria-label:plusVExport" aria-label="Stejné video s Ripida+: název trailu a jeho barva, čas, rychlost, klesání a stopa, která se posouvá; widgety po cestě mění styl"></video></div>
+        <figcaption><b class="p-g">Ripida+</b><span data-i18n="gpCapPlus">Trail, stopa, klesání, styly na výběr</span></figcaption>
+      </figure>
+    </div>
+    <button class="pv-btn" type="button" hidden data-play="Přehrát video" data-pause="Pozastavit video" aria-label="Pozastavit video"></button>
+  </div>
   <div class="p-lead-txt">
     <p class="p-num"><b>05</b><span data-i18n="plusF5k">Video</span></p>
-    <h2 data-i18n="plusF5h">Tvoje video s časem v obraze</h2>
-    <p data-i18n="plusF5p">Ripida najde video natočené během tvého runu a udělá z něj kopii s časem, rychlostí, stopou a názvem trailu v obraze. Na šířku nebo na výšku, hotové ke zveřejnění nebo k poslání kamarádům. Originál zůstane nedotčený.</p>
+    <h2 data-i18n="plusF5h">Tvoje video se všemi čísly</h2>
+    <p data-i18n="plusF5p">Ripida si vezme videa z tvojí GoPro a každé přiřadí k jeho runu. Přehrání a export s časem a rychlostí jsou zdarma. Ripida+ přidává trail, jeho stopu, klesání, šest stylů pro každý widget a původní kvalitu.</p>
   </div>
 </section>
 
@@ -306,11 +318,12 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <tr><th scope="row" data-i18n="plusFree5">Obrazovka „Mám problém“: tvoje poloha k poslání blízkým nebo k přečtení záchranářům</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
       <tr><th scope="row" data-i18n="plusFree6">Žebříčky mezi kamarády</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
       <tr><th scope="row" data-i18n="plusFree2">Tvoje sezóna: klesání, dny, nejlepší časy</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
+      <tr><th scope="row" data-i18n="plusFree7">Tvoje videa z GoPro u runů, export s časem a rychlostí</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP1">Tvůj progres na trailu, run po runu</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Nezahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP2">Rozdíl oproti rekordu během runu i v cíli</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Nezahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP3">Dva runy porovnané úsek po úseku</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Nezahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP4">Tvůj run přehraný proti rekordu</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Nezahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
-      <tr class="p-only"><th scope="row" data-i18n="plusP5">Tvoje video s časem v obraze, hotové ke sdílení</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Nezahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
+      <tr class="p-only"><th scope="row" data-i18n="plusP5">Tvoje videa s trailem, stopou a klesáním, v původní kvalitě</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Nezahrnuto</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Zahrnuto</span></td></tr>
       </tbody>
     </table>
     <p class="p-cmp-note" data-i18n="plusCmpNote">Ripida+ se zatím neprodává, takže se tohle rozdělení může do spuštění ještě změnit.</p>
@@ -335,6 +348,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <p class="p-form-note"><a href="/legal.html?lang=cs#confidentialite" data-i18n="nPrivacy">Soukromí</a></p>
   </div>
   <p class="note" data-i18n="plusNote">Obrazovky nahrané v aplikaci, s parkem a časy ukázkového dne.</p>
+  <p class="note" data-i18n="gpTm">GoPro je ochranná známka společnosti GoPro, Inc. Ripida s ní nemá nic společného.</p>
 </section>
 </main>
 <footer class="wrap wide">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ripida+ · tidsskillnaden mot ditt rekord, sektion för sektion</title>
-<meta name="description" content="Ripida+ ger dig tidsskillnaden mot ditt rekord vid målet, jämförelse mellan runs, din utveckling på en trail, repriser och video med tiden i bild. Kommer snart.">
+<meta name="description" content="Ripida+ ger dig tidsskillnaden mot ditt rekord vid målet, jämförelse mellan runs, din utveckling, repriser och videor med alla siffror. Kommer snart.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/sv/plus/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/plus/">
@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="fi" href="https://ripida.com/fi/plus/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/plus/">
 <meta property="og:title" content="Ripida+ · tidsskillnaden mot ditt rekord, sektion för sektion">
-<meta property="og:description" content="Ripida+ ger dig tidsskillnaden mot ditt rekord vid målet, jämförelse mellan runs, din utveckling på en trail, repriser och video med tiden i bild. Kommer snart.">
+<meta property="og:description" content="Ripida+ ger dig tidsskillnaden mot ditt rekord vid målet, jämförelse mellan runs, din utveckling, repriser och videor med alla siffror. Kommer snart.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/sv/plus/">
 <meta property="og:locale" content="sv_SE">
@@ -214,7 +214,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </style>
 <link href="/plus.css?v=e3ce49ab" rel="stylesheet">
 <link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/plus-page.css?v=62f1fee0" rel="stylesheet">
+<link href="/plus-page.css?v=48c1d92d" rel="stylesheet">
 <script>try{if(sessionStorage.getItem('ripida-plus-in')){sessionStorage.removeItem('ripida-plus-in');document.documentElement.classList.add('plus-arrive')}}catch(e){}</script><style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
 <body class="plus-page">
 <div class="plus-veil plus-veil-in" aria-hidden="true"><b>RIPIDA<i>+</i></b></div>
@@ -242,7 +242,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 <div class="wrap wide p-hero">
   <p class="p-badge"><i aria-hidden="true"></i><span data-i18n="plusSoon">Kommer snart</span></p>
   <h1><span data-i18n="plusH1a">Jaga</span> <span class="p-g" data-i18n="plusH1b">ditt rekord.</span></h1>
-  <p class="lede" data-i18n="plusLede">Ripida+ lägger till det som hjälper dig att åka snabbare: tidsskillnaden mot ditt rekord, dina runs jämförda sektion för sektion, din utveckling och dina runs i repris och på video.</p>
+  <p class="lede" data-i18n="plusLede">Ripida+ lägger till det som hjälper dig att åka snabbare: tidsskillnaden mot ditt rekord, dina runs jämförda sektion för sektion, din utveckling och dina runs i repris. Och videor med alla siffror.</p>
   <div class="p-cta">
     <a class="btn p-btn" href="#inscription" data-i18n="nButton">Meddela mig</a>
     <span class="p-price" data-i18n="plusPrice">Pris och datum är inte bestämda än.</span>
@@ -283,11 +283,23 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </section>
 
 <section class="wrap wide p-lead p-lead-rev pr">
-  <div class="p-vid"><div class="p-duo"><div class="shot"><video data-plus-video muted playsinline loop controls preload="none" width="600" height="1304" poster="/shots/plus/video-sv.webp?v=6bfbf80aaa" src="/shots/plus/video-sv.mp4?v=77d179fa4b" data-i18n-attr="aria-label:plusVVideo" aria-label="Video från appen: exportskärmen gör om videon av runnet till stående format, sedan spelas den exporterade videon med tiden, farten, fallhöjden, spåret och trailens namn"></video></div></div><button class="pv-btn" type="button" hidden data-play="Spela videon" data-pause="Pausa videon" aria-label="Pausa videon"></button></div>
+  <div class="p-vid">
+    <div class="p-vs">
+      <figure>
+        <div class="p-clip"><video data-plus-follow muted playsinline loop preload="none" width="480" height="854" poster="/shots/plus/export-free.webp?v=c2f270ca2c" src="/shots/plus/export-free.mp4?v=f9743fffc3" data-i18n-attr="aria-label:plusVFree" aria-label="Video exporterad med gratisversionen: en rider framför kameran, tiden för runnet och farten nere till vänster, Ripidas logotyp högst upp"></video></div>
+        <figcaption><b>Ripida <small data-i18n="gpFree">gratis</small></b><span data-i18n="gpCapFree">Tid och fart</span></figcaption>
+      </figure>
+      <figure class="p-vs-plus">
+        <div class="p-clip"><video data-plus-video muted playsinline loop controls preload="none" width="480" height="854" poster="/shots/plus/export-sv.webp?v=11fbf967c2" src="/shots/plus/export-sv.mp4?v=a4cdc64b91" data-i18n-attr="aria-label:plusVExport" aria-label="Samma video med Ripida+: trailens namn och färg, tiden, farten, fallhöjden och spåret som rör sig; widgetarna byter stil längs vägen"></video></div>
+        <figcaption><b class="p-g">Ripida+</b><span data-i18n="gpCapPlus">Trail, spår, fallhöjd, valfri stil</span></figcaption>
+      </figure>
+    </div>
+    <button class="pv-btn" type="button" hidden data-play="Spela videon" data-pause="Pausa videon" aria-label="Pausa videon"></button>
+  </div>
   <div class="p-lead-txt">
     <p class="p-num"><b>05</b><span data-i18n="plusF5k">Video</span></p>
-    <h2 data-i18n="plusF5h">Din video, med tiden i bild</h2>
-    <p data-i18n="plusF5p">Ripida hittar videon som filmades under ditt run och gör en kopia med tiden, farten, spåret och trailens namn i bild. Liggande eller stående, redo att posta eller skicka till dina vänner. Originalet lämnas orört.</p>
+    <h2 data-i18n="plusF5h">Din video, med alla siffror</h2>
+    <p data-i18n="plusF5p">Ripida hämtar dina videor från din GoPro och lägger var och en på sitt run. Att titta på dem och exportera dem med tid och fart är gratis. Ripida+ lägger till trailen, spåret, fallhöjden, sex stilar per widget och originalkvaliteten.</p>
   </div>
 </section>
 
@@ -306,11 +318,12 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <tr><th scope="row" data-i18n="plusFree5">Skärmen ”Jag behöver hjälp”: din position att skicka till dina närmaste eller läsa upp för räddningspersonalen</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
       <tr><th scope="row" data-i18n="plusFree6">Topplistor bland vänner</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
       <tr><th scope="row" data-i18n="plusFree2">Din säsong: fallhöjd, dagar, bästa tider</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
+      <tr><th scope="row" data-i18n="plusFree7">Dina GoPro-videor på dina runs, exporterade med tid och fart</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP1">Din utveckling på en trail, run efter run</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Ingår inte</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP2">Tidsskillnaden mot ditt rekord, under runnet och vid målet</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Ingår inte</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP3">Två runs jämförda, sektion för sektion</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Ingår inte</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP4">Ditt run i repris mot ditt rekord</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Ingår inte</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
-      <tr class="p-only"><th scope="row" data-i18n="plusP5">Din video med tiden i bild, redo att dela</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Ingår inte</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
+      <tr class="p-only"><th scope="row" data-i18n="plusP5">Dina videor med trail, spår och fallhöjd, i originalkvalitet</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Ingår inte</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Ingår</span></td></tr>
       </tbody>
     </table>
     <p class="p-cmp-note" data-i18n="plusCmpNote">Ripida+ säljs inte än, så den här uppdelningen kan fortfarande ändras före lanseringen.</p>
@@ -335,6 +348,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <p class="p-form-note"><a href="/legal.html?lang=sv#confidentialite" data-i18n="nPrivacy">Integritet</a></p>
   </div>
   <p class="note" data-i18n="plusNote">Skärmar inspelade i appen, med parken och tiderna från exempeldagen.</p>
+  <p class="note" data-i18n="gpTm">GoPro är ett varumärke som tillhör GoPro, Inc. Ripida har ingen koppling till det företaget.</p>
 </section>
 </main>
 <footer class="wrap wide">

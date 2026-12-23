@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ripida+ · je verschil met je record, sectie per sectie</title>
-<meta name="description" content="Ripida+ geeft je aan de finish het verschil met je record, vergelijkt twee runs, toont je progressie, speelt runs af en zet de tijd in je video. Binnenkort.">
+<meta name="description" content="Ripida+ geeft je aan de finish het verschil met je record, vergelijkt twee runs, toont je progressie, speelt runs af en zet de cijfers in je video. Binnenkort.">
 <meta name="theme-color" content="#0E0F11">
 <link rel="canonical" href="https://ripida.com/nl/plus/">
 <link rel="alternate" hreflang="fr" href="https://ripida.com/fr/plus/">
@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="fi" href="https://ripida.com/fi/plus/">
 <link rel="alternate" hreflang="x-default" href="https://ripida.com/en/plus/">
 <meta property="og:title" content="Ripida+ · je verschil met je record, sectie per sectie">
-<meta property="og:description" content="Ripida+ geeft je aan de finish het verschil met je record, vergelijkt twee runs, toont je progressie, speelt runs af en zet de tijd in je video. Binnenkort.">
+<meta property="og:description" content="Ripida+ geeft je aan de finish het verschil met je record, vergelijkt twee runs, toont je progressie, speelt runs af en zet de cijfers in je video. Binnenkort.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ripida.com/nl/plus/">
 <meta property="og:locale" content="nl_NL">
@@ -214,7 +214,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </style>
 <link href="/plus.css?v=e3ce49ab" rel="stylesheet">
 <link rel="preload" href="/fonts/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link href="/plus-page.css?v=62f1fee0" rel="stylesheet">
+<link href="/plus-page.css?v=48c1d92d" rel="stylesheet">
 <script>try{if(sessionStorage.getItem('ripida-plus-in')){sessionStorage.removeItem('ripida-plus-in');document.documentElement.classList.add('plus-arrive')}}catch(e){}</script><style id="ripida-bg">body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(/bg-contours.svg?v=02e922b6) center/cover no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 42%,transparent 30%,#000 100%)}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(44vmax 32vmax at 90% 4%,rgba(0,229,255,.07),transparent 70%),radial-gradient(40vmax 34vmax at 4% 98%,rgba(167,139,250,.06),transparent 70%)}.shot{box-shadow:0 40px 80px #000000a0,0 0 110px 6px rgba(0,229,255,.12)}@media print{body::before,body::after{display:none}}</style></head>
 <body class="plus-page">
 <div class="plus-veil plus-veil-in" aria-hidden="true"><b>RIPIDA<i>+</i></b></div>
@@ -242,7 +242,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 <div class="wrap wide p-hero">
   <p class="p-badge"><i aria-hidden="true"></i><span data-i18n="plusSoon">Binnenkort</span></p>
   <h1><span data-i18n="plusH1a">Ga voor</span> <span class="p-g" data-i18n="plusH1b">je record.</span></h1>
-  <p class="lede" data-i18n="plusLede">Ripida+ voegt toe wat je sneller maakt: het verschil met je record, je runs vergeleken per sectie, je progressie, en je runs opnieuw afgespeeld en op video.</p>
+  <p class="lede" data-i18n="plusLede">Ripida+ voegt toe wat je sneller maakt: het verschil met je record, je runs vergeleken per sectie, je progressie en je runs opnieuw afgespeeld. En video's met alle cijfers.</p>
   <div class="p-cta">
     <a class="btn p-btn" href="#inscription" data-i18n="nButton">Hou me op de hoogte</a>
     <span class="p-price" data-i18n="plusPrice">Prijs en datum liggen nog niet vast.</span>
@@ -283,11 +283,23 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
 </section>
 
 <section class="wrap wide p-lead p-lead-rev pr">
-  <div class="p-vid"><div class="p-duo"><div class="shot"><video data-plus-video muted playsinline loop controls preload="none" width="600" height="1304" poster="/shots/plus/video-nl.webp?v=6bfbf80aaa" src="/shots/plus/video-nl.mp4?v=ac1dd988e6" data-i18n-attr="aria-label:plusVVideo" aria-label="Video van de app: het exportscherm zet de video van de run staand, daarna speelt de geëxporteerde video met de tijd, de snelheid, de hoogtemeters, het traject en de naam van de trail"></video></div></div><button class="pv-btn" type="button" hidden data-play="Video afspelen" data-pause="Video pauzeren" aria-label="Video pauzeren"></button></div>
+  <div class="p-vid">
+    <div class="p-vs">
+      <figure>
+        <div class="p-clip"><video data-plus-follow muted playsinline loop preload="none" width="480" height="854" poster="/shots/plus/export-free.webp?v=c2f270ca2c" src="/shots/plus/export-free.mp4?v=f9743fffc3" data-i18n-attr="aria-label:plusVFree" aria-label="Video geëxporteerd met de gratis versie: een rider voor de camera, linksonder de tijd van de run en de snelheid, bovenaan het Ripida-logo"></video></div>
+        <figcaption><b>Ripida <small data-i18n="gpFree">gratis</small></b><span data-i18n="gpCapFree">Tijd en snelheid</span></figcaption>
+      </figure>
+      <figure class="p-vs-plus">
+        <div class="p-clip"><video data-plus-video muted playsinline loop controls preload="none" width="480" height="854" poster="/shots/plus/export-nl.webp?v=54560fb29a" src="/shots/plus/export-nl.mp4?v=fe82c5632c" data-i18n-attr="aria-label:plusVExport" aria-label="Dezelfde video met Ripida+: de naam en de kleur van de trail, de tijd, de snelheid, de hoogtemeters en het traject dat meeloopt; de widgets wisselen onderweg van stijl"></video></div>
+        <figcaption><b class="p-g">Ripida+</b><span data-i18n="gpCapPlus">Trail, traject, hoogtemeters, stijl naar keuze</span></figcaption>
+      </figure>
+    </div>
+    <button class="pv-btn" type="button" hidden data-play="Video afspelen" data-pause="Video pauzeren" aria-label="Video pauzeren"></button>
+  </div>
   <div class="p-lead-txt">
     <p class="p-num"><b>05</b><span data-i18n="plusF5k">Video</span></p>
-    <h2 data-i18n="plusF5h">Je video, met de tijd in beeld</h2>
-    <p data-i18n="plusF5p">Ripida vindt de video die tijdens je run is gefilmd en maakt een kopie met de tijd, de snelheid, het traject en de naam van de trail in beeld. Liggend of staand, klaar om te posten of naar je vrienden te sturen. Het origineel blijft zoals het is.</p>
+    <h2 data-i18n="plusF5h">Je video, met alle cijfers</h2>
+    <p data-i18n="plusF5p">Ripida haalt je video's van je GoPro en zet elke video bij zijn run. Bekijken en exporteren met de tijd en de snelheid is gratis. Ripida+ voegt de trail toe, het traject, de hoogtemeters, zes stijlen per widget en de originele kwaliteit.</p>
   </div>
 </section>
 
@@ -306,11 +318,12 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
       <tr><th scope="row" data-i18n="plusFree5">Het scherm ‘Ik heb een probleem’: je positie om door te sturen of door te geven aan de hulpdiensten</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
       <tr><th scope="row" data-i18n="plusFree6">Klassementen onder vrienden</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
       <tr><th scope="row" data-i18n="plusFree2">Je seizoen: hoogtemeters in afdaling, dagen, beste tijden</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
+      <tr><th scope="row" data-i18n="plusFree7">Je GoPro-video's bij je runs, geëxporteerd met de tijd en de snelheid</th><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP1">Je progressie op een trail, run na run</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Niet inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP2">Je verschil met je record, tijdens de run en aan de finish</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Niet inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP3">Twee runs vergeleken, sectie per sectie</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Niet inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
       <tr class="p-only"><th scope="row" data-i18n="plusP4">Je run opnieuw afgespeeld tegenover je record</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Niet inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
-      <tr class="p-only"><th scope="row" data-i18n="plusP5">Je video met de tijd in beeld, klaar om te delen</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Niet inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
+      <tr class="p-only"><th scope="row" data-i18n="plusP5">Je video's met trail, traject en hoogtemeters, in originele kwaliteit</th><td class="p-n"><i aria-hidden="true"></i><span class="p-sr" data-i18n="plusNo">Niet inbegrepen</span></td><td class="p-y"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="p-sr" data-i18n="plusYes">Inbegrepen</span></td></tr>
       </tbody>
     </table>
     <p class="p-cmp-note" data-i18n="plusCmpNote">Ripida+ is nog niet te koop, deze verdeling kan tot dan nog veranderen.</p>
@@ -335,6 +348,7 @@ header.top{position:sticky;top:0;z-index:30;width:auto;margin:0;padding:12px max
     <p class="p-form-note"><a href="/legal.html?lang=nl#confidentialite" data-i18n="nPrivacy">Privacy</a></p>
   </div>
   <p class="note" data-i18n="plusNote">Opgenomen in de app, met het park en de tijden van de voorbeelddag.</p>
+  <p class="note" data-i18n="gpTm">GoPro is een merk van GoPro, Inc. Ripida heeft geen enkele band met dat bedrijf.</p>
 </section>
 </main>
 <footer class="wrap wide">

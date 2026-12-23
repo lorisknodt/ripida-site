@@ -165,3 +165,15 @@ main .p-end{border:1px solid transparent;background:linear-gradient(var(--p-card
 .p-form-msg:empty{margin:0;min-height:0}
 .p-form-note{margin:10px 0 0;font-size:14px}
 .p-form-note a{color:var(--mut)}
+/* vidéos exportées, gratuite et Ripida+, côte à côte et à la même seconde (site-pages/gopro/versus.html) */
+.p-vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:clamp(12px,2vw,22px);align-items:end;width:min(100%,560px)}
+.p-vs figure{margin:0;min-width:0}
+.p-clip{border-radius:24px;overflow:hidden;background:#0E0F11;border:1px solid #ffffff24}
+.p-clip video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.p-vs-plus .p-clip{border:2px solid transparent;border-radius:28px;background:linear-gradient(#0E0F11,#0E0F11) padding-box,linear-gradient(135deg,#00E5FF,#A78BFA) border-box;box-shadow:0 24px 80px -24px #7AA2FF66}
+.p-vs-plus .p-clip video{border-radius:26px}
+.p-vs figcaption{margin-top:14px;display:grid;gap:2px;align-content:start;min-height:4.6em;color:var(--tx2);font-size:16px;line-height:1.35}
+.p-vs figcaption b{font:800 italic 26px/1.1 var(--cond);color:var(--tx)}
+.p-vs figcaption b.p-g{color:transparent}
+.p-vs figcaption small{font:600 15px/1 var(--body,inherit);font-style:normal;color:var(--tx2)}
+@media (max-width:520px){.p-clip{border-radius:18px}.p-vs-plus .p-clip{border-radius:20px}.p-vs-plus .p-clip video{border-radius:18px}.p-vs figcaption{font-size:15px;min-height:6em}.p-vs figcaption b{font-size:23px}}

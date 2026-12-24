@@ -45,7 +45,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- données structurées (schema.org) : le nom du site et son logo, pour Google ; rien d'affiché.
      Le même bloc est recopié sur la racine par scripts/build_site.py -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ripida.com/#org","name":"Ripida","url":"https://ripida.com/","logo":{"@type":"ImageObject","url":"https://ripida.com/logo-512.png","width":512,"height":512},"email":"contact@ripida.com"},{"@type":"WebSite","@id":"https://ripida.com/#site","url":"https://ripida.com/","name":"Ripida","inLanguage":["fr","en","de","it","nl","es","pl","cs","sv","nb","fi"],"publisher":{"@id":"https://ripida.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ripida.com/#org","name":"Ripida","url":"https://ripida.com/","logo":{"@type":"ImageObject","url":"https://ripida.com/logo-512.png","width":512,"height":512},"email":"contact@ripida.com","sameAs":["https://www.instagram.com/ripida.app/","https://www.tiktok.com/@ripida.app"]},{"@type":"WebSite","@id":"https://ripida.com/#site","url":"https://ripida.com/","name":"Ripida","inLanguage":["fr","en","de","it","nl","es","pl","cs","sv","nb","fi"],"publisher":{"@id":"https://ripida.com/#org"}}]}</script>
 <script>
 document.documentElement.classList.add('js');
 // au rechargement, toujours repartir du haut de la page (pas de position de défilement restaurée)
@@ -479,6 +479,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 /* liens du pied de page assez hauts pour le doigt (44 px) */
 footer a{display:inline-block;padding:12px 0}
+.social a:not(:last-child){margin-right:14px}
 
 /* ---------- mouvement réduit : tout est visible, rien ne bouge ---------- */
 @media (prefers-reduced-motion: reduce){
@@ -983,6 +984,7 @@ footer a{display:inline-block;padding:12px 0}
     <a href="/cs/crew/" data-page="crew">Crew</a>
     <a href="/cs/zapoj-se/" data-page="contribute" data-i18n="navContribute">Zapoj se</a>
     <a href="/cs/plus/" data-page="plus">Ripida+</a>
+    <span class="social"><a href="https://www.instagram.com/ripida.app/" rel="me">Instagram</a> <a href="https://www.tiktok.com/@ripida.app" rel="me">TikTok</a></span>
     <a href="/legal.html?lang=cs" data-i18n="legalLink">Právní informace a soukromí</a>
   </div>
 </footer>

@@ -76,10 +76,10 @@
   };
   const tone = (el, g) => { el.classList.toggle('ok', g <= 0); el.classList.toggle('ko', g > 0); };
 
-  // 01 : un run sur Black Rock en accéléré (8:58 contre un record de 9:00), puis l'arrivée
+  // 01 : un run sur La Noire en accéléré (5:15 contre un record de 5:17), puis l'arrivée
   const live = $('.pd-live'), chrono = $('[data-chrono]'), gap = $('[data-gap]'), bar = $('[data-bar]'), fin = $('[data-finish]'), wgap = $('[data-wgap]');
   const GAPS = [[0, 0], [0.18, 3], [0.4, 1], [0.62, -3], [0.85, -1], [1, -2]];
-  // 04 : deux points sur La Directe, toi (4:57) et le passage du 13 septembre, parti au même instant
+  // 04 : deux points sur L'Encape, toi (4:57) et le passage du 13 septembre, parti au même instant
   const track = $('[data-track]'), me = $('[data-me]'), ghost = $('[data-ghost]'), rbar = $('[data-rbar]'), rtime = $('[data-rtime]'), rgap = $('[data-rgap]');
   const len = track ? track.getTotalLength() : 0;
   const put = (c, p) => { const q = track.getPointAtLength(len * Math.max(0, Math.min(1, p))); c.setAttribute('cx', q.x); c.setAttribute('cy', q.y); };
@@ -92,7 +92,7 @@
     if (live && seen.has(live.closest('.pr'))) {
       const p = Math.min(1, (t % 13) / 9); // 9 s de run, 4 s à l'arrivée
       const g = lerp(GAPS, p);
-      chrono.textContent = mmss(538 * p);
+      chrono.textContent = mmss(315 * p);
       gap.textContent = wgap.textContent = gapText(p < 0.04 ? 0 : g);
       tone(gap, Math.round(g)); tone(wgap, Math.round(g));
       bar.style.width = `${p * 100}%`;
